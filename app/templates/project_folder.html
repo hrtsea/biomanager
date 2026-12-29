@@ -290,6 +290,19 @@
           </form>
         {% endif %}
       </section>
+      {# FormLab: the formulations this project's work made (modules/fl);
+         the whole panel is gone when the module is switched off. #}
+      {% if 'fl' in enabled_modules and fl_project_rows %}
+      <section class="panel" id="pj-formulations">
+        <h2 class="pj-side-head">{{ icon('flask') }} {{ _('Formulations') }}</h2>
+        <ul class="pj-orders">
+          {% for f in fl_project_rows %}
+            <li><a href="{{ url_for('fl.formulation', formulation_id=f.id) }}">{{ f.name }}</a>
+              <span class="text-muted">{{ f.uid }}</span></li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
     </aside>
   </div>
 

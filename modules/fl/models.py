@@ -121,6 +121,11 @@ class FlFormulation(FlCommon, Base):
     stability_pulls: Mapped[str] = mapped_column(Text, default="[]")
     label: Mapped[str] = mapped_column(Text, default="{}")
     notes: Mapped[str] = mapped_column(Text, default="")
+    # The work it belongs to and the page that describes it: references into
+    # BioManager's own project folders and notebook (Story 19), not copies of
+    # them — a deleted folder or page leaves the link empty, not the record.
+    linked_folder_id: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
+    linked_page_id: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
 
 
 class FlComposition(FlCommon, Base):

@@ -39,5 +39,60 @@
     <p class="text-muted">{{ _('No composition yet.') }}</p>
     {% endif %}
   </section>
+
+  {% if snap.steps %}
+  <section class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('Process steps') }}</h2>
+    <ol class="text-sm flex flex-col gap-1">
+      {% for s in snap.steps %}
+      <li><span class="text-muted tabular-nums mr-1">{{ s.step_order }}.</span>{{ s.description }}</li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+
+  {% if snap.theoretical_parameters %}
+  <section class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('Theoretical parameters') }}</h2>
+    <table class="w-full text-sm">
+      <tbody>
+        {% for p in snap.theoretical_parameters %}
+        <tr class="border-b border-hairline">
+          <td class="px-2 py-1.5">{{ p.name }}</td>
+          <td class="px-2 py-1.5">{{ p.formula }}</td>
+          <td class="px-2 py-1.5">{{ p.unit }}</td>
+          <td class="px-2 py-1.5 tabular-nums">
+            {% if p.spec_min is not none or p.spec_max is not none %}
+              {{ p.spec_min if p.spec_min is not none else '−' }} – {{ p.spec_max if p.spec_max is not none else '−' }}
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  {% endif %}
+
+  {% if snap.custom_fields %}
+  <section class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('Custom fields') }}</h2>
+    <dl class="text-sm grid grid-cols-[12rem_1fr] gap-y-1">
+      {% for f in snap.custom_fields %}
+      <dt class="text-muted">{{ f.field_name }}{% if f.unit %} ({{ f.unit }}){% endif %}</dt>
+      <dd class="text-ink">{{ f.field_value }}</dd>
+      {% endfor %}
+    </dl>
+  </section>
+  {% endif %}
+
+  {% if snap.linked_folder_id or snap.linked_page_id %}
+  <section class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('Links') }}</h2>
+    <dl class="text-sm grid grid-cols-[12rem_1fr] gap-y-1">
+      {% if snap.linked_folder_id %}<dt class="text-muted">{{ _('Project folder') }}</dt><dd class="text-ink">#{{ snap.linked_folder_id }}</dd>{% endif %}
+      {% if snap.linked_page_id %}<dt class="text-muted">{{ _('Notebook page') }}</dt><dd class="text-ink">#{{ snap.linked_page_id }}</dd>{% endif %}
+    </dl>
+  </section>
+  {% endif %}
 </div>
 {% endblock %}

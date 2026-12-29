@@ -72,6 +72,89 @@
   </section>
 
   <section class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('Process steps') }}</h2>
+    {% if steps %}
+    <ol class="text-sm flex flex-col gap-1">
+      {% for s in steps %}
+      <li><span class="text-muted tabular-nums mr-1">{{ s.step_order }}.</span>{{ s.description }}</li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    <p class="text-muted">{{ _('No process steps yet.') }}</p>
+    {% endif %}
+  </section>
+
+  <section class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('Theoretical parameters') }}</h2>
+    {% if params %}
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="text-muted text-left border-b border-hairline">
+          <th class="px-2 py-1.5">{{ _('Name') }}</th>
+          <th class="px-2 py-1.5">{{ _('Formula') }}</th>
+          <th class="px-2 py-1.5">{{ _('Unit') }}</th>
+          <th class="px-2 py-1.5">{{ _('Spec') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in params %}
+        <tr class="border-b border-hairline">
+          <td class="px-2 py-1.5">{{ p.name }}</td>
+          <td class="px-2 py-1.5">{{ p.formula }}</td>
+          <td class="px-2 py-1.5">{{ p.unit }}</td>
+          <td class="px-2 py-1.5 tabular-nums">
+            {% if p.spec_min is not none or p.spec_max is not none %}
+              {{ p.spec_min if p.spec_min is not none else '−' }} – {{ p.spec_max if p.spec_max is not none else '−' }}
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="text-muted">{{ _('No theoretical parameters yet.') }}</p>
+    {% endif %}
+  </section>
+
+  <section class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('Custom fields') }}</h2>
+    {% if fields %}
+    <dl class="text-sm grid grid-cols-[12rem_1fr] gap-y-1">
+      {% for f in fields %}
+      <dt class="text-muted">{{ f.field_name }}{% if f.unit %} ({{ f.unit }}){% endif %}</dt>
+      <dd class="text-ink">{{ f.field_value }}</dd>
+      {% endfor %}
+    </dl>
+    {% else %}
+    <p class="text-muted">{{ _('No custom fields yet.') }}</p>
+    {% endif %}
+  </section>
+
+  <section class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('Links') }}</h2>
+    <div class="text-sm flex flex-col gap-1">
+      {% if targets.folder %}
+      <a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('projects.folder', folder_id=targets.folder.id) }}">{{ icon('folder') }} {{ targets.folder.name }}</a>
+      {% else %}
+      <p class="text-muted">{{ _('No project folder linked.') }}</p>
+      {% endif %}
+      {% if targets.page and targets.page.open %}
+      <a class="text-ink underline-offset-2 hover:underline" href="{{ targets.page.url }}">{{ icon('notebook') }} {{ targets.page.title }}</a>
+      {% elif targets.page %}
+      <p class="text-muted">{{ _('A notebook page is linked, but it is not shared with you.') }}</p>
+      {% else %}
+      <p class="text-muted">{{ _('No notebook page linked.') }}</p>
+      {% endif %}
+      {% if pages %}
+      <h3 class="text-ink font-medium mt-2">{{ _('Notebook pages that mention this formulation') }}</h3>
+      {% for p in pages %}
+      <a class="text-ink underline-offset-2 hover:underline" href="{{ p.url }}">{{ icon('notebook') }} {{ p.title }}</a>
+      {% endfor %}
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="rounded-lg border border-hairline p-4">
     <h2 class="text-ink font-semibold mb-2">{{ _('Versions') }}</h2>
     {% if versions %}
     <table class="w-full text-sm">

@@ -19,7 +19,8 @@ from app.paths import data_dir
 from app.web import login_required
 
 from .models import (
-    FlComposition, FlFormulaVersion, FlFormulation, FlIngredient, FlIngredientDoc, FlProject,
+    FlComposition, FlCustomField, FlFormulaVersion, FlFormulation, FlIngredient, FlIngredientDoc,
+    FlProcessStep, FlProject, FlTheoreticalParam,
 )
 from . import fl_service
 from .fl_service import Problem
@@ -27,6 +28,42 @@ from .fl_service import Problem
 bp = Blueprint("fl", __name__, url_prefix="/fl")
 
 DOCS_DIR = "fl"
+
+
+@bp.app_context_processor
+def inject_project_formulations():
+    """The formulations linked to the project folder being rendered, for the
+    project page's Formulations panel (app/templates/project_folder.html).
+    Nothing on any other page, and nothing when the folder has none."""
+    if request.endpoint != "projects.folder":
+        return {}
+    folder_id = request.view_args.get("folder_id")
+    if not folder_id:
+        return {}
+    with SessionLocal() as db_session:
+        rows_ = db_session.execute(
+            select(FlFormulation).where(FlFormulation.linked_folder_id == folder_id)
+            .order_by(FlFormulation.name, FlFormulation.id).limit(30)
+        ).scalars().all()
+    return {"fl_project_rows": [{"id": f.id, "name": f.name, "uid": f.uid} for f in rows_]}
+
+
+@bp.app_context_processor
+def inject_page_formulations():
+    """The formulations linked to the notebook page being rendered, for the
+    page's way back to them (app/templates/notebook.html). The page id is
+    the URL's ?page=, as the notebook itself opens it."""
+    if request.endpoint != "notebook":
+        return {}
+    page_id = request.args.get("page", type=int)
+    if not page_id:
+        return {}
+    with SessionLocal() as db_session:
+        rows_ = db_session.execute(
+            select(FlFormulation).where(FlFormulation.linked_page_id == page_id)
+            .order_by(FlFormulation.name, FlFormulation.id).limit(30)
+        ).scalars().all()
+    return {"fl_page_rows": [{"id": f.id, "name": f.name, "uid": f.uid} for f in rows_]}
 
 
 @bp.before_request
@@ -329,7 +366,94 @@ def doc_delete(ingredient_id: int, doc_id: int):
 def _formulation_data(row: FlFormulation) -> dict:
     """The values a formulation's edit form starts from."""
     return {c: getattr(row, c) for c in
-            ("name", "version_label", "type", "status", "notes", "project_id_fk")}
+            ("name", "version_label", "type", "status", "notes", "project_id_fk",
+             "linked_folder_id", "linked_page_id")}
+
+
+def _formulation_steps(db_session, formulation_id: int) -> list[dict]:
+    """The process steps as form values, in their order."""
+    steps = db_session.execute(
+        select(FlProcessStep).where(FlProcessStep.formulation_id_fk == formulation_id)
+        .order_by(FlProcessStep.step_order, FlProcessStep.id)
+    ).scalars().all()
+    return [{"step_order": s.step_order, "description": s.description} for s in steps]
+
+
+def _formulation_params(db_session, formulation_id: int) -> list[dict]:
+    """The theoretical parameters as form values."""
+    params = db_session.execute(
+        select(FlTheoreticalParam).where(FlTheoreticalParam.formulation_id_fk == formulation_id)
+        .order_by(FlTheoreticalParam.id)
+    ).scalars().all()
+    return [{"name": p.name, "formula": p.formula, "unit": p.unit,
+             "spec_min": p.spec_min, "spec_max": p.spec_max} for p in params]
+
+
+def _formulation_fields(db_session, formulation_id: int) -> list[dict]:
+    """The custom fields as form values."""
+    fields = db_session.execute(
+        select(FlCustomField).where(FlCustomField.owner_kind == "formulation",
+                                    FlCustomField.owner_id == formulation_id)
+        .order_by(FlCustomField.id)
+    ).scalars().all()
+    return [{"field_name": f.field_name, "field_value": f.field_value, "unit": f.unit} for f in fields]
+
+
+def _linked_targets(db_session, row: FlFormulation) -> dict:
+    """The BioManager records a formulation links to, as names the page can
+    show and follow. A link to something gone reads as none."""
+    out = {"folder": None, "page": None}
+    if row.linked_folder_id:
+        from app.models import ProjectFolder
+        folder = db_session.get(ProjectFolder, row.linked_folder_id)
+        if folder is not None:
+            out["folder"] = {"id": folder.id, "name": folder.name}
+    if row.linked_page_id:
+        from app.models import NotebookPage, NotebookTab
+        from app import access, lab_notebook
+        page = db_session.get(NotebookPage, row.linked_page_id)
+        if page is not None:
+            tab = db_session.get(NotebookTab, page.tab_id_fk)
+            open_ = tab is not None and lab_notebook.topic_role(db_session, tab) is not None
+            out["page"] = {"id": page.id, "title": page.title,
+                           "url": url_for("notebook", tab=tab.id, page=page.id) if tab else None,
+                           "open": open_}
+    return out
+
+
+def _link_choices(db_session) -> tuple[list, list]:
+    """What a formulation's Links block may point at: every project folder,
+    and the notebook pages this person may open (their own and shared with
+    them). The links only point there, so any page the person can read will do."""
+    from app.models import NotebookPage, NotebookTab, ProjectFolder
+    from app import access, lab_notebook
+    folders = db_session.execute(select(ProjectFolder).order_by(ProjectFolder.name)).scalars().all()
+    pages = []
+    me = access.username()
+    for page in db_session.execute(select(NotebookPage).order_by(NotebookPage.updated_at.desc())
+                                   .limit(200)).scalars().all():
+        tab = db_session.get(NotebookTab, page.tab_id_fk)
+        if tab is not None and lab_notebook.topic_role(db_session, tab) is not None:
+            pages.append(page)
+    return folders, [{"id": p.id, "title": p.title} for p in pages[:200]]
+
+def _pages_mentioning(db_session, formulation_id: int) -> list[dict]:
+    """The notebook pages whose body @mentions this formulation
+    (`@fl-formulation <id>`), newest first — the way back from the notes."""
+    from app.models import NotebookPage, NotebookTab
+    from app import lab_notebook
+    pages = db_session.execute(
+        select(NotebookPage).where(NotebookPage.body.contains(f"@fl-formulation {formulation_id}"))
+        .order_by(NotebookPage.updated_at.desc()).limit(20)
+    ).scalars().all()
+    out = []
+    for page in pages:
+        tab = db_session.get(NotebookTab, page.tab_id_fk)
+        if tab is None or lab_notebook.topic_role(db_session, tab) is None:
+            continue    # not shared with this person: no title, no link
+        out.append({"id": page.id, "title": page.title,
+                    "url": url_for("notebook", tab=tab.id, page=page.id)})
+    return out
 
 
 def _formulation_rows(db_session, formulation_id: int) -> list[dict]:
@@ -373,9 +497,11 @@ def formulation_new():
     with SessionLocal() as db_session:
         ings, subs = _library_choices(db_session)
         projects = db_session.execute(select(FlProject).order_by(FlProject.name)).scalars().all()
+        folders, page_choices = _link_choices(db_session)
     return render_template("fl_formulation_form.html", row=None, values={}, rows_=[{}] * 6,
                            ingredients=ings, sub_formulations=subs, projects=projects,
-                           units=fl_service.UNITS)
+                           units=fl_service.UNITS, steps=[], params=[], fields=[],
+                           folders=folders, page_choices=page_choices)
 
 
 @bp.post("/formulations/create")
@@ -409,8 +535,15 @@ def formulation(formulation_id: int):
         ).scalars().all()
         depth = fl_service.depth_of(db_session, formulation_id)
         sub_names = {s.id: s.name for s in db_session.execute(select(FlFormulation)).scalars().all()}
+        steps = _formulation_steps(db_session, formulation_id)
+        params = _formulation_params(db_session, formulation_id)
+        fields = _formulation_fields(db_session, formulation_id)
+        targets = _linked_targets(db_session, row)
+        pages = _pages_mentioning(db_session, formulation_id)
     return render_template("fl_formulation.html", row=row, calc=calc, cost=cost,
                            versions=versions, depth=depth, sub_names=sub_names,
+                           steps=steps, params=params, fields=fields,
+                           targets=targets, pages=pages,
                            may_write=_may_write(row))
 
 
@@ -426,9 +559,14 @@ def formulation_edit(formulation_id: int):
         comp_rows = _formulation_rows(db_session, formulation_id)
         comp_rows = comp_rows + [{}] * max(0, 4 - len(comp_rows))
         values = _formulation_data(row)
+        steps = _formulation_steps(db_session, formulation_id)
+        params = _formulation_params(db_session, formulation_id)
+        fields = _formulation_fields(db_session, formulation_id)
+        folders, page_choices = _link_choices(db_session)
     return render_template("fl_formulation_form.html", row=row, values=values, rows_=comp_rows,
                            ingredients=ings, sub_formulations=subs, projects=projects,
-                           units=fl_service.UNITS)
+                           units=fl_service.UNITS, steps=steps, params=params, fields=fields,
+                           folders=folders, page_choices=page_choices)
 
 
 @bp.post("/formulations/<int:formulation_id>/update")

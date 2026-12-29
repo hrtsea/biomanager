@@ -321,6 +321,15 @@
         <div class="nb-props" id="nb-props" hidden></div>
         {# The pages that link this one, once there are any (notebook-page.js). #}
         <div class="nb-linked-from" id="nb-linked-from" hidden></div>
+        {# FormLab: the formulations this page describes (modules/fl); gone
+           when the module is switched off, the data stays. #}
+        {% if 'fl' in enabled_modules and fl_page_rows %}
+        <div class="nb-props nb-fl-links">
+          {% for f in fl_page_rows %}
+            <a class="nb-crumb-page" href="{{ url_for('fl.formulation', formulation_id=f.id) }}">{{ f.name }}{% if f.uid %} ({{ f.uid }}){% endif %}</a>
+          {% endfor %}
+        </div>
+        {% endif %}
 
         {% if p.locked %}
           <div class="nb-callout nb-signed" id="nb-signed-callout">

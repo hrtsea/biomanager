@@ -29,6 +29,23 @@
   </section>
 
   <section class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('Links') }}</h2>
+    <p class="text-muted text-sm mb-2">{{ _('Where the work it belongs to lives in BioManager: a project folder and a notebook page. The links only point there.') }}</p>
+    <div class="grid gap-3 md:grid-cols-2">
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Project folder') }}</span>
+        <select name="linked_folder_id">
+          <option value="">{{ _('None') }}</option>
+          {% for f in folders %}<option value="{{ f.id }}" {% if f.id == values.get('linked_folder_id') %}selected{% endif %}>{{ f.name }}</option>{% endfor %}
+        </select></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Notebook page') }}</span>
+        <select name="linked_page_id">
+          <option value="">{{ _('None') }}</option>
+          {% for p in page_choices %}<option value="{{ p.id }}" {% if p.id == values.get('linked_page_id') %}selected{% endif %}>{{ p.title }}</option>{% endfor %}
+        </select></label>
+    </div>
+  </section>
+
+  <section class="rounded-lg border border-hairline p-4">
     <h2 class="text-ink font-semibold mb-2">{{ _('Composition') }}</h2>
     <p class="text-muted text-sm mb-2">{{ _('Leave a row blank to skip it. A row may name an ingredient or a sub-formulation, never both.') }}</p>
     <div class="overflow-x-auto">
@@ -69,6 +86,80 @@
       </tbody>
     </table>
     </div>
+  </section>
+
+  <section class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('Process steps') }}</h2>
+    <p class="text-muted text-sm mb-2">{{ _('How it is made, one step at a time, in the order it is done.') }}</p>
+    <table class="w-full text-sm">
+      <tbody>
+        {% for s in steps %}
+        <tr class="border-b border-hairline">
+          <td class="px-2 py-1.5 w-20"><input name="step_order" type="number" step="1" class="w-16" value="{{ s.step_order }}" aria-label="{{ _('Order') }}"></td>
+          <td class="px-2 py-1.5"><textarea name="step_desc" rows="2" class="w-full">{{ s.description }}</textarea></td>
+        </tr>
+        {% endfor %}
+        <tr class="border-b border-hairline">
+          <td class="px-2 py-1.5 w-20"><input name="step_order" type="number" step="1" class="w-16" aria-label="{{ _('Order') }}"></td>
+          <td class="px-2 py-1.5"><textarea name="step_desc" rows="2" class="w-full"></textarea></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('Theoretical parameters') }}</h2>
+    <p class="text-muted text-sm mb-2">{{ _('The numbers it must meet, and how each is worked out.') }}</p>
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="text-muted text-left border-b border-hairline">
+          <th class="px-2 py-1.5">{{ _('Name') }}</th>
+          <th class="px-2 py-1.5">{{ _('Formula') }}</th>
+          <th class="px-2 py-1.5">{{ _('Unit') }}</th>
+          <th class="px-2 py-1.5">{{ _('Spec min') }}</th>
+          <th class="px-2 py-1.5">{{ _('Spec max') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in params %}
+        <tr class="border-b border-hairline">
+          <td class="px-2 py-1.5"><input name="param_name" maxlength="200" value="{{ p.name }}"></td>
+          <td class="px-2 py-1.5"><input name="param_formula" maxlength="2000" value="{{ p.formula }}"></td>
+          <td class="px-2 py-1.5"><input name="param_unit" maxlength="20" class="w-16" value="{{ p.unit }}"></td>
+          <td class="px-2 py-1.5"><input name="param_spec_min" type="number" step="any" class="w-24" value="{{ p.spec_min if p.spec_min is not none else '' }}"></td>
+          <td class="px-2 py-1.5"><input name="param_spec_max" type="number" step="any" class="w-24" value="{{ p.spec_max if p.spec_max is not none else '' }}"></td>
+        </tr>
+        {% endfor %}
+        <tr class="border-b border-hairline">
+          <td class="px-2 py-1.5"><input name="param_name" maxlength="200"></td>
+          <td class="px-2 py-1.5"><input name="param_formula" maxlength="2000"></td>
+          <td class="px-2 py-1.5"><input name="param_unit" maxlength="20" class="w-16"></td>
+          <td class="px-2 py-1.5"><input name="param_spec_min" type="number" step="any" class="w-24"></td>
+          <td class="px-2 py-1.5"><input name="param_spec_max" type="number" step="any" class="w-24"></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('Custom fields') }}</h2>
+    <p class="text-muted text-sm mb-2">{{ _('The lab’s own fields for this formulation: a name and a value each, without changing the record’s shape.') }}</p>
+    <table class="w-full text-sm">
+      <tbody>
+        {% for f in fields %}
+        <tr class="border-b border-hairline">
+          <td class="px-2 py-1.5"><input name="field_name" maxlength="120" value="{{ f.field_name }}" aria-label="{{ _('Name') }}"></td>
+          <td class="px-2 py-1.5"><input name="field_value" maxlength="2000" value="{{ f.field_value }}" aria-label="{{ _('Value') }}"></td>
+          <td class="px-2 py-1.5"><input name="field_unit" maxlength="20" class="w-16" value="{{ f.unit }}" aria-label="{{ _('Unit') }}"></td>
+        </tr>
+        {% endfor %}
+        <tr class="border-b border-hairline">
+          <td class="px-2 py-1.5"><input name="field_name" maxlength="120" aria-label="{{ _('Name') }}"></td>
+          <td class="px-2 py-1.5"><input name="field_value" maxlength="2000" aria-label="{{ _('Value') }}"></td>
+          <td class="px-2 py-1.5"><input name="field_unit" maxlength="20" class="w-16" aria-label="{{ _('Unit') }}"></td>
+        </tr>
+      </tbody>
+    </table>
   </section>
 
   <div class="flex gap-2">

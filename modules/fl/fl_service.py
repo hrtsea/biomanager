@@ -13,6 +13,7 @@ from sqlalchemy import func, select
 
 from .models import (
     FlComposition,
+    FlCustomField,
     FlFormulaVersion,
     FlFormulation,
     FlIngredient,
@@ -300,12 +301,19 @@ def snapshot(session, formulation: FlFormulation) -> dict:
     params = session.execute(
         select(FlTheoreticalParam).where(FlTheoreticalParam.formulation_id_fk == formulation.id)
     ).scalars().all()
+    fields = session.execute(
+        select(FlCustomField).where(FlCustomField.owner_kind == "formulation",
+                                    FlCustomField.owner_id == formulation.id)
+        .order_by(FlCustomField.id)
+    ).scalars().all()
     return {
         "name": formulation.name,
         "version_label": formulation.version_label,
         "type": formulation.type,
         "status": formulation.status,
         "notes": formulation.notes,
+        "linked_folder_id": formulation.linked_folder_id,
+        "linked_page_id": formulation.linked_page_id,
         "composition": [
             {"ingredient_id": c.ingredient_id_fk, "sub_formulation_id": c.sub_formulation_id_fk,
              "sub_formula_version": _sub_version(session, c.sub_formulation_id_fk),
@@ -318,6 +326,8 @@ def snapshot(session, formulation: FlFormulation) -> dict:
              "spec_min": p.spec_min, "spec_max": p.spec_max, "pinned": p.pinned}
             for p in params
         ],
+        "custom_fields": [{"field_name": f.field_name, "field_value": f.field_value,
+                           "unit": f.unit} for f in fields],
         "cost": cost_of(session, formulation.id),
     }
 
@@ -551,6 +561,116 @@ def save_formulation(session, form, formulation: FlFormulation | None = None, by
 
     if creating:
         formulation.owner = by or formulation.owner or ""
+    _save_steps(session, form, formulation, by)
+    _save_params(session, form, formulation, by)
+    _save_fields(session, form, formulation, by)
+    _save_links(session, form, formulation)
     save_version(session, formulation, by, "Created." if creating else "")
     session.flush()
     return formulation
+
+
+# ---------------------------------------------------------------- process and links
+
+def _list_values(form, key: str) -> list[str]:
+    """The flat list a form posted for one column of rows."""
+    return [v for v in form.getlist(key)] if hasattr(form, "getlist") else []
+
+
+def _save_steps(session, form, formulation: FlFormulation, by: str) -> None:
+    """The process steps from the form, in the order it gave: existing rows
+    are replaced, so removing one is leaving it out."""
+    orders = _list_values(form, "step_order")
+    descriptions = _list_values(form, "step_desc")
+    parsed = []
+    for i, description in enumerate(descriptions):
+        description = description.strip()
+        if not description:
+            continue
+        raw = orders[i] if i < len(orders) else ""
+        order = number(raw)
+        parsed.append((int(order) if order is not None else len(parsed) + 1,
+                       description[:5000]))
+    old = session.execute(
+        select(FlProcessStep).where(FlProcessStep.formulation_id_fk == formulation.id)
+    ).scalars().all()
+    for row in old:
+        session.delete(row)
+    for order, description in parsed:
+        session.add(FlProcessStep(formulation_id_fk=formulation.id, step_order=order,
+                                  description=description, owner=by or formulation.owner or ""))
+    session.flush()
+
+
+def _save_params(session, form, formulation: FlFormulation, by: str) -> None:
+    """The theoretical parameters from the form: name, formula, unit and the
+    spec it must sit in. A row with no name is skipped."""
+    names = _list_values(form, "param_name")
+    formulas = _list_values(form, "param_formula")
+    units = _list_values(form, "param_unit")
+    lows = _list_values(form, "param_spec_min")
+    highs = _list_values(form, "param_spec_max")
+    parsed = []
+    for i, name in enumerate(names):
+        name = name.strip()
+        if not name:
+            continue
+        unit = (units[i] if i < len(units) else "").strip()[:20]
+        spec_min = number(lows[i]) if i < len(lows) else None
+        spec_max = number(highs[i]) if i < len(highs) else None
+        if spec_min is not None and spec_max is not None and spec_min > spec_max:
+            raise Problem(f"{name}: the lower spec cannot be above the higher one.")
+        parsed.append((name[:200], (formulas[i] if i < len(formulas) else "").strip()[:2000],
+                       unit, spec_min, spec_max))
+    old = session.execute(
+        select(FlTheoreticalParam).where(FlTheoreticalParam.formulation_id_fk == formulation.id)
+    ).scalars().all()
+    for row in old:
+        session.delete(row)
+    for name, formula, unit, spec_min, spec_max in parsed:
+        session.add(FlTheoreticalParam(formulation_id_fk=formulation.id, name=name, formula=formula,
+                                       unit=unit, spec_min=spec_min, spec_max=spec_max,
+                                       owner=by or formulation.owner or ""))
+    session.flush()
+
+
+def _save_fields(session, form, formulation: FlFormulation, by: str) -> None:
+    """The custom fields the lab filled for this formulation: a name and a
+    value each, no schema change. A row with no name and no value goes."""
+    names = _list_values(form, "field_name")
+    values = _list_values(form, "field_value")
+    units = _list_values(form, "field_unit")
+    parsed = []
+    for i, name in enumerate(names):
+        name, value = name.strip(), (values[i] if i < len(values) else "").strip()
+        if not name and not value:
+            continue
+        if not name:
+            raise Problem("A custom field needs a name for its value.")
+        parsed.append((name[:120], value[:2000], (units[i] if i < len(units) else "").strip()[:20]))
+    old = session.execute(
+        select(FlCustomField).where(FlCustomField.owner_kind == "formulation",
+                                    FlCustomField.owner_id == formulation.id)
+    ).scalars().all()
+    for row in old:
+        session.delete(row)
+    for name, value, unit in parsed:
+        session.add(FlCustomField(owner_kind="formulation", owner_id=formulation.id,
+                                  field_name=name, field_value=value, unit=unit,
+                                  owner=by or formulation.owner or ""))
+    session.flush()
+
+
+def _save_links(session, form, formulation: FlFormulation) -> None:
+    """The BioManager project folder and notebook page this formulation
+    belongs to: references only, so a deleted one leaves an empty link."""
+    for key, column in (("linked_folder_id", "linked_folder_id"),
+                        ("linked_page_id", "linked_page_id")):
+        raw = text(form, key, 20)
+        if raw:
+            try:
+                setattr(formulation, column, int(raw))
+            except ValueError:
+                setattr(formulation, column, None)
+        else:
+            setattr(formulation, column, None)
