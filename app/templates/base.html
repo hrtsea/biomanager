@@ -116,7 +116,7 @@
               {% if section.collapsible %}
               {# The title folds the section away and out again; the choice
                  lives in localStorage (static/shell.js), per browser. #}
-              <button type="button" class="rail-group-label rail-group-toggle" data-nav-collapse="{{ section.label }}"
+              <button type="button" class="rail-group-label rail-group-toggle text-left" data-nav-collapse="{{ section.label }}"
                       aria-expanded="true">{{ section.label|tr }}{{ icon('chevron-down') }}</button>
               {% else %}
               <div class="rail-group-label">{{ section.label|tr }}</div>
