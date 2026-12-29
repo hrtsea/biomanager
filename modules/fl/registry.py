@@ -11,14 +11,17 @@ TRACKED_FL_TABLES = frozenset({
     "fl_project", "fl_client", "fl_ingredient", "fl_ingredient_doc",
     "fl_formulation", "fl_composition", "fl_process_step", "fl_theoretical_param",
     "fl_custom_field", "fl_formula_version",
+    "fl_batch", "fl_lot", "fl_stock_movement",
 })
 
 # The tables a device keeps a copy of, and whose changes carry a version
-# number (app/sync_clock.py).
+# number (app/sync_clock.py). The ledger is not copied: a device works out
+# what each lot holds from its own movements.
 SYNCED_FL_TABLES = frozenset({
     "fl_project", "fl_client", "fl_ingredient", "fl_ingredient_doc",
     "fl_formulation", "fl_composition", "fl_process_step", "fl_theoretical_param",
     "fl_custom_field", "fl_formula_version",
+    "fl_batch", "fl_lot",
 })
 
 # The navigation entry: a section of its own in the sidebar (variant B),

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block page_title %}{{ row.batch_number or row.uid }}{% endblock %}
+{% block page_heading %}{{ _('Batch') }} {{ row.batch_number or row.uid }}{% endblock %}
+{% block page_subtitle %}<a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.formulation', formulation_id=row.formulation_id_fk) }}">{{ formulation.name if formulation else '' }}</a> — v{{ version.version_number if version else '?' }}{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl flex flex-col gap-4">
+  <section class="rounded-lg border border-hairline p-4">
+    <dl class="text-sm grid grid-cols-[10rem_1fr] gap-y-1">
+      <dt class="text-muted">{{ _('Made by') }}</dt><dd class="text-ink">{{ row.made_by }}</dd>
+      <dt class="text-muted">{{ _('Made at') }}</dt><dd class="text-ink tabular-nums">{{ row.made_at }}</dd>
+      <dt class="text-muted">{{ _('Quantity') }}</dt><dd class="text-ink tabular-nums">{{ '%g'|format(row.qty) if row.qty is not none else '' }} {{ row.unit }}</dd>
+      {% if row.notes %}<dt class="text-muted">{{ _('Notes') }}</dt><dd class="text-ink">{{ row.notes }}</dd>{% endif %}
+    </dl>
+  </section>
+
+  <section class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('Made from this snapshot') }}</h2>
+    <p class="text-muted text-sm mb-2">{{ _('What went in is what this version says. Later edits to the formulation do not change it.') }}</p>
+    {% if snap.composition %}
+    <table class="w-full text-sm">
+      <tbody>
+        {% for c in snap.composition %}
+        <tr class="border-b border-hairline">
+          <td class="px-2 py-1.5">{% if c.ingredient_id %}{{ _('Ingredient') }} #{{ c.ingredient_id }}{% else %}{{ _('Sub-formulation') }} #{{ c.sub_formulation_id }}{% endif %}</td>
+          <td class="px-2 py-1.5 tabular-nums">{{ '%g'|format(c.amount) if c.amount is not none else '' }} {{ c.unit }}</td>
+          <td class="px-2 py-1.5">{{ c.role }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="text-muted">{{ _('No composition yet.') }}</p>
+    {% endif %}
+    {% if movements %}
+    <h3 class="text-ink font-medium mt-3">{{ _('Movements for this batch') }}</h3>
+    <ul class="text-sm text-muted">
+      {% for m in movements %}<li>{{ m.at }} — {{ m.delta }} {{ m.unit }} ({{ m.reason }}) — {{ m.actor }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

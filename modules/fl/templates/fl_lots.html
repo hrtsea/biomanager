@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block page_title %}{{ _('Lots') }}{% endblock %}
+{% block page_heading %}{{ _('Lots') }}{% endblock %}
+{% block page_subtitle %}{{ _('The lots of the lab’s materials: what it holds, where, and until when.') }}{% endblock %}
+
+{% block page_actions %}
+{% if may_write %}
+<a class="btn btn-primary" href="{{ url_for('fl.lot_new') }}">{{ _('New lot') }}</a>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+<form method="get" action="{{ url_for('fl.lots') }}" class="flex gap-2 items-end mb-4 text-sm">
+  <label class="flex flex-col"><span class="text-muted">{{ _('Location') }}</span>
+    <input name="location" value="{{ at_location }}"></label>
+  <label class="flex items-center gap-1"><input type="checkbox" name="expiring" value="1" {% if expiring %}checked{% endif %}> <span>{{ _('With an expiry date') }}</span></label>
+  <button type="submit" class="btn btn-sm">{{ _('Filter') }}</button>
+</form>
+
+{% if rows %}
+<div class="overflow-x-auto">
+<table class="w-full text-sm">
+  <thead>
+    <tr class="text-muted text-left border-b border-hairline">
+      <th class="px-3 py-2">{{ _('Lot number') }}</th>
+      <th class="px-3 py-2">{{ _('Ingredient') }}</th>
+      <th class="px-3 py-2">{{ _('In stock') }}</th>
+      <th class="px-3 py-2">{{ _('Location') }}</th>
+      <th class="px-3 py-2">{{ _('Expiry date') }}</th>
+      <th class="px-3 py-2">{{ _('Status') }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in rows %}
+    <tr class="border-b border-hairline">
+      <td class="px-3 py-2"><a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.lot', lot_id=row.id) }}">{{ row.lot_number }}</a></td>
+      <td class="px-3 py-2"><a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.ingredient', ingredient_id=row.ingredient_id) }}">{{ row.ingredient }}</a></td>
+      <td class="px-3 py-2 tabular-nums">{{ '%g'|format(row.qty_remaining) }} {{ row.unit }}</td>
+      <td class="px-3 py-2">{{ row.location }}</td>
+      <td class="px-3 py-2 tabular-nums">{{ row.expiry_date or '' }}</td>
+      <td class="px-3 py-2">{{ row.status|tr }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="text-muted mt-1">{{ _('No lots yet.') }}</p>
+{% endif %}
+{% endblock %}

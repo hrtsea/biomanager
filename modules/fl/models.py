@@ -187,8 +187,60 @@ class FlFormulaVersion(FlCommon, Base):
     snapshot: Mapped[str] = mapped_column(Text, default="{}")
 
 
+class FlBatch(FlCommon, Base):
+    """A quantity made from a formulation, tied to the exact version snapshot
+    it was made from: what went in is what the snapshot says, however the
+    formulation changes afterwards."""
+    __tablename__ = "fl_batch"
+
+    formulation_id_fk: Mapped[int] = mapped_column(ForeignKey("fl_formulation.id"), index=True)
+    version_id_fk: Mapped[int] = mapped_column(ForeignKey("fl_formula_version.id"), index=True)
+    batch_number: Mapped[str] = mapped_column(String(80), default="")
+    qty: Mapped[float | None] = mapped_column(Float, nullable=True)
+    unit: Mapped[str] = mapped_column(String(20), default="g")
+    made_by: Mapped[str] = mapped_column(String(80), default="")
+    made_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    notes: Mapped[str] = mapped_column(Text, default="")
+
+
+class FlLot(FlCommon, Base):
+    """A material's own lot: what arrived, how much of it is left, and where
+    it stands. What is left is worked out from the movements, never typed."""
+    __tablename__ = "fl_lot"
+
+    ingredient_id_fk: Mapped[int] = mapped_column(ForeignKey("fl_ingredient.id"), index=True)
+    lot_number: Mapped[str] = mapped_column(String(120), default="", index=True)
+    qty_received: Mapped[float] = mapped_column(Float, default=0)
+    unit: Mapped[str] = mapped_column(String(20), default="g")
+    supplier: Mapped[str] = mapped_column(String(200), default="")
+    manufacturer: Mapped[str] = mapped_column(String(200), default="")
+    purity: Mapped[float | None] = mapped_column(Float, nullable=True)
+    expiry_date: Mapped[Date | None] = mapped_column(Date, nullable=True, index=True)
+    location: Mapped[str] = mapped_column(String(200), default="", index=True)
+    status: Mapped[str] = mapped_column(String(40), default="")
+    unit_cost: Mapped[float | None] = mapped_column(Float, nullable=True)
+    notes: Mapped[str] = mapped_column(Text, default="")
+
+
+class FlStockMovement(FlCommon, Base):
+    """One change of a lot's quantity, kept forever: what moved, why, and who
+    moved it. Never edited, never removed — the ledgers are the truth."""
+    __tablename__ = "fl_stock_movement"
+
+    ingredient_id_fk: Mapped[int] = mapped_column(ForeignKey("fl_ingredient.id"), index=True)
+    lot_id_fk: Mapped[int] = mapped_column(ForeignKey("fl_lot.id"), index=True)
+    delta: Mapped[float] = mapped_column(Float)
+    unit: Mapped[str] = mapped_column(String(20), default="g")
+    qty_after: Mapped[float] = mapped_column(Float, default=0)
+    reason: Mapped[str] = mapped_column(String(60), default="", index=True)
+    batch_id_fk: Mapped[int | None] = mapped_column(ForeignKey("fl_batch.id"), nullable=True, index=True)
+    note: Mapped[str] = mapped_column(Text, default="")
+    actor: Mapped[str] = mapped_column(String(80), default="")
+    at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+
+
 __all__ = [
     "FlClient", "FlProject", "FlIngredient", "FlIngredientDoc", "FlFormulation",
     "FlComposition", "FlProcessStep", "FlTheoreticalParam", "FlCustomField",
-    "FlFormulaVersion",
+    "FlFormulaVersion", "FlBatch", "FlLot", "FlStockMovement",
 ]

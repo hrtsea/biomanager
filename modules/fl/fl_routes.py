@@ -19,8 +19,8 @@ from app.paths import data_dir
 from app.web import login_required
 
 from .models import (
-    FlComposition, FlCustomField, FlFormulaVersion, FlFormulation, FlIngredient, FlIngredientDoc,
-    FlProcessStep, FlProject, FlTheoreticalParam,
+    FlBatch, FlComposition, FlCustomField, FlFormulaVersion, FlFormulation, FlIngredient,
+    FlIngredientDoc, FlLot, FlProcessStep, FlProject, FlStockMovement, FlTheoreticalParam,
 )
 from . import fl_service
 from .fl_service import Problem
@@ -600,3 +600,169 @@ def formulation_version(formulation_id: int, version_id: int):
             abort(404)
         snap = json.loads(version.snapshot or "{}")
     return render_template("fl_formulation_version.html", row=row, version=version, snap=snap)
+
+
+# ---------------------------------------------------------------- batches
+
+@bp.get("/batches")
+def batches():
+    """What the lab has made, and what each was made from."""
+    with SessionLocal() as db_session:
+        found = db_session.execute(
+            select(FlBatch).order_by(FlBatch.id.desc()).limit(200)
+        ).scalars().all()
+        form_names = {f.id: f.name for f in db_session.execute(select(FlFormulation)).scalars().all()}
+        rows_ = [{"id": b.id, "batch_number": b.batch_number, "uid": b.uid,
+                  "formulation": form_names.get(b.formulation_id_fk, "?"),
+                  "formulation_id": b.formulation_id_fk, "qty": b.qty, "unit": b.unit,
+                  "made_by": b.made_by, "made_at": b.made_at} for b in found]
+    return render_template("fl_batches.html", rows=rows_, may_write=_may_write(None))
+
+
+@bp.get("/batches/new")
+@login_required
+def batch_new():
+    with SessionLocal() as db_session:
+        forms = db_session.execute(select(FlFormulation).order_by(FlFormulation.name, FlFormulation.id)).scalars().all()
+        form_names = {f.id: f.name for f in forms}
+        versions = db_session.execute(
+            select(FlFormulaVersion).order_by(FlFormulaVersion.version_number.desc())
+        ).scalars().all()
+        choices = [
+            {"id": v.id, "formulation_id": v.formulation_id_fk,
+             "label": f"{form_names.get(v.formulation_id_fk, '?')} — v{v.version_number} — {v.snapshot_at:%Y-%m-%d %H:%M}"}
+            for v in versions
+        ]
+    return render_template("fl_batch_form.html", row=None,
+                           formulations=[{"id": f.id, "name": f.name} for f in forms],
+                           versions=choices)
+
+
+@bp.post("/batches/create")
+def batch_create():
+    if not _may_write(None):
+        _refuse_write()
+    with SessionLocal() as db_session:
+        try:
+            row = fl_service.create_batch(db_session, request.form, by=g.user.username)
+        except Problem as problem:
+            db_session.rollback()
+            flash(str(problem), "error")
+            return redirect(url_for("fl.batch_new"))
+        db_session.commit()
+        flash(f"Batch {row.batch_number or row.uid} recorded.", "success")
+    return redirect(url_for("fl.batch", batch_id=row.id))
+
+
+@bp.get("/batches/<int:batch_id>")
+def batch(batch_id: int):
+    """One batch: the exact snapshot it was made from, unchanged since."""
+    with SessionLocal() as db_session:
+        row = db_session.get(FlBatch, batch_id)
+        if row is None:
+            abort(404)
+        version = db_session.get(FlFormulaVersion, row.version_id_fk)
+        formulation = db_session.get(FlFormulation, row.formulation_id_fk)
+        snap = json.loads(version.snapshot or "{}") if version else {}
+        movements = db_session.execute(
+            select(FlStockMovement).where(FlStockMovement.batch_id_fk == batch_id)
+            .order_by(FlStockMovement.id)).scalars().all()
+    return render_template("fl_batch.html", row=row, version=version, snap=snap,
+                           formulation=formulation, movements=movements)
+
+
+# ---------------------------------------------------------------- lots and the ledger
+
+@bp.get("/lots")
+def lots():
+    """The materials' lots: what the lab holds, where, until when."""
+    at_location = (request.args.get("location") or "").strip()
+    expiring = (request.args.get("expiring") or "").strip()
+    with SessionLocal() as db_session:
+        query = select(FlLot).order_by(FlLot.lot_number, FlLot.id)
+        if at_location:
+            query = query.where(FlLot.location.ilike(f"%{at_location}%"))
+        if expiring:
+            query = query.where(FlLot.expiry_date.isnot(None)).order_by(FlLot.expiry_date)
+        found = db_session.execute(query).scalars().all()
+        ing_names = {i.id: i.name for i in db_session.execute(select(FlIngredient)).scalars().all()}
+        rows_ = [{"id": l.id, "lot_number": l.lot_number, "uid": l.uid,
+                  "ingredient": ing_names.get(l.ingredient_id_fk, "?"),
+                  "ingredient_id": l.ingredient_id_fk,
+                  "qty_remaining": fl_service.lot_qty_remaining(db_session, l.id),
+                  "qty_received": l.qty_received, "unit": l.unit,
+                  "location": l.location, "expiry_date": l.expiry_date,
+                  "status": l.status} for l in found]
+    return render_template("fl_lots.html", rows=rows_, at_location=at_location,
+                           expiring=bool(expiring), may_write=_may_write(None))
+
+
+@bp.get("/lots/new")
+@login_required
+def lot_new():
+    with SessionLocal() as db_session:
+        ings = db_session.execute(select(FlIngredient).order_by(FlIngredient.name, FlIngredient.id)).scalars().all()
+    return render_template("fl_lot_form.html", row=None, values={},
+                           ingredients=[{"id": i.id, "name": i.name} for i in ings],
+                           units=fl_service.UNITS, statuses=fl_service.LOT_STATUSES)
+
+
+@bp.post("/lots/create")
+def lot_create():
+    if not _may_write(None):
+        _refuse_write()
+    with SessionLocal() as db_session:
+        try:
+            row = fl_service.save_lot(db_session, request.form, by=g.user.username)
+        except Problem as problem:
+            db_session.rollback()
+            flash(str(problem), "error")
+            return redirect(url_for("fl.lot_new"))
+        db_session.commit()
+        flash(f"Lot {row.lot_number} recorded.", "success")
+    return redirect(url_for("fl.lot", lot_id=row.id))
+
+
+@bp.get("/lots/<int:lot_id>")
+def lot(lot_id: int):
+    """One lot: what it holds and every movement behind that number."""
+    with SessionLocal() as db_session:
+        row = db_session.get(FlLot, lot_id)
+        if row is None:
+            abort(404)
+        ingredient = db_session.get(FlIngredient, row.ingredient_id_fk)
+        movements = db_session.execute(
+            select(FlStockMovement).where(FlStockMovement.lot_id_fk == lot_id)
+            .order_by(FlStockMovement.id.desc())).scalars().all()
+        holding = fl_service.lot_qty_remaining(db_session, lot_id)
+        batches = db_session.execute(
+            select(FlBatch).order_by(FlBatch.id.desc()).limit(200)
+        ).scalars().all()
+    return render_template("fl_lot.html", row=row, ingredient=ingredient,
+                           movements=movements, holding=holding,
+                           batches=[{"id": b.id, "label": b.batch_number or b.uid} for b in batches],
+                           may_write=_may_write(row))
+
+
+@bp.post("/lots/<int:lot_id>/move")
+def lot_move(lot_id: int):
+    """One movement against a lot: receive, use, adjust or discard."""
+    if not _may_write(None):
+        _refuse_write()
+    with SessionLocal() as db_session:
+        row = db_session.get(FlLot, lot_id)
+        if row is None:
+            abort(404)
+        if not _may_write(row):
+            _refuse_write()
+        form = request.form.copy()
+        form["lot_id"] = str(lot_id)
+        try:
+            fl_service.move_stock(db_session, form, by=g.user.username)
+        except Problem as problem:
+            db_session.rollback()
+            flash(str(problem), "error")
+            return redirect(url_for("fl.lot", lot_id=lot_id))
+        db_session.commit()
+    flash("Movement recorded.", "success")
+    return redirect(url_for("fl.lot", lot_id=lot_id))

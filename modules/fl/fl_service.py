@@ -12,12 +12,15 @@ from datetime import datetime
 from sqlalchemy import func, select
 
 from .models import (
+    FlBatch,
     FlComposition,
     FlCustomField,
     FlFormulaVersion,
     FlFormulation,
     FlIngredient,
+    FlLot,
     FlProcessStep,
+    FlStockMovement,
     FlTheoreticalParam,
 )
 
@@ -674,3 +677,165 @@ def _save_links(session, form, formulation: FlFormulation) -> None:
                 setattr(formulation, column, None)
         else:
             setattr(formulation, column, None)
+
+
+# ---------------------------------------------------------------- batches, lots and the ledger
+
+STOCK_QTY_MAX = 1e9
+STOCK_REASONS = ("receive", "use", "adjust", "discard")
+LOT_STATUSES = ("in_stock", "low", "used_up", "expired", "quarantined")
+
+def qty_in(value, what: str) -> float:
+    """A quantity a movement carries: there, a number, not negative, and
+    small enough that adding two of them cannot float past the precision
+    the ledger is read back with."""
+    got = positive(value, what)
+    if got > STOCK_QTY_MAX:
+        raise Problem(f"{what} cannot be above {STOCK_QTY_MAX:g}.")
+    return got
+
+
+def lot_qty_remaining(session, lot_id: int) -> float:
+    """What a lot holds, as the ledger says: its receipts and uses cancel to
+    one number, so the ledgers and the stock always agree."""
+    rows = session.execute(
+        select(FlStockMovement.delta).where(FlStockMovement.lot_id_fk == lot_id)
+        .order_by(FlStockMovement.id)
+    ).scalars().all()
+    return round(sum(rows), 6)
+
+
+def create_batch(session, form, by: str) -> FlBatch:
+    """A quantity made from a formulation, from the version snapshot the
+    person names: what went in is bound to that snapshot for good."""
+    formulation_ref = text(form, "formulation_id", 20)
+    if not formulation_ref:
+        raise Problem("A batch is made from a formulation.")
+    try:
+        formulation_id = int(formulation_ref)
+    except ValueError:
+        raise Problem("A batch is made from a formulation.") from None
+    formulation = session.get(FlFormulation, formulation_id)
+    if formulation is None:
+        raise Problem("That formulation is not in the library any more.")
+    version_ref = text(form, "version_id", 20)
+    if not version_ref:
+        raise Problem("A batch must name the version snapshot it was made from.")
+    try:
+        version_id = int(version_ref)
+    except ValueError:
+        raise Problem("A batch must name the version snapshot it was made from.") from None
+    version = session.get(FlFormulaVersion, version_id)
+    if version is None or version.formulation_id_fk != formulation_id:
+        raise Problem("That version snapshot does not belong to this formulation.")
+    batch = FlBatch(
+        formulation_id_fk=formulation_id, version_id_fk=version_id,
+        batch_number=text(form, "batch_number", 80),
+        qty=range_number(form, "qty", "Quantity", 0, STOCK_QTY_MAX),
+        unit=(text(form, "unit", 20) or "g"),
+        made_by=by, made_at=datetime.utcnow(),
+        notes=text(form, "notes", 2000),
+    )
+    batch.owner = by
+    session.add(batch)
+    session.flush()
+    return batch
+
+
+def save_lot(session, form, lot: FlLot | None = None, by: str = "") -> FlLot:
+    """A material's lot, checked or refused (Problem). What it holds is not
+    typed here: it arrives as a receive movement through move_stock()."""
+    name_ref = text(form, "ingredient_id", 20)
+    if lot is None:
+        if not name_ref:
+            raise Problem("A lot belongs to an ingredient.")
+        try:
+            ingredient_id = int(name_ref)
+        except ValueError:
+            raise Problem("A lot belongs to an ingredient.") from None
+        if session.get(FlIngredient, ingredient_id) is None:
+            raise Problem("That ingredient is not in the library any more.")
+        lot = FlLot(ingredient_id_fk=ingredient_id)
+        lot.owner = by
+    else:
+        ingredient_id = lot.ingredient_id_fk
+    lot.lot_number = text(form, "lot_number", 120)
+    if not lot.lot_number:
+        raise Problem("A lot needs its lot number.")
+    lot.unit = text(form, "unit", 20) or "g"
+    if lot.unit not in UNITS:
+        raise Problem("That lot unit is not one of the ones the form offers.")
+    lot.supplier = text(form, "supplier", 200)
+    lot.manufacturer = text(form, "manufacturer", 200)
+    lot.purity = range_number(form, "purity", "Purity", 0, 100)
+    expiry = text(form, "expiry_date", 10)
+    if expiry:
+        try:
+            lot.expiry_date = datetime.strptime(expiry, "%Y-%m-%d").date()
+        except ValueError:
+            raise Problem("The expiry date is written as YYYY-MM-DD.") from None
+    else:
+        lot.expiry_date = None
+    lot.location = text(form, "location", 200)
+    lot.status = text(form, "status", 40)
+    if lot.status and lot.status not in LOT_STATUSES:
+        raise Problem("That lot status is not one of the ones the form offers.")
+    lot.unit_cost = range_number(form, "unit_cost", "Unit cost", 0, 1e12)
+    lot.notes = text(form, "notes", 2000)
+    lot.updated_at = datetime.utcnow()
+    session.add(lot)
+    session.flush()
+    return lot
+
+
+def move_stock(session, form, by: str) -> FlStockMovement:
+    """One change of a lot's quantity, refused unless the lot can take it:
+    nothing leaves a lot it does not hold, and no movement is recorded
+    without the ledger still agreeing with the stock."""
+    lot_ref = text(form, "lot_id", 20)
+    if not lot_ref:
+        raise Problem("A movement is made against a lot.")
+    try:
+        lot_id = int(lot_ref)
+    except ValueError:
+        raise Problem("A movement is made against a lot.") from None
+    lot = session.get(FlLot, lot_id)
+    if lot is None:
+        raise Problem("That lot is not in the library any more.")
+    if not lot.lot_number or lot.expiry_date is None:
+        raise Problem("A lot needs its lot number and expiry date before stock can move.")
+    reason = text(form, "reason", 60)
+    if reason not in STOCK_REASONS:
+        raise Problem("A movement's reason is one of: " + ", ".join(STOCK_REASONS) + ".")
+    delta = qty_in(form.get("delta"), "The quantity")
+    # Receiving and adjusting go by what was typed (an adjustment may be a
+    # correction either way, typed with its sign); using and discarding take
+    # away whatever was typed.
+    if reason in ("use", "discard"):
+        delta = -delta
+    unit = text(form, "unit", 20) or lot.unit
+    if unit != lot.unit:
+        raise Problem("A movement is counted in the lot's own unit.")
+    holding = lot_qty_remaining(session, lot_id)
+    after = round(holding + delta, 6)
+    if after < 0:
+        raise Problem(f"That would take the lot below zero: it holds {holding:g} {lot.unit}.")
+    batch_id = None
+    batch_ref = text(form, "batch_id", 20)
+    if batch_ref:
+        try:
+            batch_id = int(batch_ref)
+        except ValueError:
+            raise Problem("That batch is not one of the lab's.") from None
+        if session.get(FlBatch, batch_id) is None:
+            raise Problem("That batch is not one of the lab's.")
+    movement = FlStockMovement(
+        ingredient_id_fk=lot.ingredient_id_fk, lot_id_fk=lot_id,
+        delta=delta, unit=lot.unit, qty_after=after, reason=reason,
+        batch_id_fk=batch_id, note=text(form, "note", 2000), actor=by,
+        at=datetime.utcnow(),
+    )
+    movement.owner = by
+    session.add(movement)
+    session.flush()
+    return movement

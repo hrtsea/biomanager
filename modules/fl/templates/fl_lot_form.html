@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block page_title %}{{ _('New lot') }}{% endblock %}
+{% block page_heading %}{{ _('New lot') }}{% endblock %}
+{% block page_subtitle %}{{ _('What arrived of a material, and where it stands.') }}{% endblock %}
+
+{% block content %}
+<form method="post" action="{{ url_for('fl.lot_create') }}" class="max-w-3xl flex flex-col gap-4">
+  <section class="rounded-lg border border-hairline p-4">
+    <div class="grid gap-3 md:grid-cols-2">
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Ingredient') }} *</span>
+        <select name="ingredient_id" required>
+          <option value="">{{ _('None') }}</option>
+          {% for i in ingredients %}<option value="{{ i.id }}">{{ i.name }}</option>{% endfor %}
+        </select></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Lot number') }} *</span>
+        <input name="lot_number" required maxlength="120"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Unit') }}</span>
+        <select name="unit">{% for u in units %}<option value="{{ u }}" {% if u == 'g' %}selected{% endif %}>{{ u }}</option>{% endfor %}</select></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Supplier') }}</span>
+        <input name="supplier" maxlength="200"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Manufacturer') }}</span>
+        <input name="manufacturer" maxlength="200"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Purity') }}</span>
+        <input name="purity" type="number" step="any" min="0" max="100" class="w-24"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Expiry date') }}</span>
+        <input name="expiry_date" type="date"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Location') }}</span>
+        <input name="location" maxlength="200"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Status') }}</span>
+        <select name="status">
+          <option value="">{{ _('None') }}</option>
+          {% for s in statuses %}<option value="{{ s }}">{{ s|tr }}</option>{% endfor %}
+        </select></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Unit cost') }}</span>
+        <input name="unit_cost" type="number" step="any" min="0" class="w-32"></label>
+      <label class="flex flex-col text-sm md:col-span-2"><span class="text-muted">{{ _('Notes') }}</span>
+        <textarea name="notes" rows="2"></textarea></label>
+    </div>
+    <p class="text-muted text-sm mt-2">{{ _('What the lot holds is recorded as its first movement after it is saved.') }}</p>
+  </section>
+  <div class="flex gap-2">
+    <button type="submit" class="btn btn-primary">{{ _('Save') }}</button>
+    <a class="btn" href="{{ url_for('fl.lots') }}">{{ _('Cancel') }}</a>
+  </div>
+</form>
+{% endblock %}

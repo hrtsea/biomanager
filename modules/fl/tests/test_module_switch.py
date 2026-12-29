@@ -52,7 +52,8 @@ class TheEnabledApp(AppTestCase):
             s.commit()
             found = s.scalar(select(FlIngredient.id).where(FlIngredient.owner == self.member))
             self.assertTrue(found)
-        self.assertEqual(one("select count(*) from audit_log where table_name='fl_ingredient'"), 1)
+        self.assertEqual(
+            one("select count(*) from audit_log where table_name='fl_ingredient' and record_id=?", found), 1)
 
 
 class TheDisabledApp(unittest.TestCase):

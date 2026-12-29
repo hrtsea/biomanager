@@ -279,6 +279,10 @@
 /feedback/usage	feedback.usage_report	GET
 /feedback/usage/heartbeat	feedback.set_heartbeat	POST
 /fl/	fl.index	GET
+/fl/batches	fl.batches	GET
+/fl/batches/<int:batch_id>	fl.batch	GET
+/fl/batches/create	fl.batch_create	POST
+/fl/batches/new	fl.batch_new	GET
 /fl/formulations	fl.formulations	GET
 /fl/formulations/<int:formulation_id>	fl.formulation	GET
 /fl/formulations/<int:formulation_id>/edit	fl.formulation_edit	GET
@@ -295,6 +299,11 @@
 /fl/ingredients/<int:ingredient_id>/update	fl.ingredient_update	POST
 /fl/ingredients/create	fl.ingredient_create	POST
 /fl/ingredients/new	fl.ingredient_new	GET
+/fl/lots	fl.lots	GET
+/fl/lots/<int:lot_id>	fl.lot	GET
+/fl/lots/<int:lot_id>/move	fl.lot_move	POST
+/fl/lots/create	fl.lot_create	POST
+/fl/lots/new	fl.lot_new	GET
 /fl/nav/collapse	fl.set_nav_collapse	POST
 /getting-started/hide	lab.hide_getting_started	POST
 /groups	groups.page	GET

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block page_title %}{{ _('Batches') }}{% endblock %}
+{% block page_heading %}{{ _('Batches') }}{% endblock %}
+{% block page_subtitle %}{{ _('What the lab has made, each tied to the exact version snapshot it was made from.') }}{% endblock %}
+
+{% block page_actions %}
+{% if may_write %}
+<a class="btn btn-primary" href="{{ url_for('fl.batch_new') }}">{{ _('New batch') }}</a>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+{% if rows %}
+<div class="overflow-x-auto">
+<table class="w-full text-sm">
+  <thead>
+    <tr class="text-muted text-left border-b border-hairline">
+      <th class="px-3 py-2">{{ _('Batch') }}</th>
+      <th class="px-3 py-2">{{ _('Formulation') }}</th>
+      <th class="px-3 py-2">{{ _('Quantity') }}</th>
+      <th class="px-3 py-2">{{ _('Made by') }}</th>
+      <th class="px-3 py-2">{{ _('Made at') }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in rows %}
+    <tr class="border-b border-hairline">
+      <td class="px-3 py-2"><a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.batch', batch_id=row.id) }}">{{ row.batch_number or row.uid }}</a></td>
+      <td class="px-3 py-2"><a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.formulation', formulation_id=row.formulation_id) }}">{{ row.formulation }}</a></td>
+      <td class="px-3 py-2 tabular-nums">{{ '%g'|format(row.qty) if row.qty is not none else '' }} {{ row.unit }}</td>
+      <td class="px-3 py-2">{{ row.made_by }}</td>
+      <td class="px-3 py-2 text-muted tabular-nums">{{ row.made_at }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="text-muted mt-1">{{ _('No batches yet.') }}</p>
+{% endif %}
+{% endblock %}

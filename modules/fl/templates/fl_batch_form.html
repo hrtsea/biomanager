@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block page_title %}{{ _('New batch') }}{% endblock %}
+{% block page_heading %}{{ _('New batch') }}{% endblock %}
+{% block page_subtitle %}{{ _('What was made, and from which version snapshot of the formulation.') }}{% endblock %}
+
+{% block content %}
+<form method="post" action="{{ url_for('fl.batch_create') }}" class="max-w-3xl flex flex-col gap-4">
+  <section class="rounded-lg border border-hairline p-4">
+    <div class="grid gap-3 md:grid-cols-2">
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Formulation') }} *</span>
+        <select name="formulation_id" required id="batch-formulation">
+          <option value="">{{ _('None') }}</option>
+          {% for f in formulations %}<option value="{{ f.id }}">{{ f.name }}</option>{% endfor %}
+        </select></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Version snapshot') }} *</span>
+        <select name="version_id" required id="batch-version">
+          <option value="">{{ _('None') }}</option>
+          {% for v in versions %}<option value="{{ v.id }}">{{ v.label }}</option>{% endfor %}
+        </select></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Batch number') }}</span>
+        <input name="batch_number" maxlength="80"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Quantity') }}</span>
+        <input name="qty" type="number" step="any" min="0" class="w-32">
+        <input name="unit" maxlength="20" value="g" class="w-20 mt-1"></label>
+      <label class="flex flex-col text-sm md:col-span-2"><span class="text-muted">{{ _('Notes') }}</span>
+        <textarea name="notes" rows="2"></textarea></label>
+    </div>
+  </section>
+  <div class="flex gap-2">
+    <button type="submit" class="btn btn-primary">{{ _('Save') }}</button>
+    <a class="btn" href="{{ url_for('fl.batches') }}">{{ _('Cancel') }}</a>
+  </div>
+</form>
+{% endblock %}

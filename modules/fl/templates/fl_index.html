@@ -6,6 +6,12 @@
 
 {% block content %}
 <div class="max-w-3xl">
+  <div class="flex gap-3 mb-4 flex-wrap">
+    <a class="btn" href="{{ url_for('fl.ingredients') }}">{{ _('Ingredients') }}</a>
+    <a class="btn" href="{{ url_for('fl.formulations') }}">{{ _('Formulations') }}</a>
+    <a class="btn" href="{{ url_for('fl.batches') }}">{{ _('Batches') }}</a>
+    <a class="btn" href="{{ url_for('fl.lots') }}">{{ _('Lots') }}</a>
+  </div>
   <div class="flex gap-3 mb-4">
     <div class="flex flex-col items-center rounded-lg border border-hairline px-3 py-2">
       <span class="text-ink font-semibold tabular-nums">{{ counts.ingredients }}</span>

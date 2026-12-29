@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block page_title %}{{ row.lot_number }}{% endblock %}
+{% block page_heading %}{{ row.lot_number }}{% endblock %}
+{% block page_subtitle %}<a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.ingredient', ingredient_id=row.ingredient_id_fk) }}">{{ ingredient.name if ingredient else '' }}</a>{% endblock %}
+
+{% block page_actions %}
+<a class="btn" href="{{ url_for('fl.lots') }}">{{ _('All lots') }}</a>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl flex flex-col gap-4">
+  <section class="rounded-lg border border-hairline p-4">
+    <dl class="text-sm grid grid-cols-[10rem_1fr] gap-y-1">
+      <dt class="text-muted">{{ _('In stock') }}</dt><dd class="text-ink tabular-nums">{{ '%g'|format(holding) }} {{ row.unit }}</dd>
+      <dt class="text-muted">{{ _('Location') }}</dt><dd class="text-ink">{{ row.location }}</dd>
+      <dt class="text-muted">{{ _('Expiry date') }}</dt><dd class="text-ink tabular-nums">{{ row.expiry_date or '' }}</dd>
+      {% if row.supplier %}<dt class="text-muted">{{ _('Supplier') }}</dt><dd class="text-ink">{{ row.supplier }}</dd>{% endif %}
+      {% if row.manufacturer %}<dt class="text-muted">{{ _('Manufacturer') }}</dt><dd class="text-ink">{{ row.manufacturer }}</dd>{% endif %}
+      {% if row.purity is not none %}<dt class="text-muted">{{ _('Purity') }}</dt><dd class="text-ink tabular-nums">{{ '%g'|format(row.purity) }}</dd>{% endif %}
+      {% if row.status %}<dt class="text-muted">{{ _('Status') }}</dt><dd class="text-ink">{{ row.status|tr }}</dd>{% endif %}
+      {% if row.unit_cost is not none %}<dt class="text-muted">{{ _('Unit cost') }}</dt><dd class="text-ink tabular-nums">{{ '%g'|format(row.unit_cost) }}</dd>{% endif %}
+      {% if row.notes %}<dt class="text-muted">{{ _('Notes') }}</dt><dd class="text-ink">{{ row.notes }}</dd>{% endif %}
+    </dl>
+  </section>
+
+  {% if may_write %}
+  <section class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('Record a movement') }}</h2>
+    <form method="post" action="{{ url_for('fl.lot_move', lot_id=row.id) }}" class="flex flex-wrap gap-2 items-end text-sm">
+      <label class="flex flex-col"><span class="text-muted">{{ _('Reason') }}</span>
+        <select name="reason" required>
+          {% for r in ['receive', 'use', 'adjust', 'discard'] %}<option value="{{ r }}">{{ r|tr }}</option>{% endfor %}
+        </select></label>
+      <label class="flex flex-col"><span class="text-muted">{{ _('Quantity') }} ({{ row.unit }})</span>
+        <input name="delta" type="number" step="any" min="0" required class="w-28"></label>
+      <label class="flex flex-col"><span class="text-muted">{{ _('Batch') }}</span>
+        <select name="batch_id"><option value="">{{ _('None') }}</option>
+          {% for b in batches %}<option value="{{ b.id }}">{{ b.label }}</option>{% endfor %}
+        </select></label>
+      <label class="flex flex-col"><span class="text-muted">{{ _('Note') }}</span>
+        <input name="note" maxlength="2000"></label>
+      <button type="submit" class="btn btn-sm btn-primary">{{ _('Record') }}</button>
+    </form>
+  </section>
+  {% endif %}
+
+  <section class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('Movements') }}</h2>
+    {% if movements %}
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="text-muted text-left border-b border-hairline">
+          <th class="px-2 py-1.5">{{ _('When') }}</th>
+          <th class="px-2 py-1.5">{{ _('Change') }}</th>
+          <th class="px-2 py-1.5">{{ _('Holds after') }}</th>
+          <th class="px-2 py-1.5">{{ _('Reason') }}</th>
+          <th class="px-2 py-1.5">{{ _('By') }}</th>
+          <th class="px-2 py-1.5">{{ _('Note') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in movements %}
+        <tr class="border-b border-hairline">
+          <td class="px-2 py-1.5 tabular-nums text-muted">{{ m.at }}</td>
+          <td class="px-2 py-1.5 tabular-nums">{{ '%+g'|format(m.delta) }}</td>
+          <td class="px-2 py-1.5 tabular-nums">{{ '%g'|format(m.qty_after) }}</td>
+          <td class="px-2 py-1.5">{{ m.reason|tr }}</td>
+          <td class="px-2 py-1.5">{{ m.actor }}</td>
+          <td class="px-2 py-1.5">{{ m.note }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="text-muted">{{ _('No movements yet.') }}</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
