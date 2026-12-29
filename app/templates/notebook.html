@@ -179,11 +179,12 @@
       {% endif %}
     </div>
 
-    {# The day's log and the lab's libraries, always at the foot. Each opens in
-       the page; /protocol in a page opens the drawer to insert one. #}
+    {# The day's log and the libraries not in the app's navigation (protocols
+       and recipes are promoted there), always at the foot. /protocol in a
+       page opens the drawer to insert one. #}
     <nav class="nb-side-links" aria-label="{{ _('Notebook tools') }}">
       <a href="{{ url_for('nb.today') }}"><span class="nb-lib-mark" data-lib="today">{{ icon('calendar-clock') }}</span>{{ _('Today') }}</a>
-      {% for key, lib in libraries.items() %}
+      {% for key, lib in libraries.items() if key not in ('protocols', 'recipes') %}
         <a href="{{ url_for('notebook_library', library=key) }}"{% if library == key %} class="is-active" aria-current="page"{% endif %}
            {% if key == 'meetings' %}title="{{ _('Meetings and who presents are kept in the calendar') }}"{% endif %}><span class="nb-lib-mark" data-lib="{{ key }}">{{ icon(lib[1]) }}</span>{{ lib[0]|tr('notebook') }}</a>
       {% endfor %}

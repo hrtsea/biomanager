@@ -638,7 +638,13 @@ NAV_SECTIONS: list[dict] = [
             {"key": "calendar", "label": "Calendar", "icon": "calendar",
              "endpoint": "calendar", "feature": "calendar"},
             {"key": "notebook", "label": "Notebook", "icon": "notebook", "feature": "notebook",
-             "endpoint": "notebook", "match": ("notebook", "notebook_templates", "notebook_library")},
+             "endpoint": "notebook", "match": ("notebook", "notebook_templates")},
+            {"key": "protocols", "label": "Protocols", "icon": "protocol", "feature": "notebook",
+             "endpoint": "notebook_library", "args": {"library": "protocols"},
+             "exact_path": True},
+            {"key": "recipes", "label": "Recipes", "icon": "flask", "feature": "notebook",
+             "endpoint": "notebook_library", "args": {"library": "recipes"},
+             "exact_path": True},
             {"key": "projects", "label": "Projects", "icon": "folder", "endpoint": "projects.index",
              "match": ("projects.index", "projects.folder"),
              "hint": "Experiments, analyses and orders kept by project and folder"},
@@ -736,7 +742,12 @@ def _resolve_nav_item(item: dict, active_endpoint: str) -> dict | None:
     endpoint = item.get("endpoint")
     if endpoint:
         resolved["url"] = url_for(endpoint, **item.get("args", {}))
-        resolved["active"] = active_endpoint in item.get("match", (endpoint,))
+        if item.get("exact_path"):
+            # Two entries can share an endpoint (/notebook/protocols and
+            # /notebook/recipes): the exact URL decides, not the endpoint.
+            resolved["active"] = request.path == resolved["url"]
+        else:
+            resolved["active"] = active_endpoint in item.get("match", (endpoint,))
     return resolved
 
 
