@@ -340,9 +340,11 @@
 
   /* ------------------------------------------------- arranging the rail */
 
-  // A module's own section (FormLab) folds away when its title is pressed,
-  // and comes back. The choice is saved for this person (a POST, not business
-  // data in localStorage), and Enter/Space work because the title is a button.
+  // Any rail section (Workspace, Databases, a module's own) folds away when
+  // its title is pressed, and comes back. The choice is saved for this
+  // person (a POST, not business data in localStorage), and Enter/Space work
+  // because the title is a button. The POST returns to the page being read,
+  // so folding from any page keeps the person where they are.
   function setupNavCollapse() {
     document.querySelectorAll('[data-nav-collapse]').forEach((label) => {
       const items = [...label.parentElement.children].filter((el) => el !== label);
@@ -355,6 +357,12 @@
         form.action = '/fl/nav/collapse';
         form.append(Object.assign(document.createElement('input'), {
           type: 'hidden', name: 'collapsed', value: open ? '1' : '',
+        }));
+        form.append(Object.assign(document.createElement('input'), {
+          type: 'hidden', name: 'section', value: label.dataset.navCollapse,
+        }));
+        form.append(Object.assign(document.createElement('input'), {
+          type: 'hidden', name: 'next', value: location.pathname + location.search,
         }));
         document.body.append(form);
         form.submit();

@@ -64,16 +64,24 @@ def index():
 @bp.post("/nav/collapse")
 @login_required
 def set_nav_collapse():
-    """Whether the formlab section of the sidebar is folded away.
+    """Whether a sidebar section is folded away.
 
-    Kept in app_settings as "fl_nav_collapsed:<username>", the app's own
-    way of remembering a person's choice (app/home_layouts.py does the same
-    for the home page's view).
+    Any section the template marks collapsible (Workspace, Databases, a
+    module's own) posts here. Kept in app_settings as
+    "fl_nav_collapsed:<username>:<section>", the app's own way of remembering
+    a person's choice (app/home_layouts.py does the same for the home page's
+    view). Returns to the page the person was reading.
     """
+    section = (request.form.get("section") or "").strip()
+    if not section:
+        return redirect(url_for("fl.index"))
     with SessionLocal() as db_session:
         from app import inventory_service
-        key = f"fl_nav_collapsed:{g.user.username}"
+        key = f"fl_nav_collapsed:{g.user.username}:{section}"
         value = "1" if request.form.get("collapsed") == "1" else ""
         inventory_service.set_setting(db_session, key, value)
         db_session.commit()
-    return redirect(url_for("fl.index"))
+    target = request.form.get("next") or url_for("fl.index")
+    if not target.startswith("/"):
+        target = url_for("fl.index")
+    return redirect(target)

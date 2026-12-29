@@ -631,6 +631,7 @@ def inject_appearance():
 NAV_SECTIONS: list[dict] = [
     {
         "label": "Workspace",
+        "collapsible": True,
         "links": [
             {"key": "home", "label": "Home", "icon": "home",
              "endpoint": "home_dashboard", "match": ("home_dashboard", "index")},
@@ -647,6 +648,7 @@ NAV_SECTIONS: list[dict] = [
     },
     {
         "label": "Databases",
+        "collapsible": True,
         "links": [
             {"key": "colony", "label": "Mouse colony", "short": "Mouse", "icon": "mouse",
              "endpoint": "colony", "args": {"view": "mice"}, "feature": "colony",
@@ -861,17 +863,17 @@ def inject_enabled_modules():
     return {"enabled_modules": sorted(module_registry.ENABLED)}
 
 
-def _nav_collapsed(label: str) -> bool:
-    """Whether this person has folded a collapsible nav section away."""
+def _nav_collapsed() -> dict:
+    """Which sidebar sections this person has folded away, by name."""
     if "nav_collapsed" not in g:
         try:
             with SessionLocal() as db_session:
                 rows = db_session.execute(
                     select(AppSetting.key).where(AppSetting.key.like("fl_nav_collapsed:%"))).scalars().all()
-                g.nav_collapsed = {r.split(":", 1)[1] for r in rows}
+                g.nav_collapsed = {r.split(":", 2)[2] for r in rows if r.count(":") >= 2}
         except Exception:  # noqa: BLE001 — a database being set up still renders the rail
             g.nav_collapsed = set()
-    return g.user.username in g.nav_collapsed
+    return g.nav_collapsed
 
 
 @app.context_processor
@@ -917,11 +919,11 @@ def inject_nav():
             sortable = section["label"] == "Databases" and access.is_admin()
             entry = {"label": section["label"], "links": links, "sortable": sortable}
             if section.get("collapsible"):
-                # A module's own section: the person may fold it away, and
-                # their choice is remembered (app_settings, like the home
-                # page's view). Open while they are reading one of its pages.
+                # A section the person may fold away, and their choice is
+                # remembered (app_settings, like the home page's view). Open
+                # while they are reading one of its pages.
                 entry["collapsible"] = True
-                entry["collapsed"] = (_nav_collapsed(section["label"])
+                entry["collapsed"] = (section["label"] in _nav_collapsed()
                                       and active not in section["links"][0].get("match", ()))
             sections.append(entry)
     footer = [r for r in (_resolve_nav_item(i, active) for i in NAV_FOOTER) if r]
