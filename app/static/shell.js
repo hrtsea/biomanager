@@ -341,32 +341,31 @@
   /* ------------------------------------------------- arranging the rail */
 
   // Any rail section (Workspace, Databases, a module's own) folds away when
-  // its title is pressed, and comes back. The choice is saved for this
-  // person (a POST, not business data in localStorage), and Enter/Space work
-  // because the title is a button. The POST returns to the page being read,
-  // so folding from any page keeps the person where they are.
+  // its title is pressed, and comes back. The state is per browser and is
+  // kept in localStorage, so folding never reloads the page or loses the
+  // person's place. Enter/Space work because the title is a button.
   function setupNavCollapse() {
+    const KEY = 'biomanager_nav_collapsed';
+    let collapsed;
+    try { collapsed = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); }
+    catch (_) { collapsed = new Set(); }
+    const save = () => {
+      try { localStorage.setItem(KEY, JSON.stringify([...collapsed])); } catch (_) {}
+    };
     document.querySelectorAll('[data-nav-collapse]').forEach((label) => {
-      const items = [...label.parentElement.children].filter((el) => el !== label);
+      const name = label.dataset.navCollapse;
+      const items = [...label.parentElement.children].filter((el) => el !== label && !el.classList.contains('rail-group-label'));
+      const apply = () => {
+        const closed = collapsed.has(name);
+        label.setAttribute('aria-expanded', closed ? 'false' : 'true');
+        items.forEach((el) => { el.hidden = closed; });
+      };
       label.addEventListener('click', () => {
-        const open = label.getAttribute('aria-expanded') !== 'false';
-        label.setAttribute('aria-expanded', open ? 'false' : 'true');
-        items.forEach((el) => { el.hidden = open; });
-        const form = document.createElement('form');
-        form.method = 'post';
-        form.action = '/fl/nav/collapse';
-        form.append(Object.assign(document.createElement('input'), {
-          type: 'hidden', name: 'collapsed', value: open ? '1' : '',
-        }));
-        form.append(Object.assign(document.createElement('input'), {
-          type: 'hidden', name: 'section', value: label.dataset.navCollapse,
-        }));
-        form.append(Object.assign(document.createElement('input'), {
-          type: 'hidden', name: 'next', value: location.pathname + location.search,
-        }));
-        document.body.append(form);
-        form.submit();
+        if (collapsed.has(name)) collapsed.delete(name); else collapsed.add(name);
+        save();
+        apply();
       });
+      apply();
     });
   }
 

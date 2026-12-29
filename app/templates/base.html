@@ -114,11 +114,10 @@
           {% for section in nav_sections %}
             <div class="rail-group"{% if section.sortable %} data-rail-order="{{ url_for('organisms.reorder') }}"{% endif %}>
               {% if section.collapsible %}
-              {# A module's own section (variant B): the title folds it away
-                 and out again; the choice is the person's own (app_settings),
-                 not business data in localStorage. Keyboard included. #}
+              {# The title folds the section away and out again; the choice
+                 lives in localStorage (static/shell.js), per browser. #}
               <button type="button" class="rail-group-label rail-group-toggle" data-nav-collapse="{{ section.label }}"
-                      aria-expanded="{{ 'false' if section.collapsed else 'true' }}">{{ section.label|tr }}{{ icon('chevron-down') }}</button>
+                      aria-expanded="true">{{ section.label|tr }}{{ icon('chevron-down') }}</button>
               {% else %}
               <div class="rail-group-label">{{ section.label|tr }}</div>
               {% endif %}
@@ -126,7 +125,6 @@
                 {% if item.url %}
                   <a class="rail-item {% if item.active %}is-active{% endif %}"
                      href="{{ item.url }}" data-label="{{ item.label|tr }}"
-                     {% if section.collapsible and section.collapsed %}hidden{% endif %}
                      {% if section.label == 'Databases' and item.key != 'new-db' %}data-db-key="{{ item.key }}"{% if section.sortable %} draggable="true"{% endif %}{% endif %}
                      {% if item.hint %}title="{{ item.hint|tr }}"{% endif %}
                      {% if item.active %}aria-current="page"{% endif %}>
@@ -134,8 +132,7 @@
                   </a>
                 {% else %}
                   <button type="button" class="rail-item" data-label="{{ item.label|tr }}"
-                          data-soon="{{ item.soon|tr if item.soon else item.soon }}"
-                          {% if section.collapsible and section.collapsed %}hidden{% endif %}>
+                          data-soon="{{ item.soon|tr if item.soon else item.soon }}">
                     {{ icon(item.icon) }}<span class="rail-label">{{ item.short|tr }}</span>
                   </button>
                 {% endif %}

@@ -863,19 +863,6 @@ def inject_enabled_modules():
     return {"enabled_modules": sorted(module_registry.ENABLED)}
 
 
-def _nav_collapsed() -> dict:
-    """Which sidebar sections this person has folded away, by name."""
-    if "nav_collapsed" not in g:
-        try:
-            with SessionLocal() as db_session:
-                rows = db_session.execute(
-                    select(AppSetting.key).where(AppSetting.key.like("fl_nav_collapsed:%"))).scalars().all()
-                g.nav_collapsed = {r.split(":", 2)[2] for r in rows if r.count(":") >= 2}
-        except Exception:  # noqa: BLE001 — a database being set up still renders the rail
-            g.nav_collapsed = set()
-    return g.nav_collapsed
-
-
 @app.context_processor
 def inject_nav():
     if g.get("user") is None:
@@ -919,12 +906,7 @@ def inject_nav():
             sortable = section["label"] == "Databases" and access.is_admin()
             entry = {"label": section["label"], "links": links, "sortable": sortable}
             if section.get("collapsible"):
-                # A section the person may fold away, and their choice is
-                # remembered (app_settings, like the home page's view). Open
-                # while they are reading one of its pages.
                 entry["collapsible"] = True
-                entry["collapsed"] = (section["label"] in _nav_collapsed()
-                                      and active not in section["links"][0].get("match", ()))
             sections.append(entry)
     footer = [r for r in (_resolve_nav_item(i, active) for i in NAV_FOOTER) if r]
     return {
