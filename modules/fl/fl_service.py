@@ -20,6 +20,7 @@ from .models import (
     FlIngredient,
     FlLot,
     FlProcessStep,
+    FlSample,
     FlStockMovement,
     FlTheoreticalParam,
 )
@@ -839,3 +840,148 @@ def move_stock(session, form, by: str) -> FlStockMovement:
     session.add(movement)
     session.flush()
     return movement
+
+
+# ---------------------------------------------------------------- samples and lineage
+
+SAMPLE_STATUSES = ("prepared", "in_testing", "completed", "failed", "discarded")
+
+
+def _lineage_path(session, sample_id: int, seen: set[int] | None = None) -> list[int]:
+    """A sample's chain back to its root: itself, then its parent, and so on.
+    Returns the ids in order from the sample up, refusing a cycle."""
+    seen = seen or set()
+    path = [sample_id]
+    current = sample_id
+    while True:
+        parent = session.get(FlSample, current).parent_sample_id_fk
+        if not parent:
+            break
+        if parent in seen:
+            raise Problem("That would make a loop in the sample lineage.")
+        seen.add(parent)
+        path.append(parent)
+        current = parent
+    return path
+
+
+def lineage_of(session, sample_id: int) -> list[dict]:
+    """The sample's lineage as records: the batch it came from and every
+    sample up the chain, each named for the page to show and link."""
+    path = _lineage_path(session, sample_id)
+    out = []
+    for sid in path:
+        sample = session.get(FlSample, sid)
+        batch = session.get(FlBatch, sample.batch_id_fk) if sample.batch_id_fk else None
+        version = session.get(FlFormulaVersion, batch.version_id_fk) if batch else None
+        formulation = session.get(FlFormulation, batch.formulation_id_fk) if batch else None
+        out.append({
+            "sample_id": sample.id, "sample_number": sample.sample_number or sample.uid,
+            "parent_sample_id": sample.parent_sample_id_fk,
+            "batch_id": batch.id if batch else None,
+            "batch_number": batch.batch_number or batch.uid if batch else None,
+            "version_number": version.version_number if version else None,
+            "formulation_name": formulation.name if formulation else None,
+        })
+    return out
+
+
+def save_sample(session, form, sample: FlSample | None = None, by: str = "") -> FlSample:
+    """A sample drawn from a batch, or a variant derived from another sample.
+    The batch and parent it names must exist, and a parent may not name this
+    sample (or one below it) — the lineage may not loop."""
+    batch_ref = text(form, "batch_id", 20)
+    parent_ref = text(form, "parent_sample_id", 20)
+    if sample is None:
+        if not batch_ref and not parent_ref:
+            raise Problem("A sample is drawn from a batch or derived from a sample.")
+
+    batch_id = None
+    batch = None
+    if batch_ref:
+        try:
+            batch_id = int(batch_ref)
+        except ValueError:
+            raise Problem("That batch is not one of the lab's.") from None
+        batch = session.get(FlBatch, batch_id)
+        if batch is None:
+            raise Problem("That batch is not one of the lab's.")
+
+    parent_id = None
+    if parent_ref:
+        try:
+            parent_id = int(parent_ref)
+        except ValueError:
+            raise Problem("That parent sample is not one of the lab's.") from None
+        if session.get(FlSample, parent_id) is None:
+            raise Problem("That parent sample is not one of the lab's.")
+
+    if sample is None:
+        sample = FlSample(batch_id_fk=batch_id, parent_sample_id_fk=parent_id)
+        sample.owner = by
+        if parent_id:
+            # A variant inherits its parent's batch unless it names its own.
+            parent = session.get(FlSample, parent_id)
+            if not batch_id and parent.batch_id_fk:
+                sample.batch_id_fk = parent.batch_id_fk
+            if not sample.formulation_id_fk and parent.formulation_id_fk:
+                sample.formulation_id_fk = parent.formulation_id_fk
+    else:
+        # An edit may move the sample to another batch or parent.
+        if batch_id:
+            sample.batch_id_fk = batch_id
+        elif not parent_ref:
+            sample.batch_id_fk = None
+        if parent_id:
+            sample.parent_sample_id_fk = parent_id
+        elif not batch_ref:
+            sample.parent_sample_id_fk = None
+
+    # A sample may never name itself, or a sample already below it, as its
+    # parent — that would make the lineage a loop.
+    if sample.parent_sample_id_fk:
+        _lineage_path(session, sample.parent_sample_id_fk, seen={sample.id})
+
+    sample.sample_number = text(form, "sample_number", 80)
+    if not sample.sample_number:
+        raise Problem("A sample needs its sample number.")
+    sample.unit = text(form, "unit", 20) or "g"
+    if sample.unit not in UNITS and sample.unit != "units":
+        raise Problem("That sample unit is not one of the ones the form offers.")
+    sample.quantity = range_number(form, "quantity", "Quantity", 0, STOCK_QTY_MAX)
+    sample.status = text(form, "status", 40)
+    if sample.status and sample.status not in SAMPLE_STATUSES:
+        raise Problem("That sample status is not one of the ones the form offers.")
+    if not sample.formulation_id_fk and batch is not None:
+        sample.formulation_id_fk = batch.formulation_id_fk
+    sample.prepared_by = text(form, "prepared_by", 80) or by
+    prepared = text(form, "prepared_date", 10)
+    if prepared:
+        try:
+            sample.prepared_date = datetime.strptime(prepared, "%Y-%m-%d").date()
+        except ValueError:
+            raise Problem("The prepared date is written as YYYY-MM-DD.") from None
+    else:
+        sample.prepared_date = None
+    variants = _variant_rows(form)
+    sample.actual_variants = json.dumps(variants)
+    sample.notes = text(form, "notes", 2000)
+    sample.updated_at = datetime.utcnow()
+    session.add(sample)
+    session.flush()
+    return sample
+
+
+def _variant_rows(form) -> list[dict]:
+    """A sample's actual composition, one row per ingredient."""
+    rows = []
+    for ref, amount, unit in zip(_list_values(form, "var_ref"),
+                                 _list_values(form, "var_amount"),
+                                 _list_values(form, "var_unit")):
+        if not ref:
+            continue
+        kind, ident = _parse_ref(ref)
+        if kind != "ingredient" or ident is None:
+            raise Problem("A variant row names an ingredient.")
+        rows.append({"ingredient_id": ident, "amount": number(amount), "unit": unit or "g"})
+    return rows

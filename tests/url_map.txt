@@ -305,6 +305,11 @@
 /fl/lots/create	fl.lot_create	POST
 /fl/lots/new	fl.lot_new	GET
 /fl/nav/collapse	fl.set_nav_collapse	POST
+/fl/samples	fl.samples	GET
+/fl/samples/<int:sample_id>	fl.sample	GET
+/fl/samples/<int:sample_id>/update	fl.sample_update	POST
+/fl/samples/create	fl.sample_create	POST
+/fl/samples/new	fl.sample_new	GET
 /getting-started/hide	lab.hide_getting_started	POST
 /groups	groups.page	GET
 /groups/<int:group_id>/delete	groups.remove	POST

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block page_title %}{{ row.sample_number or row.uid }}{% endblock %}
+{% block page_heading %}{{ _('Sample') }} {{ row.sample_number or row.uid }}{% endblock %}
+{% block page_subtitle %}<a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.samples') }}">{{ _('All samples') }}</a>{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl flex flex-col gap-4">
+  <section class="rounded-lg border border-hairline p-4">
+    <dl class="text-sm grid grid-cols-[10rem_1fr] gap-y-1">
+      <dt class="text-muted">{{ _('Quantity') }}</dt><dd class="text-ink tabular-nums">{{ '%g'|format(row.quantity) if row.quantity is not none else '' }} {{ row.unit }}</dd>
+      <dt class="text-muted">{{ _('Status') }}</dt><dd class="text-ink">{{ row.status|tr }}</dd>
+      <dt class="text-muted">{{ _('Prepared by') }}</dt><dd class="text-ink">{{ row.prepared_by }}</dd>
+      <dt class="text-muted">{{ _('Prepared date') }}</dt><dd class="text-ink tabular-nums">{{ row.prepared_date or '' }}</dd>
+      {% if row.notes %}<dt class="text-muted">{{ _('Notes') }}</dt><dd class="text-ink">{{ row.notes }}</dd>{% endif %}
+    </dl>
+  </section>
+
+  <section class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('Lineage') }}</h2>
+    <p class="text-muted text-sm mb-2">{{ _('Where this sample came from, step by step back to its root.') }}</p>
+    <ol class="text-sm flex flex-col gap-1">
+      {% for node in lineage | reverse %}
+      <li class="flex flex-wrap items-center gap-x-2">
+        <span class="text-ink">{{ node.sample_number }}</span>
+        {% if node.batch_id %}
+        <span class="text-muted">— {{ _('batch') }}:</span>
+        <a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.batch', batch_id=node.batch_id) }}">{{ node.batch_number }}</a>
+        {% if node.formulation_name %}<span class="text-muted">· {{ _('formula') }} {{ node.formulation_name }} v{{ node.version_number }}</span>{% endif %}
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('Actual variants') }}</h2>
+    {% if variants %}
+    <table class="w-full text-sm">
+      <tbody>
+        {% for v in variants %}
+        <tr class="border-b border-hairline">
+          <td class="px-2 py-1.5">{{ ing_names.get(v.ingredient_id, '?') }}</td>
+          <td class="px-2 py-1.5 tabular-nums">{{ '%g'|format(v.amount) if v.amount is not none else '' }} {{ v.unit }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="text-muted">{{ _('No variants recorded.') }}</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

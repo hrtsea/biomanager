@@ -20,7 +20,8 @@ from app.web import login_required
 
 from .models import (
     FlBatch, FlComposition, FlCustomField, FlFormulaVersion, FlFormulation, FlIngredient,
-    FlIngredientDoc, FlLot, FlProcessStep, FlProject, FlStockMovement, FlTheoreticalParam,
+    FlIngredientDoc, FlLot, FlProcessStep, FlProject, FlSample, FlStockMovement,
+    FlTheoreticalParam,
 )
 from . import fl_service
 from .fl_service import Problem
@@ -766,3 +767,97 @@ def lot_move(lot_id: int):
         db_session.commit()
     flash("Movement recorded.", "success")
     return redirect(url_for("fl.lot", lot_id=lot_id))
+
+
+# ---------------------------------------------------------------- samples and lineage
+
+@bp.get("/samples")
+def samples():
+    """The lab's samples, and the batch or sample each came from."""
+    with SessionLocal() as db_session:
+        found = db_session.execute(
+            select(FlSample).order_by(FlSample.id.desc()).limit(200)
+        ).scalars().all()
+        batch_names = {b.id: (b.batch_number or b.uid)
+                       for b in db_session.execute(select(FlBatch)).scalars().all()}
+        parent_names = {s.id: (s.sample_number or s.uid)
+                        for s in db_session.execute(select(FlSample)).scalars().all()}
+        rows_ = [{"id": s.id, "sample_number": s.sample_number, "uid": s.uid,
+                  "batch": batch_names.get(s.batch_id_fk, "?"),
+                  "batch_id": s.batch_id_fk,
+                  "parent": parent_names.get(s.parent_sample_id_fk, ""),
+                  "parent_sample_id": s.parent_sample_id_fk,
+                  "quantity": s.quantity, "unit": s.unit,
+                  "status": s.status, "prepared_by": s.prepared_by,
+                  "prepared_date": s.prepared_date} for s in found]
+    return render_template("fl_samples.html", rows=rows_, may_write=_may_write(None))
+
+
+@bp.get("/samples/new")
+@login_required
+def sample_new():
+    with SessionLocal() as db_session:
+        batches = db_session.execute(select(FlBatch).order_by(FlBatch.id.desc())).scalars().all()
+        parents = db_session.execute(select(FlSample).order_by(FlSample.id.desc())).scalars().all()
+        ings = db_session.execute(select(FlIngredient).order_by(FlIngredient.name, FlIngredient.id)).scalars().all()
+    return render_template("fl_sample_form.html", row=None, values={},
+                           batches=[{"id": b.id, "label": b.batch_number or b.uid} for b in batches],
+                           parents=[{"id": p.id, "label": p.sample_number or p.uid} for p in parents],
+                           ingredients=[{"id": i.id, "name": i.name} for i in ings],
+                           statuses=fl_service.SAMPLE_STATUSES)
+
+
+@bp.post("/samples/create")
+def sample_create():
+    if not _may_write(None):
+        _refuse_write()
+    with SessionLocal() as db_session:
+        try:
+            row = fl_service.save_sample(db_session, request.form, by=g.user.username)
+        except Problem as problem:
+            db_session.rollback()
+            flash(str(problem), "error")
+            return redirect(url_for("fl.sample_new"))
+        db_session.commit()
+        flash(f"Sample {row.sample_number or row.uid} recorded.", "success")
+    return redirect(url_for("fl.sample", sample_id=row.id))
+
+
+@bp.get("/samples/<int:sample_id>")
+def sample(sample_id: int):
+    """One sample: its batch, its variants, and the lineage back up."""
+    with SessionLocal() as db_session:
+        row = db_session.get(FlSample, sample_id)
+        if row is None:
+            abort(404)
+        batch = db_session.get(FlBatch, row.batch_id_fk) if row.batch_id_fk else None
+        version = db_session.get(FlFormulaVersion, batch.version_id_fk) if batch else None
+        formulation = db_session.get(FlFormulation, batch.formulation_id_fk) if batch else None
+        variants = json.loads(row.actual_variants or "[]")
+        ing_names = {i.id: i.name for i in db_session.execute(select(FlIngredient)).scalars().all()}
+        lineage = fl_service.lineage_of(db_session, sample_id)
+    return render_template("fl_sample.html", row=row, batch=batch, version=version,
+                           formulation=formulation, variants=variants, ing_names=ing_names,
+                           lineage=lineage, may_write=_may_write(row))
+
+
+@bp.post("/samples/<int:sample_id>/update")
+def sample_update(sample_id: int):
+    """Move a sample to another batch or parent. The lineage may not loop."""
+    if not _may_write(None):
+        _refuse_write()
+    with SessionLocal() as db_session:
+        row = db_session.get(FlSample, sample_id)
+        if row is None:
+            abort(404)
+        if not _may_write(row):
+            _refuse_write()
+        try:
+            fl_service.save_sample(db_session, request.form, sample=row, by=g.user.username)
+        except Problem as problem:
+            db_session.rollback()
+            flash(str(problem), "error")
+            return redirect(url_for("fl.sample", sample_id=sample_id))
+        db_session.commit()
+        flash(f"Sample {row.sample_number or row.uid} updated.", "success")
+    return redirect(url_for("fl.sample", sample_id=sample_id))

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block page_title %}{{ _('New sample') }}{% endblock %}
+{% block page_heading %}{{ _('New sample') }}{% endblock %}
+{% block page_subtitle %}{{ _('A sample drawn from a batch, or a variant derived from another sample.') }}{% endblock %}
+
+{% block content %}
+<form method="post" action="{{ url_for('fl.sample_create') }}" class="max-w-3xl flex flex-col gap-4">
+  <section class="rounded-lg border border-hairline p-4">
+    <div class="grid gap-3 md:grid-cols-2">
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Sample number') }} *</span>
+        <input name="sample_number" required maxlength="80"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('From batch') }}</span>
+        <select name="batch_id">
+          <option value="">{{ _('None') }}</option>
+          {% for b in batches %}<option value="{{ b.id }}">{{ b.label }}</option>{% endfor %}
+        </select></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Derived from sample') }}</span>
+        <select name="parent_sample_id">
+          <option value="">{{ _('None') }}</option>
+          {% for p in parents %}<option value="{{ p.id }}">{{ p.label }}</option>{% endfor %}
+        </select></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Quantity') }}</span>
+        <input name="quantity" type="number" step="any" min="0" class="w-32">
+        <input name="unit" maxlength="20" value="g" class="w-20 mt-1"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Status') }}</span>
+        <select name="status">
+          <option value="">{{ _('None') }}</option>
+          {% for s in statuses %}<option value="{{ s }}">{{ s|tr }}</option>{% endfor %}
+        </select></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Prepared by') }}</span>
+        <input name="prepared_by" maxlength="80"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Prepared date') }}</span>
+        <input name="prepared_date" type="date"></label>
+      <label class="flex flex-col text-sm md:col-span-2"><span class="text-muted">{{ _('Notes') }}</span>
+        <textarea name="notes" rows="2"></textarea></label>
+    </div>
+    <h2 class="text-ink font-semibold mt-4 mb-2">{{ _('Actual variants') }}</h2>
+    <p class="text-muted text-sm mb-2">{{ _('The actual composition if the sample deviates from its formula. Leave the row blank to skip it.') }}</p>
+    <div class="flex flex-wrap gap-2 items-end text-sm">
+      <label class="flex flex-col"><span class="text-muted">{{ _('Ingredient') }}</span>
+        <select name="var_ref">
+          <option value="">{{ _('None') }}</option>
+          {% for i in ingredients %}<option value="ingredient:{{ i.id }}">{{ i.name }}</option>{% endfor %}
+        </select></label>
+      <label class="flex flex-col"><span class="text-muted">{{ _('Amount') }}</span>
+        <input name="var_amount" type="number" step="any" min="0" class="w-28"></label>
+      <label class="flex flex-col"><span class="text-muted">{{ _('Unit') }}</span>
+        <select name="var_unit"><option value="g">g</option><option value="kg">kg</option><option value="mL">mL</option><option value="L">L</option></select></label>
+    </div>
+  </section>
+  <div class="flex gap-2">
+    <button type="submit" class="btn btn-primary">{{ _('Save') }}</button>
+    <a class="btn" href="{{ url_for('fl.samples') }}">{{ _('Cancel') }}</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block page_title %}{{ _('Samples') }}{% endblock %}
+{% block page_heading %}{{ _('Samples') }}{% endblock %}
+{% block page_subtitle %}{{ _('The lab’s samples: what they were drawn from, and the lineage back to their batch.') }}{% endblock %}
+
+{% block page_actions %}
+{% if may_write %}
+<a class="btn btn-primary" href="{{ url_for('fl.sample_new') }}">{{ _('New sample') }}</a>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+{% if rows %}
+<div class="overflow-x-auto">
+<table class="w-full text-sm">
+  <thead>
+    <tr class="text-muted text-left border-b border-hairline">
+      <th class="px-3 py-2">{{ _('Sample') }}</th>
+      <th class="px-3 py-2">{{ _('From batch') }}</th>
+      <th class="px-3 py-2">{{ _('Derived from') }}</th>
+      <th class="px-3 py-2">{{ _('Quantity') }}</th>
+      <th class="px-3 py-2">{{ _('Status') }}</th>
+      <th class="px-3 py-2">{{ _('Prepared by') }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in rows %}
+    <tr class="border-b border-hairline">
+      <td class="px-3 py-2"><a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.sample', sample_id=row.id) }}">{{ row.sample_number or row.uid }}</a></td>
+      <td class="px-3 py-2">{% if row.batch_id %}<a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.batch', batch_id=row.batch_id) }}">{{ row.batch }}</a>{% else %}{{ row.batch }}{% endif %}</td>
+      <td class="px-3 py-2">{% if row.parent_sample_id %}<a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.sample', sample_id=row.parent_sample_id) }}">{{ row.parent }}</a>{% else %}<span class="text-muted">{{ _('None') }}</span>{% endif %}</td>
+      <td class="px-3 py-2 tabular-nums">{{ '%g'|format(row.quantity) if row.quantity is not none else '' }} {{ row.unit }}</td>
+      <td class="px-3 py-2">{{ row.status|tr }}</td>
+      <td class="px-3 py-2">{{ row.prepared_by }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="text-muted mt-1">{{ _('No samples yet.') }}</p>
+{% endif %}
+{% endblock %}

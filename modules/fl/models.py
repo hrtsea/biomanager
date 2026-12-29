@@ -239,8 +239,28 @@ class FlStockMovement(FlCommon, Base):
     at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
 
 
+class FlSample(FlCommon, Base):
+    """A physical sample drawn from a batch, and the variants that make it
+    what it is. A sample traces back to its batch, that batch's formulation
+    version, and — when it is a variant — its parent sample, so its whole
+    lineage can be walked up."""
+    __tablename__ = "fl_sample"
+
+    batch_id_fk: Mapped[int | None] = mapped_column(ForeignKey("fl_batch.id"), nullable=True, index=True)
+    parent_sample_id_fk: Mapped[int | None] = mapped_column(ForeignKey("fl_sample.id"), nullable=True, index=True)
+    formulation_id_fk: Mapped[int | None] = mapped_column(ForeignKey("fl_formulation.id"), nullable=True, index=True)
+    sample_number: Mapped[str] = mapped_column(String(80), default="")
+    prepared_date: Mapped[Date | None] = mapped_column(Date, nullable=True)
+    prepared_by: Mapped[str] = mapped_column(String(80), default="")
+    quantity: Mapped[float | None] = mapped_column(Float, nullable=True)
+    unit: Mapped[str] = mapped_column(String(20), default="g")
+    status: Mapped[str] = mapped_column(String(40), default="")
+    actual_variants: Mapped[str] = mapped_column(Text, default="[]")
+    notes: Mapped[str] = mapped_column(Text, default="")
+
+
 __all__ = [
     "FlClient", "FlProject", "FlIngredient", "FlIngredientDoc", "FlFormulation",
     "FlComposition", "FlProcessStep", "FlTheoreticalParam", "FlCustomField",
-    "FlFormulaVersion", "FlBatch", "FlLot", "FlStockMovement",
+    "FlFormulaVersion", "FlBatch", "FlLot", "FlStockMovement", "FlSample",
 ]
