@@ -663,12 +663,13 @@ NAV_SECTIONS: list[dict] = [
     },
 ]
 
-# An enabled module brings a section of its own (variant B): its title folds
-# the section away and out again, and the whole thing is gone when the module
-# is off (modules/registry.py).
+# An enabled module joins an existing section rather than bringing one of
+# its own: FormLab sits in Workspace, after Utilities (modules/registry.py).
+# The whole link is gone when the module is off.
 if module_registry.enabled("fl"):
     from modules.fl.registry import NAV_ENTRY as fl_nav  # noqa: E402
-    NAV_SECTIONS.append({"label": fl_nav["label"], "links": [fl_nav], "collapsible": True})
+    _workspace = next(s for s in NAV_SECTIONS if s["label"] == "Workspace")
+    _workspace["links"].append(fl_nav)
 
 
 # The foot of the sidebar: Settings, which holds the lab's pages too
