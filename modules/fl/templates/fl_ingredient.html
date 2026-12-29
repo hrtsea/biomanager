@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block page_title %}{{ row.name }}{% endblock %}
+{% block page_heading %}{{ row.name }}{% endblock %}
+{% block page_subtitle %}{% if row.chemical_name %}{{ row.chemical_name }}{% endif %}{% endblock %}
+
+{% block page_actions %}
+{% if may_write %}
+<a class="btn" href="{{ url_for('fl.ingredient_edit', ingredient_id=row.id) }}">{{ _('Edit') }}</a>
+{% endif %}
+<a class="btn" href="{{ url_for('fl.ingredients') }}">{{ _('All ingredients') }}</a>
+{% endblock %}
+
+{% block content %}
+{% set safety = data.get('safety') or {} %}
+{% set regs = data.get('regulatory') or [] %}
+<div class="grid gap-4 md:grid-cols-2 max-w-4xl">
+  <section class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('Identity') }}</h2>
+    <dl class="text-sm grid grid-cols-[10rem_1fr] gap-y-1">
+      {% if row.cas %}<dt class="text-muted">{{ _('CAS') }}</dt><dd class="text-ink tabular-nums">{{ row.cas }}</dd>{% endif %}
+      {% if row.chemical_name %}<dt class="text-muted">{{ _('Chemical name') }}</dt><dd class="text-ink">{{ row.chemical_name }}</dd>{% endif %}
+      {% if row.mw is not none %}<dt class="text-muted">{{ _('Molecular weight') }}</dt><dd class="text-ink tabular-nums">{{ row.mw }} g/mol</dd>{% endif %}
+      {% if row.purity is not none %}<dt class="text-muted">{{ _('Purity') }}</dt><dd class="text-ink tabular-nums">{{ row.purity }}%</dd>{% endif %}
+      {% if row.ingredient_class %}<dt class="text-muted">{{ _('Class') }}</dt><dd class="text-ink">{{ row.ingredient_class|tr }}</dd>{% endif %}
+      {% if row.supplier %}<dt class="text-muted">{{ _('Supplier') }}</dt><dd class="text-ink">{{ row.supplier }}</dd>{% endif %}
+      {% if row.catalog %}<dt class="text-muted">{{ _('Catalog') }}</dt><dd class="text-ink tabular-nums">{{ row.catalog }}</dd>{% endif %}
+      {% if row.grade %}<dt class="text-muted">{{ _('Grade') }}</dt><dd class="text-ink">{{ row.grade }}</dd>{% endif %}
+      {% if row.state %}<dt class="text-muted">{{ _('State') }}</dt><dd class="text-ink">{{ row.state|tr }}</dd>{% endif %}
+      {% if row.function %}<dt class="text-muted">{{ _('Function') }}</dt><dd class="text-ink">{{ row.function }}</dd>{% endif %}
+      {% if row.storage %}<dt class="text-muted">{{ _('Storage') }}</dt><dd class="text-ink">{{ row.storage }}</dd>{% endif %}
+      {% if row.smiles %}<dt class="text-muted">{{ _('SMILES') }}</dt><dd class="text-ink break-all">{{ row.smiles }}</dd>{% endif %}
+    </dl>
+  </section>
+
+  <section class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('Safety and compliance') }}</h2>
+    <dl class="text-sm grid grid-cols-[10rem_1fr] gap-y-1">
+      {% if safety.get('pictograms') %}<dt class="text-muted">{{ _('GHS pictograms') }}</dt><dd class="text-ink">{{ safety.get('pictograms')|join(', ') }}</dd>{% endif %}
+      {% if safety.get('hazardStatements') %}<dt class="text-muted">{{ _('Hazard statements') }}</dt><dd class="text-ink">{{ safety.get('hazardStatements')|join('; ') }}</dd>{% endif %}
+      {% if data.get('allergens') %}<dt class="text-muted">{{ _('Allergens') }}</dt><dd class="text-ink">{{ data.get('allergens')|join(', ') }}</dd>{% endif %}
+      {% if data.get('dietaryFlags') %}<dt class="text-muted">{{ _('Dietary flags') }}</dt><dd class="text-ink">{{ data.get('dietaryFlags')|join(', ') }}</dd>{% endif %}
+      {% for reg in regs %}
+      <dt class="text-muted">{{ _('Regulatory') }}</dt>
+      <dd class="text-ink {% if reg.status in stop %}text-error{% endif %}">{{ reg.jurisdiction }}: {{ reg.status|tr }}{% if reg.note %} — {{ reg.note }}{% endif %}</dd>
+      {% endfor %}
+      {% set detail = data.get(class_detail_key) or {} %}
+      {% for field, value in detail.items() %}
+      <dt class="text-muted">{{ field|capitalize }}</dt><dd class="text-ink tabular-nums">{{ value }}</dd>
+      {% endfor %}
+    </dl>
+  </section>
+</div>
+
+<section id="fl-docs" class="rounded-lg border border-hairline p-4 mt-4 max-w-4xl">
+  <h2 class="text-ink font-semibold mb-2">{{ _('Documents') }}</h2>
+  {% if docs %}
+  <table class="w-full text-sm mb-3">
+    <tbody>
+      {% for doc in docs %}
+      <tr class="border-b border-hairline">
+        <td class="px-2 py-1.5">{{ doc.kind|upper }}</td>
+        <td class="px-2 py-1.5"><a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.doc_download', ingredient_id=row.id, doc_id=doc.id) }}">{{ doc.original_name }}</a></td>
+        <td class="px-2 py-1.5 tabular-nums text-muted">{{ '%.0f KB'|format(doc.size_bytes / 1024) if doc.size_bytes else '' }}</td>
+        <td class="px-2 py-1.5">{{ doc.note }}</td>
+        {% if may_write %}
+        <td class="px-2 py-1.5 text-right">
+          <form method="post" action="{{ url_for('fl.doc_delete', ingredient_id=row.id, doc_id=doc.id) }}" class="inline">
+            <button type="submit" class="btn btn-sm">{{ _('Delete') }}</button>
+          </form>
+        </td>
+        {% endif %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="text-muted mb-3">{{ _('No SDS or CoA kept with this ingredient yet.') }}</p>
+  {% endif %}
+  {% if may_write %}
+  <form method="post" enctype="multipart/form-data" action="{{ url_for('fl.doc_upload', ingredient_id=row.id) }}" class="flex flex-wrap gap-2 items-end">
+    <label class="flex flex-col text-sm">
+      <span class="text-muted">{{ _('Kind') }}</span>
+      <select name="kind">
+        {% for kind in doc_kinds %}<option value="{{ kind }}">{{ kind|upper }}</option>{% endfor %}
+      </select>
+    </label>
+    <label class="flex flex-col text-sm">
+      <span class="text-muted">{{ _('File') }}</span>
+      <input type="file" name="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg">
+    </label>
+    <label class="flex flex-col text-sm flex-1 min-w-40">
+      <span class="text-muted">{{ _('Note') }}</span>
+      <input type="text" name="note" maxlength="2000">
+    </label>
+    <button type="submit" class="btn btn-primary">{{ _('Upload') }}</button>
+  </form>
+  <p class="text-muted text-sm mt-2">{{ _('Uploading a document of a kind this ingredient already has replaces it.') }}</p>
+  {% endif %}
+</section>
+
+{% if row.notes %}
+<section class="rounded-lg border border-hairline p-4 mt-4 max-w-4xl">
+  <h2 class="text-ink font-semibold mb-2">{{ _('Notes') }}</h2>
+  <p class="text-sm whitespace-pre-line">{{ row.notes }}</p>
+</section>
+{% endif %}
+{% endblock %}

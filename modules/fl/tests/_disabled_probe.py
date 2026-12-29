@@ -13,12 +13,13 @@ sys.path.insert(0, os.environ["ROOT"])
 from app.app import app  # noqa: E402  (BIOMANAGER_MODULES is empty in this process)
 from app import audit, sync_clock
 from app.db import SessionLocal, engine
-from modules.fl.models import FlIngredient  # noqa: E402  (models stay importable: the tables remain)
+from modules.fl.models import FlIngredient, FlIngredientDoc  # noqa: E402  (models stay importable: the tables remain)
 
 # A database that had the module on has its tables (the migration made them);
 # switching off never drops one. Make it the way the migration would have,
 # then write a row through it, so "the data stays" has something to keep.
 FlIngredient.__table__.create(bind=engine, checkfirst=True)
+FlIngredientDoc.__table__.create(bind=engine, checkfirst=True)
 
 # Data written before the module was switched off is still there.
 with SessionLocal() as s:
@@ -27,6 +28,9 @@ with SessionLocal() as s:
 
 client = app.test_client()
 signed_out = client.get("/fl/")
+paths = {path: client.get(path).status_code
+         for path in ("/fl/ingredients", "/fl/ingredients/1",
+                      "/fl/ingredients/1/docs", "/fl/ingredients/1/docs/1/download")}
 
 # What the rail shows for someone signed in.
 from app import security  # noqa: E402
@@ -51,6 +55,8 @@ print(json.dumps({
                   or list(__import__("app.i18n", fromlist=["catalog"]).catalog("zh").values()),
     "ingredient_rows": 1,
     "ingredient_by_owner": 1,
+    "doc_rows": 0,
+    "paths": paths,
     "tracked": sorted(audit.TRACKED_TABLES),
     "synced": sorted(sync_clock.SYNCED_TABLES),
 }))
