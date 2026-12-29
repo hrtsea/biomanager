@@ -128,6 +128,8 @@ export const ITEMS = [
   ...Object.entries(CALC_TYPES).map(([type, label]) => ({
     id: `calc-${type}`, group: 'Bench', icon: 'calc', label, hint: 'Calculator', keywords: `calculator ${type}`, run: block('calc', defaultCalc(type)),
   })),
+  // The formlab module's inserts arrive when its switch is on (vite.config.js).
+  ...(__FL_ENABLED__ ? [] : []),
   { id: 'timer', group: 'Bench', icon: 'timer', label: 'Timer', hint: 'Start a countdown', keywords: 'countdown clock alarm', run: () => timers().ask() },
   { id: 'stamp', group: 'Bench', icon: 'clock', label: 'Time stamp', hint: 'Now, in bold (Ctrl+Shift+;)', keywords: 'time now clock stamp', run: (e) => stampTime(e) },
   { id: 'date', group: 'Bench', icon: 'calendar', label: "Today's date", hint: isoDate(), keywords: 'date today 今天 日期', run: (e) => e.chain().focus().insertContent(isoDate()).run() },

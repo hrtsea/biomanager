@@ -34,6 +34,9 @@ export const BLOCKS = {
   sheet: { label: 'Data sheet', json: true, mount: mountSheet, make: defaultSheet },
   recipe: { label: 'Buffer recipe', json: true, mount: mountRecipe, make: defaultRecipe },
   formulation: { label: 'Formulation', json: true, mount: mountFormulation, make: defaultFormulation },
+  // The formlab module's blocks arrive when its switch is on (vite.config.js);
+  // nothing registers while it is off.
+  ...(__FL_ENABLED__ ? {} : {}),
   samples: { label: 'Samples', json: true, mount: mountSamples, make: defaultSamples },
   calc: { label: 'Calculator', json: true, mount: mountCalc, make: () => defaultCalc('dilution') },
   plate: { label: 'Plate reader', json: true, mount: mountPlate, make: defaultPlate },

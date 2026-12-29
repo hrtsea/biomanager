@@ -49,6 +49,12 @@ TRACKED_TABLES |= {"project_folders"}   # projects and their folders: deleting o
 TRACKED_TABLES |= {"organism_seed_lots"}   # a plant database's seed lots: harvested, sown, undone like any record
 TRACKED_TABLES |= {"user_identities"}   # who connected which Google/Microsoft account, and when   # so deleting a box (which unplaces its plasmids) can be undone
 
+# A second-development module's tables join the audit while it is enabled.
+from modules import registry as module_registry  # noqa: E402
+if module_registry.enabled("fl"):
+    from modules.fl.registry import TRACKED_FL_TABLES  # noqa: E402
+    TRACKED_TABLES |= TRACKED_FL_TABLES
+
 # What each table is, for the Audit log and Batch history (not "inventory_items").
 TABLE_LABELS = {
     "mice": "Mice", "mouse_cages": "Cages", "litters": "Litters", "strains": "Strains", "plasmids": "Plasmids",

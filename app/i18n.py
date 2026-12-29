@@ -33,6 +33,12 @@ from flask.globals import _cv_app, _cv_request
 LANGUAGES = {"en": "English", "zh": "中文"}
 DEFAULT = "en"
 TRANSLATIONS = Path(__file__).resolve().parent / "translations"
+# Enabled second-development modules add their own translation folders.
+from modules import registry as module_registry
+MODULE_TRANSLATIONS = (
+    (Path(__file__).resolve().parent.parent / "modules" / "fl" / "translations",)
+    if module_registry.enabled("fl") else ()
+)
 
 _catalogs: dict[str, dict[str, str]] = {}
 
@@ -41,9 +47,9 @@ def catalog(lang: str) -> dict[str, str]:
     """Every translation for `lang`, from all its files (read once)."""
     if lang not in _catalogs:
         merged: dict[str, str] = {}
-        folder = TRANSLATIONS / lang
-        for path in sorted(folder.glob("*.json")) if folder.is_dir() else []:
-            merged.update({k: v for k, v in json.loads(path.read_text(encoding="utf-8")).items() if v})
+        for folder in (TRANSLATIONS / lang, *(base / lang for base in MODULE_TRANSLATIONS)):
+            for path in sorted(folder.glob("*.json")) if folder.is_dir() else []:
+                merged.update({k: v for k, v in json.loads(path.read_text(encoding="utf-8")).items() if v})
         _catalogs[lang] = merged
     return _catalogs[lang]
 

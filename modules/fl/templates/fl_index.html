@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block page_title %}{{ _('FormLab') }}{% endblock %}
+{% block page_heading %}{{ _('FormLab') }}{% endblock %}
+{% block page_subtitle %}{{ _('Ingredients, formulations and the projects they belong to') }}{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl">
+  <div class="flex gap-3 mb-4">
+    <div class="flex flex-col items-center rounded-lg border border-hairline px-3 py-2">
+      <span class="text-ink font-semibold tabular-nums">{{ counts.ingredients }}</span>
+      <span class="text-muted uppercase tracking-wide">{{ _('Ingredients') }}</span>
+    </div>
+    <div class="flex flex-col items-center rounded-lg border border-hairline px-3 py-2">
+      <span class="text-ink font-semibold tabular-nums">{{ counts.formulations }}</span>
+      <span class="text-muted uppercase tracking-wide">{{ _('Formulations') }}</span>
+    </div>
+    <div class="flex flex-col items-center rounded-lg border border-hairline px-3 py-2">
+      <span class="text-ink font-semibold tabular-nums">{{ counts.projects }}</span>
+      <span class="text-muted uppercase tracking-wide">{{ _('Projects') }}</span>
+    </div>
+  </div>
+
+  <h2 class="text-ink font-semibold mb-2">{{ _('Formulations') }}</h2>
+  {% if formulations %}
+  <ul class="flex flex-col">
+    {% for row in formulations %}
+    <li class="flex items-center justify-between gap-2 border-b border-hairline px-3 py-2">
+      <span class="text-ink">{{ row.name }}</span>
+      <span class="flex items-center gap-2 text-muted">
+        {% if row.uid %}<span>{{ row.uid }}</span>{% endif %}
+        {% if row.status %}<span>{{ row.status|tr }}</span>{% endif %}
+        <span class="tabular-nums">{{ _('Cost') }}: {{ '%.2f'|format(row.cost) }}</span>
+      </span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="text-muted mt-1">{{ _('No formulations yet.') }}</p>
+  {% endif %}
+</div>
+{% endblock %}

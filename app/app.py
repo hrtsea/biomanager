@@ -4,10 +4,11 @@ import gc
 import json
 import re
 from datetime import date, datetime
+from pathlib import Path
 
 from flask import Response, abort, flash, g, jsonify, redirect, render_template, request, session, url_for
 from markupsafe import Markup, escape
-from jinja2 import pass_context, pass_environment
+from jinja2 import ChoiceLoader, FileSystemLoader, pass_context, pass_environment
 from jinja2.filters import make_attrgetter
 from jinja2.utils import htmlsafe_json_dumps
 from sqlalchemy import func, select
@@ -22,7 +23,7 @@ from .i18n import gettext
 from . import audit  # noqa: F401
 from . import sync_clock  # noqa: F401  (numbers each change to what devices keep)
 from . import lab_devices
-from .models import UserAccount
+from .models import AppSetting, UserAccount
 from .startup import init_database
 
 
@@ -53,6 +54,16 @@ from .labels import bp as labels_bp  # noqa: E402
 from .admin_racks import bp as admin_racks_bp  # noqa: E402
 from . import rack_layout  # noqa: E402
 
+# Second-development modules (modules/): one switch decides which of them
+# register, and each brings its own routes, templates and navigation.
+from modules import registry as module_registry  # noqa: E402
+
+if module_registry.enabled("fl"):
+    from modules.fl.fl_routes import bp as fl_bp  # noqa: E402
+    # Templates for enabled modules live beside their routes.
+    app.jinja_loader = ChoiceLoader([app.jinja_loader, FileSystemLoader(
+        str(Path(__file__).resolve().parent.parent / "modules" / "fl" / "templates"))])
+
 app.register_blueprint(organism_bp)
 app.register_blueprint(inventory_bp)
 app.register_blueprint(stocks_bp)
@@ -60,6 +71,9 @@ app.register_blueprint(labels_bp)
 app.register_blueprint(admin_racks_bp)
 # A rack's new layout: what happens to what is in it (app/rack_layout.py).
 app.register_blueprint(rack_layout.bp)
+
+if module_registry.enabled("fl"):
+    app.register_blueprint(fl_bp)
 
 # Sign in with Google or Microsoft (app/oidc.py); offered only when configured.
 from . import oidc  # noqa: E402
@@ -649,6 +663,14 @@ NAV_SECTIONS: list[dict] = [
     },
 ]
 
+# An enabled module brings a section of its own (variant B): its title folds
+# the section away and out again, and the whole thing is gone when the module
+# is off (modules/registry.py).
+if module_registry.enabled("fl"):
+    from modules.fl.registry import NAV_ENTRY as fl_nav  # noqa: E402
+    NAV_SECTIONS.append({"label": fl_nav["label"], "links": [fl_nav], "collapsible": True})
+
+
 # The foot of the sidebar: Settings, which holds the lab's pages too
 # (Statistics, General, Databases, People & access, History), and a Help
 # menu in the template. Utilities sits with Workspace.
@@ -834,6 +856,24 @@ def _database_order() -> list[str]:
 
 
 @app.context_processor
+def inject_enabled_modules():
+    return {"enabled_modules": sorted(module_registry.ENABLED)}
+
+
+def _nav_collapsed(label: str) -> bool:
+    """Whether this person has folded a collapsible nav section away."""
+    if "nav_collapsed" not in g:
+        try:
+            with SessionLocal() as db_session:
+                rows = db_session.execute(
+                    select(AppSetting.key).where(AppSetting.key.like("fl_nav_collapsed:%"))).scalars().all()
+                g.nav_collapsed = {r.split(":", 1)[1] for r in rows}
+        except Exception:  # noqa: BLE001 — a database being set up still renders the rail
+            g.nav_collapsed = set()
+    return g.user.username in g.nav_collapsed
+
+
+@app.context_processor
 def inject_nav():
     if g.get("user") is None:
         return {"nav_sections": [], "nav_footer": [], "tab_icon_rules": [],
@@ -874,7 +914,15 @@ def inject_nav():
             # An admin drags the databases into the lab's order right in the
             # rail (static/shell.js); it saves through organisms.reorder.
             sortable = section["label"] == "Databases" and access.is_admin()
-            sections.append({"label": section["label"], "links": links, "sortable": sortable})
+            entry = {"label": section["label"], "links": links, "sortable": sortable}
+            if section.get("collapsible"):
+                # A module's own section: the person may fold it away, and
+                # their choice is remembered (app_settings, like the home
+                # page's view). Open while they are reading one of its pages.
+                entry["collapsible"] = True
+                entry["collapsed"] = (_nav_collapsed(section["label"])
+                                      and active not in section["links"][0].get("match", ()))
+            sections.append(entry)
     footer = [r for r in (_resolve_nav_item(i, active) for i in NAV_FOOTER) if r]
     return {
         "nav_sections": sections,

@@ -5,6 +5,9 @@ __pycache__/
 venv/
 .env
 
+# Scratch work (verify data, probes) — local state, kept private
+.scratch/
+
 # Data — the SQLite database is not source
 data/
 app/static/uploads/

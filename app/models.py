@@ -3045,3 +3045,9 @@ class LabKey(Base):
     active: Mapped[bool] = mapped_column(Boolean, default=True)
     recovery_shown_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     recovery_shown_to: Mapped[str] = mapped_column(String(80), default="")
+
+
+# Second-development modules register their models on the same Base.metadata.
+from modules import registry as module_registry  # noqa: E402
+if module_registry.enabled("fl"):
+    from modules.fl import models as fl_models  # noqa: E402,F401

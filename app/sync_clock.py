@@ -28,6 +28,12 @@ enabled = True
 SYNCED_TABLES = frozenset({"mice", "mouse_cages", "litters", "mouse_weights", "tasks", "mouse_racks",
                            "stock_units", "tanks"})
 
+# A second-development module's tables join the clock while it is enabled.
+from modules import registry as module_registry  # noqa: E402
+if module_registry.enabled("fl"):
+    from modules.fl.registry import SYNCED_FL_TABLES  # noqa: E402
+    SYNCED_TABLES |= SYNCED_FL_TABLES
+
 
 def _table(obj) -> str | None:
     name = getattr(getattr(obj, "__table__", None), "name", None)

@@ -176,7 +176,12 @@ def _discover(names: list[str]) -> list[str]:
     # SQLite file of its own, not the PostgreSQL database a worker will use.
     os.environ.pop("BIOMANAGER_TEST_DATABASE_URL", None)
     loader = unittest.TestLoader()
-    suite = loader.loadTestsFromNames(names) if names else loader.discover("tests", top_level_dir=ROOT)
+    if names:
+        suite = loader.loadTestsFromNames(names)
+    else:
+        from modules import registry as module_registry
+        folders = ["tests"] + (["modules/fl/tests"] if module_registry.enabled("fl") else [])
+        suite = unittest.TestSuite(loader.discover(folder, top_level_dir=ROOT) for folder in folders)
     return classes_of(suite)
 
 

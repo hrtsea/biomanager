@@ -340,6 +340,28 @@
 
   /* ------------------------------------------------- arranging the rail */
 
+  // A module's own section (FormLab) folds away when its title is pressed,
+  // and comes back. The choice is saved for this person (a POST, not business
+  // data in localStorage), and Enter/Space work because the title is a button.
+  function setupNavCollapse() {
+    document.querySelectorAll('[data-nav-collapse]').forEach((label) => {
+      const items = [...label.parentElement.children].filter((el) => el !== label);
+      label.addEventListener('click', () => {
+        const open = label.getAttribute('aria-expanded') !== 'false';
+        label.setAttribute('aria-expanded', open ? 'false' : 'true');
+        items.forEach((el) => { el.hidden = open; });
+        const form = document.createElement('form');
+        form.method = 'post';
+        form.action = '/fl/nav/collapse';
+        form.append(Object.assign(document.createElement('input'), {
+          type: 'hidden', name: 'collapsed', value: open ? '1' : '',
+        }));
+        document.body.append(form);
+        form.submit();
+      });
+    });
+  }
+
   // An admin drags a database up or down the rail itself to put the lab's
   // databases in the order it works in. The rail's group carries the save
   // address (data-rail-order) only for an admin; the drop posts the keys
@@ -420,6 +442,7 @@
     syncDockIcon();
     setupRailMenus();
     setupRailOrder();
+    setupNavCollapse();
     document.querySelectorAll('[data-rail-toggle]').forEach((el) => {
       el.addEventListener('click', toggleRail);
     });

@@ -15,6 +15,15 @@ import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
+  // Same BIOMANAGER_MODULES switch as the backend decides which module blocks ship.
+  define: {
+    __FL_ENABLED__: JSON.stringify(
+      (process.env.BIOMANAGER_MODULES ?? null) === null
+      || String(process.env.BIOMANAGER_MODULES).split(',').map((name) => name.trim()).includes('fl')),
+  },
+  resolve: {
+    alias: { '@fl': path.resolve(__dirname, '../modules/fl/frontend') },
+  },
   build: {
     outDir: path.resolve(__dirname, '../app/static/notebook-build'),
     emptyOutDir: false, // keep the OVE plasmid bundle that npm cp'd in alongside us
