@@ -1,0 +1,189 @@
+"""The formlab module's tables.
+
+Every table carries the same common columns (docs/formlab-首模块数据结构对齐.md):
+
+    id            integer primary key
+    source_uid    formlab's own id, kept for the one-time import (idempotent)
+    uid           the number formlab shows, e.g. FORM-007
+    owner         whose record it is (a BioManager username)
+    sync_version  where the record stands among the lab's changes
+    created_at / updated_at
+
+The nested structure is normalised into master/child tables rather than one
+JSON document, and a formulation's every save leaves an immutable version
+snapshot behind it.
+"""
+from __future__ import annotations
+
+from datetime import datetime
+
+from sqlalchemy import BigInteger, Date, DateTime, Float, ForeignKey, Index, Integer, String, Text, UniqueConstraint
+from sqlalchemy.orm import Mapped, mapped_column
+
+from app.db import Base
+
+
+class FlCommon:
+    """The columns every fl_ table carries."""
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    source_uid: Mapped[str] = mapped_column(String(80), default="", index=True)
+    uid: Mapped[str] = mapped_column(String(40), default="", index=True)
+    owner: Mapped[str] = mapped_column(String(80), default="", index=True)
+    sync_version: Mapped[int] = mapped_column(BigInteger, default=0, server_default="0", index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    updated_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+
+class FlClient(FlCommon, Base):
+    """Who a formulation is made for. Not the same as a project's customer."""
+    __tablename__ = "fl_client"
+
+    name: Mapped[str] = mapped_column(String(200))
+    kind: Mapped[str] = mapped_column(String(60), default="")
+    code: Mapped[str] = mapped_column(String(60), default="")
+    contact: Mapped[str] = mapped_column(String(200), default="")
+    email: Mapped[str] = mapped_column(String(200), default="")
+    phone: Mapped[str] = mapped_column(String(60), default="")
+    aliases: Mapped[str] = mapped_column(Text, default="[]")
+
+
+class FlProject(FlCommon, Base):
+    """A piece of work a formulation belongs to. Its own table, not the
+    app's project folders: a formulation's project is formlab's."""
+    __tablename__ = "fl_project"
+
+    name: Mapped[str] = mapped_column(String(200))
+    status: Mapped[str] = mapped_column(String(60), default="")
+    lead: Mapped[str] = mapped_column(String(120), default="")
+    customer: Mapped[str] = mapped_column(String(200), default="")
+    client_id_fk: Mapped[int | None] = mapped_column(ForeignKey("fl_client.id"), nullable=True, index=True)
+    business_unit: Mapped[str] = mapped_column(String(120), default="")
+    site: Mapped[str] = mapped_column(String(120), default="")
+    exploratory: Mapped[bool] = mapped_column(default=False)
+    start_date: Mapped[datetime | None] = mapped_column(Date, nullable=True)
+    description: Mapped[str] = mapped_column(Text, default="")
+
+
+class FlIngredient(FlCommon, Base):
+    """A raw material: described once, reused everywhere."""
+    __tablename__ = "fl_ingredient"
+
+    name: Mapped[str] = mapped_column(String(200))
+    chemical_name: Mapped[str] = mapped_column(String(200), default="")
+    cas: Mapped[str] = mapped_column(String(40), default="", index=True)
+    catalog: Mapped[str] = mapped_column(String(80), default="")
+    supplier: Mapped[str] = mapped_column(String(200), default="")
+    grade: Mapped[str] = mapped_column(String(80), default="")
+    state: Mapped[str] = mapped_column(String(40), default="")
+    mw: Mapped[float | None] = mapped_column(Float, nullable=True)
+    density: Mapped[float | None] = mapped_column(Float, nullable=True)
+    density_unit: Mapped[str] = mapped_column(String(20), default="")
+    function: Mapped[str] = mapped_column(String(120), default="")
+    storage: Mapped[str] = mapped_column(String(120), default="")
+    smiles: Mapped[str] = mapped_column(String(400), default="")
+    aliases_json: Mapped[str] = mapped_column(Text, default="[]")
+    cost_value: Mapped[float | None] = mapped_column(Float, nullable=True)
+    cost_unit: Mapped[str] = mapped_column(String(20), default="")
+    cost_currency: Mapped[str] = mapped_column(String(10), default="")
+    purity: Mapped[float | None] = mapped_column(Float, nullable=True)
+    stock_on_hand: Mapped[float] = mapped_column(Float, default=0)
+    stock_unit: Mapped[str] = mapped_column(String(20), default="")
+    reorder_threshold: Mapped[float] = mapped_column(Float, default=0)
+    ingredient_class: Mapped[str] = mapped_column(String(60), default="", index=True)
+    notes: Mapped[str] = mapped_column(Text, default="")
+    # The rest of formlab's ingredient record: safety, allergens, dietary
+    # flags, regulatory status and the per-class detail fields.
+    data: Mapped[str] = mapped_column(Text, default="{}")
+
+
+class FlIngredientDoc(FlCommon, Base):
+    """An SDS or a CoA, kept with the material it belongs to."""
+    __tablename__ = "fl_ingredient_doc"
+
+    ingredient_id_fk: Mapped[int] = mapped_column(ForeignKey("fl_ingredient.id"), index=True)
+    kind: Mapped[str] = mapped_column(String(20), default="sds", index=True)
+    original_name: Mapped[str] = mapped_column(String(300), default="")
+    stored_path: Mapped[str] = mapped_column(String(400), default="")
+    size_bytes: Mapped[int] = mapped_column(BigInteger, default=0)
+    note: Mapped[str] = mapped_column(Text, default="")
+
+
+class FlFormulation(FlCommon, Base):
+    """A recipe: what goes into it, how it is made, and what it must meet."""
+    __tablename__ = "fl_formulation"
+
+    project_id_fk: Mapped[int | None] = mapped_column(ForeignKey("fl_project.id"), nullable=True, index=True)
+    name: Mapped[str] = mapped_column(String(200))
+    version_label: Mapped[str] = mapped_column(String(80), default="")
+    type: Mapped[str] = mapped_column(String(60), default="")
+    status: Mapped[str] = mapped_column(String(60), default="", index=True)
+    shelf_life_months: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    stability_pulls: Mapped[str] = mapped_column(Text, default="[]")
+    label: Mapped[str] = mapped_column(Text, default="{}")
+    notes: Mapped[str] = mapped_column(Text, default="")
+
+
+class FlComposition(FlCommon, Base):
+    """One ingredient or sub-formulation in a formulation, and how much."""
+    __tablename__ = "fl_composition"
+
+    formulation_id_fk: Mapped[int] = mapped_column(ForeignKey("fl_formulation.id"), index=True)
+    position: Mapped[int] = mapped_column(Integer, default=0)
+    ingredient_id_fk: Mapped[int | None] = mapped_column(ForeignKey("fl_ingredient.id"), nullable=True, index=True)
+    sub_formulation_id_fk: Mapped[int | None] = mapped_column(ForeignKey("fl_formulation.id"), nullable=True, index=True)
+    amount: Mapped[float | None] = mapped_column(Float, nullable=True)
+    unit: Mapped[str] = mapped_column(String(20), default="g")
+    role: Mapped[str] = mapped_column(String(60), default="")
+    notes: Mapped[str] = mapped_column(Text, default="")
+
+
+class FlProcessStep(FlCommon, Base):
+    """One step of how a formulation is made."""
+    __tablename__ = "fl_process_step"
+
+    formulation_id_fk: Mapped[int] = mapped_column(ForeignKey("fl_formulation.id"), index=True)
+    step_order: Mapped[int] = mapped_column(Integer, default=0)
+    description: Mapped[str] = mapped_column(Text, default="")
+
+
+class FlTheoreticalParam(FlCommon, Base):
+    """A number a formulation must meet, and how it is worked out."""
+    __tablename__ = "fl_theoretical_param"
+
+    formulation_id_fk: Mapped[int] = mapped_column(ForeignKey("fl_formulation.id"), index=True)
+    name: Mapped[str] = mapped_column(String(200))
+    formula: Mapped[str] = mapped_column(Text, default="")
+    unit: Mapped[str] = mapped_column(String(20), default="")
+    spec_min: Mapped[float | None] = mapped_column(Float, nullable=True)
+    spec_max: Mapped[float | None] = mapped_column(Float, nullable=True)
+    pinned: Mapped[bool] = mapped_column(default=False)
+
+
+class FlCustomField(FlCommon, Base):
+    """A field the lab added to its own records."""
+    __tablename__ = "fl_custom_field"
+
+    owner_kind: Mapped[str] = mapped_column(String(20), index=True)
+    owner_id: Mapped[int] = mapped_column(Integer, index=True)
+    field_name: Mapped[str] = mapped_column(String(120))
+    field_value: Mapped[str] = mapped_column(Text, default="")
+    unit: Mapped[str] = mapped_column(String(20), default="")
+
+
+class FlFormulaVersion(FlCommon, Base):
+    """An immutable snapshot of a formulation as it was saved."""
+    __tablename__ = "fl_formula_version"
+
+    formulation_id_fk: Mapped[int] = mapped_column(ForeignKey("fl_formulation.id"), index=True)
+    version_number: Mapped[int] = mapped_column(Integer, default=1)
+    snapshot_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    snapshot_by: Mapped[str] = mapped_column(String(80), default="")
+    change_note: Mapped[str] = mapped_column(Text, default="")
+    snapshot: Mapped[str] = mapped_column(Text, default="{}")
+
+
+__all__ = [
+    "FlClient", "FlProject", "FlIngredient", "FlIngredientDoc", "FlFormulation",
+    "FlComposition", "FlProcessStep", "FlTheoreticalParam", "FlCustomField",
+    "FlFormulaVersion",
+]
