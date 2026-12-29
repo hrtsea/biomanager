@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block page_title %}{{ row.name }}{% endblock %}
+{% block page_heading %}{{ row.name }}{% endblock %}
+{% block page_subtitle %}{% if row.version_label %}{{ _('Version label') }}: {{ row.version_label }}{% endif %}{% endblock %}
+
+{% block page_actions %}
+{% if may_write %}
+<a class="btn" href="{{ url_for('fl.formulation_edit', formulation_id=row.id) }}">{{ _('Edit') }}</a>
+{% endif %}
+<a class="btn" href="{{ url_for('fl.formulations') }}">{{ _('All formulations') }}</a>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl flex flex-col gap-4">
+  <section class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('Composition') }}</h2>
+    {% if calc %}
+    <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="text-muted text-left border-b border-hairline">
+          <th class="px-2 py-1.5">{{ _('Component') }}</th>
+          <th class="px-2 py-1.5">{{ _('Amount') }}</th>
+          <th class="px-2 py-1.5">{{ _('Mass') }} (g)</th>
+          <th class="px-2 py-1.5">{{ _('MW') }}</th>
+          <th class="px-2 py-1.5">{{ _('Mol') }}</th>
+          <th class="px-2 py-1.5">{{ _('Eq') }}</th>
+          <th class="px-2 py-1.5">{{ _('Weight share') }} (%)</th>
+          <th class="px-2 py-1.5">{{ _('Cost') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in calc %}
+        <tr class="border-b border-hairline">
+          <td class="px-2 py-1.5">
+            {% if r.kind == 'sub' %}
+            <a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.formulation', formulation_id=r.sub_formulation_id) }}">{{ r.name }}</a>
+            {% else %}
+            <a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.ingredient', ingredient_id=r.ingredient_id) }}">{{ r.name }}</a>
+            {% endif %}
+            {% if r.role %}<span class="text-muted"> — {{ r.role }}</span>{% endif %}
+          </td>
+          <td class="px-2 py-1.5 tabular-nums">{{ '%g'|format(r.amount) if r.amount is not none else '' }} {{ r.unit }}</td>
+          <td class="px-2 py-1.5 tabular-nums">{{ '%.4g'|format(r.grams) if r.grams is not none else '' }}</td>
+          <td class="px-2 py-1.5 tabular-nums">{{ '%g'|format(r.mw) if r.mw else '' }}</td>
+          <td class="px-2 py-1.5 tabular-nums">{{ '%.4g'|format(r.mol) if r.mol is not none else '' }}</td>
+          <td class="px-2 py-1.5 tabular-nums">{{ '%.3g'|format(r.eq) if r.eq is not none else '' }}</td>
+          <td class="px-2 py-1.5 tabular-nums">{{ '%.2f'|format(r.wt) if r.wt is not none else '' }}</td>
+          <td class="px-2 py-1.5 tabular-nums">{{ '%.4g'|format(cost.rows[loop.index0].cost) if loop.index0 < cost.rows|length else '' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% else %}
+    <p class="text-muted">{{ _('No composition yet.') }}</p>
+    {% endif %}
+  </section>
+
+  <section class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('Cost') }}</h2>
+    <p class="text-ink tabular-nums">{{ _('Total cost') }}: {{ '%.2f'|format(cost.total) }}</p>
+    {% if depth > 1 %}<p class="text-muted text-sm">{{ _('Nesting depth') }}: {{ depth }}</p>{% endif %}
+    {% if cost.rows %}
+    <ul class="text-sm text-muted mt-2">
+      {% for c in cost.rows %}
+      <li class="flex justify-between gap-2"><span>{{ c.name }} ({{ '%g'|format(c.amount) }} {{ c.unit }})</span><span class="tabular-nums">{{ '%.4g'|format(c.cost) }}</span></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </section>
+
+  <section class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('Versions') }}</h2>
+    {% if versions %}
+    <table class="w-full text-sm">
+      <tbody>
+        {% for v in versions %}
+        <tr class="border-b border-hairline">
+          <td class="px-2 py-1.5 tabular-nums">v{{ v.version_number }}</td>
+          <td class="px-2 py-1.5">{{ v.snapshot_by }}</td>
+          <td class="px-2 py-1.5 tabular-nums text-muted">{{ v.snapshot_at }}</td>
+          <td class="px-2 py-1.5">{{ v.change_note }}</td>
+          <td class="px-2 py-1.5 text-right"><a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.formulation_version', formulation_id=row.id, version_id=v.id) }}">{{ _('View') }}</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="text-muted">{{ _('No versions yet.') }}</p>
+    {% endif %}
+  </section>
+
+  {% if row.notes %}
+  <section class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('Notes') }}</h2>
+    <p class="text-sm whitespace-pre-line">{{ row.notes }}</p>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

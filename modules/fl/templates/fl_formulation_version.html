@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block page_title %}{{ row.name }} — v{{ version.version_number }}{% endblock %}
+{% block page_heading %}{{ row.name }} — v{{ version.version_number }}{% endblock %}
+{% block page_subtitle %}{{ _('Immutable version snapshot') }}{% endblock %}
+
+{% block page_actions %}
+<a class="btn" href="{{ url_for('fl.formulation', formulation_id=row.id) }}">{{ _('Back to formulation') }}</a>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl flex flex-col gap-4">
+  <section class="rounded-lg border border-hairline p-4">
+    <dl class="text-sm grid grid-cols-[10rem_1fr] gap-y-1">
+      <dt class="text-muted">{{ _('Version') }}</dt><dd class="text-ink tabular-nums">v{{ version.version_number }}</dd>
+      <dt class="text-muted">{{ _('Saved by') }}</dt><dd class="text-ink">{{ version.snapshot_by }}</dd>
+      <dt class="text-muted">{{ _('Saved at') }}</dt><dd class="text-ink tabular-nums">{{ version.snapshot_at }}</dd>
+      {% if version.change_note %}<dt class="text-muted">{{ _('Change note') }}</dt><dd class="text-ink">{{ version.change_note }}</dd>{% endif %}
+      {% if snap.version_label %}<dt class="text-muted">{{ _('Version label') }}</dt><dd class="text-ink">{{ snap.version_label }}</dd>{% endif %}
+      <dt class="text-muted">{{ _('Cost') }}</dt><dd class="text-ink tabular-nums">{{ '%.2f'|format(snap.cost or 0) }}</dd>
+    </dl>
+  </section>
+
+  <section class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('Composition') }}</h2>
+    {% if snap.composition %}
+    <table class="w-full text-sm">
+      <tbody>
+        {% for c in snap.composition %}
+        <tr class="border-b border-hairline">
+          <td class="px-2 py-1.5">{% if c.ingredient_id %}{{ _('Ingredient') }} #{{ c.ingredient_id }}{% else %}{{ _('Sub-formulation') }} #{{ c.sub_formulation_id }}{% if c.sub_formula_version %} (v{{ c.sub_formula_version }}){% endif %}{% endif %}</td>
+          <td class="px-2 py-1.5 tabular-nums">{{ '%g'|format(c.amount) if c.amount is not none else '' }} {{ c.unit }}</td>
+          <td class="px-2 py-1.5">{{ c.role }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="text-muted">{{ _('No composition yet.') }}</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

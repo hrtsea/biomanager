@@ -156,43 +156,135 @@ def depth_of(session, formulation_id: int, seen: set[int] | None = None) -> int:
 
 # ---------------------------------------------------------------- the numbers
 
-def cost_of(session, formulation_id: int) -> float:
+def mass_grams(amount, unit) -> float | None:
+    """A composition amount in grams, or None when the unit is not a mass."""
+    u = (unit or "").strip()
+    if u not in MASS_UNITS:
+        return None
+    return (amount or 0.0) * MASS_UNITS[u]
+
+
+def _ingredient_row_cost(ingredient: FlIngredient, amount: float, unit: str) -> float:
+    """What one composition row of an ingredient costs for its amount."""
+    per = ingredient.cost_value
+    if not per or per <= 0:
+        return 0.0
+    cost_unit = (ingredient.cost_unit or "").strip()
+    if cost_unit in MASS_UNITS or cost_unit == "":
+        grams = mass_grams(amount, unit)
+        if grams is None:
+            # no mass unit to convert: take the amount as it stands
+            return per * amount
+        per_gram = per / MASS_UNITS.get(cost_unit or "g", 1.0)
+        return per_gram * grams
+    return per * amount
+
+
+def _sub_row_cost(session, sub: FlFormulation, amount: float, unit: str, seen: frozenset[int]) -> float:
+    """What a parent's share of a sub-formulation costs.
+
+    The sub's total is for its whole batch; the share used is the mass used
+    over the batch mass. When no mass can be worked out the amount stands."""
+    sub_total = cost_of(session, sub.id, seen)
+    sub_rows = session.execute(
+        select(FlComposition).where(FlComposition.formulation_id_fk == sub.id)
+    ).scalars().all()
+    sub_mass = sum(mass_grams(r.amount, r.unit) or 0.0 for r in sub_rows)
+    used = mass_grams(amount, unit)
+    if sub_mass > 0 and used is not None:
+        return sub_total * (used / sub_mass)
+    return sub_total * amount
+
+
+def cost_breakdown(session, formulation_id: int, seen: frozenset[int] = frozenset()) -> dict:
     """What a formulation costs, counting what is inside what is inside it.
 
     An ingredient's cost is its own price for the amount used; a
-    sub-formulation's cost is its own total, scaled by how much of it this
-    formulation uses. A cycle is not followed (the caller has refused one).
+    sub-formulation's cost is its own total, scaled by the share of its
+    batch this formulation uses. A cycle is not followed.
     """
+    if formulation_id in seen:
+        return {"total": 0.0, "rows": []}
+    seen = seen | {formulation_id}
     total = 0.0
+    lines = []
     rows = session.execute(
         select(FlComposition).where(FlComposition.formulation_id_fk == formulation_id)
+        .order_by(FlComposition.position, FlComposition.id)
     ).scalars().all()
     for row in rows:
         amount = row.amount or 0.0
+        cost = 0.0
+        name = ""
         if row.ingredient_id_fk:
             ingredient = session.get(FlIngredient, row.ingredient_id_fk)
             if ingredient is None:
                 continue
-            per_unit = ingredient.cost_value or 0.0
-            unit = (ingredient.cost_unit or "").strip()
-            if unit and unit not in MASS_UNITS and unit not in ("kg", "g", "mg", "µg"):
-                # Priced per something else (per litre, per item): the amount
-                # given is taken as it stands.
-                total += per_unit * amount
-            else:
-                total += per_unit * in_mass(amount, row.unit)
+            name = ingredient.name
+            cost = _ingredient_row_cost(ingredient, amount, row.unit)
         elif row.sub_formulation_id_fk:
             sub = session.get(FlFormulation, row.sub_formulation_id_fk)
             if sub is None:
                 continue
-            sub_cost = cost_of(session, sub.id)
-            if (row.unit or "g") in MASS_UNITS:
-                # A sub-formulation's cost is for its whole batch; scale it by
-                # the share of it that is used.
-                total += sub_cost
-            else:
-                total += sub_cost * amount
-    return round(total, 6)
+            name = sub.name
+            cost = _sub_row_cost(session, sub, amount, row.unit, seen)
+        else:
+            continue
+        total += cost
+        lines.append({"kind": "sub" if row.sub_formulation_id_fk else "ingredient",
+                      "name": name, "amount": amount, "unit": row.unit,
+                      "cost": round(cost, 6)})
+    return {"total": round(total, 6), "rows": lines}
+
+
+def cost_of(session, formulation_id: int, seen: frozenset[int] = frozenset()) -> float:
+    """The total of `cost_breakdown`."""
+    return cost_breakdown(session, formulation_id, seen)["total"]
+
+
+def composition_calc(session, formulation_id: int) -> list[dict]:
+    """Each composition row with its mass, moles, equivalents and share.
+
+    The maths follows BioManager's own formulation block: grams are the
+    amount in a mass unit, moles are |grams| × purity / MW, equivalents are
+    moles over the first row's moles (the basis), and the weight share is
+    the row's grams over the whole net mass."""
+    rows = session.execute(
+        select(FlComposition).where(FlComposition.formulation_id_fk == formulation_id)
+        .order_by(FlComposition.position, FlComposition.id)
+    ).scalars().all()
+    out = []
+    for row in rows:
+        name, mw, purity = "", None, None
+        if row.ingredient_id_fk:
+            ingredient = session.get(FlIngredient, row.ingredient_id_fk)
+            if ingredient is not None:
+                name, mw, purity = ingredient.name, ingredient.mw, ingredient.purity
+        elif row.sub_formulation_id_fk:
+            sub = session.get(FlFormulation, row.sub_formulation_id_fk)
+            if sub is not None:
+                name = sub.name
+        grams = mass_grams(row.amount, row.unit)
+        mol = None
+        if grams is not None and mw and mw > 0:
+            frac = (purity / 100.0) if purity and 0 < purity <= 100 else 1.0
+            mol = abs(grams) * frac / mw
+        out.append({
+            "id": row.id, "kind": "sub" if row.sub_formulation_id_fk else "ingredient",
+            "name": name, "amount": row.amount, "unit": row.unit, "role": row.role,
+            "ingredient_id": row.ingredient_id_fk,
+            "sub_formulation_id": row.sub_formulation_id_fk,
+            "grams": grams, "mw": mw, "mol": mol, "eq": None, "wt": None,
+            "notes": row.notes,
+        })
+    basis_mol = out[0]["mol"] if out else None
+    total_grams = sum(r["grams"] for r in out if r["grams"] is not None)
+    for idx, r in enumerate(out):
+        if r["mol"] is not None:
+            r["eq"] = 1.0 if idx == 0 else ((r["mol"] / basis_mol) if basis_mol else None)
+        if r["grams"] is not None and total_grams > 0:
+            r["wt"] = r["grams"] / total_grams * 100.0
+    return out
 
 
 def snapshot(session, formulation: FlFormulation) -> dict:
@@ -216,6 +308,7 @@ def snapshot(session, formulation: FlFormulation) -> dict:
         "notes": formulation.notes,
         "composition": [
             {"ingredient_id": c.ingredient_id_fk, "sub_formulation_id": c.sub_formulation_id_fk,
+             "sub_formula_version": _sub_version(session, c.sub_formulation_id_fk),
              "amount": c.amount, "unit": c.unit, "role": c.role, "notes": c.notes}
             for c in compositions
         ],
@@ -227,6 +320,16 @@ def snapshot(session, formulation: FlFormulation) -> dict:
         ],
         "cost": cost_of(session, formulation.id),
     }
+
+
+def _sub_version(session, sub_id: int | None) -> int | None:
+    """The sub-formulation's latest version number when the parent is saved."""
+    if not sub_id:
+        return None
+    return session.scalar(
+        select(func.max(FlFormulaVersion.version_number))
+        .where(FlFormulaVersion.formulation_id_fk == sub_id)
+    )
 
 
 def save_version(session, formulation: FlFormulation, by: str, note: str = "") -> FlFormulaVersion:
@@ -298,6 +401,9 @@ def save_ingredient(session, form, ingredient: FlIngredient | None = None) -> Fl
     ingredient.density = range_number(form, "density", "Density", 0, 1e5)
     ingredient.density_unit = text(form, "density_unit", 20)
     ingredient.purity = range_number(form, "purity", "Purity", 0, 100)
+    ingredient.cost_value = range_number(form, "cost_value", "Cost", 0, 1e12)
+    ingredient.cost_unit = text(form, "cost_unit", 20)
+    ingredient.cost_currency = text(form, "cost_currency", 10)
     ingredient.ingredient_class = text(form, "ingredient_class", 60)
     if ingredient.ingredient_class and ingredient.ingredient_class not in INGREDIENT_CLASSES:
         raise Problem("That ingredient class is not one of the ones the form offers.")
@@ -338,3 +444,113 @@ def save_ingredient(session, form, ingredient: FlIngredient | None = None) -> Fl
     ingredient.data = json.dumps(data)
     session.add(ingredient)
     return ingredient
+
+
+# ---------------------------------------------------------------- the formulations
+
+def _comp_rows(form) -> list[dict]:
+    """The composition rows a form posted (flat lists, one entry per row)."""
+    refs = form.getlist("comp_ref") if hasattr(form, "getlist") else []
+    amounts = form.getlist("comp_amount") if hasattr(form, "getlist") else []
+    units = form.getlist("comp_unit") if hasattr(form, "getlist") else []
+    roles = form.getlist("comp_role") if hasattr(form, "getlist") else []
+    notes = form.getlist("comp_notes") if hasattr(form, "getlist") else []
+    rows = []
+    for i, ref in enumerate(refs):
+        ref = (ref or "").strip()
+        if not ref:
+            continue
+        rows.append({
+            "ref": ref,
+            "amount": amounts[i] if i < len(amounts) else "",
+            "unit": (units[i] if i < len(units) else "g") or "g",
+            "role": (roles[i] if i < len(roles) else "") or "",
+            "notes": (notes[i] if i < len(notes) else "") or "",
+        })
+    return rows
+
+
+def _parse_ref(ref: str) -> tuple[str, int | None]:
+    kind, _, value = ref.partition(":")
+    try:
+        return kind, int(value)
+    except ValueError:
+        return kind, None
+
+
+def save_formulation(session, form, formulation: FlFormulation | None = None, by: str = "") -> FlFormulation:
+    """A formulation from a form's values, checked or refused (Problem).
+
+    The composition rows are saved into fl_composition (ingredient XOR
+    sub-formulation), every sub-formulation is checked for a cycle and the
+    nesting depth, and each save leaves an immutable version snapshot."""
+    name = text(form, "name", 200)
+    if not name and formulation is not None:
+        name = formulation.name
+    if not name:
+        raise Problem("Name is needed.")
+    creating = formulation is None
+    formulation = formulation or FlFormulation(name=name)
+    formulation.name = name
+    formulation.version_label = text(form, "version_label", 80)
+    formulation.type = text(form, "type", 60)
+    formulation.status = text(form, "status", 60)
+    formulation.notes = text(form, "notes", 10000)
+    project_ref = text(form, "project_id", 20)
+    if project_ref:
+        try:
+            formulation.project_id_fk = int(project_ref)
+        except ValueError:
+            formulation.project_id_fk = None
+    else:
+        formulation.project_id_fk = None
+    formulation.updated_at = datetime.utcnow()
+    session.add(formulation)
+    session.flush()
+
+    rows = _comp_rows(form)
+    parsed = []
+    for index, row in enumerate(rows):
+        kind, ref_id = _parse_ref(row["ref"])
+        if kind not in ("ingredient", "formulation") or not ref_id:
+            raise Problem("Each composition row is an ingredient or a formulation.")
+        if kind == "ingredient":
+            if session.get(FlIngredient, ref_id) is None:
+                raise Problem("That ingredient is not in the library any more.")
+        else:
+            if session.get(FlFormulation, ref_id) is None:
+                raise Problem("That sub-formulation is not in the library any more.")
+            check_no_cycle(session, formulation.id, ref_id)
+            if depth_of(session, ref_id) >= MAX_DEPTH:
+                raise Problem("That sub-formulation is nested too deeply.")
+        amount = number(row["amount"])
+        if amount is None:
+            raise Problem("Each composition row needs an amount.")
+        if amount < 0:
+            raise Problem("An amount cannot be negative.")
+        unit = row["unit"].strip()
+        if unit not in UNITS:
+            raise Problem("That composition unit is not one of the ones the form offers.")
+        parsed.append((index, kind, ref_id, amount, unit, row["role"][:60], row["notes"][:2000]))
+
+    old = session.execute(
+        select(FlComposition).where(FlComposition.formulation_id_fk == formulation.id)
+    ).scalars().all()
+    for row in old:
+        session.delete(row)
+    for index, kind, ref_id, amount, unit, role, note in parsed:
+        session.add(FlComposition(
+            formulation_id_fk=formulation.id,
+            position=index,
+            ingredient_id_fk=ref_id if kind == "ingredient" else None,
+            sub_formulation_id_fk=ref_id if kind == "formulation" else None,
+            amount=amount, unit=unit, role=role, notes=note,
+            owner=by or formulation.owner or "",
+        ))
+    session.flush()
+
+    if creating:
+        formulation.owner = by or formulation.owner or ""
+    save_version(session, formulation, by, "Created." if creating else "")
+    session.flush()
+    return formulation

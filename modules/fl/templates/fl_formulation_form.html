@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block page_title %}{{ _('Formulation') }}{% endblock %}
+{% block page_heading %}{{ _('New formulation') if row is none else row.name }}{% endblock %}
+{% block page_subtitle %}{{ _('A recipe of ingredients and sub-formulations; every save keeps a version snapshot.') }}{% endblock %}
+
+{% block content %}
+<form method="post" action="{{ url_for('fl.formulation_create') if row is none else url_for('fl.formulation_update', formulation_id=row.id) }}" class="max-w-4xl flex flex-col gap-4">
+
+  <section class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('Identity') }}</h2>
+    <div class="grid gap-3 md:grid-cols-2">
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Name') }} *</span>
+        <input name="name" required maxlength="200" value="{{ values.get('name', '') }}"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Version label') }}</span>
+        <input name="version_label" maxlength="80" value="{{ values.get('version_label', '') }}"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Type') }}</span>
+        <input name="type" maxlength="60" value="{{ values.get('type', '') }}"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Status') }}</span>
+        <input name="status" maxlength="60" value="{{ values.get('status', '') }}"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Project') }}</span>
+        <select name="project_id">
+          <option value="">{{ _('None') }}</option>
+          {% for p in projects %}<option value="{{ p.id }}" {% if p.id == values.get('project_id_fk') %}selected{% endif %}>{{ p.name }}</option>{% endfor %}
+        </select></label>
+      <label class="flex flex-col text-sm md:col-span-2"><span class="text-muted">{{ _('Notes') }}</span>
+        <textarea name="notes" rows="2">{{ values.get('notes', '') }}</textarea></label>
+    </div>
+  </section>
+
+  <section class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('Composition') }}</h2>
+    <p class="text-muted text-sm mb-2">{{ _('Leave a row blank to skip it. A row may name an ingredient or a sub-formulation, never both.') }}</p>
+    <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="text-muted text-left border-b border-hairline">
+          <th class="px-2 py-1.5">{{ _('Component') }}</th>
+          <th class="px-2 py-1.5">{{ _('Amount') }}</th>
+          <th class="px-2 py-1.5">{{ _('Unit') }}</th>
+          <th class="px-2 py-1.5">{{ _('Role') }}</th>
+          <th class="px-2 py-1.5">{{ _('Notes') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows_ %}
+        <tr class="border-b border-hairline">
+          <td class="px-2 py-1.5">
+            <select name="comp_ref">
+              <option value="">{{ _('None') }}</option>
+              <optgroup label="{{ _('Ingredients') }}">
+                {% for i in ingredients %}<option value="{{ i.ref }}" {% if i.ref == r.get('ref') %}selected{% endif %}>{{ i.name }}</option>{% endfor %}
+              </optgroup>
+              <optgroup label="{{ _('Sub-formulations') }}">
+                {% for s in sub_formulations %}<option value="{{ s.ref }}" {% if s.ref == r.get('ref') %}selected{% endif %}>{{ s.name }}</option>{% endfor %}
+              </optgroup>
+            </select>
+          </td>
+          <td class="px-2 py-1.5"><input name="comp_amount" type="number" step="any" min="0" class="w-24" value="{{ r.get('amount', '') }}"></td>
+          <td class="px-2 py-1.5">
+            <select name="comp_unit">
+              {% for u in units %}<option value="{{ u }}" {% if u == r.get('unit', 'g') %}selected{% endif %}>{{ u }}</option>{% endfor %}
+            </select>
+          </td>
+          <td class="px-2 py-1.5"><input name="comp_role" maxlength="60" class="w-32" value="{{ r.get('role', '') }}"></td>
+          <td class="px-2 py-1.5"><input name="comp_notes" maxlength="2000" class="w-40" value="{{ r.get('notes', '') }}"></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <div class="flex gap-2">
+    <button type="submit" class="btn btn-primary">{{ _('Save') }}</button>
+    <a class="btn" href="{{ url_for('fl.formulations') }}">{{ _('Cancel') }}</a>
+  </div>
+</form>
+{% endblock %}

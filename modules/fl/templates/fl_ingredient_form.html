@@ -25,6 +25,12 @@
         <input name="mw" type="number" step="any" min="0" value="{{ values.get('mw', '') }}"></label>
       <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Purity') }} (%)</span>
         <input name="purity" type="number" step="any" min="0" max="100" value="{{ values.get('purity', '') }}"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Cost') }}</span>
+        <input name="cost_value" type="number" step="any" min="0" value="{{ values.get('cost_value', '') }}"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Cost unit') }}</span>
+        <input name="cost_unit" maxlength="20" placeholder="kg" value="{{ values.get('cost_unit', '') }}"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Currency') }}</span>
+        <input name="cost_currency" maxlength="10" placeholder="USD" value="{{ values.get('cost_currency', '') }}"></label>
       <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Density') }}</span>
         <input name="density" type="number" step="any" min="0" value="{{ values.get('density', '') }}"></label>
       <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Density unit') }}</span>

@@ -18,7 +18,9 @@ from app.db import SessionLocal
 from app.paths import data_dir
 from app.web import login_required
 
-from .models import FlFormulation, FlIngredient, FlIngredientDoc, FlProject
+from .models import (
+    FlComposition, FlFormulaVersion, FlFormulation, FlIngredient, FlIngredientDoc, FlProject,
+)
 from . import fl_service
 from .fl_service import Problem
 
@@ -116,7 +118,8 @@ def _form_data(row: FlIngredient) -> dict:
     form = {c: getattr(row, c) for c in
             ("name", "chemical_name", "cas", "catalog", "supplier", "grade", "state",
              "mw", "density", "density_unit", "function", "storage", "smiles",
-             "purity", "ingredient_class", "notes")}
+             "purity", "cost_value", "cost_unit", "cost_currency",
+             "ingredient_class", "notes")}
     safety = data.get("safety") or {}
     form.update({
         "ghs_pictograms": ", ".join(safety.get("pictograms") or []),
@@ -319,3 +322,143 @@ def doc_delete(ingredient_id: int, doc_id: int):
         stored.unlink()
     flash("Document taken off the ingredient.", "success")
     return redirect(url_for("fl.ingredient", ingredient_id=ingredient_id) + "#fl-docs")
+
+
+# ---------------------------------------------------------------- formulations
+
+def _formulation_data(row: FlFormulation) -> dict:
+    """The values a formulation's edit form starts from."""
+    return {c: getattr(row, c) for c in
+            ("name", "version_label", "type", "status", "notes", "project_id_fk")}
+
+
+def _formulation_rows(db_session, formulation_id: int) -> list[dict]:
+    """The composition rows as form values, refs as 'ingredient:1'."""
+    rows = db_session.execute(
+        select(FlComposition).where(FlComposition.formulation_id_fk == formulation_id)
+        .order_by(FlComposition.position, FlComposition.id)
+    ).scalars().all()
+    return [{
+        "ref": f"ingredient:{r.ingredient_id_fk}" if r.ingredient_id_fk else f"formulation:{r.sub_formulation_id_fk}",
+        "amount": r.amount, "unit": r.unit, "role": r.role, "notes": r.notes,
+    } for r in rows]
+
+
+def _library_choices(db_session, exclude_id: int | None = None) -> tuple[list[dict], list[dict]]:
+    """The ingredients and (non-self) formulations a composition may pick."""
+    ings = db_session.execute(select(FlIngredient).order_by(FlIngredient.name, FlIngredient.id)).scalars().all()
+    forms = db_session.execute(select(FlFormulation).order_by(FlFormulation.name, FlFormulation.id)).scalars().all()
+    return (
+        [{"ref": f"ingredient:{i.id}", "name": i.name, "mw": i.mw, "purity": i.purity} for i in ings],
+        [{"ref": f"formulation:{f.id}", "name": f.name} for f in forms if f.id != exclude_id],
+    )
+
+
+@bp.get("/formulations")
+def formulations():
+    """The recipe library: what the lab has, with its cost."""
+    with SessionLocal() as db_session:
+        found = db_session.execute(
+            select(FlFormulation).order_by(FlFormulation.name, FlFormulation.id)
+        ).scalars().all()
+        rows_ = [{"id": f.id, "name": f.name, "uid": f.uid, "status": f.status,
+                  "version_label": f.version_label, "cost": fl_service.cost_of(db_session, f.id)}
+                 for f in found]
+    return render_template("fl_formulations.html", rows=rows_, may_write=_may_write(None))
+
+
+@bp.get("/formulations/new")
+@login_required
+def formulation_new():
+    with SessionLocal() as db_session:
+        ings, subs = _library_choices(db_session)
+        projects = db_session.execute(select(FlProject).order_by(FlProject.name)).scalars().all()
+    return render_template("fl_formulation_form.html", row=None, values={}, rows_=[{}] * 6,
+                           ingredients=ings, sub_formulations=subs, projects=projects,
+                           units=fl_service.UNITS)
+
+
+@bp.post("/formulations/create")
+def formulation_create():
+    if not _may_write(None):
+        _refuse_write()
+    with SessionLocal() as db_session:
+        try:
+            row = fl_service.save_formulation(db_session, request.form, by=g.user.username)
+        except Problem as problem:
+            db_session.rollback()
+            flash(str(problem), "error")
+            return redirect(url_for("fl.formulation_new"))
+        db_session.commit()
+        flash(f"Saved {row.name}.", "success")
+    return redirect(url_for("fl.formulation", formulation_id=row.id))
+
+
+@bp.get("/formulations/<int:formulation_id>")
+def formulation(formulation_id: int):
+    """One recipe: its composition, the numbers, the cost and the history."""
+    with SessionLocal() as db_session:
+        row = db_session.get(FlFormulation, formulation_id)
+        if row is None:
+            abort(404)
+        calc = fl_service.composition_calc(db_session, formulation_id)
+        cost = fl_service.cost_breakdown(db_session, formulation_id)
+        versions = db_session.execute(
+            select(FlFormulaVersion).where(FlFormulaVersion.formulation_id_fk == formulation_id)
+            .order_by(FlFormulaVersion.version_number.desc())
+        ).scalars().all()
+        depth = fl_service.depth_of(db_session, formulation_id)
+        sub_names = {s.id: s.name for s in db_session.execute(select(FlFormulation)).scalars().all()}
+    return render_template("fl_formulation.html", row=row, calc=calc, cost=cost,
+                           versions=versions, depth=depth, sub_names=sub_names,
+                           may_write=_may_write(row))
+
+
+@bp.get("/formulations/<int:formulation_id>/edit")
+@login_required
+def formulation_edit(formulation_id: int):
+    with SessionLocal() as db_session:
+        row = db_session.get(FlFormulation, formulation_id)
+        if row is None:
+            abort(404)
+        ings, subs = _library_choices(db_session, exclude_id=formulation_id)
+        projects = db_session.execute(select(FlProject).order_by(FlProject.name)).scalars().all()
+        comp_rows = _formulation_rows(db_session, formulation_id)
+        comp_rows = comp_rows + [{}] * max(0, 4 - len(comp_rows))
+        values = _formulation_data(row)
+    return render_template("fl_formulation_form.html", row=row, values=values, rows_=comp_rows,
+                           ingredients=ings, sub_formulations=subs, projects=projects,
+                           units=fl_service.UNITS)
+
+
+@bp.post("/formulations/<int:formulation_id>/update")
+def formulation_update(formulation_id: int):
+    with SessionLocal() as db_session:
+        row = db_session.get(FlFormulation, formulation_id)
+        if row is None:
+            abort(404)
+        if not _may_write(row):
+            _refuse_write()
+        try:
+            fl_service.save_formulation(db_session, request.form, row, by=g.user.username)
+        except Problem as problem:
+            db_session.rollback()
+            flash(str(problem), "error")
+            return redirect(url_for("fl.formulation_edit", formulation_id=formulation_id))
+        db_session.commit()
+    flash("Saved.", "success")
+    return redirect(url_for("fl.formulation", formulation_id=formulation_id))
+
+
+@bp.get("/formulations/<int:formulation_id>/versions/<int:version_id>")
+def formulation_version(formulation_id: int, version_id: int):
+    """One historical snapshot, read-only."""
+    with SessionLocal() as db_session:
+        row = db_session.get(FlFormulation, formulation_id)
+        if row is None:
+            abort(404)
+        version = db_session.get(FlFormulaVersion, version_id)
+        if version is None or version.formulation_id_fk != formulation_id:
+            abort(404)
+        snap = json.loads(version.snapshot or "{}")
+    return render_template("fl_formulation_version.html", row=row, version=version, snap=snap)

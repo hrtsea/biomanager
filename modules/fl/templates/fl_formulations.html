@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block page_title %}{{ _('Formulations') }}{% endblock %}
+{% block page_heading %}{{ _('Formulations') }}{% endblock %}
+{% block page_subtitle %}{{ _('Recipes built from ingredients and sub-formulations, with their cost and version history.') }}{% endblock %}
+
+{% block page_actions %}
+{% if may_write %}
+<a class="btn btn-primary" href="{{ url_for('fl.formulation_new') }}">{{ _('New formulation') }}</a>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+{% if rows %}
+<div class="overflow-x-auto">
+<table class="w-full text-sm">
+  <thead>
+    <tr class="text-muted text-left border-b border-hairline">
+      <th class="px-3 py-2">{{ _('Name') }}</th>
+      <th class="px-3 py-2">{{ _('Version label') }}</th>
+      <th class="px-3 py-2">{{ _('Status') }}</th>
+      <th class="px-3 py-2">{{ _('Cost') }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in rows %}
+    <tr class="border-b border-hairline">
+      <td class="px-3 py-2"><a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.formulation', formulation_id=row.id) }}">{{ row.name }}</a></td>
+      <td class="px-3 py-2">{{ row.version_label }}</td>
+      <td class="px-3 py-2">{{ row.status|tr }}</td>
+      <td class="px-3 py-2 tabular-nums">{{ '%.2f'|format(row.cost) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="text-muted mt-1">{{ _('No formulations yet.') }}</p>
+{% endif %}
+{% endblock %}
