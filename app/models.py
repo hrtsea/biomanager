@@ -1963,6 +1963,9 @@ class InventoryItem(Base, _JsonAttrs):
     location_note: Mapped[str] = mapped_column(String(200), default="")
     received_on: Mapped[date | None] = mapped_column(Date, nullable=True)
     expires_on: Mapped[date | None] = mapped_column(Date, nullable=True)
+    # The lab-wide change count behind the chemical shelf's read cache
+    # (chem_0007, modules/chem/chem_cache.py).
+    sync_version: Mapped[int] = mapped_column(BigInteger, default=0, server_default="0", index=True)
     attrs: Mapped[str] = mapped_column(Text, default="{}")
     notes: Mapped[str] = mapped_column(Text, default="")
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
@@ -3045,3 +3048,12 @@ class LabKey(Base):
     active: Mapped[bool] = mapped_column(Boolean, default=True)
     recovery_shown_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     recovery_shown_to: Mapped[str] = mapped_column(String(80), default="")
+
+# Second-development modules register their models on the same Base.metadata.
+from modules import registry as module_registry  # noqa: E402
+if module_registry.enabled("chem"):
+    from modules.chem import models as chem_models  # noqa: E402,F401
+    # chem_0006 renames chemical_references -> chem_substance. Core callers
+    # asking for ChemicalReference get the substance model while the module
+    # is enabled; with it disabled they keep the upstream core table.
+    ChemicalReference = chem_models.ChemSubstance

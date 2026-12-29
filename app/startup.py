@@ -27,7 +27,7 @@ from .models import (
     MouseRecord,
     SampleRecord,
 )
-
+from modules import registry as module_registry
 
 DEFAULT_CHEMICALS = [
     ("NaCl", 58.44, "Sodium chloride"),
@@ -114,8 +114,25 @@ def init_database() -> None:
     with SessionLocal() as session:
         existing_chemical = session.scalar(select(ChemicalReference.id).limit(1))
         if existing_chemical is None:
-            for name, mw, notes in DEFAULT_CHEMICALS:
-                session.add(ChemicalReference(name=name, molecular_weight=mw, notes=notes))
+            if module_registry.enabled("chem"):
+                from modules.chem import chemlib, seed
+                for name, cas, formula, notes in seed.DEFAULT_CHEMICALS:
+                    mw, source = (round(chemlib.molecular_weight(formula), 2), "formula") if formula else (0.0, "manual")
+                    session.add(ChemicalReference(name=name, cas=cas, formula=formula,
+                                                  molecular_weight=mw, mw_source=source, notes=notes))
+            else:
+                for name, mw, notes in DEFAULT_CHEMICALS:
+                    session.add(ChemicalReference(name=name, molecular_weight=mw, notes=notes))
+
+        if module_registry.enabled("chem"):
+            from modules.chem import controlled
+            from modules.chem.models import ControlledList
+
+            existing_controlled = session.scalar(select(ControlledList.id).limit(1))
+            if existing_controlled is None:
+                for name, aliases, cas, dangerous_type, note in controlled.DEFAULT_CONTROLLED:
+                    session.add(ControlledList(chemical_name=name, alias=aliases, cas_number=cas,
+                                               dangerous_type=dangerous_type, notes=note))
 
         existing_options = session.scalar(select(DropdownOption.id).limit(1))
         if existing_options is None:

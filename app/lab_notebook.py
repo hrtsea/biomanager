@@ -34,6 +34,7 @@ from datetime import date, datetime, timedelta, timezone
 from flask import Blueprint, Response, abort, g, has_request_context, jsonify, redirect, request, url_for
 from sqlalchemy import and_, delete, func, or_, select, update
 
+from modules import registry as module_registry
 from .formutil import like_pattern
 from . import access, citations, groups, i18n, notebook_protocols, notify
 from .db import SessionLocal
@@ -1539,6 +1540,15 @@ def _empty_block(kind: str, raw: str) -> str:
                 c.pop("lot", None)
     elif kind == "samples" and isinstance(data.get("rows"), list):
         data["rows"] = [{k: r[k] for k in ("name", "type") if k in r} for r in data["rows"] if isinstance(r, dict)]
+    elif kind == "reaction" and isinstance(data.get("sides"), list) and module_registry.enabled("chem"):
+        # The equation stays; this run's weighings, the mass that came out
+        # and the yields recorded before go.
+        for r in data["sides"]:
+            if isinstance(r, dict):
+                r.pop("weighed", None)
+                r.pop("unit", None)
+        data.pop("actual", None)
+        data.pop("log", None)
     else:
         return raw
     return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
@@ -3490,6 +3500,9 @@ def chemicals_search(s, query: str, limit: int = 12) -> list[dict]:
     found.sort(key=lambda pair: pair[0])
     out = [entry for _key, entry in found[:limit]]
     if len(out) < limit and q:
+        if module_registry.enabled("chem"):
+            from modules.chem.notebook import builtin_chemicals
+            return builtin_chemicals(s, query, out, limit)
         have = {e["name"].lower() for e in out} | {e["abbr"].lower() for e in out if e["abbr"]}
         for ref in s.scalars(select(ChemicalReference).where(
                 ChemicalReference.name.ilike(like_pattern(query.strip()), escape="\\")).order_by(ChemicalReference.name)):

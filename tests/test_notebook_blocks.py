@@ -9,12 +9,14 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+from modules import registry as module_registry
 
 
 @unittest.skipUnless(shutil.which("node"), "needs Node")
 class Blocks(unittest.TestCase):
     def check(self, name: str) -> None:
-        r = subprocess.run(["node", str(ROOT / "tests" / "js" / name)], capture_output=True, text=True, timeout=60)
+        path = ROOT / "modules" / "chem" / "frontend" / name if name == "reaction.check.mjs" else ROOT / "tests" / "js" / name
+        r = subprocess.run(["node", str(path)], capture_output=True, text=True, timeout=60)
         self.assertEqual(r.returncode, 0, r.stderr or r.stdout)
 
     def test_qpcr_leaves_control_wells_out_and_flags_one_that_amplified(self):
@@ -40,6 +42,9 @@ class Blocks(unittest.TestCase):
 
     def test_a_samples_block_stores_each_row_once(self):
         self.check("samples.check.mjs")
+    @unittest.skipUnless(module_registry.enabled("chem"), "needs the chem module")
+    def test_a_reaction_works_out_equivalents_the_limiting_reagent_and_the_yield(self):
+        self.check("reaction.check.mjs")
 
     def test_the_experiment_block_names_the_lot_and_an_expired_one(self):
         self.check("experiment.check.mjs")

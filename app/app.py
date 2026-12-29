@@ -4,10 +4,11 @@ import gc
 import json
 import re
 from datetime import date, datetime
+from pathlib import Path
 
 from flask import Response, abort, flash, g, jsonify, redirect, render_template, request, session, url_for
 from markupsafe import Markup, escape
-from jinja2 import pass_context, pass_environment
+from jinja2 import ChoiceLoader, FileSystemLoader, pass_context, pass_environment
 from jinja2.filters import make_attrgetter
 from jinja2.utils import htmlsafe_json_dumps
 from sqlalchemy import func, select
@@ -52,6 +53,13 @@ from .stock_routes import bp as stocks_bp  # noqa: E402
 from .labels import bp as labels_bp  # noqa: E402
 from .admin_racks import bp as admin_racks_bp  # noqa: E402
 from . import rack_layout  # noqa: E402
+from modules import registry as module_registry  # noqa: E402  (second-development modules)
+
+if module_registry.enabled("chem"):
+    from modules.chem.chemical_experiments_routes import bp as chem_bp  # noqa: E402
+    # Templates for enabled modules live beside their routes.
+    app.jinja_loader = ChoiceLoader([app.jinja_loader, FileSystemLoader(
+        str(Path(__file__).resolve().parent.parent / "modules" / "chem" / "templates"))])
 
 app.register_blueprint(organism_bp)
 app.register_blueprint(inventory_bp)
@@ -60,6 +68,8 @@ app.register_blueprint(labels_bp)
 app.register_blueprint(admin_racks_bp)
 # A rack's new layout: what happens to what is in it (app/rack_layout.py).
 app.register_blueprint(rack_layout.bp)
+if module_registry.enabled("chem"):
+    app.register_blueprint(chem_bp)
 
 # Sign in with Google or Microsoft (app/oidc.py); offered only when configured.
 from . import oidc  # noqa: E402
@@ -352,6 +362,12 @@ app.register_blueprint(lab_notebook.bp)
 # The assembly wizard: digest and ligate, Gibson, Golden Gate (app/cloning.py).
 from . import cloning_routes  # noqa: E402
 app.register_blueprint(cloning_routes.bp)
+# The shelf as a read-only cache: what changed since a cursor, and one bottle
+# in full (modules/chem/chem_cache.py). Writes stay on the server.
+if module_registry.enabled("chem"):
+    from modules.chem import chem_cache_routes, notebook  # noqa: E402
+    app.register_blueprint(chem_cache_routes.bp)
+    app.register_blueprint(notebook.bp)
 
 
 @app.route("/app-icon/<glyph>/<color>.svg")
@@ -648,6 +664,16 @@ NAV_SECTIONS: list[dict] = [
         ],
     },
 ]
+
+if module_registry.enabled("chem"):
+    from modules.chem.registry import NAV_ENTRY as chem_nav  # noqa: E402
+    NAV_SECTIONS[0]["links"].insert(-1, chem_nav)
+
+
+@app.context_processor
+def inject_enabled_modules():
+    return {"enabled_modules": sorted(module_registry.ENABLED)}
+
 
 # The foot of the sidebar: Settings, which holds the lab's pages too
 # (Statistics, General, Databases, People & access, History), and a Help

@@ -312,6 +312,11 @@ PRESETS: dict[str, dict] = {
     },
 }
 
+from modules import registry as module_registry  # noqa: E402
+if module_registry.enabled("chem"):
+    from modules.chem.presets import GRADES, PRESET as _CHEM_PRESET  # noqa: E402
+    PRESETS["chemical_reagents"] = _CHEM_PRESET
+
 # Created automatically on first start, so every lab has them.
 AUTO_SEED = ("samples", "orders", "reagents", "antibodies")
 

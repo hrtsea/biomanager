@@ -35,6 +35,8 @@
 /ai/settings	ai.save_settings	POST
 /ai/state	ai.state	GET
 /api	api_pages.reference	GET
+/api/chem/bottle/<int:item_id>	chemcache.bottle	GET
+/api/chem/cache	chemcache.cache	GET
 /api/devices/ai-turns/<int:conversation_id>	ai_relay.steps	POST
 /api/devices/handover/abort	devices.handover_abort	POST
 /api/devices/handover/done	devices.handover_done	POST
@@ -176,6 +178,25 @@
 /captures/<int:capture_id>/file	captures.file	GET
 /captures/<int:capture_id>/restore	captures.restore	POST
 /captures/new	captures.new	GET POST
+/chem-experiments	chem.create	POST
+/chem-experiments	chem.index	GET
+/chem-experiments/<int:experiment_id>	chem.detail	GET
+/chem-experiments/<int:experiment_id>/borrow	chem.borrow_from_plan	POST
+/chem-experiments/<int:experiment_id>/demands	chem.demands	POST
+/chem-experiments/<int:experiment_id>/product	chem.register_product	POST
+/chem-experiments/<int:experiment_id>/start	chem.start	POST
+/chem-experiments/<int:experiment_id>/update	chem.update	POST
+/chem-experiments/<int:experiment_id>/yield	chem.record_yield	POST
+/chem-experiments/borrows	chem.borrows	GET
+/chem-experiments/borrows/<int:order_id>/decide	chem.borrow_decide	POST
+/chem-experiments/borrows/<int:order_id>/return	chem.borrow_return	POST
+/chem-experiments/borrows/<int:order_id>/sign-out	chem.borrow_sign_out	POST
+/chem-experiments/courses	chem.course_create	POST
+/chem-experiments/courses	chem.courses	GET
+/chem-experiments/courses/<int:course_id>	chem.course	GET
+/chem-experiments/courses/<int:course_id>/report	chem.course_report	GET
+/chem-experiments/courses/<int:course_id>/update	chem.course_update	POST
+/chem-experiments/new	chem.new	GET
 /colony	colony	GET
 /colony/breeders/cards	colony_breeder_cards	GET
 /colony/cages/<int:cage_row_id>/add-mouse	add_mouse_from_cage	POST
@@ -406,6 +427,7 @@
 /notebook/api/protocols/<int:page_id>/keep	nb.protocol_keep	POST
 /notebook/api/protocols/new	nb.protocol_new	POST
 /notebook/api/protocols/text	nb.protocol_text	GET
+/notebook/api/reaction	chem_notebook.reaction	POST
 /notebook/api/reading	nb.reading	GET
 /notebook/api/reading/text	nb.reading_text	GET
 /notebook/api/recipes	nb.recipe_save	POST

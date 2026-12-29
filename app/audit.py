@@ -48,6 +48,10 @@ TRACKED_TABLES |= {"cage_litters"}   # each litter born in a cage: weaning one i
 TRACKED_TABLES |= {"project_folders"}   # projects and their folders: deleting one is undone with what moved out of it
 TRACKED_TABLES |= {"organism_seed_lots"}   # a plant database's seed lots: harvested, sown, undone like any record
 TRACKED_TABLES |= {"user_identities"}   # who connected which Google/Microsoft account, and when   # so deleting a box (which unplaces its plasmids) can be undone
+from modules import registry as module_registry  # noqa: E402
+if module_registry.enabled("chem"):
+    from modules.chem.registry import TRACKED_CHEM_TABLES  # noqa: E402
+    TRACKED_TABLES |= TRACKED_CHEM_TABLES
 
 # What each table is, for the Audit log and Batch history (not "inventory_items").
 TABLE_LABELS = {

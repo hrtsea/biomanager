@@ -43,7 +43,8 @@ hiddenimports = (
     # migrations/ ships as files that Alembic runs (datas above), so the
     # analysis never sees what they import: env.py's logging.config, and
     # each revision's migrations.helpers.
-    + ["json", "logging.config", "logging.handlers", "migrations", "migrations.helpers"]
+    + ["datetime", "json", "logging.config", "logging.handlers", "migrations", "migrations.helpers",
+       "modules", "modules.registry", "modules.chem", "modules.chem.models"]
 )
 if sys.platform == "darwin":
     # The Mac's own Calendar (app/mac_calendar.py), imported only once asked for.
