@@ -1,15 +1,15 @@
 # formlab 首模块数据结构对齐（fl-dev）
 
 - 基线：`master` = `322768f8`（上游 v3.6.4 / `upstream/master`），分支 `fl-dev`，工作树 `biomanager/.scratch/fl-worktree`
-- 关联：`docs/adr/0016-formlab-domains-as-separate-modules.md`、`docs/formlab-移植调研.md`；源模型 `formlab/docs/DATA_MODEL.md`
-- 状态：accepted（2026-12-29，经 `/grill-me` 四轮确认）
+- 关联：`docs/adr/0016-formlab-domains-as-separate-modules.md`、`docs/formlab-移植调研.md`、`biomanager/.scratch/formlab-migration/spec.md` 与 `issues/01..14`；源模型 `formlab/docs/DATA_MODEL.md`
+- 状态：accepted（2026-12-29，经 `/grill-me` 四轮确认并同步 spec）
 
 ## 1. 已敲定决策
 
 1. 不从 `chem_substance` / `chem_lot` 扩展；`dev` 上的化学域仅作二次开发参考，不进入 `fl-dev`。
-2. 首模块 `modules/fl_formulation/`（registry 键 `fl`）覆盖阶段 1 + 库存流水：`Ingredient`、`Formulation`（含 `CompositionEntry` / `ProcessStep` / `TheoreticalParameter` / `CustomField`）、`formulaVersions`、`Lot`、`StockMovement`、最小 `Project` / `Client`。
-3. 全部新建 `fl_` 前缀表；迁移链 `fl_0001_fl_core` 挂上游 head `0065_box_also_holds`，保持单 head。
-4. 底座最小追加、业务表解耦，详见 §4。
+2. 按业务域拆分为多个独立 `modules/fl*` 模块，统一由 `BIOMANAGER_MODULES` 的 `fl` 键门控，四阶段覆盖 14 个 issue；首阶段优先落地 `modules/fl_formulation/`：`Ingredient`、`Formulation`（含 `CompositionEntry` / `ProcessStep` / `TheoreticalParameter` / `CustomField`）、`formulaVersions`、`Lot`、`StockMovement`、最小 `Project` / `Client`。
+3. 全部新建 `fl_` 前缀表；按域使用 `<域前缀>_XXXX` 迁移链，首条 `fl_0001_fl_core` 挂上游 head `0065_box_also_holds`，已发布 revision 永不回改，保持单 head。
+4. 底座最小追加、业务表解耦，保留配方与 BioManager 项目/笔记双向链接（Story 19、issues 04/10），详见 §4。
 
 ## 2. 公共列与约束
 
@@ -32,7 +32,7 @@
 | `formulaVersions` | `fl_formula_version` | append-only；`formulation_id`、`version_number`、`snapshot_at`、`snapshot_by`、`change_note`、`snapshot` JSON；服务端禁止 UPDATE/DELETE；快照保留 `sub_formula_version_id` |
 | `Lot` (`LOT-`) | `fl_lot` | `ingredient_id`、`lot_number`、`qty_received`、`qty_remaining`、`unit`、`supplier`、`manufacturer`、`purity`、`expiry_date`、`coa_doc_id`、`status`、`unit_cost`、`location`；`qty_remaining` 只由 `fl_stock_movement` 推导，禁止直接编辑 |
 | `StockMovement` | `fl_stock_movement` | append-only；`ingredient_id`、`lot_id`、`delta`、`unit`、`reason`、`batch_id`、`sample_id`、`note`、`actor`、`at`；服务端禁止 UPDATE/DELETE；`STOCK_QTY_MAX = 1e9` 精度护栏 |
-| `Project` (`PROJ-`) | `fl_project` | `name`、`status`、`lead`、`customer`、`client_id`（→ `fl_client`）、`business_unit`、`site`、`exploratory`、`start_date`、`description`；不复用 `project_folders` |
+| `Project` (`PROJ-`) | `fl_project` | `name`、`status`、`lead`、`customer`、`client_id`（→ `fl_client`）、`business_unit`、`site`、`exploratory`、`start_date`、`description`；不与 `project_folders` 合并表，按 §4 建立双向链接 |
 | `Client` (`CLI-`) | `fl_client` | `name`、`kind`、`code`、`contact`、`email`、`phone`、`aliases` JSON；Client ≠ 出货 customer |
 
 ## 4. 与 BioManager 的交互契约
@@ -41,7 +41,7 @@
 
 | 接线点 | 位置 | 做法 |
 | --- | --- | --- |
-| 开关 | `modules/registry.py` | `ALL_MODULES = ("fl",)`，禁用后不注册蓝图/导航/种子/审计/同步/译文/前端，表保留 |
+| 开关 | `modules/registry.py` | `ALL_MODULES` 追加 `"fl"`，统一门控全部 `modules/fl*`；禁用后不注册蓝图/导航/种子/审计/同步/译文/前端，表保留 |
 | 认证与判权 | `@login_required`、`g.user` | 不建用户表；Supabase RLS/席位改为服务端按 owner + `member/care/facility/admin` + 组作用域判权 |
 | 蓝图/导航/模板 | `app/app.py` | 注册蓝图、`NAV_SECTIONS` 追加入口、`ChoiceLoader` 挂 `modules/fl/templates`、`inject_enabled_modules()` |
 | 审计/撤销/同步 | `app/audit.py` `TRACKED_TABLES`、`app/undo.py`、`app/sync_clock.py` `SYNCED_TABLES` | 追加 `fl_*` 表集合 |
@@ -49,7 +49,7 @@
 | 前端 | `frontend/vite.config.js` | 编译期布尔 `__FL_ENABLED__` + `@fl` alias；模板无内联事件/脚本，中文进 `modules/fl/translations/zh` |
 | 附件 | `DATA_DIR/fl/` | 文件落盘 + 数据库元数据，不写 localStorage/IndexedDB |
 
-**业务边界**：`fl_ingredient` / `fl_lot` / `fl_stock_movement` 与 `chem_substance` / `chem_lot` / `inventory_items` 无外键、无自动双写、无自动扣减；唯一交叉是按 CAS/名称只读展示 BioManager「化学品」库作参考。`fl_project` 与 `project_folders`、`fl_formulation` 与 `notebook_recipes` 首阶段独立，显式映射留到阶段 3。
+**业务边界**：`fl_ingredient` / `fl_lot` / `fl_stock_movement` 与 `chem_substance` / `chem_lot` / `inventory_items` 无外键、无自动双写、无自动扣减；唯一物料交叉是按 CAS/名称只读展示 BioManager「化学品」库作参考。按 Story 19 与 `issues/04`、`issues/10`，`fl_formulation` 与 BioManager 项目/笔记建立双向链接：配方详情可关联 `project_folders` 与实验记录本页面，项目与笔记侧可跳回配方，并可在笔记中插入域记录块；链接只是引用，不合并表，也不改变库存真相源。
 
 ## 5. 门禁
 
