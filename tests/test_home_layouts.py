@@ -270,7 +270,8 @@ class PerDatabaseHomeTests(AppTestCase):
 
     def test_the_button_opens_the_first_database_in_the_sidebar(self):
         html = self.get_ok(self.m, "/home")
-        first = re.search(r'<div class="rail-group-label">Databases</div>.*?href="([^"]+)"', html, re.S).group(1)
+        label = re.search(r'<(?:div|button)[^>]*class="rail-group-label[^"]*"[^>]*>\s*Databases.*?</(?:div|button)>', html, re.S)
+        first = re.search(r'href="([^"]+)"', html[label.end():]).group(1)
         self.assertRegex(html, r'<a class="btn btn-primary" href="%s">' % re.escape(first))
 
 

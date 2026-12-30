@@ -101,7 +101,7 @@ class CustomFields(AppTestCase):
         html = self.get_ok(self.m, f"/fl/formulations/{fid}")
         self.assertIn("Batch yield", html)
         # The formulation's own table did not change shape for it.
-        self.assertEqual(one("select count(*) from fl_custom_field where owner_kind='formulation'"), 1)
+        self.assertEqual(one("select count(*) from fl_custom_field where owner_kind='formulation' and owner_id=?", fid), 1)
 
     def test_a_value_without_a_name_is_refused(self):
         name = uniq("Nameless field ")

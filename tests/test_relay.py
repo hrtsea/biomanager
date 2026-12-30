@@ -181,7 +181,8 @@ class OpenYourLab(AppTestCase):
         from app import desktop_join, door
         who = make_user(uniq("tech"))
         execute("update users set password_hash=? where username=?", generate_password_hash(PASSWORD), who)
-        with LabServer() as lab, mock.patch("app.devices.on_this_computer", return_value=True):
+        with LabServer() as lab, mock.patch("app.devices.on_this_computer", return_value=True), \
+             mock.patch.dict(app.config, {"COMPUTER_LANGUAGE": "en"}):
             c = app.test_client()
             found = {"url": lab.url, "name": "Rivera Lab", "host": lab.url.split("//")[1]}
             with mock.patch.object(door, "find_lab", return_value=found):

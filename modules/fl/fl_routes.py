@@ -33,6 +33,7 @@ from .fl_service import Problem
 bp = Blueprint("fl", __name__, url_prefix="/fl")
 
 DOCS_DIR = "fl"
+MAX_DB_ID = 2**63 - 1   # SQLite INTEGER: a huge ?page= must not become a 500.
 
 
 @bp.app_context_processor
@@ -61,7 +62,7 @@ def inject_page_formulations():
     if request.endpoint != "notebook":
         return {}
     page_id = request.args.get("page", type=int)
-    if not page_id:
+    if not page_id or page_id > MAX_DB_ID:
         return {}
     with SessionLocal() as db_session:
         rows_ = db_session.execute(
@@ -1209,7 +1210,8 @@ def results():
 def result_new():
     template_id = request.args.get("template_id", type=int)
     with SessionLocal() as db_session:
-        template = db_session.get(FlProcedureTemplate, template_id) if template_id else None
+        template = (db_session.get(FlProcedureTemplate, template_id)
+                    if template_id and template_id <= MAX_DB_ID else None)
         eqs = db_session.execute(select(FlEquipment).order_by(FlEquipment.name, FlEquipment.id)).scalars().all()
         methods = db_session.execute(select(FlTestMethod).order_by(FlTestMethod.name, FlTestMethod.id)).scalars().all()
         samples = db_session.execute(select(FlSample).order_by(FlSample.id.desc()).limit(200)).scalars().all()

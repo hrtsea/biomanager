@@ -91,3 +91,62 @@ _Avoid_: study, programme, group (for this)
 **Folder** (of a project):
 A place in a project, named as the lab likes (an aim, a pilot, a paper's figures); folders hold folders. Each experiment is in exactly one folder or project, or in none.
 _Avoid_: aim, sub-project, category
+
+## FormLab (the `fl_` domain)
+
+The formulation and quality records live in `fl_` tables, gated by
+`BIOMANAGER_MODULES`. Their words are close to BioManager's, so each one
+names the side it belongs to; mixing them across a page is a bug.
+
+**Formulation** (`fl_formulation`):
+A recipe of ingredients and sub-formulations, with an immutable
+**Version snapshot** (`fl_formula_version`) on every save and a rolled-up
+cost. Not a BioManager **Experiment** or an inventory mixture.
+_Avoid_: recipe, formula (when naming the record)
+
+**Composition** (`fl_composition`):
+One row of a formulation: an ingredient or a sub-formulation, its amount,
+unit and role. Nested sub-formulations are rows of the same table, never a
+second kind of record.
+_Avoid_: ingredient list, component row
+
+**Ingredient** (`fl_ingredient`):
+A raw material described once — CAS, hazards, compliance, price — with its
+SDS/CoA documents in `DATA_DIR/fl/`. Not an inventory **Item** in a
+database, even though a lot can draw stock from one.
+_Avoid_: chemical, reagent (in this domain)
+
+**Batch** (`fl_batch`):
+A quantity made from one exact formulation version, with an append-only
+stock movement ledger (`fl_stock_movement`). Not an upstream **Batch record**
+for a lab operation, and not a **Litter**.
+_Avoid_: lot (for the made quantity)
+
+**Lot** (`fl_lot`):
+A received batch of one ingredient, tracked through stock movements.
+Different from the colony's **Litter** (eggs from one fertilisation) and from
+a formulation **Batch**.
+_Avoid_: batch (for the received material)
+
+**Sample** (`fl_sample`):
+A physical draw from a formulation batch, with a parent sample for derived
+variants. Distinct from BioManager's upstream `samples` table and from a
+mouse or organism sample; pages name which one they show.
+_Avoid_: specimen, aliquot (as the record name)
+
+**Test method** (`fl_test_method`) and **Reading** (`fl_measurement`):
+A method defines the acceptance spec; one test result (`fl_test_result`)
+holds the readings judged by that spec on the server. Not an upstream
+**Experiment step** or **Reading**.
+_Avoid_: assay (as the record name), measurement (as the record name)
+
+**Column view** (`fl_views:*` settings):
+One person's saved column set and order for a formlab list, distinct from
+upstream sheet **Views** (`sheet-views.js`).
+_Avoid_: view (without the domain when both are on the page)
+
+**Source UID** (`source_uid`):
+formlab's original record id, kept on every `fl_` row as the idempotency key
+for the one-time import and reference remapping. Not the display **UID**
+(`uid`, e.g. `FORM-007`).
+_Avoid_: import id, external id
