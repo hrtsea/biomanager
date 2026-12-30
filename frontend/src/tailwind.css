@@ -151,6 +151,8 @@
 
 @source "../../app/templates/**/*.html";
 @source "../../app/static/*.js";
+@source "../../modules/**/templates/**/*.html";
+@source "../../modules/**/frontend/*.js";
 
 @theme {
   /* --- Accent -----------------------------------------------------------

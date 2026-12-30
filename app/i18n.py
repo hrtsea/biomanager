@@ -35,9 +35,9 @@ LANGUAGES = {"en": "English", "zh": "中文"}
 DEFAULT = "en"
 TRANSLATIONS = Path(__file__).resolve().parent / "translations"
 # Enabled second-development modules add their own translation folders.
-MODULE_TRANSLATIONS = (
-    (Path(__file__).resolve().parent.parent / "modules" / "chem" / "translations",)
-    if module_registry.enabled("chem") else ()
+MODULE_TRANSLATIONS = tuple(
+    Path(__file__).resolve().parent.parent / "modules" / name / "translations"
+    for name in ("chem", "fl") if module_registry.enabled(name)
 )
 
 _catalogs: dict[str, dict[str, str]] = {}

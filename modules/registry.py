@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import os
 
-ALL_MODULES = ("chem",)
+ALL_MODULES = ("chem", "fl")
 
 _raw = os.environ.get("BIOMANAGER_MODULES")
 ENABLED = frozenset(ALL_MODULES if _raw is None else

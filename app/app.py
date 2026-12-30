@@ -57,9 +57,13 @@ from modules import registry as module_registry  # noqa: E402  (second-developme
 
 if module_registry.enabled("chem"):
     from modules.chem.chemical_experiments_routes import bp as chem_bp  # noqa: E402
-    # Templates for enabled modules live beside their routes.
-    app.jinja_loader = ChoiceLoader([app.jinja_loader, FileSystemLoader(
-        str(Path(__file__).resolve().parent.parent / "modules" / "chem" / "templates"))])
+if module_registry.enabled("fl"):
+    from modules.fl.routes import bp as fl_bp  # noqa: E402
+# Templates for enabled modules live beside their routes.
+app.jinja_loader = ChoiceLoader([app.jinja_loader, *(
+    FileSystemLoader(str(Path(__file__).resolve().parent.parent / "modules" / name / "templates"))
+    for name in ("chem", "fl") if module_registry.enabled(name)
+)])
 
 app.register_blueprint(organism_bp)
 app.register_blueprint(inventory_bp)
@@ -70,6 +74,8 @@ app.register_blueprint(admin_racks_bp)
 app.register_blueprint(rack_layout.bp)
 if module_registry.enabled("chem"):
     app.register_blueprint(chem_bp)
+if module_registry.enabled("fl"):
+    app.register_blueprint(fl_bp)
 
 # Sign in with Google or Microsoft (app/oidc.py); offered only when configured.
 from . import oidc  # noqa: E402
@@ -668,6 +674,9 @@ NAV_SECTIONS: list[dict] = [
 if module_registry.enabled("chem"):
     from modules.chem.registry import NAV_ENTRY as chem_nav  # noqa: E402
     NAV_SECTIONS[0]["links"].insert(-1, chem_nav)
+if module_registry.enabled("fl"):
+    from modules.fl.registry import NAV_ENTRY as fl_nav  # noqa: E402
+    NAV_SECTIONS[0]["links"].insert(-1, fl_nav)
 
 
 @app.context_processor

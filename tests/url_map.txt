@@ -299,6 +299,8 @@
 /feedback/<int:item_id>/status	feedback.set_status	POST
 /feedback/usage	feedback.usage_report	GET
 /feedback/usage/heartbeat	feedback.set_heartbeat	POST
+/fl/ingredients	fl.ingredients	GET
+/fl/static/<path:filename>	fl.static	GET
 /getting-started/hide	lab.hide_getting_started	POST
 /groups	groups.page	GET
 /groups/<int:group_id>/delete	groups.remove	POST

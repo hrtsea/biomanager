@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block page_title %}{{ _('Ingredients') }}{% endblock %}
+{% block page_heading %}{{ _('Ingredients') }}{% endblock %}
+{% block page_shell_class %}shell-page-wide{% endblock %}
+
+{% block page_actions %}
+  <div class="seg" role="group" aria-label="{{ _('View') }}">
+    <button type="button" class="seg-item is-active" data-on-click="flView" data-arg="cards" aria-pressed="true">{{ _('Cards') }}</button>
+    <button type="button" class="seg-item" data-on-click="flView" data-arg="group" aria-pressed="false">{{ _('Groups') }}</button>
+    <button type="button" class="seg-item" data-on-click="flView" data-arg="table" aria-pressed="false">{{ _('Table') }}</button>
+  </div>
+{% endblock %}
+
+{% block content %}
+  <div id="fl-ingredients-root" class="space-y-4"></div>
+  <script type="application/json" id="fl-ingredients-data">{{ ingredients|tojson }}</script>
+  <script src="{{ url_for('fl.static', filename='ingredient-classes.js') }}"></script>
+  <script src="{{ url_for('fl.static', filename='ingredients-ui.js') }}"></script>
+  <script src="{{ url_for('fl.static', filename='ingredients-page.js') }}"></script>
+{% endblock %}
