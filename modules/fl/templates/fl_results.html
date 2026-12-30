@@ -11,33 +11,9 @@
 {% endblock %}
 
 {% block content %}
+{% include "fl_list_controls.html" %}
 {% if rows %}
-<div class="overflow-x-auto">
-<table class="w-full text-sm">
-  <thead>
-    <tr class="text-muted text-left border-b border-hairline">
-      <th class="px-3 py-2">{{ _('Result') }}</th>
-      <th class="px-3 py-2">{{ _('Sample') }}</th>
-      <th class="px-3 py-2">{{ _('Batch') }}</th>
-      <th class="px-3 py-2">{{ _('Test method') }}</th>
-      <th class="px-3 py-2">{{ _('Verdict') }}</th>
-      <th class="px-3 py-2">{{ _('Tested by') }}</th>
-    </tr>
-  </thead>
-  <tbody>
-    {% for row in rows %}
-    <tr class="border-b border-hairline">
-      <td class="px-3 py-2"><a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.result', result_id=row.id) }}">{{ row.number }}</a></td>
-      <td class="px-3 py-2">{{ row.sample }}</td>
-      <td class="px-3 py-2">{{ row.batch }}</td>
-      <td class="px-3 py-2">{{ row.method }}</td>
-      <td class="px-3 py-2">{{ row.overall|tr }}</td>
-      <td class="px-3 py-2">{{ row.tested_by }}</td>
-    </tr>
-    {% endfor %}
-  </tbody>
-</table>
-</div>
+{% include "fl_table.html" %}
 {% else %}
 <p class="text-muted mt-1">{{ _('No test results yet.') }}</p>
 {% endif %}

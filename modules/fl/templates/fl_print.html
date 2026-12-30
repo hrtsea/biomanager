@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block head_extra %}<style>@media print { .rail, .rail-scrim, .topstrip, .wtools { display: none !important; } .shell-main { margin: 0 !important; } }</style>{% endblock %}
+{% block page_title %}{{ _(title) }}{% endblock %}
+{% block page_heading %}{{ _(title) }}{% endblock %}
+
+{% block content %}
+{% set printing = true %}
+{% include "fl_table.html" %}
+{% endblock %}

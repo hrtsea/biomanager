@@ -12,11 +12,13 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-from flask import Blueprint, abort, flash, g, redirect, render_template, request, url_for
+from flask import Blueprint, Response, abort, flash, g, redirect, render_template, request, url_for
 from sqlalchemy import func, or_, select
 
 from app.db import SessionLocal
+from app.i18n import gettext
 from app.paths import data_dir
+from app.sheet_export import csv_text
 from app.web import login_required
 
 from .models import (
@@ -119,6 +121,90 @@ def _docs_folder() -> Path:
     return folder
 
 
+LIST_DETAIL_URLS = {
+    "ingredients": "/fl/ingredients/", "formulations": "/fl/formulations/",
+    "batches": "/fl/batches/", "samples": "/fl/samples/", "results": "/fl/results/",
+}
+
+def _list_state(table: str, args):
+    """The validated filters and this person's column view for one table."""
+    try:
+        filters = fl_service.list_filters(table, args)
+    except Problem as problem:
+        abort(400, description=str(problem))
+    with SessionLocal() as db_session:
+        state = fl_service.list_view_state(db_session, table, g.user.username)
+    labels = dict(fl_service.LIST_COLUMNS[table])
+    return state, filters, [(key, labels[key]) for key in state["columns"]]
+
+def _list_rows(db_session, table: str, filters: dict) -> list[dict]:
+    """One library's rows, with display cells for the screen and exports."""
+    if table == "ingredients":
+        query = select(FlIngredient).order_by(FlIngredient.name, FlIngredient.id)
+        if filters.get("class"):
+            query = query.where(FlIngredient.ingredient_class == filters["class"])
+        if filters.get("q"):
+            like = f"%{filters['q']}%"
+            query = query.where(or_(FlIngredient.name.ilike(like), FlIngredient.cas.ilike(like),
+                                    FlIngredient.chemical_name.ilike(like)))
+        found = db_session.execute(query).scalars().all()
+        doc_counts = dict(db_session.execute(
+            select(FlIngredientDoc.ingredient_id_fk, func.count())
+            .group_by(FlIngredientDoc.ingredient_id_fk)).all())
+        rows_ = [{"id": i.id, "name": i.name, "cas": i.cas, "mw": i.mw, "purity": i.purity,
+                  "ingredient_class": i.ingredient_class, "docs": doc_counts.get(i.id, 0),
+                  "data": json.loads(i.data or "{}")} for i in found]
+    elif table == "formulations":
+        found = db_session.execute(
+            select(FlFormulation).order_by(FlFormulation.name, FlFormulation.id)).scalars().all()
+        rows_ = [{"id": f.id, "name": f.name, "uid": f.uid, "status": f.status,
+                  "version_label": f.version_label, "cost": fl_service.cost_of(db_session, f.id)}
+                 for f in found]
+    elif table == "batches":
+        found = db_session.execute(
+            select(FlBatch).order_by(FlBatch.id.desc()).limit(200)).scalars().all()
+        form_names = {f.id: f.name for f in db_session.execute(select(FlFormulation)).scalars().all()}
+        rows_ = [{"id": b.id, "batch_number": b.batch_number, "uid": b.uid,
+                  "formulation": form_names.get(b.formulation_id_fk, "?"),
+                  "qty": b.qty, "unit": b.unit, "made_by": b.made_by, "made_at": b.made_at}
+                 for b in found]
+    elif table == "samples":
+        found = db_session.execute(
+            select(FlSample).order_by(FlSample.id.desc()).limit(200)).scalars().all()
+        batch_names = {b.id: (b.batch_number or b.uid)
+                       for b in db_session.execute(select(FlBatch)).scalars().all()}
+        parent_names = {s.id: (s.sample_number or s.uid)
+                        for s in db_session.execute(select(FlSample)).scalars().all()}
+        rows_ = [{"id": s.id, "sample_number": s.sample_number, "uid": s.uid,
+                  "batch": batch_names.get(s.batch_id_fk, "?"),
+                  "parent": parent_names.get(s.parent_sample_id_fk, ""),
+                  "quantity": s.quantity, "unit": s.unit, "status": s.status,
+                  "prepared_by": s.prepared_by} for s in found]
+    else:
+        found = db_session.execute(
+            select(FlTestResult).order_by(FlTestResult.id.desc())).scalars().all()
+        samples = {s.id: s.sample_number or s.uid for s in
+                   db_session.execute(select(FlSample)).scalars().all()}
+        batches = {b.id: b.batch_number for b in
+                   db_session.execute(select(FlBatch)).scalars().all()}
+        methods = {m.id: m.name for m in
+                   db_session.execute(select(FlTestMethod)).scalars().all()}
+        rows_ = [{"id": r.id, "uid": r.uid, "number": r.result_number or r.uid,
+                  "sample": samples.get(r.sample_id_fk, ""), "batch": batches.get(r.batch_id_fk, ""),
+                  "method": methods.get(r.method_id_fk, ""), "overall": r.overall,
+                  "tested_by": r.tested_by} for r in found]
+    for row in rows_:
+        row["cells"] = fl_service.list_cells(table, row)
+        row["href"] = LIST_DETAIL_URLS[table] + str(row["id"])
+    return fl_service.filter_list_rows(table, rows_, filters)
+
+def _visible_rows(rows: list[dict], table: str, columns: list[str]) -> list[dict]:
+    by_key = {key: i for i, (key, _label) in enumerate(fl_service.LIST_COLUMNS[table])}
+    for row in rows:
+        row["visible"] = [row["cells"][by_key[key]] for key in columns]
+    return rows
+
+
 @bp.get("/")
 def index():
     """The module's first page: what the lab has, and where to go next."""
@@ -197,27 +283,18 @@ def _form_data(row: FlIngredient) -> dict:
 @bp.get("/ingredients")
 def ingredients():
     """The library: what the lab has, filtered by class or a word."""
-    the_class = (request.args.get("class") or "").strip()
-    look_for = (request.args.get("q") or "").strip()
+    state, filters, columns = _list_state("ingredients", request.args)
     with SessionLocal() as db_session:
-        query = select(FlIngredient).order_by(FlIngredient.name, FlIngredient.id)
-        if the_class:
-            query = query.where(FlIngredient.ingredient_class == the_class)
-        if look_for:
-            like = f"%{look_for}%"
-            query = query.where(or_(FlIngredient.name.ilike(like),
-                                    FlIngredient.cas.ilike(like),
-                                    FlIngredient.chemical_name.ilike(like)))
-        found = db_session.execute(query).scalars().all()
-        doc_counts = dict(db_session.execute(
-            select(FlIngredientDoc.ingredient_id_fk, func.count())
-            .group_by(FlIngredientDoc.ingredient_id_fk)).all())
-        rows_ = [{"id": i.id, "name": i.name, "cas": i.cas, "mw": i.mw, "purity": i.purity,
-                  "ingredient_class": i.ingredient_class, "docs": doc_counts.get(i.id, 0),
-                  "data": json.loads(i.data or "{}")} for i in found]
-    return render_template("fl_ingredients.html", rows=rows_, the_class=the_class,
-                           look_for=look_for, classes=fl_service.INGREDIENT_CLASSES,
-                           stop=fl_service.REGULATORY_STOP, may_write=_may_write(None))
+        rows_ = _visible_rows(_list_rows(db_session, "ingredients", filters),
+                              "ingredients", state["columns"])
+    return render_template("fl_ingredients.html", rows=rows_, table="ingredients",
+                           columns=columns, all_columns=fl_service.LIST_COLUMNS["ingredients"],
+                           active_columns=state["columns"], views=state["views"],
+                           active_view=state["active"], filters=filters,
+                           classes=fl_service.INGREDIENT_CLASSES,
+                           sample_statuses=fl_service.SAMPLE_STATUSES,
+                           verdicts=("pass", "fail", "no_criteria"),
+                           may_write=_may_write(None))
 
 
 @bp.get("/ingredients/<int:ingredient_id>")
@@ -500,14 +577,17 @@ def _library_choices(db_session, exclude_id: int | None = None) -> tuple[list[di
 @bp.get("/formulations")
 def formulations():
     """The recipe library: what the lab has, with its cost."""
+    state, filters, columns = _list_state("formulations", request.args)
     with SessionLocal() as db_session:
-        found = db_session.execute(
-            select(FlFormulation).order_by(FlFormulation.name, FlFormulation.id)
-        ).scalars().all()
-        rows_ = [{"id": f.id, "name": f.name, "uid": f.uid, "status": f.status,
-                  "version_label": f.version_label, "cost": fl_service.cost_of(db_session, f.id)}
-                 for f in found]
-    return render_template("fl_formulations.html", rows=rows_, may_write=_may_write(None))
+        rows_ = _visible_rows(_list_rows(db_session, "formulations", filters),
+                              "formulations", state["columns"])
+    return render_template("fl_formulations.html", rows=rows_, table="formulations",
+                           columns=columns, all_columns=fl_service.LIST_COLUMNS["formulations"],
+                           active_columns=state["columns"], views=state["views"],
+                           active_view=state["active"], filters=filters,
+                           sample_statuses=fl_service.SAMPLE_STATUSES,
+                           verdicts=("pass", "fail", "no_criteria"),
+                           may_write=_may_write(None))
 
 
 @bp.get("/formulations/new")
@@ -627,16 +707,17 @@ def formulation_version(formulation_id: int, version_id: int):
 @bp.get("/batches")
 def batches():
     """What the lab has made, and what each was made from."""
+    state, filters, columns = _list_state("batches", request.args)
     with SessionLocal() as db_session:
-        found = db_session.execute(
-            select(FlBatch).order_by(FlBatch.id.desc()).limit(200)
-        ).scalars().all()
-        form_names = {f.id: f.name for f in db_session.execute(select(FlFormulation)).scalars().all()}
-        rows_ = [{"id": b.id, "batch_number": b.batch_number, "uid": b.uid,
-                  "formulation": form_names.get(b.formulation_id_fk, "?"),
-                  "formulation_id": b.formulation_id_fk, "qty": b.qty, "unit": b.unit,
-                  "made_by": b.made_by, "made_at": b.made_at} for b in found]
-    return render_template("fl_batches.html", rows=rows_, may_write=_may_write(None))
+        rows_ = _visible_rows(_list_rows(db_session, "batches", filters),
+                              "batches", state["columns"])
+    return render_template("fl_batches.html", rows=rows_, table="batches",
+                           columns=columns, all_columns=fl_service.LIST_COLUMNS["batches"],
+                           active_columns=state["columns"], views=state["views"],
+                           active_view=state["active"], filters=filters,
+                           sample_statuses=fl_service.SAMPLE_STATUSES,
+                           verdicts=("pass", "fail", "no_criteria"),
+                           may_write=_may_write(None))
 
 
 @bp.get("/batches/new")
@@ -794,23 +875,17 @@ def lot_move(lot_id: int):
 @bp.get("/samples")
 def samples():
     """The lab's samples, and the batch or sample each came from."""
+    state, filters, columns = _list_state("samples", request.args)
     with SessionLocal() as db_session:
-        found = db_session.execute(
-            select(FlSample).order_by(FlSample.id.desc()).limit(200)
-        ).scalars().all()
-        batch_names = {b.id: (b.batch_number or b.uid)
-                       for b in db_session.execute(select(FlBatch)).scalars().all()}
-        parent_names = {s.id: (s.sample_number or s.uid)
-                        for s in db_session.execute(select(FlSample)).scalars().all()}
-        rows_ = [{"id": s.id, "sample_number": s.sample_number, "uid": s.uid,
-                  "batch": batch_names.get(s.batch_id_fk, "?"),
-                  "batch_id": s.batch_id_fk,
-                  "parent": parent_names.get(s.parent_sample_id_fk, ""),
-                  "parent_sample_id": s.parent_sample_id_fk,
-                  "quantity": s.quantity, "unit": s.unit,
-                  "status": s.status, "prepared_by": s.prepared_by,
-                  "prepared_date": s.prepared_date} for s in found]
-    return render_template("fl_samples.html", rows=rows_, may_write=_may_write(None))
+        rows_ = _visible_rows(_list_rows(db_session, "samples", filters),
+                              "samples", state["columns"])
+    return render_template("fl_samples.html", rows=rows_, table="samples",
+                           columns=columns, all_columns=fl_service.LIST_COLUMNS["samples"],
+                           active_columns=state["columns"], views=state["views"],
+                           active_view=state["active"], filters=filters,
+                           sample_statuses=fl_service.SAMPLE_STATUSES,
+                           verdicts=("pass", "fail", "no_criteria"),
+                           may_write=_may_write(None))
 
 
 @bp.get("/samples/new")
@@ -1117,21 +1192,17 @@ RESULT_DOC_MAX_BYTES = 20 * 1024 * 1024
 @bp.get("/results")
 def results():
     """The lab's tests, and the verdict each one came to."""
+    state, filters, columns = _list_state("results", request.args)
     with SessionLocal() as db_session:
-        found = db_session.execute(
-            select(FlTestResult).order_by(FlTestResult.id.desc())
-        ).scalars().all()
-        samples = {s.id: s.sample_number or s.uid for s in
-                   db_session.execute(select(FlSample)).scalars().all()}
-        batches = {b.id: b.batch_number for b in
-                   db_session.execute(select(FlBatch)).scalars().all()}
-        methods = {m.id: m.name for m in
-                   db_session.execute(select(FlTestMethod)).scalars().all()}
-        rows_ = [{"id": r.id, "uid": r.uid, "number": r.result_number or r.uid,
-                  "sample": samples.get(r.sample_id_fk, ""), "batch": batches.get(r.batch_id_fk, ""),
-                  "method": methods.get(r.method_id_fk, ""), "overall": r.overall,
-                  "tested_by": r.tested_by} for r in found]
-    return render_template("fl_results.html", rows=rows_, may_write=_may_write(None))
+        rows_ = _visible_rows(_list_rows(db_session, "results", filters),
+                              "results", state["columns"])
+    return render_template("fl_results.html", rows=rows_, table="results",
+                           columns=columns, all_columns=fl_service.LIST_COLUMNS["results"],
+                           active_columns=state["columns"], views=state["views"],
+                           active_view=state["active"], filters=filters,
+                           sample_statuses=fl_service.SAMPLE_STATUSES,
+                           verdicts=("pass", "fail", "no_criteria"),
+                           may_write=_may_write(None))
 
 @bp.get("/results/new")
 @login_required
@@ -1389,3 +1460,79 @@ def approval_release(approval_id: int):
         db_session.commit()
         flash("Approved record released.", "success")
     return redirect(url_for("fl.approval", approval_id=approval_id))
+
+
+# ---------------------------------------------------------------- column views and exports
+
+def _pos(value) -> int:
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return 0
+
+@bp.post("/views/<any(ingredients,formulations,batches,samples,results):table>")
+def view_columns(table: str):
+    """Columns, order and named views, kept per person so one member's
+    choices never change another's."""
+    if not _may_write(None):
+        _refuse_write()
+    action = request.form.get("action", "")
+    with SessionLocal() as db_session:
+        state = fl_service.list_view_state(db_session, table, g.user.username)
+        try:
+            if action == "columns":
+                chosen = request.form.getlist("col")
+                if not chosen:
+                    raise Problem("Select at least one column.")
+                ordered = sorted(chosen, key=lambda key: _pos(request.form.get("pos_" + key)))
+                state["default"] = fl_service.clean_columns(table, ordered)
+                state["active"] = ""
+            elif action == "save":
+                name = (request.form.get("name") or "").strip()
+                if not name or len(name) > fl_service.VIEW_NAME_MAX:
+                    raise Problem("A view needs a name of at most 60 characters.")
+                cols = (request.form.get("cols") or "").split(",")
+                state["views"][name] = fl_service.clean_columns(table, cols)
+                if len(state["views"]) > fl_service.VIEW_MAX:
+                    raise Problem("Too many saved views.")
+                state["active"] = name
+            elif action == "load":
+                name = (request.form.get("view") or "").strip()
+                if name and name not in state["views"]:
+                    raise Problem("That saved view is not yours.")
+                state["active"] = name
+            elif action == "delete":
+                name = (request.form.get("view") or "").strip()
+                state["views"].pop(name, None)
+                if state["active"] == name:
+                    state["active"] = ""
+            else:
+                raise Problem("That view action is not one this page offers.")
+            fl_service.save_list_view_state(db_session, table, g.user.username, state)
+            db_session.commit()
+        except Problem as problem:
+            db_session.rollback()
+            flash(gettext(str(problem)), "error")
+    return redirect(url_for("fl." + table))
+
+@bp.get("/export/<any(ingredients,formulations,batches,samples,results):table>.csv")
+def export_csv(table: str):
+    """The current columns and filtered rows as UTF-8 CSV (Excel's BOM, no
+    cell a spreadsheet would run as a formula)."""
+    state, filters, columns = _list_state(table, request.args)
+    with SessionLocal() as db_session:
+        rows_ = _visible_rows(_list_rows(db_session, table, filters),
+                              table, state["columns"])
+    body = [[gettext(label) for _key, label in columns]] + [row["visible"] for row in rows_]
+    return Response(csv_text(body), mimetype="text/csv; charset=utf-8",
+                    headers={"Content-Disposition": f'attachment; filename="fl-{table}.csv"'})
+
+@bp.get("/print/<any(ingredients,formulations,batches,samples,results):table>")
+def print_view(table: str):
+    """The same columns and filtered rows, on a page ready to print."""
+    state, filters, columns = _list_state(table, request.args)
+    with SessionLocal() as db_session:
+        rows_ = _visible_rows(_list_rows(db_session, table, filters),
+                              table, state["columns"])
+    return render_template("fl_print.html", rows=rows_, table=table, columns=columns,
+                           title=fl_service.LIST_TITLES[table], filters=filters)

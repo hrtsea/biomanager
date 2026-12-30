@@ -1,0 +1,69 @@
+<div class="rounded-lg border border-hairline p-3 mb-4 text-sm flex flex-col gap-3">
+  <form method="get" action="{{ url_for('fl.' + table) }}" class="flex flex-wrap gap-2 items-end">
+    <label class="flex flex-col"><span class="text-muted">{{ _('Search') }}</span>
+      <input type="search" name="q" value="{{ filters.get('q', '') }}" placeholder="{{ _('Search') }}"></label>
+    {% if table == 'ingredients' %}
+    <label class="flex flex-col"><span class="text-muted">{{ _('Class') }}</span>
+      <select name="class"><option value="">{{ _('All classes') }}</option>
+        {% for c in classes %}<option value="{{ c }}" {% if c == filters.get('class', '') %}selected{% endif %}>{{ c|tr }}</option>{% endfor %}
+      </select></label>
+    {% elif table == 'formulations' %}
+    <label class="flex flex-col"><span class="text-muted">{{ _('Status') }}</span>
+      <input name="status" value="{{ filters.get('status', '') }}"></label>
+    {% elif table == 'samples' %}
+    <label class="flex flex-col"><span class="text-muted">{{ _('Status') }}</span>
+      <select name="status"><option value="">{{ _('All') }}</option>
+        {% for s in sample_statuses %}<option value="{{ s }}" {% if s == filters.get('status', '') %}selected{% endif %}>{{ s|tr }}</option>{% endfor %}
+      </select></label>
+    {% elif table == 'results' %}
+    <label class="flex flex-col"><span class="text-muted">{{ _('Verdict') }}</span>
+      <select name="overall"><option value="">{{ _('All') }}</option>
+        {% for v in verdicts %}<option value="{{ v }}" {% if v == filters.get('overall', '') %}selected{% endif %}>{{ v|tr }}</option>{% endfor %}
+      </select></label>
+    {% endif %}
+    <button type="submit" class="btn">{{ _('Filter') }}</button>
+    <a class="btn" href="{{ url_for('fl.export_csv', table=table, **filters) }}">{{ _('Export CSV') }}</a>
+    <a class="btn" href="{{ url_for('fl.print_view', table=table, **filters) }}">{{ _('Print') }}</a>
+  </form>
+
+  <form method="post" action="{{ url_for('fl.view_columns', table=table) }}" class="flex flex-wrap gap-2 items-end">
+    <input type="hidden" name="action" value="columns">
+    <span class="text-muted w-full">{{ _('Columns') }} · {{ _('Column order') }}</span>
+    {% for key, label in all_columns %}
+    <label class="flex items-center gap-1 border border-hairline px-2 py-1">
+      <input type="checkbox" name="col" value="{{ key }}" {% if key in active_columns %}checked{% endif %}>
+      <span>{{ _(label) }}</span>
+      <input type="number" name="pos_{{ key }}" min="0" max="50" class="w-12"
+             value="{{ active_columns.index(key) + 1 if key in active_columns else 0 }}"
+             aria-label="{{ _('Column order') }}">
+    </label>
+    {% endfor %}
+    <button type="submit" class="btn btn-sm">{{ _('Apply columns') }}</button>
+  </form>
+
+  <div class="flex flex-wrap gap-2 items-end">
+    <form method="post" action="{{ url_for('fl.view_columns', table=table) }}" class="flex gap-2 items-end">
+      <input type="hidden" name="action" value="save">
+      <input type="hidden" name="cols" value="{{ active_columns|join(',') }}">
+      <label class="flex flex-col"><span class="text-muted">{{ _('View name') }}</span>
+        <input name="name" maxlength="60" required></label>
+      <button type="submit" class="btn btn-sm">{{ _('Save view') }}</button>
+    </form>
+    <form method="post" action="{{ url_for('fl.view_columns', table=table) }}" class="flex gap-2 items-end">
+      <input type="hidden" name="action" value="load">
+      <label class="flex flex-col"><span class="text-muted">{{ _('Saved views') }}</span>
+        <select name="view">
+          <option value="">{{ _('Default view') }}</option>
+          {% for name in views %}<option value="{{ name }}" {% if name == active_view %}selected{% endif %}>{{ name }}</option>{% endfor %}
+        </select></label>
+      <button type="submit" class="btn btn-sm">{{ _('Load view') }}</button>
+    </form>
+    {% if active_view %}
+    <form method="post" action="{{ url_for('fl.view_columns', table=table) }}">
+      <input type="hidden" name="action" value="delete">
+      <input type="hidden" name="view" value="{{ active_view }}">
+      <button type="submit" class="btn btn-sm">{{ _('Delete view') }}</button>
+    </form>
+    {% endif %}
+  </div>
+</div>

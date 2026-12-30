@@ -1486,3 +1486,142 @@ def notebook_lookup(session, record_type: str, record_id: int) -> dict | None:
         fields += [("Status", row.status), ("Verdict", row.overall), ("Tested by", row.tested_by)]
     return {"ok": True, "label": f"#{record_id} · {name}", "type_label": gettext(label),
             "name": name, "fields": [[k, str(v)] for k, v in fields if v]}
+
+
+# ---------------------------------------------------------------- list views and export
+
+LIST_COLUMNS = {
+    "ingredients": [("name", "Name"), ("cas", "CAS"), ("ingredient_class", "Class"),
+                    ("mw", "MW"), ("purity", "Purity"), ("regulatory", "Regulatory"),
+                    ("docs", "Documents")],
+    "formulations": [("name", "Name"), ("version_label", "Version label"),
+                     ("status", "Status"), ("cost", "Cost")],
+    "batches": [("batch_number", "Batch"), ("formulation", "Formulation"),
+                ("qty", "Quantity"), ("made_by", "Made by"), ("made_at", "Made at")],
+    "samples": [("sample_number", "Sample"), ("batch", "From batch"),
+                ("parent", "Derived from"), ("quantity", "Quantity"),
+                ("status", "Status"), ("prepared_by", "Prepared by")],
+    "results": [("number", "Result"), ("sample", "Sample"), ("batch", "Batch"),
+                ("method", "Test method"), ("overall", "Verdict"), ("tested_by", "Tested by")],
+}
+LIST_TITLES = {
+    "ingredients": "Ingredients", "formulations": "Formulations", "batches": "Batch",
+    "samples": "Samples", "results": "Test results",
+}
+# (filter key, allowed values or None for a free-text search)
+LIST_FILTERS = {
+    "ingredients": (("q", None), ("class", INGREDIENT_CLASSES)),
+    "formulations": (("q", None), ("status", None)),
+    "batches": (("q", None),),
+    "samples": (("q", None), ("status", SAMPLE_STATUSES)),
+    "results": (("q", None), ("overall", ("pass", "fail", "no_criteria"))),
+}
+VIEW_MAX = 20
+VIEW_NAME_MAX = 60
+
+def _view_key(table: str, username: str) -> str:
+    return f"fl_views:{table}:{username}"
+
+def clean_columns(table: str, columns) -> list[str]:
+    """A subset of the table's columns in the order asked for, with no
+    unknowns or repeats."""
+    allowed = [key for key, _label in LIST_COLUMNS[table]]
+    if not columns:
+        return list(allowed)
+    seen, out = set(), []
+    for key in columns:
+        key = str(key)
+        if key not in allowed or key in seen:
+            raise Problem("That column is not one this table offers.")
+        seen.add(key)
+        out.append(key)
+    return out
+
+def list_filters(table: str, args) -> dict[str, str]:
+    """Only the filters this table offers, with values from its choices."""
+    allowed = dict(LIST_FILTERS[table])
+    for key in args:
+        if key not in allowed:
+            raise Problem("That filter is not one this table offers.")
+    out = {}
+    for key, choices in allowed.items():
+        value = str(args.get(key) or "").strip()[:200]
+        if value and choices is not None and value not in choices:
+            raise Problem("That filter is not one this table offers.")
+        if value:
+            out[key] = value
+    return out
+
+def list_cells(table: str, row: dict) -> list[str]:
+    """The text of each column in a row, as the table and its exports show
+    it — one source for the screen, the CSV and the print view."""
+    from app.i18n import gettext
+    out = []
+    for key, _label in LIST_COLUMNS[table]:
+        value = row.get(key)
+        if key == "regulatory":
+            regs = (row.get("data") or {}).get("regulatory") or []
+            out.append("; ".join(f"{r.get('jurisdiction', '')}: {gettext(r.get('status', ''))}"
+                                 for r in regs))
+        elif key in ("ingredient_class", "overall") or (table == "samples" and key == "status"):
+            out.append(gettext(value) if value else "")
+        elif key == "purity" and value is not None:
+            out.append(f"{value}%")
+        elif key == "cost" and value is not None:
+            out.append(f"{value:.2f}")
+        elif key in ("mw", "qty", "quantity") and value is not None:
+            amount = f"{value:g}"
+            out.append(f"{amount} {row.get('unit') or ''}".strip() if key in ("qty", "quantity") else amount)
+        else:
+            out.append(str(value) if value is not None else "")
+    return out
+
+def filter_list_rows(table: str, rows: list[dict], filters: dict[str, str]) -> list[dict]:
+    q = (filters.get("q") or "").casefold()
+    fields = {"class": "ingredient_class"}
+    out = []
+    for row in rows:
+        if q and not any(q in cell.casefold() for cell in row["cells"]):
+            continue
+        if any(row.get(fields.get(key, key)) != value for key, value in filters.items() if key != "q"):
+            continue
+        out.append(row)
+    return out
+
+def list_view_state(session, table: str, username: str) -> dict:
+    """This person's saved columns and named views for one table, kept with
+    the lab in app_settings so they follow them to another computer."""
+    from app import inventory_service
+    try:
+        raw = json.loads(inventory_service.get_setting(session, _view_key(table, username), "{}") or "{}")
+    except ValueError:
+        raw = {}
+    if not isinstance(raw, dict):
+        raw = {}
+    default = clean_columns(table, raw.get("default") or None)
+    views = {}
+    for name, cols in (raw.get("views") or {}).items():
+        if isinstance(name, str) and 0 < len(name.strip()) <= VIEW_NAME_MAX and isinstance(cols, list):
+            try:
+                views[name.strip()] = clean_columns(table, cols)
+            except Problem:
+                continue
+    active = raw.get("active") or ""
+    if active not in views:
+        active = ""
+    return {"default": default, "views": views, "active": active,
+            "columns": views[active] if active else default}
+
+def save_list_view_state(session, table: str, username: str, state: dict) -> dict:
+    from app import inventory_service
+    views = {}
+    for name, cols in (state.get("views") or {}).items():
+        if len(views) >= VIEW_MAX:
+            break
+        views[name] = clean_columns(table, cols)
+    active = state.get("active") or ""
+    cleaned = {"default": clean_columns(table, state.get("default") or None),
+               "views": views, "active": active if active in views else ""}
+    inventory_service.set_setting(session, _view_key(table, username),
+                                  json.dumps(cleaned, ensure_ascii=False))
+    return cleaned

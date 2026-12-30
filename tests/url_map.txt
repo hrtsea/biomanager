@@ -294,6 +294,7 @@
 /fl/equipment/<int:equipment_id>/update	fl.equipment_update	POST
 /fl/equipment/create	fl.equipment_create	POST
 /fl/equipment/new	fl.equipment_new	GET
+/fl/export/<any(ingredients,formulations,batches,samples,results):table>.csv	fl.export_csv	GET
 /fl/formulations	fl.formulations	GET
 /fl/formulations/<int:formulation_id>	fl.formulation	GET
 /fl/formulations/<int:formulation_id>/edit	fl.formulation_edit	GET
@@ -321,6 +322,7 @@
 /fl/methods/create	fl.method_create	POST
 /fl/methods/new	fl.method_new	GET
 /fl/nav/collapse	fl.set_nav_collapse	POST
+/fl/print/<any(ingredients,formulations,batches,samples,results):table>	fl.print_view	GET
 /fl/results	fl.results	GET
 /fl/results/<int:result_id>	fl.result	GET
 /fl/results/<int:result_id>/docs	fl.result_doc_upload	POST
@@ -338,6 +340,7 @@
 /fl/templates/<int:template_id>/update	fl.template_update	POST
 /fl/templates/create	fl.template_create	POST
 /fl/templates/new	fl.template_new	GET
+/fl/views/<any(ingredients,formulations,batches,samples,results):table>	fl.view_columns	POST
 /getting-started/hide	lab.hide_getting_started	POST
 /groups	groups.page	GET
 /groups/<int:group_id>/delete	groups.remove	POST

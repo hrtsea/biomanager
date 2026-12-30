@@ -11,57 +11,9 @@
 {% endblock %}
 
 {% block content %}
-<form method="get" action="{{ url_for('fl.ingredients') }}" class="flex flex-wrap gap-2 mb-4 items-end">
-  <label class="flex flex-col text-sm">
-    <span class="text-muted">{{ _('Search') }}</span>
-    <input type="search" name="q" value="{{ look_for }}" placeholder="{{ _('Name, CAS or chemical name') }}">
-  </label>
-  <label class="flex flex-col text-sm">
-    <span class="text-muted">{{ _('Class') }}</span>
-    <select name="class">
-      <option value="">{{ _('All classes') }}</option>
-      {% for c in classes %}
-      <option value="{{ c }}" {% if c == the_class %}selected{% endif %}>{{ c|tr }}</option>
-      {% endfor %}
-    </select>
-  </label>
-  <button type="submit" class="btn">{{ _('Filter') }}</button>
-</form>
-
+{% include "fl_list_controls.html" %}
 {% if rows %}
-<div class="overflow-x-auto">
-<table class="w-full text-sm">
-  <thead>
-    <tr class="text-muted text-left border-b border-hairline">
-      <th class="px-3 py-2">{{ _('Name') }}</th>
-      <th class="px-3 py-2">{{ _('CAS') }}</th>
-      <th class="px-3 py-2">{{ _('Class') }}</th>
-      <th class="px-3 py-2">{{ _('MW') }}</th>
-      <th class="px-3 py-2">{{ _('Purity') }}</th>
-      <th class="px-3 py-2">{{ _('Regulatory') }}</th>
-      <th class="px-3 py-2">{{ _('Documents') }}</th>
-    </tr>
-  </thead>
-  <tbody>
-    {% for row in rows %}
-    <tr class="border-b border-hairline">
-      <td class="px-3 py-2"><a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.ingredient', ingredient_id=row.id) }}">{{ row.name }}</a></td>
-      <td class="px-3 py-2 tabular-nums">{{ row.cas }}</td>
-      <td class="px-3 py-2">{{ row.ingredient_class|tr }}</td>
-      <td class="px-3 py-2 tabular-nums">{{ '%g'|format(row.mw) if row.mw is not none else '' }}</td>
-      <td class="px-3 py-2 tabular-nums">{% if row.purity is not none %}{{ row.purity }}%{% endif %}</td>
-      <td class="px-3 py-2">
-        {% set regs = row.data.get('regulatory') or [] %}
-        {% for reg in regs %}
-        <span class="{% if reg.status in stop %}text-error{% endif %}">{{ reg.jurisdiction }}: {{ reg.status|tr }}</span>
-        {% endfor %}
-      </td>
-      <td class="px-3 py-2 tabular-nums">{{ row.docs }}</td>
-    </tr>
-    {% endfor %}
-  </tbody>
-</table>
-</div>
+{% include "fl_table.html" %}
 {% else %}
 <p class="text-muted mt-1">{{ _('No ingredients yet.') }}</p>
 {% endif %}

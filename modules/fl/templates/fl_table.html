@@ -1,0 +1,18 @@
+<div class="overflow-x-auto">
+<table class="w-full text-sm">
+  <thead>
+    <tr class="text-muted text-left border-b border-hairline">
+      {% for key, label in columns %}<th class="px-3 py-2">{{ _(label) }}</th>{% endfor %}
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in rows %}
+    <tr class="border-b border-hairline">
+      {% for cell in row.visible %}
+      <td class="px-3 py-2{% if loop.first %} tabular-nums{% endif %}">{% if loop.first and not printing %}<a class="text-ink underline-offset-2 hover:underline" href="{{ row.href }}">{{ cell }}</a>{% else %}{{ cell }}{% endif %}</td>
+      {% endfor %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>

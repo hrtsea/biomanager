@@ -11,31 +11,9 @@
 {% endblock %}
 
 {% block content %}
+{% include "fl_list_controls.html" %}
 {% if rows %}
-<div class="overflow-x-auto">
-<table class="w-full text-sm">
-  <thead>
-    <tr class="text-muted text-left border-b border-hairline">
-      <th class="px-3 py-2">{{ _('Batch') }}</th>
-      <th class="px-3 py-2">{{ _('Formulation') }}</th>
-      <th class="px-3 py-2">{{ _('Quantity') }}</th>
-      <th class="px-3 py-2">{{ _('Made by') }}</th>
-      <th class="px-3 py-2">{{ _('Made at') }}</th>
-    </tr>
-  </thead>
-  <tbody>
-    {% for row in rows %}
-    <tr class="border-b border-hairline">
-      <td class="px-3 py-2"><a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.batch', batch_id=row.id) }}">{{ row.batch_number or row.uid }}</a></td>
-      <td class="px-3 py-2"><a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.formulation', formulation_id=row.formulation_id) }}">{{ row.formulation }}</a></td>
-      <td class="px-3 py-2 tabular-nums">{{ '%g'|format(row.qty) if row.qty is not none else '' }} {{ row.unit }}</td>
-      <td class="px-3 py-2">{{ row.made_by }}</td>
-      <td class="px-3 py-2 text-muted tabular-nums">{{ row.made_at }}</td>
-    </tr>
-    {% endfor %}
-  </tbody>
-</table>
-</div>
+{% include "fl_table.html" %}
 {% else %}
 <p class="text-muted mt-1">{{ _('No batches yet.') }}</p>
 {% endif %}
