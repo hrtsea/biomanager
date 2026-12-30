@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title data-i18n="dbg.index.text.title.3cbd2f03e1">TTLab — storage probe</title>
+<!-- ============================================================
+     /dbg — unlisted diagnostic page. Linked from nowhere.
+
+     WHY THIS EXISTS (BUG-008, docs/BUGS.md): sign-in on a phone lands
+     on Free. Analytics showed `free_chosen {auto:true}`, which fires
+     ONLY from index.html's `if (!tier)` branch — i.e. the `fv_tier`
+     cookie was ABSENT, not stale. This page reports whether it is
+     present, whether cookie writes stick at all, and the state of the
+     localStorage markers the Pro boot path depends on.
+
+     Deliberately prints NO secrets: the Supabase access/refresh tokens
+     are never shown, only their presence and the `expires_at` the
+     stored JSON carries. The user id is masked to first/last 4.
+
+     Safe to delete once BUG-008 is closed.
+     ============================================================ -->
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --ink: #16181d;
+    --muted: #6b7280;
+    --line: #e3e6ea;
+    --ok: #15803d;
+    --bad: #b91c1c;
+    --warn: #a16207;
+    --accent: #2563eb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101215; --card: #191c21; --ink: #e8eaee; --muted: #9aa1ab;
+      --line: #2a2f36; --ok: #4ade80; --bad: #f87171; --warn: #fbbf24;
+      --accent: #60a5fa;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 16px 14px 48px;
+    background: var(--bg); color: var(--ink);
+    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  h1 { font-size: 19px; margin: 0 0 2px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); font-size: 13px; margin: 0 0 18px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 12px 14px; margin-bottom: 12px;
+  }
+  .card h2 {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--muted); margin: 0 0 10px; font-weight: 600;
+  }
+  .row {
+    display: flex; gap: 10px; align-items: baseline;
+    padding: 5px 0; border-top: 1px solid var(--line);
+  }
+  .row:first-of-type { border-top: 0; }
+  .k { flex: 0 0 auto; color: var(--muted); font-size: 12px;
+       font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .v { flex: 1 1 auto; text-align: right; word-break: break-all;
+       font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+  .ok   { color: var(--ok);   font-weight: 600; }
+  .bad  { color: var(--bad);  font-weight: 700; }
+  .warn { color: var(--warn); font-weight: 600; }
+  .dim  { color: var(--muted); }
+  .verdict {
+    border-radius: 12px; padding: 14px; margin-bottom: 14px;
+    font-weight: 600; font-size: 15px; line-height: 1.35;
+    border: 1px solid var(--line); background: var(--card);
+  }
+  .verdict small { display: block; font-weight: 400; font-size: 12.5px;
+                   color: var(--muted); margin-top: 5px; }
+  .btns { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 8px; }
+  button {
+    flex: 1 1 auto; min-height: 42px; padding: 0 14px;
+    font: inherit; font-size: 14px; font-weight: 600;
+    border-radius: 10px; border: 1px solid var(--line);
+    background: var(--card); color: var(--ink); cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.danger  { color: var(--bad); }
+  #out {
+    width: 100%; min-height: 120px; margin-top: 10px; padding: 10px;
+    border-radius: 10px; border: 1px solid var(--line);
+    background: var(--card); color: var(--ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px; line-height: 1.45; white-space: pre; overflow: auto;
+  }
+  .note { color: var(--muted); font-size: 12px; margin-top: 14px; line-height: 1.5; }
+</style>
+<script src="/js/i18n/i18next.min.js?v=31f20c2f43"></script>
+<script src="/js/i18n/fl-i18n-data.js?v=2d647e5d7d"></script>
+<script src="/js/i18n/fl-i18n.js?v=49579d5d05"></script>
+<script src="/js/i18n/fl-i18n-toggle.js?v=692002eb25"></script>
+<link rel="stylesheet" href="/js/i18n/fl-i18n-toggle.css?v=c958426d00">
+</head>
+<body>
+
+<h1 data-i18n="dbg.index.text.title.5253cdfeb2">TTLab storage probe</h1>
+<p class="sub" data-i18n="dbg.index.text.paragraph.5284dfc5eb">Unlisted. Reports routing state only — never token values.</p>
+
+<div id="verdict" class="verdict" data-i18n="dbg.index.text.block.586b00da0f">Reading…</div>
+<div id="cards"></div>
+
+<div class="btns">
+  <button class="primary" id="copy" data-i18n="dbg.index.text.assigned.5503442ea1">Copy report</button>
+  <button id="again" data-i18n="dbg.index.text.button.783a1815cc">Re-read</button>
+</div>
+<div class="btns">
+  <button class="danger" id="killtier" data-i18n="dbg.index.text.button.a53230b39b">Delete fv_tier (reproduce the bug)</button>
+</div>
+
+<textarea id="out" readonly spellcheck="false"></textarea>
+
+<p class="note" data-i18n="dbg.index.text.paragraph.d6809223ed">
+  Open this right after signing in, then again when the app drops you on Free.
+  The second reading is the one that matters. Copy and send both.
+</p>
+
+<script>
+(function () {
+  var L = [];                              // plain-text report lines
+  var cards = document.getElementById('cards');
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c];
+    });
+  }
+  function card(title, rows) {
+    var h = '<div class="card"><h2>' + esc(title) + '</h2>';
+    L.push('## ' + title);
+    rows.forEach(function (r) {
+      var cls = r[2] ? ' ' + r[2] : '';
+      h += '<div class="row"><span class="k">' + esc(r[0]) + '</span>' +
+           '<span class="v' + cls + '">' + esc(r[1]) + '</span></div>';
+      L.push('  ' + r[0] + ': ' + r[1]);
+    });
+    L.push('');
+    cards.insertAdjacentHTML('beforeend', h + '</div>');
+  }
+  function mask(s) {
+    if (!s) return '—';
+    s = String(s);
+    return s.length <= 10 ? s : s.slice(0, 4) + '…' + s.slice(-4);
+  }
+  function ago(ms) {
+    if (!isFinite(ms)) return '?';
+    var s = Math.round(ms / 1000), neg = s < 0; s = Math.abs(s);
+    var t = s < 90 ? s + 's'
+          : s < 5400 ? Math.round(s / 60) + 'm'
+          : s < 172800 ? Math.round(s / 3600) + 'h'
+          : Math.round(s / 86400) + 'd';
+    return (neg ? 'in ' : '') + t + (neg ? '' : ' ago');
+  }
+  function cookie(name) {
+    var m = document.cookie.match(new RegExp('(?:^|;\\s*)' + name + '=([^;]*)'));
+    return m ? decodeURIComponent(m[1]) : null;
+  }
+  function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function ss(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+
+  function run() {
+    L = [];
+    cards.innerHTML = '';
+    var now = new Date();
+
+    /* ---- 1. the cookie the whole bug turns on ---------------- */
+    var tier = cookie('fv_tier');
+
+    /* Can this browser write a cookie AT ALL? Round-trip a probe.
+       If this fails, the tier cookie was never written — a very
+       different bug from "written then evicted". */
+    var probeOk = false;
+    try {
+      document.cookie = 'fv_dbg_probe=1; Max-Age=60; Path=/; SameSite=Lax' +
+        (location.protocol === 'https:' ? '; Secure' : '');
+      probeOk = cookie('fv_dbg_probe') === '1';
+      document.cookie = 'fv_dbg_probe=; Max-Age=0; Path=/; SameSite=Lax';
+    } catch (e) { probeOk = false; }
+
+    var names = (document.cookie || '')
+      .split(';').map(function (c) { return c.split('=')[0].trim(); })
+      .filter(Boolean);
+
+    card('Routing cookie', [
+      ['fv_tier', tier === null ? 'MISSING' : tier,
+        tier === null ? 'bad' : (tier === 'pro' ? 'ok' : 'warn')],
+      ['cookie write test', probeOk ? 'writes stick' : 'WRITE BLOCKED',
+        probeOk ? 'ok' : 'bad'],
+      ['navigator.cookieEnabled', String(navigator.cookieEnabled),
+        navigator.cookieEnabled ? '' : 'bad'],
+      ['all cookie names', names.length ? names.join(', ') : '(none)',
+        names.length ? '' : 'warn']
+    ]);
+
+    /* ---- 2. Pro boot markers (localStorage) ------------------ */
+    /* The bootstrap needs fv_tier to even LOAD js/pro/index.js.
+       These say whether an account is still on the device — i.e.
+       whether the cookie is the only thing that went missing. */
+    var tokKey = null, tokVal = null;
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && /^sb-.+-auth-token$/.test(k)) { tokKey = k; tokVal = localStorage.getItem(k); break; }
+      }
+    } catch (e) {}
+
+    var expTxt = '—', expCls = '';
+    if (tokVal) {
+      try {
+        var j = JSON.parse(tokVal);
+        if (j && j.expires_at) {
+          var expMs = j.expires_at * 1000;
+          expTxt = new Date(expMs).toISOString().replace('T', ' ').slice(0, 19) +
+                   ' (' + ago(now.getTime() - expMs) + ')';
+          expCls = expMs > now.getTime() ? 'ok' : 'bad';
+        } else { expTxt = 'parsed, no expires_at'; expCls = 'warn'; }
+      } catch (e) { expTxt = 'unparseable'; expCls = 'warn'; }
+    }
+
+    card('Pro boot markers', [
+      ['sb-*-auth-token', tokKey ? 'present (' + tokKey + ')' : 'MISSING',
+        tokKey ? 'ok' : 'bad'],
+      ['  session expires_at', expTxt, expCls],
+      ['fv_has_session', ls('fv_has_session') || '—', ls('fv_has_session') ? 'ok' : 'warn'],
+      ['fv_session_uid', mask(ls('fv_session_uid'))],
+      ['fv_remember', ls('fv_remember') || '—'],
+      ['fv_first_touch', ls('fv_first_touch') ? 'present' : '—'],
+      ['formlab_accounts', (function () {
+        try { return (JSON.parse(ls('formlab_accounts') || '[]') || []).length + ' saved'; }
+        catch (e) { return '—'; }
+      })()]
+    ]);
+
+    /* ---- 3. data stores + tab-scoped handshake flags --------- */
+    function dbNote(k) {
+      var v = ls(k);
+      if (v === null) return 'absent';
+      return 'present (' + Math.round(v.length / 1024) + ' KB)';
+    }
+    card('Stores & handshake', [
+      ['formlab_db', dbNote('formlab_db')],
+      ['formlab_db_cloud', dbNote('formlab_db_cloud')],
+      ['fv_validated (session)', ss('fv_validated') || '—'],
+      ['fv_session_allow (session)', ss('fv_session_allow') || '—'],
+      ['fv_sub_success (session)', ss('fv_sub_success') || '—']
+    ]);
+
+    /* ---- 4. environment ------------------------------------- */
+    var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) ||
+                     navigator.standalone === true;
+    card('Environment', [
+      ['read at', now.toString()],
+      ['host', location.host],
+      ['protocol', location.protocol],
+      ['installed PWA', standalone ? 'YES (home-screen app)' : 'no — in-browser',
+        standalone ? 'warn' : ''],
+      ['userAgent', navigator.userAgent],
+      ['serviceWorker', (navigator.serviceWorker && navigator.serviceWorker.controller)
+        ? 'controlling' : 'not controlling']
+    ]);
+
+    /* Storage pressure: WebKit evicts localStorage under pressure and
+       after 7 idle days unless storage is persisted. */
+    var quotaRows = [];
+    if (navigator.storage && navigator.storage.estimate) {
+      navigator.storage.estimate().then(function (e) {
+        var used = Math.round((e.usage || 0) / 1048576);
+        var quo  = Math.round((e.quota || 0) / 1048576);
+        quotaRows.push(['usage / quota', used + ' MB / ' + quo + ' MB']);
+        return (navigator.storage.persisted ? navigator.storage.persisted() : Promise.resolve(null));
+      }).then(function (p) {
+        quotaRows.push(['persisted', p === null ? 'unsupported' : String(p),
+          p === true ? 'ok' : 'warn']);
+        card('Storage quota', quotaRows);
+        finish(tier, tokKey, probeOk);
+      }).catch(function () { finish(tier, tokKey, probeOk); });
+    } else {
+      finish(tier, tokKey, probeOk);
+    }
+  }
+
+  /* Turn the raw state into the one sentence that decides the fix. */
+  function finish(tier, tokKey, probeOk) {
+    var el = document.getElementById('verdict'), msg, cls;
+    if (!probeOk) {
+      cls = 'bad';
+      msg = (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("dbg.index.ui.var.a363201a66", { defaultValue: "This browser will not keep a cookie." }) : ('This browser will not keep a cookie.'));
+      msg += (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("dbg.index.ui.var.8afb709458", { defaultValue: "<small>Cookie writes do not round-trip, so fv_tier can never be set. Private browsing or a blocking setting.</small>" }) : ('<small>Cookie writes do not round-trip, so fv_tier can never be set. ' +
+             'Private browsing or a blocking setting.</small>'));
+    } else if (tier === null && tokKey) {
+      cls = 'bad';
+      msg = (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("dbg.index.ui.var.1c1a087eef", { defaultValue: "This is the bug." }) : ('This is the bug.'));
+      msg += (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("dbg.index.ui.var.0ba7350782", { defaultValue: "<small>The Supabase session is still on the device, but fv_tier is gone — so the bootstrap never loads the Pro code and drops you on Free. The cookie was evicted, not the account.</small>" }) : ('<small>The Supabase session is still on the device, but fv_tier is gone — ' +
+             'so the bootstrap never loads the Pro code and drops you on Free. ' +
+             'The cookie was evicted, not the account.</small>'));
+    } else if (tier === null) {
+      cls = 'warn';
+      msg = (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("dbg.index.ui.var.2de08957f9", { defaultValue: "No cookie and no account on this device." }) : ('No cookie and no account on this device.'));
+      msg += (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("dbg.index.ui.var.e406c1baba", { defaultValue: "<small>Expected for a first visit or after a full sign-out. Not the bug unless you had just signed in.</small>" }) : ('<small>Expected for a first visit or after a full sign-out. ' +
+             'Not the bug unless you had just signed in.</small>'));
+    } else if (tier === 'pro') {
+      cls = 'ok';
+      msg = (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("dbg.index.ui.var.6618b8f3a9", { defaultValue: "Healthy — routing to Pro." }) : ('Healthy — routing to Pro.'));
+      msg += (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("dbg.index.ui.var.b0bb80a2f2", { defaultValue: "<small>Read this again if it breaks; the difference is the answer.</small>" }) : ('<small>Read this again if it breaks; the difference is the answer.</small>'));
+    } else {
+      cls = 'warn';
+      msg = (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("dbg.index.ui.var.543adc581e", { defaultValue: "Cookie says free." }) : ('Cookie says free.'));
+      msg += '<small>' + (tokKey
+        ? (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("dbg.index.ui.var.0718bdcd2a", { defaultValue: "But a Supabase session is present — the cookie was overwritten rather than lost." }) : ('But a Supabase session is present — the cookie was overwritten rather than lost.'))
+        : (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("dbg.index.ui.var.fdd0b95195", { defaultValue: "No account on this device either, which is consistent." }) : ('No account on this device either, which is consistent.'))) + '</small>';
+    }
+    el.className = 'verdict ' + cls;
+    el.innerHTML = msg;
+    // textContent welds the headline to the <small> with no space; read the
+    // two nodes separately so the pasted report stays readable.
+    var plain = (el.firstChild ? el.firstChild.textContent : el.textContent) + ' ' +
+                (el.querySelector('small') ? el.querySelector('small').textContent : '');
+    L.unshift('VERDICT: ' + plain.replace(/\s+/g, ' ').trim(), '');
+    L.unshift('TTLab storage probe — ' + new Date().toISOString(), '');
+    document.getElementById('out').value = L.join('\n');
+  }
+
+  document.getElementById('again').onclick = run;
+  document.getElementById('copy').onclick = function () {
+    var ta = document.getElementById('out'), btn = this;
+    ta.select(); ta.setSelectionRange(0, 999999);
+    var done = function () { btn.textContent = (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("dbg.index.text.assigned.1bfcce304b", { defaultValue: "Copied ✓" }) : ('Copied ✓')); setTimeout(function () { btn.textContent = (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("dbg.index.text.assigned.5503442ea1", { defaultValue: "Copy report" }) : ('Copy report')); }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ta.value).then(done, function () { document.execCommand('copy'); done(); });
+    } else { document.execCommand('copy'); done(); }
+  };
+  document.getElementById('killtier').onclick = function () {
+    // Same delete both ways db.js does it — with and without an explicit Path.
+    document.cookie = 'fv_tier=; Max-Age=0; Path=/; SameSite=Lax';
+    document.cookie = 'fv_tier=; Max-Age=0';
+    this.textContent = (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("dbg.index.text.assigned.93d9ba07ba", { defaultValue: "Deleted — open / to see the Free landing" }) : ('Deleted — open / to see the Free landing'));
+    run();
+  };
+
+  run();
+})();
+</script>
+</body>
+</html>

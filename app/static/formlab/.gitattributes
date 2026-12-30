@@ -1,0 +1,2 @@
+# 全仓文本文件统一 LF：提交入库与本地检出都不再产生 CRLF
+* text=auto eol=lf

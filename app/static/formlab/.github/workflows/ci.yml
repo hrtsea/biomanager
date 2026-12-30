@@ -1,0 +1,71 @@
+name: CI
+
+# Runs the zero-dependency unit suite + the repo guards on every push/PR,
+# regardless of which device made the commit. The cache-stamp guard is the
+# key one: it catches a JS/CSS change that wasn't re-stamped (stale ?v=),
+# which otherwise serves browsers the old cached file (e.g. old icons).
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # needed so the bot can push RELEASES.md back to main
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Unit tests
+        run: bash scripts/test.sh
+      - name: No native dialogs
+        run: bash scripts/check-dialogs.sh
+      - name: Sync hooks paired
+        run: bash scripts/check-sync-hooks.sh
+      - name: View prefs pushed, not written locally
+        run: bash scripts/check-viewprefs.sh
+      - name: Cache-busts up to date
+        run: bash scripts/check-cache-stamp.sh
+      - name: FormLab Tour anchors exist
+        run: node scripts/check-tour-anchors.js
+      - name: Deploy builds (comments stripped) all succeed
+        run: for p in '' team admin kiosk; do node scripts/build-dist.mjs $p || exit 1; done
+
+      # Record version + commit SHA + Actions run ID in RELEASES.md.
+      # Only runs on direct pushes to main (not PRs — they haven't landed yet).
+      # Uses [skip ci] so this bot commit doesn't re-trigger the workflow.
+      - name: Record build info
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          # Matches every shape that has shipped: v1.16.360, v1.16.1.11a and
+          # "v1.16.17 (build 25w)". 'v[0-9][0-9.]*' stopped dead at the letter.
+          VERSION=$(grep 'Current:' VERSION.md | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+( \(build [0-9][0-9][a-z]\)|\.[0-9][0-9][a-z])?' | head -1)
+          SHORT_SHA="${GITHUB_SHA:0:7}"
+          DATE=$(date -u +%Y-%m-%d)
+          LINE="| ${DATE} | ${VERSION} | \`${SHORT_SHA}\` | [${GITHUB_RUN_ID}](https://github.com/${{ github.repository }}/actions/runs/${GITHUB_RUN_ID}) |"
+          REMOTE="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # Append the ledger line and push, retrying against a MOVING main:
+          # rapid successive commits (or another run's bot commit) advance main
+          # between our checkout and push, so a bare push races and is rejected
+          # with "fetch first". On rejection, hard-reset onto the freshest main
+          # and re-append. The RELEASES.md ledger is best-effort bookkeeping, so
+          # after a few failed attempts we warn and exit 0 rather than reddening
+          # a build whose actual checks (tests + guards above) already passed.
+          for attempt in 1 2 3 4 5; do
+            echo "$LINE" >> RELEASES.md
+            git add RELEASES.md
+            git commit -m "ci: record build ${VERSION} @ ${SHORT_SHA} [skip ci]"
+            if git push "$REMOTE" HEAD:main; then
+              echo "Recorded build info (attempt ${attempt})."
+              exit 0
+            fi
+            echo "Push rejected (attempt ${attempt}); syncing to latest main and retrying…"
+            git fetch origin main
+            git reset --hard origin/main
+          done
+          echo "::warning::Could not record build info in RELEASES.md after 5 attempts (concurrent pushes). Real checks passed; skipping the ledger entry."

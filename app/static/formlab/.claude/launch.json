@@ -1,0 +1,104 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "formlab",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "serve.py"
+      ],
+      "port": 60000,
+      "autoPort": true
+    },
+    {
+      "name": "formlab-sandbox",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "serve.py"
+      ],
+      "port": 60002,
+      "autoPort": false,
+      "env": {
+        "PORT": "60002"
+      }
+    },
+    {
+      "name": "formlab-welcome",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "serve.py"
+      ],
+      "port": 60001,
+      "autoPort": false
+    },
+    {
+      "name": "formlab-docs",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "serve.py",
+        "docs"
+      ],
+      "port": 60100,
+      "autoPort": true
+    },
+    {
+      "name": "formlab-admin",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "serve.py",
+        "admin"
+      ],
+      "port": 60300,
+      "autoPort": true
+    },
+    {
+      "name": "formlab-team",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "serve.py",
+        "team"
+      ],
+      "port": 60400,
+      "autoPort": false,
+      "env": {
+        "PORT": "60400"
+      }
+    },
+    {
+      "name": "team-admin-sandbox",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "test/e2e-sync/team-admin-sandbox.mjs"
+      ],
+      "port": 60401,
+      "autoPort": false,
+      "env": {
+        "PORT": "60401"
+      }
+    },
+    {
+      "name": "team-owner-billing",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "test/e2e-sync/team-admin-sandbox.mjs"
+      ],
+      "port": 60402,
+      "autoPort": false,
+      "env": {
+        "PORT": "60402",
+        "START_AS": "team-owner",
+        "START_TO": "billing"
+      }
+    },
+    {
+      "name": "formlab-kiosk",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "serve.py",
+        "kiosk"
+      ],
+      "port": 60500,
+      "autoPort": true
+    }
+  ]
+}
