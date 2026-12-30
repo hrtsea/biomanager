@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   const ui = window.FlIngredients;
-  const data = JSON.parse(document.getElementById('fl-ingredients-data').textContent);
+  let data = JSON.parse(document.getElementById('fl-ingredients-data').textContent);
   const params = new URLSearchParams(location.search);
   let view = ['cards', 'group', 'table'].includes(params.get('view')) ? params.get('view') : 'cards';
   let filters = ui.emptyFilters();
@@ -51,4 +51,13 @@
 
   window.BioActions.register({ flView, flFilter, flClearFilters });
   render();
+  // The first render is the server's; refresh from the module API after load.
+  fetch('/api/fl/ingredients', { credentials: 'same-origin' })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((body) => {
+      if (!body || !body.ok) return;
+      data = body.ingredients;
+      render();
+    })
+    .catch(() => {});
 })();

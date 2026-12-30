@@ -30,6 +30,46 @@ class TheIngredientUiModule(AppTestCase):
         self.assertIn('script-src \'self\' \'nonce-', r.headers["Content-Security-Policy"])
         self.assertNotIn("onclick=", body)
 
+    def test_records_come_from_fl_ingredient_orm_and_its_api(self):
+        from app.db import SessionLocal
+        from modules.fl.models import FlIngredient
+        with SessionLocal() as session:
+            rows = session.query(FlIngredient).all()
+        self.assertGreaterEqual(len(rows), 9)
+        api = self.m.get("/api/fl/ingredients").get_json()
+        self.assertTrue(api["ok"])
+        self.assertEqual({i["ing_class"] for i in api["ingredients"]},
+                         {row.ingredient_class for row in rows})
+        one = self.m.get(f"/api/fl/ingredients/{rows[0].id}").get_json()
+        self.assertTrue(one["ok"])
+        self.assertEqual(one["ingredient"]["name"], rows[0].name)
+
+    def test_api_refuses_anonymous_and_invalid_saves(self):
+        anon = app.test_client()
+        self.assertEqual(anon.get("/api/fl/ingredients").status_code, 401)
+        bad = self.m.post("/api/fl/ingredients",
+                          data=json.dumps({"name": "X", "ing_class": "not-a-class"}),
+                          content_type="application/json")
+        self.assertEqual(bad.status_code, 400)
+        self.assertFalse(bad.get_json()["ok"])
+
+        created = self.m.post("/api/fl/ingredients", data=json.dumps({
+            "name": "Test <ing>", "ing_class": "small-molecule", "cas": "1-2-3",
+            "pictograms": ["GHS07"], "allergens": ["x"], "extra": {"smiles": "C"}}),
+            content_type="application/json")
+        self.assertEqual(created.status_code, 201)
+        record = created.get_json()["ingredient"]
+        self.assertEqual(record["name"], "Test <ing>")
+        self.assertEqual(record["pictograms"], ["GHS07"])
+        self.assertEqual(record["extra"], {"smiles": "C"})
+
+        updated = self.m.patch(f"/api/fl/ingredients/{record['id']}", data=json.dumps({
+            "name": "Renamed", "ing_class": "polymer", "extra": {"mn": 10}}),
+            content_type="application/json")
+        self.assertEqual(updated.status_code, 200)
+        self.assertEqual(updated.get_json()["ingredient"]["name"], "Renamed")
+        self.assertEqual(updated.get_json()["ingredient"]["ing_class"], "polymer")
+
     def test_the_module_translations_do_not_conflict_with_the_app(self):
         fl = json.loads((ROOT / "modules/fl/translations/zh/js-fl.json").read_text(encoding="utf-8"))
         app_zh: dict[str, str] = {}
@@ -52,8 +92,11 @@ class TheIngredientUiModule(AppTestCase):
         ui = (ROOT / "modules/fl/frontend/ingredients-ui.js").read_text(encoding="utf-8")
         canonical = {v.strip() for v in re.search(r"ING_CLASS_VALUES = \[(.*?)\];", ui, re.S)
                      .group(1).replace("'", "").split(",") if v.strip()}
-        from modules.fl.routes import DEMO_INGREDIENTS
-        self.assertEqual({i["ing_class"] for i in DEMO_INGREDIENTS}, canonical)
+        from modules.fl.models import FlIngredient
+        from app.db import SessionLocal
+        with SessionLocal() as session:
+            classes = {row.ingredient_class for row in session.query(FlIngredient).all()}
+        self.assertEqual(classes, canonical)
 
         fl = json.loads((ROOT / "modules/fl/translations/zh/js-fl.json").read_text(encoding="utf-8"))
         app_zh: dict[str, str] = {}
@@ -88,9 +131,11 @@ class TheIngredientUiModule(AppTestCase):
 
         on = state(None)
         self.assertIn("/fl/ingredients", on["routes"])
+        self.assertIn("/api/fl/ingredients", on["routes"])
         self.assertIn("fl", on["nav"])
         off = state("")
         self.assertNotIn("/fl/ingredients", off["routes"])
+        self.assertNotIn("/api/fl/ingredients", off["routes"])
         self.assertNotIn("fl", off["nav"])
 
     @unittest.skipUnless(shutil.which("node"), "needs Node")

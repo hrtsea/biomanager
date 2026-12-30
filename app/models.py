@@ -3057,3 +3057,5 @@ if module_registry.enabled("chem"):
     # asking for ChemicalReference get the substance model while the module
     # is enabled; with it disabled they keep the upstream core table.
     ChemicalReference = chem_models.ChemSubstance
+if module_registry.enabled("fl"):
+    from modules.fl import models as fl_models  # noqa: E402,F401

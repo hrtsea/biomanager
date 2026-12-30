@@ -59,6 +59,7 @@ if module_registry.enabled("chem"):
     from modules.chem.chemical_experiments_routes import bp as chem_bp  # noqa: E402
 if module_registry.enabled("fl"):
     from modules.fl.routes import bp as fl_bp  # noqa: E402
+    from modules.fl.api import bp as fl_api_bp  # noqa: E402
 # Templates for enabled modules live beside their routes.
 app.jinja_loader = ChoiceLoader([app.jinja_loader, *(
     FileSystemLoader(str(Path(__file__).resolve().parent.parent / "modules" / name / "templates"))
@@ -76,6 +77,7 @@ if module_registry.enabled("chem"):
     app.register_blueprint(chem_bp)
 if module_registry.enabled("fl"):
     app.register_blueprint(fl_bp)
+    app.register_blueprint(fl_api_bp)
 
 # Sign in with Google or Microsoft (app/oidc.py); offered only when configured.
 from . import oidc  # noqa: E402

@@ -50,6 +50,10 @@
 /api/devices/return/files	devices.return_files	GET
 /api/devices/return/files/<path:name>	devices.return_file	PUT
 /api/devices/this-app	lab_devices.this_app	POST
+/api/fl/ingredients	fl_api.api_create_ingredient	POST
+/api/fl/ingredients	fl_api.api_list_ingredients	GET
+/api/fl/ingredients/<int:ingredient_id>	fl_api.api_get_ingredient	GET
+/api/fl/ingredients/<int:ingredient_id>	fl_api.api_update_ingredient	PATCH
 /api/lab-copy/files	lab_copy.files	GET
 /api/lab-copy/files/<path:name>	lab_copy.file	GET
 /api/lab-copy/snapshot	lab_copy.snapshot	GET

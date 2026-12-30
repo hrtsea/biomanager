@@ -6,6 +6,7 @@ refuse to open a database that looks wrong (app/upgrade.py runs the rest).
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 from collections import defaultdict
@@ -133,6 +134,23 @@ def init_database() -> None:
                 for name, aliases, cas, dangerous_type, note in controlled.DEFAULT_CONTROLLED:
                     session.add(ControlledList(chemical_name=name, alias=aliases, cas_number=cas,
                                                dangerous_type=dangerous_type, notes=note))
+
+        if module_registry.enabled("fl"):
+            from modules.fl.models import FlIngredient
+            from modules.fl.seed import DEFAULT_INGREDIENTS
+
+            if session.scalar(select(FlIngredient.id).limit(1)) is None:
+                for item in DEFAULT_INGREDIENTS:
+                    session.add(FlIngredient(
+                        name=item["name"], cas=item["cas"], supplier=item["supplier"],
+                        grade=item["grade"], state=item["state"], function=item["function"],
+                        ingredient_class=item["ing_class"],
+                        used_in_formulas=item["used_in_formulas"],
+                        data=json.dumps({
+                            "safety": {"pictograms": item["pictograms"]},
+                            "allergens": item["allergens"],
+                            "extra": item["extra"],
+                        })))
 
         existing_options = session.scalar(select(DropdownOption.id).limit(1))
         if existing_options is None:
