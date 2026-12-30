@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block page_title %}{{ row.name }}{% endblock %}
+{% block page_heading %}{{ row.name }}{% endblock %}
+{% block page_subtitle %}<a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.equipment') }}">{{ _('All equipment') }}</a>{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl flex flex-col gap-4">
+  <section class="rounded-lg border border-hairline p-4">
+    <dl class="text-sm grid grid-cols-[10rem_1fr] gap-y-1">
+      <dt class="text-muted">{{ _('Model') }}</dt><dd class="text-ink">{{ row.model }}</dd>
+      <dt class="text-muted">{{ _('Serial') }}</dt><dd class="text-ink">{{ row.serial }}</dd>
+      <dt class="text-muted">{{ _('Manufacturer') }}</dt><dd class="text-ink">{{ row.manufacturer }}</dd>
+      <dt class="text-muted">{{ _('Location') }}</dt><dd class="text-ink">{{ row.location }}</dd>
+      <dt class="text-muted">{{ _('Owner') }}</dt><dd class="text-ink">{{ row.owner or row.uid }}</dd>
+      <dt class="text-muted">{{ _('Category') }}</dt><dd class="text-ink">{{ row.category }}</dd>
+      <dt class="text-muted">{{ _('Asset tag') }}</dt><dd class="text-ink">{{ row.asset_tag }}</dd>
+      <dt class="text-muted">{{ _('Status') }}</dt><dd class="text-ink">{{ row.status|tr }}</dd>
+      {% if row.notes %}<dt class="text-muted">{{ _('Notes') }}</dt><dd class="text-ink">{{ row.notes }}</dd>{% endif %}
+    </dl>
+  </section>
+
+  {% if may_write %}
+  <section class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('Edit equipment') }}</h2>
+    <form method="post" action="{{ url_for('fl.equipment_update', equipment_id=row.id) }}" class="grid gap-2 md:grid-cols-2 text-sm">
+      <label class="flex flex-col"><span class="text-muted">{{ _('Name') }}</span>
+        <input name="name" value="{{ row.name }}" required maxlength="200"></label>
+      <label class="flex flex-col"><span class="text-muted">{{ _('Model') }}</span>
+        <input name="model" value="{{ row.model }}" maxlength="200"></label>
+      <label class="flex flex-col"><span class="text-muted">{{ _('Serial') }}</span>
+        <input name="serial" value="{{ row.serial }}" maxlength="200"></label>
+      <label class="flex flex-col"><span class="text-muted">{{ _('Location') }}</span>
+        <input name="location" value="{{ row.location }}" maxlength="200"></label>
+      <label class="flex flex-col"><span class="text-muted">{{ _('Asset tag') }}</span>
+        <input name="asset_tag" value="{{ row.asset_tag }}" maxlength="80"></label>
+      <label class="flex flex-col"><span class="text-muted">{{ _('Status') }}</span>
+        <select name="status">
+          <option value="">{{ _('None') }}</option>
+          {% for s in statuses %}<option value="{{ s }}" {% if row.status == s %}selected{% endif %}>{{ s|tr }}</option>{% endfor %}
+        </select></label>
+      <button type="submit" class="btn btn-sm btn-primary md:col-span-2">{{ _('Save') }}</button>
+    </form>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

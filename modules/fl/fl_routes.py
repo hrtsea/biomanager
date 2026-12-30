@@ -19,9 +19,10 @@ from app.paths import data_dir
 from app.web import login_required
 
 from .models import (
-    FlBatch, FlComposition, FlCustomField, FlFormulaVersion, FlFormulation, FlIngredient,
-    FlIngredientDoc, FlLot, FlProcessStep, FlProject, FlSample, FlStockMovement,
-    FlTheoreticalParam,
+    FlBatch, FlComposition, FlCustomField, FlEquipment, FlFormulaVersion, FlFormulation,
+    FlIngredient, FlIngredientDoc, FlLot, FlProcessStep, FlProcedureTemplate,
+    FlProcedureTemplateParam, FlProcedureTemplateStep, FlProject, FlSample, FlStockMovement,
+    FlTestMethod, FlTestMethodParam, FlTheoreticalParam,
 )
 from . import fl_service
 from .fl_service import Problem
@@ -861,3 +862,231 @@ def sample_update(sample_id: int):
         db_session.commit()
         flash(f"Sample {row.sample_number or row.uid} updated.", "success")
     return redirect(url_for("fl.sample", sample_id=sample_id))
+
+
+# ---------------------------------------------------------------- test methods, equipment, presets
+
+@bp.get("/methods")
+def methods():
+    """The test methods library, and what each one defines."""
+    with SessionLocal() as db_session:
+        found = db_session.execute(
+            select(FlTestMethod).order_by(FlTestMethod.name, FlTestMethod.id)
+        ).scalars().all()
+        rows_ = [{"id": m.id, "uid": m.uid, "name": m.name, "type": m.type,
+                  "analyte": m.analyte, "category": m.category, "retired": m.retired} for m in found]
+    return render_template("fl_methods.html", rows=rows_, may_write=_may_write(None))
+
+
+@bp.get("/methods/new")
+@login_required
+def method_new():
+    with SessionLocal() as db_session:
+        eqs = db_session.execute(select(FlEquipment).order_by(FlEquipment.name, FlEquipment.id)).scalars().all()
+    return render_template("fl_method_form.html", row=None, values={},
+                           equipment=[{"id": e.id, "name": e.name} for e in eqs],
+                           types=fl_service.METHOD_TYPES)
+
+
+@bp.post("/methods/create")
+def method_create():
+    if not _may_write(None):
+        _refuse_write()
+    with SessionLocal() as db_session:
+        try:
+            row = fl_service.save_test_method(db_session, request.form, by=g.user.username)
+        except Problem as problem:
+            db_session.rollback()
+            flash(str(problem), "error")
+            return redirect(url_for("fl.method_new"))
+        db_session.commit()
+        flash(f"Test method {row.name} recorded.", "success")
+    return redirect(url_for("fl.method", method_id=row.id))
+
+
+@bp.get("/methods/<int:method_id>")
+def method(method_id: int):
+    """One test method: its parameters and the equipment it is taken on."""
+    with SessionLocal() as db_session:
+        row = db_session.get(FlTestMethod, method_id)
+        if row is None:
+            abort(404)
+        params = db_session.execute(
+            select(FlTestMethodParam).where(FlTestMethodParam.method_id_fk == method_id)
+            .order_by(FlTestMethodParam.id)
+        ).scalars().all()
+        equipment = db_session.get(FlEquipment, row.equipment_id_fk) if row.equipment_id_fk else None
+        eqs = db_session.execute(select(FlEquipment).order_by(FlEquipment.name, FlEquipment.id)).scalars().all()
+    return render_template("fl_method.html", row=row, params=params, equipment=equipment,
+                           equipment_choices=[{"id": e.id, "name": e.name} for e in eqs],
+                           may_write=_may_write(row))
+
+
+@bp.post("/methods/<int:method_id>/update")
+def method_update(method_id: int):
+    if not _may_write(None):
+        _refuse_write()
+    with SessionLocal() as db_session:
+        row = db_session.get(FlTestMethod, method_id)
+        if row is None:
+            abort(404)
+        if not _may_write(row):
+            _refuse_write()
+        try:
+            fl_service.save_test_method(db_session, request.form, method=row, by=g.user.username)
+        except Problem as problem:
+            db_session.rollback()
+            flash(str(problem), "error")
+            return redirect(url_for("fl.method", method_id=method_id))
+        db_session.commit()
+        flash(f"Test method {row.name} updated.", "success")
+    return redirect(url_for("fl.method", method_id=method_id))
+
+
+# ---------------------------------------------------------------- equipment
+
+@bp.get("/equipment")
+def equipment():
+    """The equipment records: what the lab has, and where it stands."""
+    with SessionLocal() as db_session:
+        found = db_session.execute(
+            select(FlEquipment).order_by(FlEquipment.name, FlEquipment.id)
+        ).scalars().all()
+        rows_ = [{"id": e.id, "uid": e.uid, "name": e.name, "model": e.model,
+                  "serial": e.serial, "location": e.location, "status": e.status,
+                  "asset_tag": e.asset_tag} for e in found]
+    return render_template("fl_equipment.html", rows=rows_, may_write=_may_write(None))
+
+
+@bp.get("/equipment/new")
+@login_required
+def equipment_new():
+    return render_template("fl_equipment_form.html", row=None, values={},
+                           statuses=fl_service.EQUIPMENT_STATUSES)
+
+
+@bp.post("/equipment/create")
+def equipment_create():
+    if not _may_write(None):
+        _refuse_write()
+    with SessionLocal() as db_session:
+        try:
+            row = fl_service.save_equipment(db_session, request.form, by=g.user.username)
+        except Problem as problem:
+            db_session.rollback()
+            flash(str(problem), "error")
+            return redirect(url_for("fl.equipment_new"))
+        db_session.commit()
+        flash(f"Equipment {row.name} recorded.", "success")
+    return redirect(url_for("fl.equipment_item", equipment_id=row.id))
+
+
+@bp.get("/equipment/<int:equipment_id>")
+def equipment_item(equipment_id: int):
+    with SessionLocal() as db_session:
+        row = db_session.get(FlEquipment, equipment_id)
+        if row is None:
+            abort(404)
+    return render_template("fl_equipment_detail.html", row=row,
+                           statuses=fl_service.EQUIPMENT_STATUSES, may_write=_may_write(row))
+
+
+@bp.post("/equipment/<int:equipment_id>/update")
+def equipment_update(equipment_id: int):
+    if not _may_write(None):
+        _refuse_write()
+    with SessionLocal() as db_session:
+        row = db_session.get(FlEquipment, equipment_id)
+        if row is None:
+            abort(404)
+        if not _may_write(row):
+            _refuse_write()
+        try:
+            fl_service.save_equipment(db_session, request.form, equipment=row, by=g.user.username)
+        except Problem as problem:
+            db_session.rollback()
+            flash(str(problem), "error")
+            return redirect(url_for("fl.equipment_item", equipment_id=equipment_id))
+        db_session.commit()
+        flash(f"Equipment {row.name} updated.", "success")
+    return redirect(url_for("fl.equipment_item", equipment_id=equipment_id))
+
+
+# ---------------------------------------------------------------- procedure templates
+
+@bp.get("/templates")
+def templates():
+    """The step presets / procedure templates."""
+    with SessionLocal() as db_session:
+        found = db_session.execute(
+            select(FlProcedureTemplate).order_by(FlProcedureTemplate.name, FlProcedureTemplate.id)
+        ).scalars().all()
+        rows_ = [{"id": t.id, "uid": t.uid, "name": t.name, "description": t.description,
+                  "industry": t.industry} for t in found]
+    return render_template("fl_templates.html", rows=rows_, may_write=_may_write(None))
+
+
+@bp.get("/templates/new")
+@login_required
+def template_new():
+    with SessionLocal() as db_session:
+        eqs = db_session.execute(select(FlEquipment).order_by(FlEquipment.name, FlEquipment.id)).scalars().all()
+    return render_template("fl_template_form.html", row=None, values={},
+                           equipment=[{"id": e.id, "name": e.name} for e in eqs])
+
+
+@bp.post("/templates/create")
+def template_create():
+    if not _may_write(None):
+        _refuse_write()
+    with SessionLocal() as db_session:
+        try:
+            row = fl_service.save_template(db_session, request.form, by=g.user.username)
+        except Problem as problem:
+            db_session.rollback()
+            flash(str(problem), "error")
+            return redirect(url_for("fl.template_new"))
+        db_session.commit()
+        flash(f"Template {row.name} recorded.", "success")
+    return redirect(url_for("fl.template", template_id=row.id))
+
+
+@bp.get("/templates/<int:template_id>")
+def template(template_id: int):
+    """One template: the steps and parameters it lays down when applied."""
+    with SessionLocal() as db_session:
+        row = db_session.get(FlProcedureTemplate, template_id)
+        if row is None:
+            abort(404)
+        steps = db_session.execute(
+            select(FlProcedureTemplateStep).where(FlProcedureTemplateStep.template_id_fk == template_id)
+            .order_by(FlProcedureTemplateStep.step_order)
+        ).scalars().all()
+        params = db_session.execute(
+            select(FlProcedureTemplateParam).where(FlProcedureTemplateParam.template_id_fk == template_id)
+            .order_by(FlProcedureTemplateParam.id)
+        ).scalars().all()
+        laid_down = fl_service.apply_template(db_session, row)
+    return render_template("fl_template.html", row=row, steps=steps, params=params,
+                           laid_down=laid_down, may_write=_may_write(row))
+
+
+@bp.post("/templates/<int:template_id>/update")
+def template_update(template_id: int):
+    if not _may_write(None):
+        _refuse_write()
+    with SessionLocal() as db_session:
+        row = db_session.get(FlProcedureTemplate, template_id)
+        if row is None:
+            abort(404)
+        if not _may_write(row):
+            _refuse_write()
+        try:
+            fl_service.save_template(db_session, request.form, template=row, by=g.user.username)
+        except Problem as problem:
+            db_session.rollback()
+            flash(str(problem), "error")
+            return redirect(url_for("fl.template", template_id=template_id))
+        db_session.commit()
+        flash(f"Template {row.name} updated.", "success")
+    return redirect(url_for("fl.template", template_id=template_id))

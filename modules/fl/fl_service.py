@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 from datetime import datetime
+from itertools import zip_longest
 
 from sqlalchemy import func, select
 
@@ -22,7 +23,13 @@ from .models import (
     FlProcessStep,
     FlSample,
     FlStockMovement,
+    FlTestMethod,
+    FlTestMethodParam,
     FlTheoreticalParam,
+    FlEquipment,
+    FlProcedureTemplate,
+    FlProcedureTemplateParam,
+    FlProcedureTemplateStep,
 )
 
 # A nested formulation may not go deeper than this, and may not name itself
@@ -985,3 +992,204 @@ def _variant_rows(form) -> list[dict]:
             raise Problem("A variant row names an ingredient.")
         rows.append({"ingredient_id": ident, "amount": number(amount), "unit": unit or "g"})
     return rows
+
+
+# ---------------------------------------------------------------- test methods, equipment and presets
+
+METHOD_TYPES = ("scalar", "ordinal", "categorical", "time_series")
+EQUIPMENT_STATUSES = ("in_service", "out_of_service", "calibrating", "retired")
+
+
+def _reference_id(session, form, key: str, model, what: str) -> int | None:
+    """An optional reference someone typed: blank means none, a number that
+    is not one of the lab's records is refused."""
+    ref = text(form, key, 20)
+    if not ref:
+        return None
+    try:
+        ident = int(ref)
+    except ValueError:
+        raise Problem(f"{what} is not one of the lab's.") from None
+    if session.get(model, ident) is None:
+        raise Problem(f"{what} is not one of the lab's.")
+    return ident
+
+
+def _put(form, row, key: str, value, form_key: str | None = None) -> None:
+    """A field the form actually sent replaces what is there; one it left out
+    is untouched (so a small edit form cannot wipe a record)."""
+    if (form_key or key) in form:
+        setattr(row, key, value)
+
+
+def save_test_method(session, form, method: FlTestMethod | None = None, by: str = "") -> FlTestMethod:
+    """A test method and its parameter definitions. The parameters are the
+    method's: name, the unit it reads in, and the method it defaults to."""
+    name = text(form, "name", 200)
+    if method is None:
+        if not name:
+            raise Problem("A test method needs its name.")
+        method = FlTestMethod(name=name)
+        method.owner = by
+    _put(form, method, "name", name)
+    method_type = text(form, "type", 40) or "scalar"
+    if method_type not in METHOD_TYPES:
+        raise Problem("A test method's type is one of: " + ", ".join(METHOD_TYPES) + ".")
+    _put(form, method, "type", method_type)
+    _put(form, method, "analyte", text(form, "analyte", 200))
+    _put(form, method, "category", text(form, "category", 120))
+    _put(form, method, "default_unit", text(form, "default_unit", 40))
+    _put(form, method, "default_method", text(form, "default_method", 200))
+    _put(form, method, "spec", text(form, "spec", 4000))
+    _put(form, method, "decimals", _decimals(form))
+    _put(form, method, "sop_text", text(form, "sop_text", 8000))
+    _put(form, method, "sample_prep", text(form, "sample_prep", 8000))
+    _put(form, method, "equipment_id_fk", _reference_id(session, form, "equipment_id", FlEquipment, "That equipment"), "equipment_id")
+    _put(form, method, "calc_formula", text(form, "calc_formula", 8000))
+    _put(form, method, "approved_by", text(form, "approved_by", 80) or by)
+    _put(form, method, "notes", text(form, "notes", 4000))
+    _put(form, method, "retired", text(form, "retired") in ("1", "true", "on"))
+    method.updated_at = datetime.utcnow()
+    session.add(method)
+    session.flush()
+    if "param_name" in form:
+        _save_method_params(session, form, method)
+    return method
+
+
+def _decimals(form) -> int | None:
+    ref = text(form, "decimals", 10)
+    if not ref:
+        return None
+    got = number(ref)
+    if got is None or not 0 <= got <= 12:
+        raise Problem("The decimals must be a whole number between 0 and 12.")
+    return int(got)
+
+
+def _save_method_params(session, form, method: FlTestMethod) -> None:
+    """The method's parameter rows, replaced each save (a row left blank is
+    skipped)."""
+    session.query(FlTestMethodParam).filter_by(method_id_fk=method.id).delete()
+    for name, unit, method_ref in zip_longest(_list_values(form, "param_name"),
+                                               _list_values(form, "param_unit"),
+                                               _list_values(form, "param_method"), fillvalue=""):
+        if not name:
+            continue
+        session.add(FlTestMethodParam(method_id_fk=method.id, name=name[:200],
+                                      unit=(unit or "")[:40], method=(method_ref or "")[:200]))
+
+
+def save_equipment(session, form, equipment: FlEquipment | None = None, by: str = "") -> FlEquipment:
+    """A piece of equipment and its identity."""
+    name = text(form, "name", 200)
+    if equipment is None:
+        if not name:
+            raise Problem("A piece of equipment needs its name.")
+        equipment = FlEquipment(name=name)
+        equipment.owner = by
+    else:
+        equipment.name = name or equipment.name
+    _put(form, equipment, "model", text(form, "model", 200))
+    _put(form, equipment, "serial", text(form, "serial", 200))
+    _put(form, equipment, "manufacturer", text(form, "manufacturer", 200))
+    _put(form, equipment, "location", text(form, "location", 200))
+    _put(form, equipment, "category", text(form, "category", 120))
+    _put(form, equipment, "asset_tag", text(form, "asset_tag", 80))
+    status = text(form, "status", 40)
+    if status and status not in EQUIPMENT_STATUSES:
+        raise Problem("That equipment status is not one of the ones the form offers.")
+    _put(form, equipment, "status", status)
+    _put(form, equipment, "notes", text(form, "notes", 4000))
+    equipment.updated_at = datetime.utcnow()
+    session.add(equipment)
+    session.flush()
+    return equipment
+
+
+def save_template(session, form, template: FlProcedureTemplate | None = None, by: str = "") -> FlProcedureTemplate:
+    """A step preset / procedure template with its equipment list, steps and
+    parameter entries. Applying it is what lays those down in a new test."""
+    name = text(form, "name", 200)
+    if template is None:
+        if not name:
+            raise Problem("A procedure template needs its name.")
+        template = FlProcedureTemplate(name=name)
+        template.owner = by
+    else:
+        template.name = name or template.name
+    _put(form, template, "description", text(form, "description", 8000))
+    _put(form, template, "industry", text(form, "industry", 120))
+    _put(form, template, "duration", range_number(form, "duration", "The duration", 0, 1e9))
+    _put(form, template, "temperature", range_number(form, "temperature", "The temperature", -273, 1e4))
+    _put(form, template, "rpm", range_number(form, "rpm", "The rpm", 0, 1e9))
+    if "equip_name" in form:
+        template.equipment_list = json.dumps(_equipment_list(form))
+    _put(form, template, "notes", text(form, "notes", 4000))
+    template.updated_at = datetime.utcnow()
+    session.add(template)
+    session.flush()
+    if "step_desc" in form:
+        _save_template_steps(session, form, template)
+    if "tparam_name" in form:
+        _save_template_params(session, form, template)
+    return template
+
+
+def _equipment_list(form) -> list[dict]:
+    """The equipment a template uses, as name/id pairs (blanks skipped)."""
+    rows = []
+    for name, ref in zip_longest(_list_values(form, "equip_name"), _list_values(form, "equip_id"), fillvalue=""):
+        if not name:
+            continue
+        entry = {"name": name[:200]}
+        if ref:
+            try:
+                entry["equipment_id"] = int(ref)
+            except ValueError:
+                raise Problem("That equipment is not one of the lab's.") from None
+        rows.append(entry)
+    return rows
+
+
+def _save_template_steps(session, form, template: FlProcedureTemplate) -> None:
+    session.query(FlProcedureTemplateStep).filter_by(template_id_fk=template.id).delete()
+    for order, description in zip_longest(_list_values(form, "step_order"), _list_values(form, "step_desc"), fillvalue=""):
+        if not description:
+            continue
+        session.add(FlProcedureTemplateStep(template_id_fk=template.id,
+                                            step_order=_step_order(order), description=description))
+
+
+def _step_order(ref: str) -> int:
+    got = number(ref)
+    return int(got) if got is not None else 0
+
+
+def _save_template_params(session, form, template: FlProcedureTemplate) -> None:
+    session.query(FlProcedureTemplateParam).filter_by(template_id_fk=template.id).delete()
+    for name, unit, method_ref in zip_longest(_list_values(form, "tparam_name"),
+                                               _list_values(form, "tparam_unit"),
+                                               _list_values(form, "tparam_method"), fillvalue=""):
+        if not name:
+            continue
+        session.add(FlProcedureTemplateParam(template_id_fk=template.id, name=name[:200],
+                                             unit=(unit or "")[:40], method=(method_ref or "")[:200]))
+
+
+def apply_template(session, template: FlProcedureTemplate) -> dict:
+    """What applying a template lays down for a new test: its steps in order
+    and its parameter entries to be filled in."""
+    steps = session.execute(
+        select(FlProcedureTemplateStep).where(FlProcedureTemplateStep.template_id_fk == template.id)
+        .order_by(FlProcedureTemplateStep.step_order)
+    ).scalars().all()
+    params = session.execute(
+        select(FlProcedureTemplateParam).where(FlProcedureTemplateParam.template_id_fk == template.id)
+        .order_by(FlProcedureTemplateParam.id)
+    ).scalars().all()
+    return {
+        "steps": [{"step_order": s.step_order, "description": s.description} for s in steps],
+        "params": [{"name": p.name, "unit": p.unit, "method": p.method} for p in params],
+        "equipment": json.loads(template.equipment_list or "[]"),
+    }

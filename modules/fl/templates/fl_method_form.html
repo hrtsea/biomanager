@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block page_title %}{{ _('New test method') }}{% endblock %}
+{% block page_heading %}{{ _('New test method') }}{% endblock %}
+{% block page_subtitle %}{{ _('How a measurement is made, what unit it reads in, and what it is judged by.') }}{% endblock %}
+
+{% block content %}
+<form method="post" action="{{ url_for('fl.method_create') }}" class="max-w-3xl flex flex-col gap-4">
+  <section class="rounded-lg border border-hairline p-4">
+    <div class="grid gap-3 md:grid-cols-2">
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Name') }} *</span>
+        <input name="name" required maxlength="200"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Type') }}</span>
+        <select name="type">{% for t in types %}<option value="{{ t }}">{{ t|tr }}</option>{% endfor %}</select></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Analyte') }}</span>
+        <input name="analyte" maxlength="200"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Category') }}</span>
+        <input name="category" maxlength="120"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Default unit') }}</span>
+        <input name="default_unit" maxlength="40"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Default method') }}</span>
+        <input name="default_method" maxlength="200"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Acceptance spec') }}</span>
+        <input name="spec" maxlength="4000"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Decimals') }}</span>
+        <input name="decimals" type="number" min="0" max="12" class="w-24"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Equipment') }}</span>
+        <select name="equipment_id"><option value="">{{ _('None') }}</option>
+          {% for e in equipment %}<option value="{{ e.id }}">{{ e.name }}</option>{% endfor %}
+        </select></label>
+      <label class="flex flex-col text-sm md:col-span-2"><span class="text-muted">{{ _('SOP') }}</span>
+        <textarea name="sop_text" rows="3"></textarea></label>
+      <label class="flex flex-col text-sm md:col-span-2"><span class="text-muted">{{ _('Sample preparation') }}</span>
+        <textarea name="sample_prep" rows="2"></textarea></label>
+      <label class="flex flex-col text-sm md:col-span-2"><span class="text-muted">{{ _('Notes') }}</span>
+        <textarea name="notes" rows="2"></textarea></label>
+    </div>
+    <h2 class="text-ink font-semibold mt-4 mb-2">{{ _('Parameters') }}</h2>
+    <p class="text-muted text-sm mb-2">{{ _('The parameters this method defines. Leave a row blank to skip it.') }}</p>
+    <div class="flex flex-wrap gap-2 items-end text-sm">
+      <label class="flex flex-col"><span class="text-muted">{{ _('Name') }}</span>
+        <input name="param_name" maxlength="200"></label>
+      <label class="flex flex-col"><span class="text-muted">{{ _('Unit') }}</span>
+        <input name="param_unit" maxlength="40" class="w-24"></label>
+      <label class="flex flex-col"><span class="text-muted">{{ _('Default method') }}</span>
+        <input name="param_method" maxlength="200"></label>
+    </div>
+  </section>
+  <div class="flex gap-2">
+    <button type="submit" class="btn btn-primary">{{ _('Save') }}</button>
+    <a class="btn" href="{{ url_for('fl.methods') }}">{{ _('Cancel') }}</a>
+  </div>
+</form>
+{% endblock %}

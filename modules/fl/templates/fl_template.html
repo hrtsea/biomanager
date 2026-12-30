@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block page_title %}{{ row.name }}{% endblock %}
+{% block page_heading %}{{ row.name }}{% endblock %}
+{% block page_subtitle %}<a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.templates') }}">{{ _('All procedure templates') }}</a>{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl flex flex-col gap-4">
+  <section class="rounded-lg border border-hairline p-4">
+    <dl class="text-sm grid grid-cols-[10rem_1fr] gap-y-1">
+      {% if row.description %}<dt class="text-muted">{{ _('Description') }}</dt><dd class="text-ink">{{ row.description }}</dd>{% endif %}
+      {% if row.industry %}<dt class="text-muted">{{ _('Industry') }}</dt><dd class="text-ink">{{ row.industry }}</dd>{% endif %}
+      {% if row.duration is not none %}<dt class="text-muted">{{ _('Duration') }}</dt><dd class="text-ink tabular-nums">{{ '%g'|format(row.duration) }}</dd>{% endif %}
+      {% if row.temperature is not none %}<dt class="text-muted">{{ _('Temperature') }}</dt><dd class="text-ink tabular-nums">{{ '%g'|format(row.temperature) }}</dd>{% endif %}
+      {% if row.rpm is not none %}<dt class="text-muted">{{ _('RPM') }}</dt><dd class="text-ink tabular-nums">{{ '%g'|format(row.rpm) }}</dd>{% endif %}
+      {% if row.notes %}<dt class="text-muted">{{ _('Notes') }}</dt><dd class="text-ink">{{ row.notes }}</dd>{% endif %}
+    </dl>
+  </section>
+
+  <section class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('What applying this template lays down') }}</h2>
+    <p class="text-muted text-sm mb-2">{{ _('The steps and parameter entries a new test starts with, ready to be filled in.') }}</p>
+    <h3 class="text-ink font-medium mt-3 mb-1">{{ _('Steps') }}</h3>
+    {% if laid_down.steps %}
+    <ol class="text-sm flex flex-col gap-1 list-decimal list-inside">
+      {% for step in laid_down.steps %}<li class="text-ink">{{ step.description }}</li>{% endfor %}
+    </ol>
+    {% else %}
+    <p class="text-muted text-sm">{{ _('No steps defined yet.') }}</p>
+    {% endif %}
+    <h3 class="text-ink font-medium mt-3 mb-1">{{ _('Parameters to fill in') }}</h3>
+    {% if laid_down.params %}
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="text-muted text-left border-b border-hairline">
+          <th class="px-2 py-1.5">{{ _('Name') }}</th>
+          <th class="px-2 py-1.5">{{ _('Unit') }}</th>
+          <th class="px-2 py-1.5">{{ _('Default method') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in laid_down.params %}
+        <tr class="border-b border-hairline">
+          <td class="px-2 py-1.5">{{ p.name }}</td>
+          <td class="px-2 py-1.5">{{ p.unit }}</td>
+          <td class="px-2 py-1.5">{{ p.method }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="text-muted text-sm">{{ _('No parameter entries defined yet.') }}</p>
+    {% endif %}
+    {% if laid_down.equipment %}
+    <h3 class="text-ink font-medium mt-3 mb-1">{{ _('Equipment') }}</h3>
+    <ul class="text-sm flex flex-col gap-1">
+      {% for e in laid_down.equipment %}<li class="text-ink">{{ e.name }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block page_title %}{{ row.name }}{% endblock %}
+{% block page_heading %}{{ row.name }}{% endblock %}
+{% block page_subtitle %}<a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.methods') }}">{{ _('All test methods') }}</a>{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl flex flex-col gap-4">
+  <section class="rounded-lg border border-hairline p-4">
+    <dl class="text-sm grid grid-cols-[10rem_1fr] gap-y-1">
+      <dt class="text-muted">{{ _('Type') }}</dt><dd class="text-ink">{{ row.type|tr }}</dd>
+      <dt class="text-muted">{{ _('Analyte') }}</dt><dd class="text-ink">{{ row.analyte }}</dd>
+      <dt class="text-muted">{{ _('Category') }}</dt><dd class="text-ink">{{ row.category }}</dd>
+      <dt class="text-muted">{{ _('Default unit') }}</dt><dd class="text-ink">{{ row.default_unit }}</dd>
+      <dt class="text-muted">{{ _('Default method') }}</dt><dd class="text-ink">{{ row.default_method }}</dd>
+      <dt class="text-muted">{{ _('Acceptance spec') }}</dt><dd class="text-ink">{{ row.spec }}</dd>
+      {% if row.decimals is not none %}<dt class="text-muted">{{ _('Decimals') }}</dt><dd class="text-ink tabular-nums">{{ row.decimals }}</dd>{% endif %}
+      {% if equipment %}<dt class="text-muted">{{ _('Equipment') }}</dt><dd class="text-ink"><a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.equipment_item', equipment_id=equipment.id) }}">{{ equipment.name }}</a></dd>{% endif %}
+      {% if row.sop_text %}<dt class="text-muted">{{ _('SOP') }}</dt><dd class="text-ink">{{ row.sop_text }}</dd>{% endif %}
+      {% if row.sample_prep %}<dt class="text-muted">{{ _('Sample preparation') }}</dt><dd class="text-ink">{{ row.sample_prep }}</dd>{% endif %}
+      {% if row.notes %}<dt class="text-muted">{{ _('Notes') }}</dt><dd class="text-ink">{{ row.notes }}</dd>{% endif %}
+    </dl>
+  </section>
+
+  <section class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('Parameters') }}</h2>
+    {% if params %}
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="text-muted text-left border-b border-hairline">
+          <th class="px-2 py-1.5">{{ _('Name') }}</th>
+          <th class="px-2 py-1.5">{{ _('Unit') }}</th>
+          <th class="px-2 py-1.5">{{ _('Default method') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in params %}
+        <tr class="border-b border-hairline">
+          <td class="px-2 py-1.5">{{ p.name }}</td>
+          <td class="px-2 py-1.5">{{ p.unit }}</td>
+          <td class="px-2 py-1.5">{{ p.method }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="text-muted">{{ _('No parameters defined yet.') }}</p>
+    {% endif %}
+  </section>
+
+  {% if may_write %}
+  <section class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('Edit method') }}</h2>
+    <form method="post" action="{{ url_for('fl.method_update', method_id=row.id) }}" class="flex flex-wrap gap-2 items-end text-sm">
+      <label class="flex flex-col"><span class="text-muted">{{ _('Name') }}</span>
+        <input name="name" value="{{ row.name }}" required maxlength="200"></label>
+      <label class="flex flex-col"><span class="text-muted">{{ _('Default unit') }}</span>
+        <input name="default_unit" value="{{ row.default_unit }}" maxlength="40" class="w-28"></label>
+      <label class="flex flex-col"><span class="text-muted">{{ _('Acceptance spec') }}</span>
+        <input name="spec" value="{{ row.spec }}" maxlength="4000"></label>
+      <label class="flex flex-col"><span class="text-muted">{{ _('Equipment') }}</span>
+        <select name="equipment_id"><option value="">{{ _('None') }}</option>
+          {% for e in equipment_choices %}<option value="{{ e.id }}" {% if row.equipment_id_fk == e.id %}selected{% endif %}>{{ e.name }}</option>{% endfor %}
+        </select></label>
+      <button type="submit" class="btn btn-sm btn-primary">{{ _('Save') }}</button>
+    </form>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

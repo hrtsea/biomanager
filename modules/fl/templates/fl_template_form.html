@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block page_title %}{{ _('New template') }}{% endblock %}
+{% block page_heading %}{{ _('New template') }}{% endblock %}
+{% block page_subtitle %}{{ _('A routine way of doing a test: its steps, equipment and parameter entries.') }}{% endblock %}
+
+{% block content %}
+<form method="post" action="{{ url_for('fl.template_create') }}" class="max-w-3xl flex flex-col gap-4">
+  <section class="rounded-lg border border-hairline p-4">
+    <div class="grid gap-3 md:grid-cols-2">
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Name') }} *</span>
+        <input name="name" required maxlength="200"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Industry') }}</span>
+        <input name="industry" maxlength="120"></label>
+      <label class="flex flex-col text-sm md:col-span-2"><span class="text-muted">{{ _('Description') }}</span>
+        <textarea name="description" rows="2"></textarea></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Duration') }}</span>
+        <input name="duration" type="number" step="any" min="0" class="w-32"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Temperature') }}</span>
+        <input name="temperature" type="number" step="any" class="w-32"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('RPM') }}</span>
+        <input name="rpm" type="number" step="any" min="0" class="w-32"></label>
+      <label class="flex flex-col text-sm md:col-span-2"><span class="text-muted">{{ _('Notes') }}</span>
+        <textarea name="notes" rows="2"></textarea></label>
+    </div>
+
+    <h2 class="text-ink font-semibold mt-4 mb-2">{{ _('Equipment') }}</h2>
+    <p class="text-muted text-sm mb-2">{{ _('The equipment this template uses. Leave a row blank to skip it.') }}</p>
+    <div class="flex flex-wrap gap-2 items-end text-sm">
+      <label class="flex flex-col"><span class="text-muted">{{ _('Name') }}</span>
+        <input name="equip_name" maxlength="200"></label>
+      <label class="flex flex-col"><span class="text-muted">{{ _('Equipment') }}</span>
+        <select name="equip_id"><option value="">{{ _('None') }}</option>
+          {% for e in equipment %}<option value="{{ e.id }}">{{ e.name }}</option>{% endfor %}
+        </select></label>
+    </div>
+
+    <h2 class="text-ink font-semibold mt-4 mb-2">{{ _('Steps') }}</h2>
+    <p class="text-muted text-sm mb-2">{{ _('Steps in the order they are done. Leave the description blank to skip a row.') }}</p>
+    <div class="flex flex-wrap gap-2 items-end text-sm">
+      <label class="flex flex-col"><span class="text-muted">{{ _('Order') }}</span>
+        <input name="step_order" type="number" min="0" class="w-20"></label>
+      <label class="flex flex-col"><span class="text-muted">{{ _('Description') }}</span>
+        <input name="step_desc" maxlength="4000"></label>
+    </div>
+
+    <h2 class="text-ink font-semibold mt-4 mb-2">{{ _('Parameters to fill in') }}</h2>
+    <p class="text-muted text-sm mb-2">{{ _('The parameter entries laid down when the template is applied. Leave a row blank to skip it.') }}</p>
+    <div class="flex flex-wrap gap-2 items-end text-sm">
+      <label class="flex flex-col"><span class="text-muted">{{ _('Name') }}</span>
+        <input name="tparam_name" maxlength="200"></label>
+      <label class="flex flex-col"><span class="text-muted">{{ _('Unit') }}</span>
+        <input name="tparam_unit" maxlength="40" class="w-24"></label>
+      <label class="flex flex-col"><span class="text-muted">{{ _('Default method') }}</span>
+        <input name="tparam_method" maxlength="200"></label>
+    </div>
+  </section>
+  <div class="flex gap-2">
+    <button type="submit" class="btn btn-primary">{{ _('Save') }}</button>
+    <a class="btn" href="{{ url_for('fl.templates') }}">{{ _('Cancel') }}</a>
+  </div>
+</form>
+{% endblock %}

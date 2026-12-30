@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block page_title %}{{ _('New equipment') }}{% endblock %}
+{% block page_heading %}{{ _('New equipment') }}{% endblock %}
+{% block page_subtitle %}{{ _('A piece of equipment a measurement is taken on.') }}{% endblock %}
+
+{% block content %}
+<form method="post" action="{{ url_for('fl.equipment_create') }}" class="max-w-3xl flex flex-col gap-4">
+  <section class="rounded-lg border border-hairline p-4">
+    <div class="grid gap-3 md:grid-cols-2">
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Name') }} *</span>
+        <input name="name" required maxlength="200"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Model') }}</span>
+        <input name="model" maxlength="200"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Serial') }}</span>
+        <input name="serial" maxlength="200"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Manufacturer') }}</span>
+        <input name="manufacturer" maxlength="200"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Location') }}</span>
+        <input name="location" maxlength="200"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Owner') }}</span>
+        <input name="owner" maxlength="200"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Category') }}</span>
+        <input name="category" maxlength="120"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Asset tag') }}</span>
+        <input name="asset_tag" maxlength="80"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Status') }}</span>
+        <select name="status"><option value="">{{ _('None') }}</option>
+          {% for s in statuses %}<option value="{{ s }}">{{ s|tr }}</option>{% endfor %}
+        </select></label>
+      <label class="flex flex-col text-sm md:col-span-2"><span class="text-muted">{{ _('Notes') }}</span>
+        <textarea name="notes" rows="2"></textarea></label>
+    </div>
+  </section>
+  <div class="flex gap-2">
+    <button type="submit" class="btn btn-primary">{{ _('Save') }}</button>
+    <a class="btn" href="{{ url_for('fl.equipment') }}">{{ _('Cancel') }}</a>
+  </div>
+</form>
+{% endblock %}

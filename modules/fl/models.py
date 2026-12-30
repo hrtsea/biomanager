@@ -259,8 +259,98 @@ class FlSample(FlCommon, Base):
     notes: Mapped[str] = mapped_column(Text, default="")
 
 
+class FlTestMethod(FlCommon, Base):
+    """A test method: how a measurement is made and what it is judged by.
+    Described once and reused by every reading that measures the same thing,
+    so the whole lab measures on one definition."""
+    __tablename__ = "fl_test_method"
+
+    name: Mapped[str] = mapped_column(String(200))
+    type: Mapped[str] = mapped_column(String(40), default="scalar")
+    analyte: Mapped[str] = mapped_column(String(200), default="")
+    category: Mapped[str] = mapped_column(String(120), default="")
+    default_unit: Mapped[str] = mapped_column(String(40), default="")
+    default_method: Mapped[str] = mapped_column(String(200), default="")
+    spec: Mapped[str] = mapped_column(Text, default="")
+    decimals: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    sop_text: Mapped[str] = mapped_column(Text, default="")
+    sample_prep: Mapped[str] = mapped_column(Text, default="")
+    equipment_id_fk: Mapped[int | None] = mapped_column(ForeignKey("fl_equipment.id"), nullable=True, index=True)
+    calc_formula: Mapped[str] = mapped_column(Text, default="")
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    approved_by: Mapped[str] = mapped_column(String(80), default="")
+    retired: Mapped[bool] = mapped_column(default=False)
+    notes: Mapped[str] = mapped_column(Text, default="")
+
+
+class FlTestMethodParam(FlCommon, Base):
+    """A parameter the method defines: its name, the unit it reads in, and
+    the method it defaults to."""
+    __tablename__ = "fl_test_method_param"
+
+    method_id_fk: Mapped[int] = mapped_column(ForeignKey("fl_test_method.id"), index=True)
+    name: Mapped[str] = mapped_column(String(200))
+    unit: Mapped[str] = mapped_column(String(40), default="")
+    method: Mapped[str] = mapped_column(String(200), default="")
+
+
+class FlEquipment(FlCommon, Base):
+    """A piece of equipment: what it is, where it lives, and whether it is
+    in service. Measurements name the equipment they were taken on."""
+    __tablename__ = "fl_equipment"
+
+    name: Mapped[str] = mapped_column(String(200))
+    model: Mapped[str] = mapped_column(String(200), default="")
+    serial: Mapped[str] = mapped_column(String(200), default="")
+    manufacturer: Mapped[str] = mapped_column(String(200), default="")
+    location: Mapped[str] = mapped_column(String(200), default="")
+    owner: Mapped[str] = mapped_column(String(200), default="")
+    category: Mapped[str] = mapped_column(String(120), default="")
+    asset_tag: Mapped[str] = mapped_column(String(80), default="")
+    status: Mapped[str] = mapped_column(String(40), default="")
+    notes: Mapped[str] = mapped_column(Text, default="")
+
+
+class FlProcedureTemplate(FlCommon, Base):
+    """A step preset / procedure template: the routine way a test is done.
+    Applying it to a new test lays down the steps and parameter entries to
+    be filled in, rather than starting from a blank."""
+    __tablename__ = "fl_procedure_template"
+
+    name: Mapped[str] = mapped_column(String(200))
+    description: Mapped[str] = mapped_column(Text, default="")
+    industry: Mapped[str] = mapped_column(String(120), default="")
+    duration: Mapped[float | None] = mapped_column(Float, nullable=True)
+    temperature: Mapped[float | None] = mapped_column(Float, nullable=True)
+    rpm: Mapped[float | None] = mapped_column(Float, nullable=True)
+    equipment_list: Mapped[str] = mapped_column(Text, default="[]")
+    notes: Mapped[str] = mapped_column(Text, default="")
+
+
+class FlProcedureTemplateParam(FlCommon, Base):
+    """A parameter entry a template lays down when it is applied: the name
+    to fill in, its unit, and the method it defaults to."""
+    __tablename__ = "fl_procedure_template_param"
+
+    template_id_fk: Mapped[int] = mapped_column(ForeignKey("fl_procedure_template.id"), index=True)
+    name: Mapped[str] = mapped_column(String(200))
+    unit: Mapped[str] = mapped_column(String(40), default="")
+    method: Mapped[str] = mapped_column(String(200), default="")
+
+
+class FlProcedureTemplateStep(FlCommon, Base):
+    """One step of a template, in the order it is done."""
+    __tablename__ = "fl_procedure_template_step"
+
+    template_id_fk: Mapped[int] = mapped_column(ForeignKey("fl_procedure_template.id"), index=True)
+    step_order: Mapped[int] = mapped_column(Integer, default=0)
+    description: Mapped[str] = mapped_column(Text, default="")
+
+
 __all__ = [
     "FlClient", "FlProject", "FlIngredient", "FlIngredientDoc", "FlFormulation",
     "FlComposition", "FlProcessStep", "FlTheoreticalParam", "FlCustomField",
     "FlFormulaVersion", "FlBatch", "FlLot", "FlStockMovement", "FlSample",
+    "FlTestMethod", "FlTestMethodParam", "FlEquipment",
+    "FlProcedureTemplate", "FlProcedureTemplateParam", "FlProcedureTemplateStep",
 ]
