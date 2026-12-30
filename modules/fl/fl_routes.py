@@ -69,6 +69,22 @@ def inject_page_formulations():
     return {"fl_page_rows": [{"id": f.id, "name": f.name, "uid": f.uid} for f in rows_]}
 
 
+@bp.app_context_processor
+def inject_notebook_links():
+    """Notebook pages that mention the record on screen, for the way back
+    from a formlab detail page."""
+    record_type = next((key for key, spec in fl_service.NOTEBOOK_RECORDS.items()
+                        if request.endpoint == spec[1]), None)
+    if record_type is None:
+        return {}
+    record_id = (request.view_args or {}).get(fl_service.NOTEBOOK_RECORDS[record_type][2])
+    if record_id is None:
+        return {}
+    from app.notebook_routes import _page_backlinks
+    with SessionLocal() as db_session:
+        return {"fl_note_rows": _page_backlinks(db_session, [record_type], record_id)}
+
+
 @bp.before_request
 def require_login():
     """Nobody reaches a formlab page without signing in."""

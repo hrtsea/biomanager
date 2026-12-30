@@ -1420,3 +1420,69 @@ def release_approval(session, approval: FlApproval) -> FlApproval:
     approval.updated_at = datetime.utcnow()
     session.flush()
     return approval
+
+
+# ---------------------------------------------------------------- notebook links
+
+# The record types a notebook page can @link: (model, detail endpoint, view
+# argument, name column, @ label, noun for a missing-record message).
+NOTEBOOK_RECORDS = {
+    "fl_formulation": (FlFormulation, "fl.formulation", "formulation_id", "name", "Formulation", "Formulation"),
+    "fl_batch": (FlBatch, "fl.batch", "batch_id", "batch_number", "Batch", "Batch"),
+    "fl_sample": (FlSample, "fl.sample", "sample_id", "sample_number", "Sample", "Sample"),
+    "fl_test_result": (FlTestResult, "fl.result", "result_id", "result_number", "Test result", "Test result"),
+}
+
+def notebook_mention_types() -> list[dict]:
+    """The @ words that link a notebook page to a formlab record."""
+    from app.i18n import gettext
+    return [{"key": key, "label": gettext(spec[4]), "noun": gettext(spec[5])}
+            for key, spec in NOTEBOOK_RECORDS.items()]
+
+def notebook_search(session, record_type: str, query: str, limit: int) -> list[dict]:
+    """Matches for the @ menu: a number finds that record, words find its
+    name or uid."""
+    from app.formutil import _record_number, like_pattern
+    from app.i18n import gettext
+    spec = NOTEBOOK_RECORDS.get(record_type)
+    if spec is None:
+        return []
+    model, _endpoint, _arg, name_field, label, _noun = spec
+    stmt = select(model)
+    if query:
+        like = like_pattern(query)
+        found = getattr(model, name_field).ilike(like, escape="\\") | model.uid.ilike(like, escape="\\")
+        number = _record_number(query)
+        if number is not None:
+            stmt = stmt.where(found | (model.id == number)).order_by(model.id != number)
+        else:
+            stmt = stmt.where(found)
+    rows = session.scalars(stmt.order_by(model.id.desc()).limit(limit)).all()
+    return [{"type": record_type, "type_label": gettext(label), "id": row.id,
+             "name": getattr(row, name_field) or "",
+             "label": f"#{row.id} · {getattr(row, name_field) or row.uid or '(no name)'}"}
+            for row in rows]
+
+def notebook_lookup(session, record_type: str, record_id: int) -> dict | None:
+    """What the popover on an @<fl_type> <id> chip shows, for a record that
+    still exists and is visible to whoever is signed in."""
+    from app.i18n import gettext
+    spec = NOTEBOOK_RECORDS.get(record_type)
+    if spec is None:
+        return None
+    model, _endpoint, _arg, name_field, label, _noun = spec
+    row = session.get(model, record_id)
+    if row is None:
+        return None
+    name = getattr(row, name_field) or row.uid or f"#{record_id}"
+    fields = [("UID", row.uid), ("Owner", row.owner)]
+    if record_type == "fl_formulation":
+        fields += [("Version", row.version_label), ("Status", row.status)]
+    elif record_type == "fl_batch":
+        fields += [("Amount", " ".join(v for v in (row.qty, row.unit) if v)), ("Made by", row.made_by)]
+    elif record_type == "fl_sample":
+        fields += [("Status", row.status), ("Prepared by", row.prepared_by)]
+    elif record_type == "fl_test_result":
+        fields += [("Status", row.status), ("Verdict", row.overall), ("Tested by", row.tested_by)]
+    return {"ok": True, "label": f"#{record_id} · {name}", "type_label": gettext(label),
+            "name": name, "fields": [[k, str(v)] for k, v in fields if v]}

@@ -105,3 +105,7 @@ class TheDisabledApp(unittest.TestCase):
     def test_audit_and_sync_do_not_track_the_module(self):
         self.assertNotIn("fl_ingredient", self.report["tracked"])
         self.assertNotIn("fl_ingredient", self.report["synced"])
+
+    def test_no_formlab_notebook_links_are_registered(self):
+        self.assertFalse([k for k in self.report["mention_types"] if k.startswith("fl_")])
+        self.assertEqual(self.report["fl_search"], 400)

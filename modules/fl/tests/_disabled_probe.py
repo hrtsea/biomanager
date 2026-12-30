@@ -46,6 +46,9 @@ c = app.test_client()
 with c.session_transaction() as sess:
     sess["user_id"], sess["auth"] = uid, stamp
 rail = c.get("/home").get_data(as_text=True).split("</aside>")[0]
+notebook = c.get("/notebook").get_data(as_text=True)
+mention_types = json.loads(notebook.split('id="nb-mention-types">', 1)[1].split("</script>", 1)[0])
+fl_search = c.get("/notebook/search/fl_formulation?q=").status_code
 
 print(json.dumps({
     "routes": [{"rule": r.rule, "endpoint": r.endpoint} for r in app.url_map.iter_rules()],
@@ -57,6 +60,8 @@ print(json.dumps({
     "ingredient_by_owner": 1,
     "doc_rows": 0,
     "paths": paths,
+    "mention_types": [t["key"] for t in mention_types],
+    "fl_search": fl_search,
     "tracked": sorted(audit.TRACKED_TABLES),
     "synced": sorted(sync_clock.SYNCED_TABLES),
 }))

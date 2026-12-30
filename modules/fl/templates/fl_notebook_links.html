@@ -1,0 +1,15 @@
+<section class="rounded-lg border border-hairline p-4">
+  <h2 class="text-ink font-semibold mb-2">{{ _('Notebook pages') }}</h2>
+  {% if fl_note_rows %}
+  <ul class="text-sm flex flex-col gap-1">
+    {% for note in fl_note_rows %}
+    <li class="border-b border-hairline py-1.5">
+      <a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('notebook', tab=note.tab_id, page=note.page_id) }}">{{ note.page_title }}</a>
+      {% if note.snippet %}<span class="text-muted"> · {{ note.snippet }}</span>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="text-muted text-sm">{{ _('No notebook pages mention this record yet.') }}</p>
+  {% endif %}
+</section>

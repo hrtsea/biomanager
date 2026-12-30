@@ -22,6 +22,7 @@ from flask import abort, flash, g, jsonify, redirect, render_template, request, 
 from sqlalchemy import case, delete, func, select, update
 
 from .db import SessionLocal
+from modules import registry as module_registry
 from . import access, i18n, lab
 from .i18n import gettext
 from .models import (
@@ -177,6 +178,9 @@ def _notebook_page(library: str | None = None):
         # before a rename still reads as one.
         mention_types = [{"key": key, "label": m.label, "noun": m.item_noun, **({"old": True} if key != m.key else {})}
                          for key, m in _mention_modules(db_session, with_old=True).items()]
+        if module_registry.enabled("fl"):
+            from modules.fl import fl_service
+            mention_types += fl_service.notebook_mention_types()
         from . import zotero
         zotero_state = zotero.state(zotero.link_for(db_session, g.user.username))
 
@@ -857,6 +861,12 @@ def _mention_label(module: InventoryModule, item: InventoryItem, with_noun: bool
 def notebook_lookup_item(key: str, number: int):
     """What the popover on an @<inventory> <n> chip shows."""
     from . import inventory_service as inventories
+    if module_registry.enabled("fl"):
+        from modules.fl import fl_service
+        if key in fl_service.NOTEBOOK_RECORDS:
+            with SessionLocal() as db_session:
+                found = fl_service.notebook_lookup(db_session, key, number)
+            return jsonify(found) if found else (jsonify({"ok": False}), 404)
     with SessionLocal() as db_session:
         module = _mention_modules(db_session, with_old=True).get(key)
         item = module and db_session.scalar(select(InventoryItem).where(
@@ -937,6 +947,16 @@ def notebook_open_mention(entity_type: str, number: int):
     """Where an @mention (@mouse 12, @plasmid 4, @order 7) leads: the record
     itself, not its list. The number is the one people see."""
     with SessionLocal() as db_session:
+        if module_registry.enabled("fl"):
+            from modules.fl import fl_service
+            spec = fl_service.NOTEBOOK_RECORDS.get(entity_type)
+            if spec is not None:
+                model, endpoint, arg, _name, label, _noun = spec
+                if db_session.get(model, number) is not None:
+                    return redirect(url_for(endpoint, **{arg: number}))
+                flash(gettext("There is no %(noun)s #%(number)s in %(database)s.",
+                              noun=gettext(label), number=number, database="FormLab"), "warning")
+                return redirect(url_for("fl.index"))
         if entity_type == "mouse":
             mouse = db_session.scalar(select(MouseRecord).where(MouseRecord.mouse_id == number))
             if mouse is not None:
@@ -968,6 +988,47 @@ def notebook_open_mention(entity_type: str, number: int):
     abort(404)
 
 
+def _page_backlinks(db_session, keys: list[str], entity_id: int) -> list[dict]:
+    """Notebook pages the signed-in person may open that mention @<key> <id>."""
+    import re
+    found = None
+    for key in keys:
+        clause = NotebookPage.body.ilike(like_pattern(f"@{key} {entity_id}"), escape="\\")
+        found = clause if found is None else (found | clause)
+    stmt = (
+        lab_notebook.accessible_filter(
+            select(NotebookPage).join(NotebookTab, NotebookPage.tab_id_fk == NotebookTab.id))
+        .where(found)
+        .order_by(NotebookPage.updated_at.desc())
+        .limit(25)
+    )
+    rows = db_session.scalars(stmt).all()
+    items = []
+    # Use a word-boundary check to avoid `@mouse 12` matching `@mouse 123`.
+    pattern = re.compile(rf"@(?:{'|'.join(re.escape(k) for k in keys)})\s+{entity_id}(?!\d)")
+    for page in rows:
+        body = page.body or ""
+        m = pattern.search(body)
+        if not m:
+            continue
+        start = max(0, m.start() - 40)
+        end = min(len(body), m.end() + 60)
+        snippet = body[start:end].replace("\n", " ").strip()
+        if start > 0:
+            snippet = "…" + snippet
+        if end < len(body):
+            snippet = snippet + "…"
+        items.append({
+            "page_id": page.id,
+            "page_title": page.title or "Untitled page",
+            "tab_id": page.tab_id_fk,
+            "tab_title": page.tab.title if page.tab else "",
+            "snippet": snippet,
+            "updated_at": page.updated_at.isoformat(),
+        })
+    return items
+
+
 @app.route("/notebook/backlinks/<entity_type>/<int:entity_id>")
 @login_required
 def notebook_backlinks(entity_type: str, entity_id: int):
@@ -981,46 +1042,16 @@ def notebook_backlinks(entity_type: str, entity_id: int):
         # before a rename is the same record as "@primary_antibodies 5".
         keys = [entity_type]
         if entity_type not in ("mouse", "plasmid", "order"):
+            if module_registry.enabled("fl"):
+                from modules.fl import fl_service
+                if entity_type in fl_service.NOTEBOOK_RECORDS:
+                    items = _page_backlinks(db_session, keys, entity_id)
+                    return jsonify({"ok": True, "count": len(items), "items": items})
             known = _mention_modules(db_session, with_old=True)
             if entity_type not in known:
                 return jsonify({"ok": False, "error": "bad type"}), 400
             keys = [k for k, m in known.items() if m.id == known[entity_type].id]
-        found = None
-        for key in keys:
-            clause = NotebookPage.body.ilike(like_pattern(f"@{key} {entity_id}"), escape="\\")
-            found = clause if found is None else (found | clause)
-        stmt = (
-            lab_notebook.accessible_filter(
-                select(NotebookPage).join(NotebookTab, NotebookPage.tab_id_fk == NotebookTab.id))
-            .where(found)
-            .order_by(NotebookPage.updated_at.desc())
-            .limit(25)
-        )
-        rows = db_session.scalars(stmt).all()
-        items = []
-        # Use a word-boundary check to avoid `@mouse 12` matching `@mouse 123`.
-        import re
-        pattern = re.compile(rf"@(?:{'|'.join(re.escape(k) for k in keys)})\s+{entity_id}(?!\d)")
-        for page in rows:
-            body = page.body or ""
-            m = pattern.search(body)
-            if not m:
-                continue
-            start = max(0, m.start() - 40)
-            end = min(len(body), m.end() + 60)
-            snippet = body[start:end].replace("\n", " ").strip()
-            if start > 0:
-                snippet = "…" + snippet
-            if end < len(body):
-                snippet = snippet + "…"
-            items.append({
-                "page_id": page.id,
-                "page_title": page.title or "Untitled page",
-                "tab_id": page.tab_id_fk,
-                "tab_title": page.tab.title if page.tab else "",
-                "snippet": snippet,
-                "updated_at": page.updated_at.isoformat(),
-            })
+        items = _page_backlinks(db_session, keys, entity_id)
         return jsonify({"ok": True, "count": len(items), "items": items})
 
 
@@ -1030,6 +1061,11 @@ def notebook_search_entity(entity_type: str):
     query = (request.args.get("q") or "").strip()
     limit = max(1, min(arg_int("limit", 8), 25))
     with SessionLocal() as db_session:
+        if module_registry.enabled("fl"):
+            from modules.fl import fl_service
+            if entity_type in fl_service.NOTEBOOK_RECORDS:
+                return jsonify({"ok": True,
+                                "items": fl_service.notebook_search(db_session, entity_type, query, limit)})
         if entity_type == "mouse":
             stmt = select(MouseRecord)
             if _record_number(query) is not None:
@@ -1113,6 +1149,10 @@ def notebook_search_entity(entity_type: str):
             kinds = [[_mouse_mention(m) for m in db_session.scalars(mouse_stmt).all()],
                      [_plasmid_mention(p) for p in _plasmid_hits(db_session, query, each)],
                      [_order_mention(o) for o in _order_items_query(db_session, query, each)]]
+            if module_registry.enabled("fl"):
+                from modules.fl import fl_service
+                kinds += [fl_service.notebook_search(db_session, key, query, limit)
+                          for key in fl_service.NOTEBOOK_RECORDS]
 
             # A bare "@": what this person made or changed lately comes first,
             # then the newest mice, plasmids and orders not among them.
