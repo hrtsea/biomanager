@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- FormLab mark — conical flask on the brand-blue circle -->
+  <circle cx="32" cy="32" r="32" fill="#2563eb"/>
+  <path d="M 27.085171,28.914341 16.435214,46.118123 c -1.844844,3.195368 -0.408839,5.734597 3.276915,5.734597 h 24.576824 c 3.684277,0.0102 5.119442,-2.543238 3.276912,-5.734597 L 36.915911,28.914341 Z"
+        fill="none" stroke="#ffffff" stroke-width="3.2769" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m 26.5,5 h 11 v 19 h -11 z" transform="matrix(0.81922768,0,0,0.81922777,5.7852601,4.3375097)"
+        fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m 43.469725,42.021986 c -7.512184,6.348323 -15.989334,-6.949037 -22.938368,0 l -3.276914,7.373049 h 29.492195 z"
+        fill="#ffffff" stroke="#ffffff" stroke-width="3.2769" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
