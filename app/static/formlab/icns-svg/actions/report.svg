@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#000000">
+  <!-- Document page with two text lines and an ascending mini bar-chart, drawn
+       as one evenodd path so it stays a single colour and recolours uniformly
+       (the knocked-out lines/bars show whatever is behind, like the other icons). -->
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM8.5 6h7v1.5h-7V6zm0 3h5v1.5h-5V9zm0 5.5h1.8V18H8.5v-3.5zm3.1-2h1.8V18h-1.8v-5.5zm3.1-2h1.8V18h-1.8V10.5z"/>
+</svg>

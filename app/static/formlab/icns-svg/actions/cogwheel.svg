@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="64mm"
+   height="64mm"
+   viewBox="0 0 64 64"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="cogwheel.svg"
+   inkscape:export-filename="cogwheel.svg"
+   inkscape:export-xdpi="96"
+   inkscape:export-ydpi="96"
+   inkscape:version="1.4.2 (ebf0e940, 2025-05-08)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="2.6048848"
+     inkscape:cx="69.868733"
+     inkscape:cy="89.447334"
+     inkscape:window-width="1680"
+     inkscape:window-height="939"
+     inkscape:window-x="0"
+     inkscape:window-y="30"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="layer10" />
+  <defs
+     id="defs1" />
+  <g
+     id="layer10"
+     inkscape:label="cog">
+    <path
+       id="path1"
+       style="fill:#000000;stroke:#000000;stroke-width:0;stroke-linecap:round"
+       d="M 32.000114 9.9999064 A 22 22 0 0 0 9.9999064 32.000114 A 22 22 0 0 0 32.000114 53.999805 A 22 22 0 0 0 53.999805 32.000114 A 22 22 0 0 0 32.000114 9.9999064 z M 32.000114 16.000057 A 16.000058 16.000058 0 0 1 48.000171 32.000114 A 16.000058 16.000058 0 0 1 32.000114 48.000171 A 16.000058 16.000058 0 0 1 16.000057 32.000114 A 16.000058 16.000058 0 0 1 32.000114 16.000057 z "
+       inkscape:label="circle" />
+    <path
+       id="path26"
+       style="fill:#000000;stroke:#000000;stroke-width:0;stroke-linecap:round"
+       d="M 32.499825 4.4999837 A 6.5 27.5 0 0 0 27.625704 13.807943 A 27.5 6.5 60 0 0 18.74976 8.1845133 A 27.5 6.5 60 0 0 19.182808 18.682581 A 27.5 6.5 30 0 0 8.6842244 18.250049 A 27.5 6.5 30 0 0 14.308171 27.125476 A 27.5 6.5 0 0 0 5.0002116 32.000114 A 27.5 6.5 0 0 0 14.738635 36.962602 A 6.5 27.5 58.77941 0 0 8.9823975 46.254024 A 6.5 27.5 58.77941 0 0 19.469096 45.59825 A 6.5 27.5 28.77941 0 0 19.260323 56.103035 A 6.5 27.5 28.77941 0 0 27.719238 50.633085 A 6.5 27.5 0 0 0 32.499825 59.500244 A 6.5 27.5 0 0 0 37.374463 50.192285 A 27.5 6.5 60 0 0 46.24989 55.815715 A 27.5 6.5 60 0 0 45.817358 45.317647 A 27.5 6.5 30 0 0 56.315942 45.750179 A 27.5 6.5 30 0 0 50.691996 36.874752 A 27.5 6.5 0 0 0 59.999955 32.000114 A 27.5 6.5 0 0 0 50.261015 27.037626 A 6.5 27.5 58.77941 0 0 56.017253 17.745687 A 6.5 27.5 58.77941 0 0 45.530554 18.401978 A 6.5 27.5 28.77941 0 0 45.739327 7.8966756 A 6.5 27.5 28.77941 0 0 44.886666 7.6946208 A 6.5 27.5 28.77941 0 0 37.280412 13.367143 A 6.5 27.5 0 0 0 32.499825 4.4999837 z M 32.000114 16.000057 A 16.000058 16.000058 0 0 1 48.000171 32.000114 A 16.000058 16.000058 0 0 1 32.000114 48.000171 A 16.000058 16.000058 0 0 1 16.000057 32.000114 A 16.000058 16.000058 0 0 1 32.000114 16.000057 z "
+       inkscape:label="gear" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:6;stroke-linecap:butt;stroke-dasharray:none"
+       d="m 31.998757,32.000603 -9,-15.588457"
+       id="path33"
+       sodipodi:nodetypes="cc"
+       inkscape:transform-center-x="4.5017472"
+       inkscape:transform-center-y="-7.7962474" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:6;stroke-linecap:butt;stroke-dasharray:none"
+       d="m 32.003126,32.002117 h 18"
+       id="path34"
+       sodipodi:nodetypes="cc"
+       inkscape:transform-center-x="-9.0026218"
+       inkscape:transform-center-y="-0.0005049" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:6;stroke-linecap:butt;stroke-dasharray:none"
+       d="m 31.99963,32.005145 -9,15.588456"
+       id="path35"
+       sodipodi:nodetypes="cc"
+       inkscape:transform-center-x="4.5008742"
+       inkscape:transform-center-y="7.7967511" />
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- Open book (Browse examples, 2026-10-22): two pages meeting at the spine. The bottom edges bow more than the
+       top ones (Jun: at icon size an equal arc reads flatter at the bottom), so it looks like a real open book.
+       Drawn for FormLab; used as a CSS mask. -->
+  <g fill="none" stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M32 13Q20 6 5 9V50Q18 43 32 56Z"/>
+    <path d="M32 13Q44 6 59 9V50Q46 43 32 56Z"/>
+  </g>
+</svg>

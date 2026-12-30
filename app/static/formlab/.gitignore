@@ -1,0 +1,67 @@
+# Per-device publish config (paths differ per machine) — not committed
+scripts/publish.local
+
+# Claude Code worktree dirs — created per session, never to be tracked
+.claude/worktrees/
+# Per-machine, auto-accumulated permission allowlist. Every session appends to
+# it, so tracking it across two machines + concurrent sessions caused constant
+# divergence and stash/merge conflicts (a stray marker made it invalid JSON,
+# which the extension reports as "unable to parse Claude settings file"). It
+# holds only permissions.allow — no secrets — and Claude Code regenerates it as
+# you approve commands. Share a curated baseline via .claude/settings.json instead.
+.claude/settings.local.json
+.DS_Store
+
+# FUSE filesystem artifacts (created when an open file is unlinked on a FUSE mount)
+.fuse_hidden*
+**/.fuse_hidden*
+
+# Supabase CLI local state (rewrites on every CLI run; project-ref/pooler-url are machine-local)
+supabase/.temp/
+
+# Credential files. CLAUDE.md forbids committing them; this is the backstop,
+# added when scripts/reclaim-orphaned-storage.mjs made a service-role key part
+# of a documented workflow (it reads from the environment, never a file).
+.env
+.env.*
+!.env.example
+
+# serve.py bytecode cache
+__pycache__/
+mcp/supabase/.temp/
+
+# Deploy build (scripts/build-dist.mjs): output and its pinned esbuild
+/dist/
+.build-tools/
+
+# --- fork 本地追加（根布局：上游镜像在仓根，fork 内容在 fork/）---------------
+# 同步器运行态台账、字节码缓存与本地验证树/探针（不入库）
+.run/
+/tmp/
+*.pyc
+
+# --- biomanager bridge: only js/ css/ icns-svg/ fonts/ + index.html are served ---
+admin/
+auth/
+data/
+docs/
+docs-cn/
+fork/
+free/
+functions/
+hardware/
+kiosk/
+mcp/
+privacy/
+pro/
+prowall/
+scripts/
+signin/
+supabase/
+team/
+terms/
+test/
+unsubscribe/
+vendor-src/
+welcome/
+vendor/

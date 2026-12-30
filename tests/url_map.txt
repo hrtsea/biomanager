@@ -305,6 +305,8 @@
 /feedback/usage/heartbeat	feedback.set_heartbeat	POST
 /fl/ingredients	fl.ingredients	GET
 /fl/static/<path:filename>	fl.static	GET
+/formlab/	_formlab_index	GET
+/formlab/<path:sub>	_formlab_asset	GET
 /getting-started/hide	lab.hide_getting_started	POST
 /groups	groups.page	GET
 /groups/<int:group_id>/delete	groups.remove	POST

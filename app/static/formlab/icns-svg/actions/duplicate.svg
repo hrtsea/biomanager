@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   version="1.1"
+   id="svg1"
+   width="64"
+   height="64"
+   viewBox="0 0 63.999999 64"
+   sodipodi:docname="open.svg"
+   inkscape:export-filename="duplicate.svg"
+   inkscape:export-xdpi="96"
+   inkscape:export-ydpi="96"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1">
+    <inkscape:page
+       x="0"
+       y="0"
+       width="64"
+       height="64"
+       id="page2"
+       margin="0"
+       bleed="0" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1" />
+  <g
+     id="g1">
+    <path
+       id="rect1"
+       style="fill:#000000;stroke-width:3.39397;stroke-linecap:round;stroke-linejoin:round"
+       d="M 12.076172,4 C 7.6015554,4 4,7.6015554 4,12.076172 V 37.923828 C 4,42.398443 7.6015554,46 12.076172,46 H 37.923828 C 42.398443,46 46,42.398443 46,37.923828 V 12.076172 C 46,7.6015554 42.398443,4 37.923828,4 Z M 12.25,8 h 25.5 C 40.1045,8 42,9.8954999 42,12.25 v 25.5 C 42,40.1045 40.1045,42 37.75,42 H 12.25 C 9.8954999,42 8,40.1045 8,37.75 V 12.25 C 8,9.8954999 9.8954999,8 12.25,8 Z" />
+    <path
+       id="path6"
+       style="fill:#000000;stroke-width:3.39397;stroke-linecap:round;stroke-linejoin:round"
+       d="M 26.076172,18 C 21.601556,18 18,21.601555 18,26.076172 V 51.923828 C 18,56.398443 21.601555,60 26.076172,60 H 51.923828 C 56.398443,60 60,56.398443 60,51.923828 V 26.076172 C 60,21.601556 56.398443,18 51.923828,18 Z M 26.25,22 h 25.5 c 2.3545,0 4.25,1.8955 4.25,4.25 v 25.5 C 56,54.1045 54.1045,56 51.75,56 H 26.25 C 23.8955,56 22,54.1045 22,51.75 V 26.25 C 22,23.8955 23.8955,22 26.25,22 Z" />
+  </g>
+</svg>

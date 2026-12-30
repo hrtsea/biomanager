@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="64mm"
+   height="64mm"
+   viewBox="0 0 64 64"
+   version="1.1"
+   xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="flaskClip">
+      <path d="M 27.085171,28.914341 16.435214,46.118123 c -1.844844,3.195368 -0.408839,5.734597 3.276915,5.734597 h 24.576824 c 3.684277,0.0102 5.119442,-2.543238 3.276912,-5.734597 L 36.915911,28.914341 Z"/>
+    </clipPath>
+    <style>
+      /* CSS transform animation (not SMIL): SMIL runs on the main thread, which
+         is blocked exactly when this logo is shown as a loading indicator, so the
+         wave would freeze. A CSS transform animation is GPU-composited and keeps
+         scrolling through a main-thread block, and it also animates when the SVG
+         is used as an &lt;img&gt; (where SMIL can render only the first frame). */
+      .fl-wave { animation: flWaveScroll 1.6s linear infinite; }
+      @keyframes flWaveScroll {
+        from { transform: translateX(0); }
+        to   { transform: translateX(22.938px); }
+      }
+      @media (prefers-reduced-motion: reduce) { .fl-wave { animation: none; } }
+    </style>
+  </defs>
+
+  <!-- Blue circle background -->
+  <ellipse cx="32" cy="32" rx="32" ry="32" fill="#2563eb"/>
+
+  <!-- Clipped liquid -->
+  <g clip-path="url(#flaskClip)">
+    <!-- Solid base fill -->
+    <rect x="-100" y="46" width="300" height="20" fill="#ffffff"/>
+
+    <!-- Scrolling wave (CSS-animated) -->
+    <path
+       class="fl-wave"
+       fill="#ffffff"
+       stroke="#ffffff"
+       stroke-width="3.2769"
+       stroke-linecap="round"
+       stroke-linejoin="round"
+       d="m -25.346356,42.021986 c -7.512184,6.348323 -15.989334,-6.949037 -22.938368,0 l -3.276914,7.373049 h 29.492195 z m 22.9160796,0 c -7.5121838,6.348323 -15.9893326,-6.949037 -22.9383666,0 l -3.276914,7.373049 H 0.84663656 Z m 22.9839204,0 c -7.512184,6.348323 -15.989334,-6.949037 -22.9383682,0 l -3.276914,7.373049 H 23.830557 Z m 22.916081,0 c -7.512184,6.348323 -15.989334,-6.949037 -22.938368,0 l -3.276914,7.373049 h 29.492195 z"/>
+  </g>
+
+  <!-- Beaker outline on top -->
+  <path
+     style="fill:none;stroke:#ffffff;stroke-width:3.2769;stroke-linecap:round;stroke-linejoin:round;"
+     d="M 27.085171,28.914341 16.435214,46.118123 c -1.844844,3.195368 -0.408839,5.734597 3.276915,5.734597 h 24.576824 c 3.684277,0.0102 5.119442,-2.543238 3.276912,-5.734597 L 36.915911,28.914341 Z"/>
+
+  <!-- Tube/neck -->
+  <path
+     style="fill:none;stroke:#ffffff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;"
+     d="m 26.5,5 h 11 v 19 h -11 z"
+     transform="matrix(0.81922768,0,0,0.81922777,5.7852601,4.3375097)"/>
+</svg>

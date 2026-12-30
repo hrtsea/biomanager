@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="64mm"
+   height="64mm"
+   viewBox="0 0 64 64"
+   version="1.1"
+   id="svg1"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <g
+     id="layer18">
+    <path
+       id="rect43"
+       style="fill:#000000;stroke:none;stroke-width:4.37522;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+       d="M 3.9997559,22 V 47.010999 C 3.9997559,49.220755 5.7840285,51 8.0000285,51 H 56.000199 c 2.216,0 3.999756,-1.779245 3.999756,-3.989001 V 22 L 34.057869,35.535601 a 4.6004341,4.8006515 0 0 1 -4.114994,0 z" />
+    <path
+       id="path43"
+       style="fill:#000000;stroke:none;stroke-width:4.32049;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+       d="M 8.6360303,17.55094 31.407214,30.079371 a 1.2299557,1.2299557 179.99978 0 0 1.185797,-5e-6 L 55.3637,17.550976 A 1.3596292,1.3596292 75.590247 0 0 54.708289,15.000118 H 37.291781 9.2914224 A 1.3596072,1.3596072 104.40953 0 0 8.6360303,17.55094 Z"
+       transform="matrix(1.163368,0,0,1.1034972,-5.2276202,-1.5524691)" />
+  </g>
+</svg>

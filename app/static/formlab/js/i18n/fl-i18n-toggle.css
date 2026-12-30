@@ -1,0 +1,82 @@
+/* Site i18n floating switcher (fork-owned).
+   Source of truth: fork/i18n/runtime/fl-i18n-toggle.css; generated copy: js/i18n/fl-i18n-toggle.css. */
+#fl-i18n-toggle {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  left: auto;
+  top: auto;
+  z-index: 2147483001;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--dk-line, #cbd5e1);
+  border-radius: 9px;
+  background: var(--dk-surface, #fff);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, .12);
+  font: 12px/1.4 system-ui, "Microsoft YaHei", sans-serif;
+  color: var(--dk-muted, #64748b);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#fl-i18n-toggle.dragging {
+  cursor: grabbing;
+  box-shadow: 0 6px 22px rgba(15, 23, 42, .22);
+}
+#fl-i18n-toggle button {
+  padding: 3px 9px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--dk-muted, #64748b);
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#fl-i18n-toggle button:hover {
+  background: rgba(37, 99, 235, .08);
+}
+#fl-i18n-toggle button.on {
+  background: var(--dk-blue-bg2, #2563eb);
+  color: #fff;
+  font-weight: 600;
+}
+#fl-i18n-toggle button.fl-i18n-toggle-action {
+  padding: 3px 6px;
+  color: var(--dk-muted, #64748b);
+}
+#fl-i18n-toggle button[data-act="reset"] {
+  border-left: 1px solid var(--dk-line, #cbd5e1);
+  border-radius: 0 6px 6px 0;
+}
+#fl-i18n-toggle button[data-act="reset"]:hover,
+#fl-i18n-toggle button.fl-i18n-toggle-action:hover {
+  color: var(--dk-blue-fg, #2563eb);
+}
+#fl-i18n-toggle .fl-i18n-toggle-expand {
+  display: none;
+  font-weight: 600;
+}
+#fl-i18n-toggle.is-collapsed .fl-i18n-toggle-btn:not(.fl-i18n-toggle-expand) {
+  display: none;
+}
+#fl-i18n-toggle.is-collapsed .fl-i18n-toggle-expand {
+  display: inline-block;
+}
+@media (max-width: 600px) {
+  #fl-i18n-toggle {
+    right: 10px;
+    bottom: 10px;
+    left: auto;
+    transform: scale(.9);
+    transform-origin: right bottom;
+  }
+}
+@media print {
+  #fl-i18n-toggle {
+    display: none !important;
+  }
+}

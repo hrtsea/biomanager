@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- TTLab Tour storage wall. MUST be the first script: on /tour it moves every
+     storage read/write into a tour: namespace before anything else can touch
+     the real workspace. Inert on every other page. See js/tour-wall.js. -->
+<!-- Which database this address uses (docs/team/HOSTNAME_SEAM_DESIGN.md): first, before any script that talks to it. -->
+<script src="/js/fl-config.js?v=914e690428"></script>
+<script src="/js/i18n/i18next.min.js?v=31f20c2f43"></script>
+<script src="/js/i18n/fl-i18n-data.js?v=2d647e5d7d"></script>
+<script src="/js/i18n/fl-i18n.js?v=49579d5d05"></script>
+<script src="/js/i18n/fl-i18n-toggle.js?v=692002eb25"></script>
+<script src="/js/db-hosts.js?v=09cfeab493"></script>
+<script src="/js/tour-wall.js?v=fe0c041e99"></script>
+<!-- ============================================================
+     Tier-routing bootstrap (must run BEFORE any other script/asset).
+     -------------------------------------------------------------
+     localhost:60000 hosts both the Free SPA (this file, at /) and
+     the signin page (at /signin/). A first-time visitor with no
+     cookie is sent through signin to pick a path. Subsequent visits
+     skip signin via the fv_tier cookie.
+
+       fv_tier = "free"  → render this page (the Free SPA, below)
+       fv_tier = "pro"   → attempt to inject /js/pro/index.js. If
+                           the Pro module is present, it boots
+                           on top of the same Free shell, layering
+                           in cloud sync / collaboration / paid
+                           features via the five __pro hooks
+                           (onMutation / onSignout / onAuthError /
+                           getCurrentUser / syncStatus). If the
+                           module is absent (404 or syntax error),
+                           we fall back to rendering the Free shell
+                           so the user is never stuck on a blank
+                           page. They can still hit Switch account
+                           to land back at /signin.
+       (no cookie)       → first-time visitor → /signin
+
+     The cookie is non-sensitive (just a hint), JS-readable, and
+     set either by /signin's "Continue to Free" button or by the
+     backend on a successful Pro sign-in. The actual auth credential
+     (fv_refresh) is a separate HttpOnly cookie set by the backend.
+
+     CORE INVARIANT: nothing below this script reads fv_tier. The
+     bootstrap is the ONLY place that branches on tier. Once Pro
+     loads it self-registers via window.__pro = {...}; core code
+     just feature-detects by checking whether that object is set
+     and whether a given hook exists on it.
+     ============================================================ -->
+<script>
+  (function() {
+    // TTLab Tour (/tour): no tier, no sign-in, no Pro module, no invite or scan
+    // hand-off. The wall already set __flTour. Keep it out of search results.
+    if (window.__flTour) {
+      try { var nr = document.createElement('meta'); nr.name = 'robots'; nr.content = 'noindex'; document.head.appendChild(nr); } catch (e) {}
+      return;
+    }
+    // Capture a workspace invite token from the link (/?invite=<token>) BEFORE
+    // any /signin redirect strips the query string. js/pro/index.js redeems it
+    // after Pro sign-in (_consumePendingInvite). localStorage so it survives the
+    // signin bounce and even a fresh sign-up.
+    var hasInvite = false;
+    try {
+      var im = location.search.match(/[?&]invite=([^&]+)/);
+      if (im) { localStorage.setItem('formlab_pending_invite', decodeURIComponent(im[1])); hasInvite = true; }
+    } catch (e) {}
+
+    // Same idea for a QR scan deep-link (#scan/<id>): a fresh load (e.g. opened by a
+    // phone camera) bounces a Pro user through /signin, which DROPS the URL hash. So
+    // stash the scan target now, before any redirect; the app resolves it after
+    // load/login (js/barcode.js _bcConsumePendingScan).
+    try {
+      var sm = (location.hash || '').match(/^#scan\/([^?&#\s]+)/);
+      if (sm) { var sid; try { sid = decodeURIComponent(sm[1]); } catch (_) { sid = sm[1]; } localStorage.setItem('formlab_scan_target', sid); }
+    } catch (e) {}
+    // A package's QR link (#package/<id>, 3B) the same way (js/views/packages.js _flPkgHandleLink).
+    try {
+      var pm = (location.hash || '').match(/^#package\/([0-9a-fA-F-]{36})$/);
+      if (pm) localStorage.setItem('formlab_package_target', pm[1]);
+    } catch (e) {}
+
+    // The daily summary's "Unsubscribe" link (#settings/notifications), the same way: js/review.js flSettingsLink.
+    try { if (location.hash === '#settings/notifications') localStorage.setItem('fl_settings_target', String(Date.now())); } catch (e) {}
+
+    // A Team trial link (?trial=team, localhost:60000's Try Team) the same way: a returning paid browser bounces
+    // through /signin, which drops the query, so the trial form never opened after sign-in (5 Dec). Stash the
+    // intent; js/team-trial.js resume() opens the form from it once signed in (good for 24 h).
+    try { if (/[?&]trial=team\b/.test(location.search)) localStorage.setItem('fl_team_trial_intent', String(Date.now())); } catch (e) {}
+
+    var m = document.cookie.match(/(?:^|;\s*)fv_tier=([^;]+)/);
+    var tier = m ? decodeURIComponent(m[1]) : null;
+    // Returning from a successful Lemon Squeezy checkout (/?sub=success): the
+    // account just paid, so force the Pro route regardless of a stale fv_tier
+    // cookie (which can still read 'free' after a free signup or "Continue Free").
+    // Without this the Free shell renders and pro/index.js — which runs the
+    // activation poll + paywall — never loads. Stash a flag too: the /signin
+    // validation bounce below drops the query string before pro/index.js sees it.
+    try {
+      if (/[?&]sub=success\b/.test(location.search)) {
+        tier = 'pro';
+        document.cookie = 'fv_tier=pro; Max-Age=31536000; Path=/; SameSite=Lax';
+        sessionStorage.setItem('fv_sub_success', '1');
+      }
+    } catch (e) {}
+    // RETURNING PAID BROWSER -> sign-in, never the Free app. formlab_pro_last_tier
+    // is written on every Pro boot and deliberately survives both sign-out and a
+    // lapsed session, so it reliably means "this browser last held a paid seat".
+    // Without this a paying customer whose session lapsed was demoted to
+    // fv_tier=free by js/pro/index.js's no-session path (correct: it stops a
+    // signed-out browser reading the last session's cloud rows) and then RELOADED
+    // INTO FREE, where their Pro workspace is not. That reload re-runs THIS
+    // bootstrap, so this one rule covers both the lapsed session and a cold
+    // return, and the security fix stays untouched: /signin shows no data.
+    // It is what happened to the first paying customer on 2026-09-24.
+    // Tier list mirrors _isEntitledTier in js/pro/index.js; keep them in step.
+    // ESCAPE HATCH: "Continue to TTLab Free" on /signin sets fv_prefer_free,
+    // which disables this until the next successful sign-in clears it
+    // (gotoAppAuthed), so nobody who wants Free is trapped in a loop.
+    try {
+      if (tier !== 'pro' && !hasInvite) {
+        var _lt = localStorage.getItem('formlab_pro_last_tier');
+        var _paid = _lt === 'pro' || _lt === 'team' || _lt === 'enterprise' || _lt === 'trial';
+        if (_paid && localStorage.getItem('fv_prefer_free') !== '1') {
+          location.replace('/signin/');
+          return;
+        }
+      }
+    } catch (e) {}
+    // Cold visitor, no tier cookie: default to Free and render the app directly —
+    // NO /signin/ interstitial. The sign-in page read as a Pro login wall and bounced
+    // first-timers, contradicting the "Free needs no signup, opens in ~5s" pitch. Set
+    // fv_tier=free so it's sticky, exactly like the "Choose Free" button and the /free
+    // shim do. EXCEPTION: a pending workspace invite must still go through Pro sign-in
+    // so its token can be redeemed. Returning Pro users on a fresh browser reach login
+    // via the Free account menu's "Sign In" button (signoutAndGoSignin → /signin).
+    // REVERSIBLE: restore the chooser-first flow by replacing this block with
+    // `if (!tier) { location.replace('/signin/'); return; }`. See the
+    // "cold-visitor-lands-in-free" memory note (2026-08-08) for why + how to revert.
+    if (!tier) {
+      if (hasInvite) { location.replace('/signin/'); return; }
+      try {
+        document.cookie = 'fv_tier=free; Max-Age=31536000; Path=/; SameSite=Lax'
+          + (location.protocol === 'https:' ? '; Secure' : '');
+      } catch (e) {}
+      tier = 'free';
+      // Tell analytics.js to fire a `free_chosen` milestone for this auto-landing.
+      // The visitor entered Free WITHOUT the /signin "Choose Free" click, so without
+      // this the funnel + Events graph would only ever see a raw Pageview here and the
+      // app-entry signal would vanish. Set once, on the cookie-less first visit only,
+      // so it matches the old once-per-browser "Chose Free" semantics.
+      try { window.__fvAutoFree = true; } catch (e) {}
+    }
+    // A pending invite on an existing Free cookie is an intent to join a Pro
+    // workspace — send them through Pro sign-in (or sign-up) to redeem the token.
+    if (hasInvite && tier !== 'pro') { location.replace('/signin/'); return; }
+    if (tier === 'pro') {
+      // Pro is normally re-validated through /signin: it checks the Supabase
+      // session and redirects back with a one-shot fv_validated flag. But that
+      // bounce shows a blocking "Verifying your session…" screen on EVERY load —
+      // slow whenever the access token needs a network refresh.
+      var validated = null;
+      try { validated = sessionStorage.getItem('fv_validated'); } catch (e) {}
+      // Fallback for when sessionStorage is unavailable (some private
+      // modes): /signin appends &nv=1 so we don't loop back forever.
+      var nvFallback = /[?&]nv=1(?:&|$)/.test(location.search);
+      // Dev carve-out: localhost (separate origin / own Supabase session) boots
+      // pro/index.js directly off the local session — the bounce just spins there.
+      var isLocalDev = /^(localhost|127\.0\.0\.1|\[::1\])$|^[a-z0-9-]+\.localhost$/.test(location.hostname);
+      // BOOT-DIRECT FAST PATH: if this browser already has a confirmed Pro
+      // session (fv_has_session, set on a prior validated load) AND remember-me is
+      // satisfied, skip the /signin round-trip and boot the shell directly.
+      // pro/index.js re-validates + refreshes the session in the BACKGROUND (it
+      // calls getSession() on boot regardless) and RLS enforces everything
+      // server-side, so the bounce is redundant for an authed user. Its two UNIQUE
+      // jobs are still honored: remember-me (the check below — a not-remembered
+      // session on a fresh browser context, i.e. no fv_session_allow, still
+      // bounces so /signin can sign it out) and no-session→login (if the marker is
+      // stale, pro/index.js sees no session under fv_boot_direct and goes /signin).
+      var bootDirect = false;
+      try {
+        var _hasSess  = localStorage.getItem('fv_has_session') === '1';
+        var _remember = localStorage.getItem('fv_remember') === '1';
+        var _sessAllow = sessionStorage.getItem('fv_session_allow') === '1';
+        bootDirect = _hasSess && (_remember || _sessAllow);
+      } catch (e) {}
+      if (!validated && !nvFallback && !isLocalDev && !bootDirect) { location.replace('/signin/'); return; }
+      // Booting off the local marker (not the /signin handback): flag it so
+      // pro/index.js redirects to /signin if the session turns out to be gone,
+      // instead of silently dropping to the Free shell.
+      if (!validated && bootDirect) { try { sessionStorage.setItem('fv_boot_direct', '1'); } catch (e) {} }
+      try { sessionStorage.removeItem('fv_validated'); } catch (e) {}
+      // Validated this load — fall through to boot the Pro shell.
+      // Try to load the Pro module synchronously so it has a chance to
+      // attach window.__pro BEFORE any view code runs. document.write
+      // is unusual but correct here: we need execution order to be
+      // bootstrap → pro/index.js → core scripts. The Pro module is
+      // expected to be small (<10 KB) — a glue file that registers
+      // hooks and lazy-loads its real bundles after the shell paints.
+      //
+      // If the Pro file 404s or fails to parse, we land on the Free
+      // shell — same as if the user picked Free — and the user can
+      // re-pick from the account menu. We do NOT bounce to /signin
+      // here: a Pro user mid-session with stale build state should
+      // still be able to read their local IndexedDB data.
+      var s = document.createElement('script');
+      s.src = '/js/pro/index.js?v=e1364d90c0';
+      s.onerror = function() {
+        console.warn('[TTLab] Pro module unavailable; falling back to Free shell.');
+        // Release the splash hold set by pro/index.js — if the script failed to
+        // load, nothing else will release it and the splash would stay forever.
+        window._fvSplashHold = false;
+        try { if (typeof window._hideBootSplash === 'function') window._hideBootSplash(); } catch (_) {}
+      };
+      document.write(s.outerHTML);
+      // Falls through to the rest of <head>, which will load the
+      // core scripts on top of (optionally) the Pro module.
+      return;
+    }
+    // tier === 'free' (or anything else we don't recognize) → render
+    // the Free SPA inline. Falls through to the rest of <head>.
+  })();
+</script>
+<script>
+  // The sidebar version label is off unless chosen (Settings → Appearance → Logo, stored as
+  // formlab_hide_version '0'); the localhost:60000 link takes its place (Jun, 1 Nov). "?hideversion" hides it,
+  // "?hideversion=0" shows it, sticky via localStorage. Sets a class on <html> (exists before <body> parses) so the
+  // label never flashes in.
+  (function () {
+    try {
+      var p = new URLSearchParams(location.search);
+      if (p.has('hideversion')) {
+        localStorage.setItem('formlab_hide_version', p.get('hideversion') === '0' ? '0' : '1');
+      }
+      if (localStorage.getItem('formlab_hide_version') !== '0') {
+        document.documentElement.classList.add('fl-hide-version');
+      }
+      if (localStorage.getItem('formlab_hide_wf') === '1') {
+        document.documentElement.classList.add('fl-hide-wf');
+      }
+      // Wordmark gradient, applied BEFORE paint for the same reason the tier
+      // pill is: deciding it after the app boots would show the flat badge
+      // first and swap it a few hundred ms in.
+      //
+      // GATED ON TIER, not just on the stored value. The setting is device-local
+      // and survives a downgrade, so without this check a lapsed Pro user keeps
+      // a Pro customization on the Free app. The preference is deliberately NOT
+      // cleared — it is remembered and simply not applied, so re-subscribing
+      // restores the choice instead of silently losing it.
+      var _wgPro = document.cookie.indexOf('fv_tier=pro') !== -1;
+      var _wg = _wgPro ? (localStorage.getItem('formlab_wordmark_gradient') || '') : '';
+      if (_wg.indexOf('pro') !== -1) document.documentElement.classList.add('fl-grad-pro');
+      if (_wg.indexOf('lab') !== -1) document.documentElement.classList.add('fl-grad-lab');
+      // Light / Dark / Match system (Preferences → Appearance → Colors), per
+      // device, before paint so a dark page never flashes white. Mirrors
+      // flApplyColorMode() in js/utils.js; keep the two in step.
+      var _cm = localStorage.getItem('formlab_color_mode');
+      var _cmDark = _cm === 'dark' || (_cm === 'system' && !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches));
+      document.documentElement.setAttribute('data-theme', _cmDark ? 'dark' : 'light');
+      if (localStorage.getItem('formlab_dark_tint') === 'blue') document.documentElement.setAttribute('data-dark', 'blue');   // Dark color (27h)
+      // Apply the saved sidebar colour before paint so the rail never flashes
+      // the default navy first (Preferences → Appearance writes this).
+      var _root = document.documentElement;
+      var sbColor = localStorage.getItem('formlab_sidebar_bg');
+      if (sbColor) _root.style.setProperty('--sidebar-bg', sbColor);
+      // Position + material. These were MISSING here, so every load booted
+      // docked-and-opaque no matter what was saved — the setting looked like it
+      // reset on refresh, because nothing ever re-applied it after boot either.
+      // Mirrors applySidebarAppearance() in js/views/data.js; keep the two in step.
+      var _dock = localStorage.getItem('formlab_sidebar_dock') || 'docked';
+      var _floating = _dock === 'floating';
+      var _glass = _floating && localStorage.getItem('formlab_sidebar_translucent') === '1';
+      if (_floating) _root.setAttribute('data-sb-float', '');
+      // Docked edge style — stamped before paint like the rest, or the rail
+      // flashes the shaded edge before the saved 'line' lands.
+      if (!_floating && localStorage.getItem('formlab_sidebar_border') === 'line') {
+        _root.setAttribute('data-sb-border', 'line');
+      }
+      // Cards and background: flPageLift, flBgOn and flBgChoice in js/views/data.js, on the same terms.
+      var _pe = localStorage.getItem('formlab_page_edges'), _bs = localStorage.getItem('formlab_app_bg_show');
+      var _lift = _pe ? _pe === 'lift' : _glass, _bgOn = _bs ? _bs === '1' : _floating;
+      var _bgc0 = (localStorage.getItem('formlab_app_bg') || '').toLowerCase(), _tx0 = localStorage.getItem('formlab_app_bg_texture');
+      var _has = _bgOn && (localStorage.getItem('formlab_app_bg_image') === '1' || (!!_tx0 && _tx0 !== 'none') || (!!_bgc0 && _bgc0 !== '#ffffff'));
+      if (_lift) _root.setAttribute('data-page-lift', '');
+      if (_has) _root.setAttribute('data-ground', '');
+      if (_lift && _has) _root.setAttribute('data-card-glass', '');
+      var _gl = parseInt(localStorage.getItem('formlab_glass'), 10);   // flApplyGlass
+      if (_gl > 50 && _gl <= 100) _root.style.setProperty('--glass-up', (_gl - 50) / 50);
+      if (_gl >= 0 && _gl < 50) _root.style.setProperty('--glass-down', (50 - _gl) / 50);
+      if (_glass) _root.setAttribute('data-sb-translucent', '');
+      if (_glass) {
+        // Glass is light whatever colour is saved, so the rail's chrome goes dark —
+        // except in the dark colour mode, where the glass is dark and the chrome stays light.
+        if (!_cmDark) _root.setAttribute('data-sb-light', '');
+      } else {
+        // TTLab Navy (default, or no saved choice) keeps the blue selected-item
+        // highlight; flag it for CSS before paint so it never flashes the tinted one.
+        if (!sbColor || sbColor.toLowerCase() === '#111827') _root.setAttribute('data-sb-navy', '');
+        // A light sidebar colour (e.g. Gold) needs dark text/icons — flag it before
+        // paint so the rail never flashes white-on-light. Perceived luminance > 0.55.
+        if (sbColor) {
+          var _h = sbColor.replace('#',''); if (_h.length === 3) _h = _h[0]+_h[0]+_h[1]+_h[1]+_h[2]+_h[2];
+          var _r = parseInt(_h.slice(0,2),16), _g = parseInt(_h.slice(2,4),16), _b = parseInt(_h.slice(4,6),16);
+          if (!isNaN(_r) && (0.299*_r + 0.587*_g + 0.114*_b)/255 > 0.55) {
+            // In Dark a light colour (Gold) shows as its deep twin with light text: flSidebarDarkTwin, 55% darker.
+            if (_cmDark) _root.style.setProperty('--sidebar-bg', '#' + [_r,_g,_b].map(function (v) { return Math.round(v * 0.45).toString(16).padStart(2,'0'); }).join(''));
+            else _root.setAttribute('data-sb-light','');
+          }
+        }
+      }
+      // Workspace ground, matching flApplyWorkspaceBackground().
+      // --ground is the same 7% darker tone flShadeHex(bg, 0.07) produces.
+      if (_bgOn) {
+        // Dark twins of the ground and preset: flDarkTone / flDarkCss in js/views/data.js
+        // (same function, kept in step by test/dark-floating.test.js).
+        var _dk = function (hex, l) {
+          var h = String(hex).replace('#', '');
+          if (h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+          var r = parseInt(h.slice(0,2),16)/255, g = parseInt(h.slice(2,4),16)/255, b = parseInt(h.slice(4,6),16)/255;
+          if (isNaN(r)||isNaN(g)||isNaN(b)) return '#0f172a';
+          var mx = Math.max(r,g,b), mn = Math.min(r,g,b), c = mx - mn;
+          if (c < 0.06) return '#0f172a';
+          var hue = mx === r ? ((g - b) / c + 6) % 6 : mx === g ? (b - r) / c + 2 : (r - g) / c + 4;
+          var S = Math.min(0.5, 0.25 + c * 2.5), L = l || 0.1;
+          var k = function (n) { var t = (n + hue * 2) % 12; return L - S * Math.min(L, 1 - L) * Math.max(-1, Math.min(t - 3, 9 - t, 1)); };
+          return '#' + [k(0), k(8), k(4)].map(function (v) { return Math.round(v * 255).toString(16).padStart(2,'0'); }).join('');
+        };
+        var _bg = localStorage.getItem('formlab_app_bg');
+        if (_bg) {
+          _root.style.setProperty('--bg', _bg);
+          var _bh = _bg.replace('#',''); if (_bh.length === 3) _bh = _bh[0]+_bh[0]+_bh[1]+_bh[1]+_bh[2]+_bh[2];
+          var _br = parseInt(_bh.slice(0,2),16), _bgc = parseInt(_bh.slice(2,4),16), _bb = parseInt(_bh.slice(4,6),16);
+          if (!isNaN(_br) && !isNaN(_bgc) && !isNaN(_bb)) {
+            var _sh = function (v) { return Math.max(0, Math.min(255, Math.round(v * 0.93))).toString(16).padStart(2,'0'); };
+            _root.style.setProperty('--ground', '#' + _sh(_br) + _sh(_bgc) + _sh(_bb));
+          }
+          var _bgd = _dk(_bg, 0.1), _dh = _bgd.slice(1);
+          _root.style.setProperty('--bg-dark', _bgd);
+          _root.style.setProperty('--ground-dark', '#' + [0, 2, 4].map(function (i) { return Math.max(0, Math.min(255, Math.round(parseInt(_dh.slice(i, i + 2), 16) * 0.75))).toString(16).padStart(2,'0'); }).join(''));
+        }
+        // Background preset, before paint too — it is a plain CSS gradient, so
+        // unlike the uploaded photo (an async IndexedDB read) there is no reason
+        // to flash a bare ground first. Table mirrors BG_TEXTURES in
+        // js/views/data.js; keep the two in step.
+        var _texId = localStorage.getItem('formlab_app_bg_texture');
+        if (_texId && _texId !== 'none') {
+          // Variadic: the presets don't all have the same number of blobs, and a
+          // fixed arity silently truncated Rainbow's fifth one — so the pre-paint
+          // render differed from the post-boot one.
+          var _blob = function () {
+            var _a = Array.prototype.slice.call(arguments), _base = _a.pop();
+            return _a.filter(Boolean).join(',') + ',linear-gradient(' + _base + ')';
+          };
+          var _tex = {
+            rainbow: _blob('radial-gradient(at 12% 18%, #ffd1dc 0px, transparent 55%)','radial-gradient(at 82% 12%, #ffe9b8 0px, transparent 52%)','radial-gradient(at 88% 78%, #bfe3ff 0px, transparent 55%)','radial-gradient(at 18% 88%, #c9f7d4 0px, transparent 52%)','radial-gradient(at 50% 50%, #e9d5ff 0px, transparent 60%)','#fdfdff, #fdfdff'),
+            aurora:  _blob('radial-gradient(at 20% 25%, #b9f5e1 0px, transparent 55%)','radial-gradient(at 75% 15%, #cbb6ff 0px, transparent 50%)','radial-gradient(at 60% 85%, #a8e6ff 0px, transparent 55%)',null,'160deg, #f4fbff, #eef2ff'),
+            sunset:  _blob('radial-gradient(at 15% 85%, #ffd0a8 0px, transparent 55%)','radial-gradient(at 85% 20%, #ffc0d3 0px, transparent 55%)','radial-gradient(at 45% 45%, #ffe8c9 0px, transparent 60%)',null,'150deg, #fff6ef, #ffeef4'),
+            ocean:   _blob('radial-gradient(at 22% 20%, #bfe6ff 0px, transparent 55%)','radial-gradient(at 80% 65%, #b3f0e4 0px, transparent 55%)','radial-gradient(at 55% 95%, #cfe0ff 0px, transparent 50%)',null,'165deg, #f2fbff, #eef6ff'),
+            blossom: _blob('radial-gradient(at 25% 30%, #ffd8e8 0px, transparent 55%)','radial-gradient(at 78% 25%, #ffe6cc 0px, transparent 52%)','radial-gradient(at 60% 88%, #e6d9ff 0px, transparent 55%)',null,'150deg, #fff7fa, #fdf4ff'),
+            moss:    _blob('radial-gradient(at 18% 22%, #d8f0c8 0px, transparent 55%)','radial-gradient(at 82% 30%, #cdeede 0px, transparent 52%)','radial-gradient(at 50% 90%, #eef3cd 0px, transparent 55%)',null,'160deg, #f7fcf2, #f1f8f4')
+          }[_texId];
+          var _pic = {
+            ribbed: ['url("/icns-svg/backgrounds/ribbed-light.webp?v=6b0cbbb38d")', 'url("/icns-svg/backgrounds/ribbed-dark.webp?v=29e8cb9aea")'],
+            amber: ['url("/icns-svg/backgrounds/amber-light.webp?v=345e9f42f9")', 'url("/icns-svg/backgrounds/amber-dark.webp?v=0485fab29d")'],
+            ribbon: ['url("/icns-svg/backgrounds/ribbon-light.webp?v=9b37e7f8c0")', 'url("/icns-svg/backgrounds/ribbon-dark.webp?v=a69aa0736b")'],
+            flask: ['url("/icns-svg/backgrounds/flask-light.webp?v=6d2c652b7f")', 'url("/icns-svg/backgrounds/flask-dark.webp?v=2c7126e37b")'],
+            folded: ['url("/icns-svg/backgrounds/folded-light.webp?v=432be81386")', 'url("/icns-svg/backgrounds/folded-dark.webp?v=2b2d761e0a")'],
+            loops: ['url("/icns-svg/backgrounds/loops-light.webp?v=1bf6a83c74")', 'url("/icns-svg/backgrounds/loops-dark.webp?v=aa63a9f996")'],
+            drops: ['url("/icns-svg/backgrounds/drops-light.webp?v=813e7c694d")', 'url("/icns-svg/backgrounds/drops-dark.webp?v=5f8ef255cb")'],
+            coil: ['url("/icns-svg/backgrounds/coil-light.webp?v=e7a6a6f55f")', 'url("/icns-svg/backgrounds/coil-dark.webp?v=a6047b7d75")']
+          }[_texId];
+          if (_pic) {
+            _root.style.setProperty('--bg-texture', _pic[0]);
+            _root.style.setProperty('--bg-texture-dark', _pic[1]);
+          } else if (_tex) {
+            _root.style.setProperty('--bg-texture', _tex);
+            _root.style.setProperty('--bg-texture-dark', _tex.replace(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g, function (m) { return _dk(m, 0.15); }));
+          }
+        }
+      }
+    } catch (e) {}
+  })();
+</script>
+<!-- App ships in two places: localhost:60000/ (root) and localhost:60000/free/
+     (post-restructure home for the guest tier). Hardcoded <img src=> tags
+     here use absolute paths (/icns/…), but JS-generated icons across many
+     views use RELATIVE paths (icns/…) which the browser resolves against
+     /free/, 404'ing. <base href="/"> normalizes both forms to root-relative
+     so the app behaves identically at either mount point. Safe because all
+     in-page navigation goes through the navigate() JS function — there are
+     no <a href="#..."> anchor links the base could rewrite. -->
+<base href="/">
+<title data-i18n="index.text.title.2dd1f7e860">TTLab ELN</title>
+<!-- Browser tab / link-share favicon: the blue-circle beaker. Two formats so
+     every browser shows the SAME blue icon: SVG for modern browsers, plus a
+     256px PNG raster for Safari (which leans on a raster favicon and otherwise
+     fell back to a stale cached icon with the SVG-only setup). The "web app"
+     install icon (Add to Home Screen / dock) uses the blue tile below. -->
+<link rel="icon" href="/icns-svg/formlab-logos/favicon-blue.svg?v=6944d4976d" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="256x256" href="/icns-svg/formlab-logos/favicon-blue.png?v=e7260577ac">
+<link rel="apple-touch-icon" href="/icns-svg/formlab-logos/webapp-blue-512.png?v=412c92a517">
+<meta name="apple-mobile-web-app-title" content="TTLab">
+<!-- PWA: installable web app (manifest + service worker in js/pwa.js). Lets
+     users install TTLab to the dock / home screen and run it offline. -->
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="/css/styles.css?v=794c9e0b2a">
+<!-- Chart.js, html2canvas and Quill are kept here (Dan, 13 Dec): a jsdelivr hiccup stalled the whole app while the page waited on them. Same files, same integrity hashes. -->
+<script src="js/vendor/chartjs-4.4.0/chart.umd.min.js?v=9a07c2f45d" integrity="sha384-e6nUZLBkQ86NJ6TVVKAeSaK8jWa3NhkYWZFomE39AvDbQWeie9PlQqM3pmYW5d1g" crossorigin="anonymous"></script>
+<script src="js/vendor/html2canvas-1.4.1/html2canvas.min.js?v=aed6bfd70d" integrity="sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H" crossorigin="anonymous"></script>
+<link href="js/vendor/quill-2.0.2/quill.snow.css?v=a44da49d01" rel="stylesheet" integrity="sha384-VvSC4PGxeMkOaAmyuDGZECjY2dkqdO/IdBYBUK+BCYNc3WIvRxHLUzQ5OSgUaMA7" crossorigin="anonymous">
+<script src="js/vendor/quill-2.0.2/quill.js?v=5be16041b5" integrity="sha384-hcxmSutM10NL6iGBAA0LStIhy+kWJxfrhqWVMRuABZH5Vqztexq2nBz/Xnfllly9" crossorigin="anonymous"></script>
+
+<!-- Auth bootstrap. ES module so it can import the Supabase client
+     directly; deferred by default, so it runs after db.js (which
+     defines signoutAndGoSignin) has loaded. Job is twofold:
+       1. If there's a live Supabase session, repaint the sidebar
+          account control to reflect it (blue dot, "Signed in",
+          email, "Logout" instead of "Switch account").
+       2. Wrap signoutAndGoSignin so the Logout click also calls
+          supabase.auth.signOut({ scope: 'local' }) before the existing cookie clear
+          and the redirect to /signin/. -->
+<script type="module">
+  import { supabase } from '/js/supabase.js?v=16124e2e97';
+  // Expose for ad-hoc devtools poking; not relied on by app code.
+  window.__supabase = supabase;
+
+  (async () => {
+    let session = null;
+    try {
+      const r = await supabase.auth.getSession();
+      session = r?.data?.session || null;
+    } catch (e) {
+      console.warn('[auth] getSession failed', e);
+    }
+    if (!session?.user) return;
+
+    // A signed-in account can now be on EITHER tier:
+    //   fv_tier=pro  → a paid (or paywalled) Pro session → body.signed-in
+    //                  (Pro chrome: the "Pro" pill, upgrade CTA hidden).
+    //   otherwise    → a never-paid account that chose to stay signed in on the
+    //                  Free app (see prowall's never-paid route) → body.free-account:
+    //                  account-aware identity below, but the "Upgrade to Pro" CTA
+    //                  stays visible and there's no Pro pill.
+    // Either way we repaint the account card (email + Logout) just below.
+    var _tier = (document.cookie.match(/(?:^|;\s*)fv_tier=([^;]+)/) || [])[1];
+    document.body.classList.add(_tier === 'pro' ? 'signed-in' : 'free-account');
+    // The pre-paint block had only a cookie to go on, which can be stale. Now
+    // that the real session is resolved, re-check the wordmark gradient so a
+    // lapsed Pro user does not keep a Pro customization.
+    try { if (typeof syncWordmarkGradientToTier === 'function') syncWordmarkGradientToTier(); } catch (_) {}
+
+    // First landing from prowall's never-paid route (/?welcome=free): a gentle,
+    // one-time nudge. Poll for toast() (defined in js/utils.js, loaded after this
+    // head module) and strip the query so a refresh doesn't re-toast.
+    if (/[?&]welcome=free\b/.test(location.search)) {
+      try { history.replaceState(null, '', location.pathname); } catch (_) {}
+      // Not after a removal from a Team workspace: that page says what happened instead (flShowRemovedNotice).
+      let _removed = false; try { _removed = !!localStorage.getItem('formlab_removed_notice') || sessionStorage.getItem('formlab_removed_shown') === '1'; } catch (_) {}
+      if (!_removed) {
+      let _tries = 0;
+      const _welcome = () => {
+        if (window.toast) window.toast((globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("index.message.toast.983cc0b778", { defaultValue: "You're signed in on TTLab Free. Upgrade to Pro any time for cloud sync, sharing, inventory & the AI assistant." }) : ("You're signed in on TTLab Free. Upgrade to Pro any time for cloud sync, sharing, inventory & the AI assistant.")), 'info');
+        else if (_tries++ < 40) setTimeout(_welcome, 250);
+      };
+      setTimeout(_welcome, 900);
+      }
+    }
+
+    // SS-1 (Jun, 3 Nov): anyone with an authenticator app confirms its code when the app opens a session. Supabase Auth
+    // ends a person's code-less (aal1) sessions whenever they confirm a code elsewhere, and every Team admin sign-in
+    // does, so an owner's app was signed out on every device each time they opened the Team admin. Code-confirmed
+    // (aal2) sessions aren't ended. Free and Pro alike; Pro's own workspace check waits for this (window.__flMfaGate).
+    window.__flMfaGate = (async () => {
+      try {
+        const a = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+        if (!a.data || a.data.currentLevel !== 'aal1' || a.data.nextLevel !== 'aal2') return true;
+        const f = await supabase.auth.mfa.listFactors();
+        const fac = f.data && (f.data.totp || []).find((x) => x.status === 'verified');
+        if (!fac) return true;
+        for (let i = 0; i < 50 && typeof showModal !== 'function'; i++) await new Promise((r) => setTimeout(r, 100));
+        try { window._fvSplashHold = false; if (typeof window._hideBootSplash === 'function') window._hideBootSplash(); } catch (_) {}
+        const ask = (intro) => new Promise((resolve) => {
+          let done = false;
+          showModal((globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("index.dialog.modal.46bd2bc6f7", { defaultValue: "Code from your authenticator app" }) : ('Code from your authenticator app')),
+            (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("index.dialog.modal.859af315eb", { defaultValue: "<p style=\"font-size:13px;line-height:1.5;margin:0 0 10px\">{{p0}}</p>{{p1}}<p style=\"font-size:13px;margin:12px 0 0\"><a href=\"#\" id=\"fl-mfa-recover\">Recovery options</a></p>", p0: intro, p1: window.flCodeBoxes.html() }) : ('<p style="font-size:13px;line-height:1.5;margin:0 0 10px">' + intro + '</p>' +
+            window.flCodeBoxes.html() +
+            '<p style="font-size:13px;margin:12px 0 0"><a href="#" id="fl-mfa-recover">Recovery options</a></p>')),
+            () => {
+              const c = boxes.value();
+              if (!/^\d{6}$/.test(c)) { if (window.toast) window.toast((globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("index.message.toast.10f969d542", { defaultValue: "Enter the 6-digit code from your app." }) : ('Enter the 6-digit code from your app.'))); boxes.focus(); return false; }
+              done = true; resolve(c);
+            }, false, () => { if (!done) resolve(null); }, (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("index.dialog.modal.6f4ac4ff0d", { defaultValue: "Confirm" }) : ('Confirm')));
+          const boxes = window.flCodeBoxes.wire(document.getElementById('modal-backdrop'), () => submitModal());
+          // 0262: lost the phone: a recovery code or the trusted email.
+          const rec = document.getElementById('fl-mfa-recover');
+          if (rec) rec.onclick = (e) => { e.preventDefault(); done = true; resolve('__recover'); if (typeof closeModal === 'function') closeModal(); };
+        });
+        let intro = 'Your account has an authenticator app, so TTLab asks for its 6-digit code when you sign in.';
+        for (;;) {
+          const code = await ask(intro);
+          if (code === null) {   // no code, no session: sign out here and say why
+            try { await supabase.auth.signOut({ scope: 'local' }); } catch (_) {}
+            location.href = '/signin/';
+            return false;
+          }
+          if (code === '__recover') {
+            if (window.flMfaRecovery && await window.flMfaRecovery.recover(supabase)) { window.__flMfaRecovered = true; return true; }
+            continue;
+          }
+          const v = await supabase.auth.mfa.challengeAndVerify({ factorId: fac.id, code });
+          if (!v.error) return true;
+          intro = 'That code didn\u2019t match. Check the time on your phone, and try the newest code.';
+        }
+      } catch (_) { return true; }   // can't tell: as before
+    })();
+
+    const popupSub = document.querySelector('.sidebar-account-popup-sub');
+    const popupAction = document.getElementById('account-action-btn');
+    const accountBtn = document.getElementById('account-btn');
+    const email = session.user.email || (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("index.ui.var.da51e97259", { defaultValue: "Signed in" }) : ('Signed in'));
+
+    // Header stays "Accounts & More" — it names the menu, and the identity is
+    // on the sub line directly beneath it (set just below).
+
+    if (popupSub) popupSub.textContent = email;
+    if (popupAction) {
+      popupAction.innerHTML = (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("index.html.template.10971e5f4b", { defaultValue: "<span class=\"spa-ico\"><img src=\"/icns-svg/actions/exit.svg?v=03949c9210\" alt=\"\"></span> Logout" }) : ('<span class="spa-ico"><img src="/icns-svg/actions/exit.svg?v=03949c9210" alt=""></span> Logout'));
+      popupAction.title = (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("index.attr.title.fc33fccb91", { defaultValue: "Sign out of TTLab Pro on this device." }) : ('Sign out of TTLab Pro on this device.'));
+    }
+    if (accountBtn) {
+      accountBtn.title = email;
+      accountBtn.setAttribute('aria-label', (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("index.js.text.44ad836540", { defaultValue: "Account — {{p0}}", p0: email }) : (`Account — ${email}`)));
+    }
+
+    // IT-1 (0220): the IT admin of a Team account (sign-in security and people, no data) reaches the Team admin from the
+    // account menu. Their own app may be Free, where the Pro code and its Settings link never load.
+    try {
+      const it = await supabase.rpc('fl_my_it_admin');
+      const list = (it && !it.error && Array.isArray(it.data)) ? it.data : [];
+      if (list.length && popupAction && !document.getElementById('account-team-admin-btn')) {
+        window._flItAdminOf = list;
+        const names = list.map((w) => w.account || w.name || 'a Team account').join(', ');
+        const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        // Jun, 3 Nov: on the Free app an IT admin's badge says IT admin, not FREE, and nothing offers an upgrade (they
+        // run access for a Team account; their own workspace is only a scratch pad). body.it-admin drives the CSS.
+        if (document.body.classList.contains('free-account')) {
+          document.body.classList.add('it-admin');
+          const badge = document.querySelector('#sidebar .logo-free > span');
+          if (badge) { badge.textContent = (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("index.text.assigned.644a62d8e6", { defaultValue: "IT admin" }) : ('IT admin')); badge.parentNode.title = (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("index.attr.title.89c16a8fa2", { defaultValue: "IT admin of {{p0}}", p0: names }) : ('IT admin of ' + names)); }
+        }
+        const b = document.createElement('button');
+        b.className = 'sidebar-account-popup-action'; b.id = 'account-team-admin-btn';
+        b.title = (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("index.attr.title.3544f36203", { defaultValue: "IT admin of {{p0}}: sign-in security and people, in the Team admin. You don’t see the lab’s data.", p0: names }) : ('IT admin of ' + names + ': sign-in security and people, in the Team admin. You don’t see the lab’s data.'));
+        // Which account, always in view (Jun, 3 Nov: "somewhere has to show IT person's workspace").
+        b.innerHTML = (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("index.html.template.03e34a812f", { defaultValue: "<span class=\"spa-ico\">↗</span> Team admin · {{p0}}", p0: esc(list.length === 1 ? (list[0].account || list[0].name || 'Team') : list.length + ' accounts') }) : ('<span class="spa-ico">↗</span> Team admin · ' + esc(list.length === 1 ? (list[0].account || list[0].name || 'Team') : list.length + ' accounts')));
+        b.onclick = () => { try { toggleAccountMenu(); } catch (_) {} flOpenTeamAdmin(); };
+        popupAction.parentNode.insertBefore(b, popupAction);
+        setTimeout(() => { if (window.toast) window.toast((globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("index.message.toast.fcf4ddcc8c", { defaultValue: "You’re the IT admin of {{p0}}. Open the Team admin from the account menu.", p0: names }) : ('You’re the IT admin of ' + names + '. Open the Team admin from the account menu.')), 'info'); }, 2500);
+      }
+    } catch (_) {}
+  })();
+
+  // 4D (Jun, 3 Nov): someone on the Free app who now holds a Team seat (their Pro workspace was converted, or they were
+  // given one) is told and offered the workspace; before, they found it only at their next sign-in. Free app only.
+  (async () => {
+    try {
+      const { data: s } = await supabase.auth.getSession();
+      const uid = s && s.session && s.session.user && s.session.user.id;
+      if (!uid || !document.body.classList.contains('free-account')) return;
+      const { data: rows } = await supabase.from('workspace_members').select('workspace_id, role, workspaces(name, tier)').eq('user_id', uid).neq('role', 'owner');
+      for (const m of rows || []) {
+        if (!m.workspaces || !/^(team|enterprise|trial)$/.test(m.workspaces.tier || '')) continue;
+        const r = await supabase.rpc('fl_seat_here', { p_ws: m.workspace_id });
+        if (r.error || !/^(author|viewer|bench|auditor)$/.test(String(r.data || ''))) continue;
+        const name = m.workspaces.name || (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("index.ui.var.7f8c232d25", { defaultValue: "a Team workspace" }) : ('a Team workspace'));
+        setTimeout(() => {
+          const t = window.toast && window.toast((globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("index.message.toast.7d2af9fb3e", { defaultValue: "You have a seat in {{p0}} (Team).", p0: name }) : ('You have a seat in ' + name + ' (Team).')), 'info', { duration: 30000 });
+          if (!t || !t.insertBefore) return;
+          const b = document.createElement('button'); b.type = 'button'; b.className = 'toast-action'; b.textContent = (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("index.text.assigned.fa481e1c3b", { defaultValue: "Open it" }) : ('Open it'));
+          b.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            try { localStorage.setItem('formlab_pro_selectedWs', m.workspace_id); } catch (_) {}
+            document.cookie = 'fv_tier=pro; Path=/; Max-Age=31536000; SameSite=Lax';
+            location.reload();
+          });
+          t.insertBefore(b, t.querySelector('.toast-close'));
+        }, 2000);
+        return;
+      }
+    } catch (_) {}
+  })();
+
+  // The Team admin's one-time handover (0206 team-handover), as the Pro app's Manage Team does, for the Free app too.
+  window.flOpenTeamAdmin = async function () {
+    if (typeof window.proOpenTeamAdmin === 'function') return window.proOpenTeamAdmin();
+    const local = /^(localhost|127\.0\.0\.1|[a-z0-9-]+\.localhost)$/.test(location.hostname);
+    const w = window.open('about:blank', '_blank');
+    try {
+      const r = await supabase.functions.invoke('team-handover', { body: { action: 'mint' } });
+      const d = r && r.data;
+      if (!d || !d.ok || !d.code) { if (w) w.close(); if (window.toast) window.toast((globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("index.message.toast.da0f8733c7", { defaultValue: "Couldn’t open the Team admin. Try again." }) : ('Couldn’t open the Team admin. Try again.')), 'error'); return; }
+      const teamUrl = window.flSiteOrigin('teamOrigin') + '/';
+      const url = local
+        ? teamUrl + '#sandbox=' + btoa(JSON.stringify({ url: supabase.supabaseUrl, anonKey: supabase.supabaseKey, handover: d.code, app: location.origin + '/' })).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+        : teamUrl + '#h=' + d.code;
+      if (w) { w.opener = null; w.location.href = url; } else location.href = url;
+    } catch (e) { if (w) w.close(); if (window.toast) window.toast((globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("index.message.toast.1e19023aa3", { defaultValue: "Couldn’t open the Team admin." }) : ('Couldn’t open the Team admin.')), 'error'); }
+  };
+
+  // Wrap the existing signout so the Logout click also clears the
+  // Supabase session before the existing cookie sweep + redirect.
+  // Stored reference is the pre-wrap function so we don't recurse.
+  const originalSignout = window.signoutAndGoSignin;
+  window.signoutAndGoSignin = async function () {
+    // Deliberate Logout click. Instrumented HERE and not in the Pro __pro.onSignout
+    // hook — that hook is invoked by this same flow, so tagging both would
+    // double-count every Pro logout.
+    //
+    // ...unless an AUTOMATIC exit routed through here and left its own reason.
+    // The idle and absence timeouts both call signoutAndGoSignin, so every
+    // app-forced sign-out was being reported as a deliberate `user` logout —
+    // which is precisely what made BUG-008 read as "the user signed themselves
+    // out" in the funnel. One-shot: read and clear, so the next real Logout
+    // click is not mislabelled by a leftover.
+    var _reason = 'user';
+    try {
+      if (window.__fvSignoutReason) { _reason = window.__fvSignoutReason; window.__fvSignoutReason = null; }
+    } catch (_) {}
+    try { if (window.flSignout) flSignout(_reason); } catch (_) {}
+    // scope 'local' for EVERY sign-out through here: end THIS device's session
+    // only. signOut() with no scope is 'global' in supabase-js 2.45, so this line
+    // was signing the user out of their other computer and phone on every Log
+    // out AND every idle timeout, and it ran BEFORE the Pro onSignout hook's own
+    // deliberately local sign-out, silently undoing it. Global is only ever what
+    // was asked for on the explicit paths ("sign out on all devices", password
+    // changed, account deleted), which call signOut({ scope: 'global' }) directly.
+    //
+    // GENTLE = an automatic timeout (js/pro/index.js _idleSignOut), not a Log out
+    // click. One-shot, like the reason above. On top of the local scope:
+    //  - keep the saved account, drop its token (proStripAccountSessions): the
+    //    chooser still shows them, a pick goes to the password step. Never
+    //    password-free, so the idle control keeps its purpose.
+    //  - keep "Remember me": it is the user's preference, not the session.
+    var _gentle = false;
+    try { _gentle = window.__fvSignoutGentle === true; window.__fvSignoutGentle = false; } catch (_) {}
+    try { await supabase.auth.signOut({ scope: 'local' }); }
+    catch (e) { console.warn('[auth] supabase.signOut failed', e); }
+    // Each dropped saved sign-in is also ended on the server (14 Dec), so wait for that (≤ 3 s) before leaving.
+    if (_gentle) {
+      try { if (typeof window.proStripAccountSessions === 'function') await window.proStripAccountSessions(); } catch (_) {}
+    } else {
+      // Logout wipes the whole saved-account registry on this device — signing out
+      // means "I'm done here", so no other account's password-free session lingers.
+      try { if (typeof window.proClearAllAccounts === 'function') await window.proClearAllAccounts(); } catch (_) {}
+      // Clear remember-me flags so the next sign-in starts fresh.
+      localStorage.removeItem('fv_remember');
+    }
+    try { sessionStorage.removeItem('fv_session_allow'); } catch (_) {}
+    if (typeof originalSignout === 'function') originalSignout();
+  };
+</script>
+<link rel="stylesheet" href="/js/i18n/fl-i18n-toggle.css?v=c958426d00">
+</head>
+<body>
+<script>
+  // Pre-set body.signed-in synchronously from the fv_tier=pro cookie so
+  // the splash's "Pro" pill slides in immediately (before paint), rather
+  // than popping in 200–400ms later after the auth bootstrap module
+  // resolves the Supabase session. If the cookie is stale and no real
+  // session exists, the auth module won't add the class on its own —
+  // and the routing logic will bounce the user to /signin/ anyway, so
+  // the visual is harmless in that edge case.
+  // The Free pill is the same decision inverted, and it has to be made HERE
+  // too: deciding it later (when the auth module resolves the session) would
+  // paint "Free" first and swap it for "Pro" a few hundred ms in. Same cookie,
+  // one branch, no flash either way.
+  if (document.cookie.indexOf('fv_tier=pro') !== -1) {
+    document.body.classList.add('signed-in');
+  } else {
+    document.body.classList.add('tier-free');
+  }
+</script>
+<!-- Boot splash — covers the app on every load/refresh, then fades out once
+     the dashboard has rendered (init.js). Makes a browser refresh obvious. -->
+<div id="formlab-splash" aria-hidden="true">
+  <div class="splash-inner">
+    <span class="splash-logo" aria-hidden="true"><span class="fl-flask" style="--fl-scale:1.3125"><span class="flc"></span><span class="fll"><span class="flw"><svg viewBox="0 0 64 64"><rect x="-100" y="46" width="300" height="20" fill="#ffffff"/><path fill="#ffffff" stroke="#ffffff" stroke-width="3.2769" stroke-linecap="round" stroke-linejoin="round" d="m -25.346356,42.021986 c -7.512184,6.348323 -15.989334,-6.949037 -22.938368,0 l -3.276914,7.373049 h 29.492195 z m 22.9160796,0 c -7.5121838,6.348323 -15.9893326,-6.949037 -22.9383666,0 l -3.276914,7.373049 H 0.84663656 Z m 22.9839204,0 c -7.512184,6.348323 -15.989334,-6.949037 -22.9383682,0 l -3.276914,7.373049 H 23.830557 Z m 22.916081,0 c -7.512184,6.348323 -15.989334,-6.949037 -22.938368,0 l -3.276914,7.373049 h 29.492195 z"/></svg></span></span><svg class="flo" viewBox="0 0 64 64"><path style="fill:none;stroke:#ffffff;stroke-width:3.2769;stroke-linecap:round;stroke-linejoin:round" d="M 27.085171,28.914341 16.435214,46.118123 c -1.844844,3.195368 -0.408839,5.734597 3.276915,5.734597 h 24.576824 c 3.684277,0.0102 5.119442,-2.543238 3.276912,-5.734597 L 36.915911,28.914341 Z"/><path style="fill:none;stroke:#ffffff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round" d="m 26.5,5 h 11 v 19 h -11 z" transform="matrix(0.81922768,0,0,0.81922777,5.7852601,4.3375097)"/></svg></span><img class="splash-still" src="/icns-svg/formlab-logos/favicon-blue.svg?v=6944d4976d" alt="" width="64" height="64"></span>
+    <div class="splash-word-clip"><div class="splash-word"><span class="splash-word-inner"><span data-i18n="index.text.label.a2502a0e9e">TT</span><span data-i18n="index.text.block.a39bb673bf">Lab</span></span></div></div>
+  </div>
+</div>
+<div id="app">
+  <!-- Sidebar -->
+  <div id="sidebar">
+    <div id="sidebar-resizer"></div>
+    <div class="logo" onclick="navigate('dashboard')" translate="no">
+      <span class="logo-mark" aria-hidden="true">
+        <img src="/icns-svg/formlab-logos/favicon-blue.svg?v=6944d4976d" alt="" width="26" height="26" style="display:block" />
+      </span>
+      <div class="logo-textwrap">
+        <div class="logo-text">TT<span>Lab</span><span class="logo-pro"><span>Pro</span></span><span class="logo-free"><span>Free</span></span></div>
+        <!-- Bumped every push (see CLAUDE.md). js/pwa.js polls this marker: a
+             MAJOR/MINOR change shows the "new version" banner, a BUG-FIX-only
+             bump lands silently on the user's next reload. To force the banner
+             for one release (a correctness fix that must be taken immediately),
+             add to <head>:  <meta name="fl-update-priority" content="required">
+             and remove it on the next push. -->
+        <div class="logo-version" id="app-version">v1.16.20 (build 48c)</div>
+        <a class="logo-site" id="app-site" href="http://localhost:60000" target="_blank" rel="noopener" onclick="return flOpenExternal(event, this.href)">localhost:60000</a>
+      </div>
+    </div>
+    <nav>
+      <div class="nav-section" data-i18n="index.text.block.98a2859969">Overview</div>
+      <div class="nav-item active" onclick="navigate('dashboard')" id="nav-dashboard">
+        <span class="icon"><img src="/icns-svg/menu-bar/house.svg?v=894fdd9145" alt="" style="filter:brightness(0)invert(1);opacity:0.85"></span> <span data-i18n="index.text.block.13d428992a">Dashboard</span>
+      </div>
+      <div class="nav-item" onclick="navigate('projects')" id="nav-projects">
+        <span class="icon"><img src="/icns-svg/workspace-files/folder.svg?v=3418e5e5a4" alt="" style="filter:brightness(0)invert(1);opacity:0.85"></span> <span data-i18n="index.text.block.95e8248ccd">Projects</span><span class="nav-count" data-count-key="projects"></span>
+      </div>
+      <div class="nav-item" onclick="navigate('inventory')" id="nav-inventory">
+        <span class="icon"><img src="/icns-svg/menu-bar/inventory.svg?v=73696fc8a6" alt="" style="filter:brightness(0)invert(1);opacity:0.85"></span> <span data-i18n="index.text.block.9c980252e6">Inventory</span><span class="nav-count nav-count-alert" data-count-key="inventory"></span>
+      </div>
+      <div class="nav-section" data-i18n="index.text.block.91a9757a88">Library</div>
+      <div class="nav-item" onclick="navigate('ingredients')" id="nav-ingredients">
+        <span class="icon"><img src="/icns-svg/menu-bar/ingredients.svg?v=fd92e9fb15" alt="" style="filter:brightness(0)invert(1);opacity:0.85"></span> <span data-i18n="index.text.block.7d2aa427ff">Ingredients</span><span class="nav-count" data-count-key="ingredients"></span>
+      </div>
+      <div class="nav-item" onclick="navigate('formulations')" id="nav-formulations">
+        <span class="icon"><img src="/icns-svg/menu-bar/formulas.svg?v=43baf9c27f" alt="" style="filter:brightness(0)invert(1);opacity:0.85"></span> <span data-i18n="index.text.block.de9b31ca97">Formulas</span><span class="nav-count" data-count-key="formulations"></span>
+      </div>
+      <div class="nav-item" onclick="navigate('procedure-templates')" id="nav-procedure-templates">
+        <span class="icon"><img src="/icns-svg/menu-bar/step-presets.svg?v=829dbf71ca" alt="" style="filter:brightness(0)invert(1);opacity:0.85"></span> <span data-i18n="index.text.block.315db89e7e">Step Presets</span><span class="nav-count" data-count-key="procedureTemplates"></span>
+      </div>
+      <div class="nav-item" onclick="navigate('templates')" id="nav-templates">
+        <span class="icon"><img src="/icns-svg/menu-bar/test-panels.svg?v=03c4da87bc" alt="" style="filter:brightness(0)invert(1);opacity:0.85"></span> <span data-i18n="index.text.block.4957e6ba9e">Test Panels</span><span class="nav-count" data-count-key="templates"></span>
+      </div>
+      <div class="nav-item" onclick="navigate('parameters')" id="nav-parameters">
+        <span class="icon"><img src="/icns-svg/menu-bar/test-methods.svg?v=3c68e50c27" alt="" style="filter:brightness(0)invert(1);opacity:0.85"></span> <span data-i18n="index.text.block.fafda4cfad">Test Methods</span><span class="nav-count" data-count-key="parameters"></span>
+      </div>
+      <div class="nav-item" onclick="navigate('equipment')" id="nav-equipment">
+        <span class="icon"><img src="/icns-svg/menu-bar/equipment.svg?v=075c0cbf03" alt="" style="filter:brightness(0)invert(1);opacity:0.85"></span> <span data-i18n="index.text.block.4a4ade47d2">Equipment</span><span class="nav-count" data-count-key="equipment"></span>
+      </div>
+      <div class="nav-item" onclick="navigate('documents')" id="nav-documents">
+        <span class="icon"><img src="/icns-svg/menu-bar/file.svg?v=8f35aeef55" alt="" style="filter:brightness(0)invert(1);opacity:0.85"></span> <span data-i18n="index.text.block.bf837cb65c">Documents</span><span class="nav-count" data-count-key="documents"></span>
+      </div>
+      <div class="nav-section" data-i18n="index.text.block.a39bb673bf">Lab</div>
+      <div class="nav-item" onclick="navigate('batches')" id="nav-batches">
+        <span class="icon"><img src="/icns-svg/menu-bar/batches.svg?v=75566534c3" alt="" style="filter:brightness(0)invert(1);opacity:0.85"></span> <span data-i18n="index.text.block.81c0a2f6b7">Batches</span><span class="nav-count" data-count-key="batches"></span>
+      </div>
+      <div class="nav-item" onclick="navigate('samples')" id="nav-samples">
+        <span class="icon"><img src="/icns-svg/menu-bar/samples.svg?v=1159df3feb" alt="" style="filter:brightness(0)invert(1);opacity:0.85"></span> <span data-i18n="index.text.block.47edf09d32">Samples</span><span class="nav-count" data-count-key="samples"></span>
+      </div>
+      <div class="nav-item" onclick="navigate('testing')" id="nav-testing">
+        <span class="icon"><img src="/icns-svg/menu-bar/test-reports.svg?v=c10516d302" alt="" style="filter:brightness(0)invert(1);opacity:0.85"></span> <span data-i18n="index.text.block.63e7f929a0">Test Reports</span><span class="nav-count" data-count-key="testResults"></span>
+      </div>
+      <div class="nav-section" data-i18n="index.text.block.87ea6837da">Analyze</div>
+      <div class="nav-item" onclick="navigate('doe-matrix')" id="nav-doe-matrix">
+        <span class="icon"><img src="/icns-svg/menu-bar/doe-matrix.svg?v=582941cd3e" alt="" style="filter:brightness(0)invert(1);opacity:0.85"></span> <span data-i18n="index.text.block.7ecc4ee40d">DOE Matrix</span>
+      </div>
+      <div class="nav-item" onclick="navigate('find-results')" id="nav-find-results">
+        <span class="icon"><img src="/icns-svg/menu-bar/search.svg?v=a511dc8d72" alt="" style="filter:brightness(0)invert(1);opacity:0.85"></span> <span data-i18n="index.text.block.f228cf59c4">Find by Results</span>
+      </div>
+      <div class="nav-item" onclick="openTestCompare()" id="nav-test-compare">
+        <span class="icon"><img src="/icns-svg/menu-bar/compare.svg?v=ee214f72c7" alt="" style="filter:brightness(0)invert(1);opacity:0.85"></span> <span data-i18n="index.text.block.be9139cad8">Compare Results</span>
+      </div>
+      <div class="nav-item" onclick="navigate('stability')" id="nav-stability">
+        <span class="icon"><img src="/icns-svg/menu-bar/sine-wave.svg?v=6b4bf12c00" alt="" style="filter:brightness(0)invert(1);opacity:0.85"></span> <span data-i18n="index.text.block.4a2554197e">Stability &amp; Trends</span>
+      </div>
+      <div class="nav-item" onclick="navigate('test-analytics')" id="nav-test-analytics">
+        <span class="icon"><img src="/icns-svg/menu-bar/bar-graph.svg?v=6af1b5797f" alt="" style="filter:brightness(0)invert(1);opacity:0.85"></span> <span data-i18n="index.text.block.db655c8189">Test Analytics</span>
+      </div>
+      <div class="nav-section" data-i18n="index.text.block.1705d7e638">System</div>
+      <div class="nav-item" onclick="navigate('workflows')" id="nav-workflows">
+        <span class="icon"><img src="/icns-svg/menu-bar/workflows.svg?v=e0c990dc42" alt="" style="filter:brightness(0)invert(1);opacity:0.85"></span> <span data-i18n="index.text.block.140b9a7d23">Workflows</span>
+      </div>
+      <div class="nav-item" onclick="navigate('audit')" id="nav-audit">
+        <span class="icon"><img src="/icns-svg/actions/history.svg?v=8fa9c7d365" alt="" style="filter:brightness(0)invert(1);opacity:0.85"></span> <span data-i18n="index.text.block.7441e77c72">Activity</span>
+      </div>
+      <div class="nav-item" onclick="navigate('trash')" id="nav-trash">
+        <span class="icon" data-i18n="index.text.label.fded975bb5">⌫</span> <span data-i18n="index.text.block.4f738b55c7">Trash</span><span class="nav-count" data-count-key="trash"></span>
+      </div>
+      <!-- Feedback is back in the SYSTEM list (Jun, 2026-10-05: four footer
+           items, not five). Help stays in the footer, which never scrolls. -->
+      <div class="nav-item" onclick="openFeedbackModal()" id="nav-support">
+        <span class="icon"><img src="/icns-svg/menu-bar/mail.svg?v=571b0e2cad" alt="" style="filter:brightness(0)invert(1);opacity:0.85"></span> <span data-i18n="index.text.block.e6b2df1785">Feedback</span>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-account-wrap">
+        <div class="sidebar-account-popup" id="account-popup" role="menu" aria-hidden="true">
+          <div class="sidebar-account-popup-header">
+            <span data-i18n="index.text.label.aad4689a8d">Accounts &amp; More</span>
+            <!-- (3) Sync lives here now, and ONLY while it is doing something.
+                 An idle "Synced" row is a permanent label for a non-event; a
+                 spinner that appears when work starts and leaves when it ends
+                 is the actual signal. Shown by js/pro/index.js toggling
+                 .syncing on this element. -->
+            <span class="spa-sync" id="account-sync" aria-live="polite"></span>
+          </div>
+          <div class="sidebar-account-popup-sub" data-i18n="index.text.block.bb7bfdb9d2">Local-only · no account</div>
+          <!-- Collapsed-only: at 48px the footer had four separate targets stacked
+               in a column and no room to label any of them. AI and Scan fold in
+               here instead, as their own group above Settings — the popup is the
+               space the collapsed rail doesn't have. Shown only by
+               `#sidebar.collapsed` (see styles.css); the footer buttons are the
+               expanded-mode home for these two and stay put there. -->
+          <button class="sidebar-account-popup-action spa-collapsed-only" id="account-ai-btn" onclick="toggleAccountMenu(); toggleAiDrawer()" title="AI Assistant" data-i18n-title="index.attr.button.aria-label.034e95eccc">
+            <span class="spa-ico" data-i18n="index.text.button.1244fc3edb">✦</span> <span data-i18n="index.attr.button.aria-label.034e95eccc">AI Assistant</span>
+          </button>
+          <button class="sidebar-account-popup-action spa-collapsed-only" id="account-scan-btn" onclick="toggleAccountMenu(); openScanModal()" title="Scan a barcode, jumps to the record" data-i18n-title="index.attr.button.title.413fbbb6bc">
+            <span class="spa-ico"><svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="1" y="3" width="1" height="10"/><rect x="3" y="3" width="2" height="10"/><rect x="6" y="3" width="1" height="10"/><rect x="8" y="3" width="2" height="10"/><rect x="11" y="3" width="1" height="10"/><rect x="13" y="3" width="2" height="10"/></svg></span> <span data-i18n="index.text.button.5d0f15c50b">Scan barcode</span>
+          </button>
+          <button class="sidebar-account-popup-action spa-collapsed-only" id="account-help-btn" onclick="toggleAccountMenu(); openHelpModal()" title="Help &amp; tips: getting started, backups, sync" data-i18n-title="index.attr.button.title.157f0f35df">
+            <span class="spa-ico"><svg viewBox="0 0 64 64" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M 32.000114,3.9997559 A 28,28 0 0 0 3.9997559,32.000114 28,28 0 0 0 32.000114,59.999955 28,28 0 0 0 59.999955,32.000114 28,28 0 0 0 32.000114,3.9997559 Z m 0,4.0002726 A 24,24 0 0 1 56.000199,32.000114 24,24 0 0 1 32.000114,56.000199 24,24 0 0 1 8.0000285,32.000114 24,24 0 0 1 32.000114,8.0000285 Z"/><path d="m 42.000012,22.994087 q 0,2.319528 -0.828403,4.142015 -0.828402,1.798817 -2.177516,3.195268 -1.325444,1.349113 -3.053256,2.532545 -1.727811,1.183433 -3.668641,2.29586 v 5.325447 h -4.236689 v -7.218939 q 1.538463,-0.875741 3.313612,-1.917161 1.798817,-1.041421 2.934912,-2.10651 1.372782,-1.23077 2.130179,-2.532546 0.757397,-1.325445 0.757397,-3.360949 0,-2.674558 -1.822486,-3.976333 -1.798818,-1.325445 -4.662725,-1.325445 -2.556214,0 -4.852073,0.804734 -2.272191,0.804734 -3.597636,1.633137 h -0.236686 v -4.828405 q 1.656806,-0.639053 4.189351,-1.136095 2.556215,-0.520711 4.828405,-0.520711 5.088761,0 8.023674,2.485209 2.958581,2.46154 2.958581,6.508879 z m -9.349118,26.958595 h -4.828405 v -4.994085 h 4.828405 z"/></svg></span> <span data-i18n="index.attr.button.aria-label.afeccd0ef5">Help &amp; tips</span>
+          </button>
+          <div class="spa-divider spa-collapsed-only" role="separator"></div>
+          <button class="sidebar-account-popup-action" id="account-settings-btn" onclick="openSettingsModal(); toggleAccountMenu()" title="App settings" data-i18n-title="index.attr.button.title.a5fd952a1b">
+            <span class="spa-ico"><img src="/icns-svg/actions/cogwheel.svg?v=647f3cf745" alt=""></span> <span data-i18n="index.text.button.fc711dc92a">Settings</span>
+          </button>
+          <!-- Free-only upgrade CTA. Hidden for Pro via `body.signed-in #account-upgrade-btn`
+               (the signed-in class is set from the fv_tier=pro cookie in the head bootstrap,
+               so core view code never branches on tier itself). Goes to the Pro sign-up /
+               checkout page (/pro/) — the store is open. -->
+          <button class="sidebar-account-popup-action" id="account-upgrade-btn" onclick="toggleAccountMenu(); openProUpgrade()" title="Unlock cloud sync, multi-device access, sharing & collaboration, and inventory with lot tracking" data-i18n-title="index.attr.button.title.a7b7562e56">
+            <span class="spa-ico" data-i18n="index.text.button.1244fc3edb">✦</span> <span data-i18n="index.text.button.4f7be73407">Upgrade to Pro</span>
+          </button>
+          <!-- 0270: the self-serve Team trial. js/team-trial.js shows it only when it applies (flTeamTrialMenu). -->
+          <button class="sidebar-account-popup-action" id="account-team-trial-btn" style="display:none" onclick="toggleAccountMenu(); if (window.flOpenTeamTrial) flOpenTeamTrial()">
+            <span class="spa-ico" data-i18n="index.text.button.1244fc3edb">✦</span> <span data-i18n="index.text.button.39320e5953">Try Team free</span>
+          </button>
+          <!-- Pro-only account switcher — navigates to the full /signin chooser PAGE
+               (not the in-app popup). Hidden on Free via CSS; revealed by
+               `body.signed-in #account-switch-btn`. -->
+          <button class="sidebar-account-popup-action" id="account-switch-btn" style="display:none" onclick="toggleAccountMenu(); proAddAccount()" title="Switch between accounts saved on this device" data-i18n-title="index.attr.button.title.95fc03ca7c">
+            <span class="spa-ico"><img src="/icns-svg/profile/person-in-circle.svg?v=2c003b1e08" alt=""></span> <span data-i18n="index.text.button.43c764b370">Switch account</span>
+          </button>
+          <button class="sidebar-account-popup-action" id="account-action-btn" onclick="flAccountAction()" title="Sign in to a TTLab account (cloud sync). Your local lab data stays on this device." data-i18n-title="index.attr.button.title.832eefe2b5">
+            <span class="spa-ico"><img src="/icns-svg/profile/person-in-circle.svg?v=2c003b1e08" alt=""></span> <span data-i18n="index.text.button.3652e98374">Sign In</span>
+          </button>
+        </div>
+        <button class="sidebar-account" id="account-btn" onclick="toggleAccountMenu()" title="TTLab Free" aria-label="Account (TTLab Free)" data-i18n-title="index.attr.button.title.fbc3b9fdf5" data-i18n-aria-label="index.attr.button.aria-label.cf9708358f">
+          <svg class="sidebar-account-avatar" viewBox="-21.3 -21.3 106.7 106.7" width="28" height="28" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path style="fill:currentColor" d="M 32.000114,0.99993896 A 31,31 0 0 0 0.99993896,32.000114 31,31 0 0 0 32.000114,62.999772 31,31 0 0 0 62.999772,32.000114 31,31 0 0 0 32.000114,0.99993896 Z m 0,5.00021164 A 26,26 0 0 1 58.000077,32.000114 26,26 0 0 1 32.000114,58.000077 26,26 0 0 1 6.0001506,32.000114 26,26 0 0 1 32.000114,6.0001506 Z"/>
+            <circle style="fill:currentColor" cx="32.25" cy="23" r="11"/>
+            <path style="fill:currentColor" d="M 32.250228,40.000142 A 20,14 0 0 0 12.446785,52.041785 28,28 0 0 0 32.000114,59.999955 28,28 0 0 0 51.962203,51.634058 20,14 0 0 0 32.250228,40.000142 Z"/>
+          </svg>
+        </button>
+      </div>
+      <button class="sidebar-scan" id="sidebar-scan-btn" onclick="openScanModal()" title="Scan a barcode, jumps to the record" aria-label="Scan a barcode" data-i18n-title="index.attr.button.title.413fbbb6bc" data-i18n-aria-label="index.attr.button.aria-label.c1e9a6fb37">
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <rect x="1"  y="3" width="1" height="10"/>
+          <rect x="3"  y="3" width="2" height="10"/>
+          <rect x="6"  y="3" width="1" height="10"/>
+          <rect x="8"  y="3" width="2" height="10"/>
+          <rect x="11" y="3" width="1" height="10"/>
+          <rect x="13" y="3" width="2" height="10"/>
+        </svg>
+      </button>
+      <button class="sidebar-ai" onclick="toggleAiDrawer()" title="AI Assistant" aria-label="AI Assistant" data-i18n="index.text.button.1244fc3edb" data-i18n-title="index.attr.button.aria-label.034e95eccc" data-i18n-aria-label="index.attr.button.aria-label.034e95eccc">✦</button>
+      <!-- Help and Feedback sit in the footer, not the SYSTEM list, so they
+           stay in view at any window height (the nav scrolls; this row
+           doesn't). The collapsed rail folds them into the account popup. -->
+      <button class="sidebar-help" id="nav-help" onclick="openHelpModal()" title="Help &amp; tips: getting started, backups, sync" aria-label="Help &amp; tips" data-i18n-title="index.attr.button.title.157f0f35df" data-i18n-aria-label="index.attr.button.aria-label.afeccd0ef5"><svg viewBox="0 0 64 64" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M 32.000114,3.9997559 A 28,28 0 0 0 3.9997559,32.000114 28,28 0 0 0 32.000114,59.999955 28,28 0 0 0 59.999955,32.000114 28,28 0 0 0 32.000114,3.9997559 Z m 0,4.0002726 A 24,24 0 0 1 56.000199,32.000114 24,24 0 0 1 32.000114,56.000199 24,24 0 0 1 8.0000285,32.000114 24,24 0 0 1 32.000114,8.0000285 Z"/><path d="m 42.000012,22.994087 q 0,2.319528 -0.828403,4.142015 -0.828402,1.798817 -2.177516,3.195268 -1.325444,1.349113 -3.053256,2.532545 -1.727811,1.183433 -3.668641,2.29586 v 5.325447 h -4.236689 v -7.218939 q 1.538463,-0.875741 3.313612,-1.917161 1.798817,-1.041421 2.934912,-2.10651 1.372782,-1.23077 2.130179,-2.532546 0.757397,-1.325445 0.757397,-3.360949 0,-2.674558 -1.822486,-3.976333 -1.798818,-1.325445 -4.662725,-1.325445 -2.556214,0 -4.852073,0.804734 -2.272191,0.804734 -3.597636,1.633137 h -0.236686 v -4.828405 q 1.656806,-0.639053 4.189351,-1.136095 2.556215,-0.520711 4.828405,-0.520711 5.088761,0 8.023674,2.485209 2.958581,2.46154 2.958581,6.508879 z m -9.349118,26.958595 h -4.828405 v -4.994085 h 4.828405 z"/></svg></button>
+      <button class="sidebar-toggle" onclick="toggleSidebar()" title="Collapse sidebar" aria-label="Toggle sidebar" data-i18n="index.text.button.88c172e93f" data-i18n-title="index.attr.button.title.8f69133acf" data-i18n-aria-label="index.attr.button.aria-label.e853477ab9">‹</button>
+    </div>
+  </div>
+
+  <!-- Mobile sidebar backdrop (visible only when drawer is open on narrow viewports) -->
+  <div id="sidebar-backdrop" onclick="closeMobileSidebar()"></div>
+
+  <!-- Main -->
+  <div id="main">
+    <div id="topbar">
+      <div class="tb-lead">
+        <!-- One frame holds both nav controls and the title, with forward on the
+             right of the title so the two triangles bracket what they move.
+             The mobile menu button lives INSIDE it too: floating mode gives the
+             bar no fill, so outside the frame it sat on the bare background and
+             all but vanished over a dark photo. -->
+        <div class="tb-frame">
+          <button id="mobile-menu-btn" onclick="toggleSidebar()" title="Menu" aria-label="Open menu" data-i18n="index.text.button.c6b1bcb15c" data-i18n-title="index.attr.button.title.a31a2a2a0a" data-i18n-aria-label="index.attr.button.aria-label.728a943054">☰</button>
+          <button id="back-btn" class="tb-navbtn" onclick="goBack()" aria-label="Go back" data-i18n-aria-label="index.attr.button.aria-label.8232e24d6e"><span class="fl-tri fl-tri-left"></span></button>
+          <h1 id="page-title" data-i18n="index.text.block.13d428992a">Dashboard</h1>
+          <button id="fwd-btn" class="tb-navbtn" onclick="goForward()" aria-label="Go forward" data-i18n-aria-label="index.attr.button.aria-label.07fc181de1"><span class="fl-tri fl-tri-right"></span></button>
+        </div>
+        <!-- Team reviews (3A): what waits for you, on every page (js/review.js). -->
+        <button id="fl-review-pill" class="fl-review-topbar" type="button" hidden onclick="flReviewPillClick()"></button>
+      </div>
+      <div class="actions" id="topbar-actions"></div>
+    </div>
+    <div id="content"></div>
+  </div>
+</div>
+
+<!-- Hidden file input for import -->
+<input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)">
+<input type="file" id="import-bundle-file" accept=".json" style="display:none" onchange="importBundle(event)">
+
+<!-- Core (load order matters: utils and db first) -->
+<script src="/js/analytics.js?v=4e3c2c8d40"></script>
+<script src="/js/utils.js?v=b230869bda"></script>
+<script src="/js/fl-dropdown.js?v=5b1273d97c"></script>
+<script src="/js/safe-expr.js?v=87fc9cc792"></script>
+<script src="/js/name-match.js?v=f45a87263f"></script>
+<script src="/js/clients.js?v=2a4cb4a207"></script>
+<script src="/js/dropdown.js?v=e07bea1ba0"></script>
+<script src="/js/combo.js?v=51e7ffb24a"></script>
+<script src="/js/translate-guard.js?v=86877242ce"></script>
+<script src="/js/licenses.js?v=2efb145288"></script>
+<script src="/js/db.js?v=18f9aa95da"></script>
+<script src="/js/saved-views.js?v=f0ca58a721"></script>
+<script src="/js/entity-clipboard.js?v=b03bed1122"></script>
+<script src="/js/features.js?v=ffb6fcdc45"></script>
+<script src="/js/turnstile.js?v=4e552313c7"></script>
+<script src="/js/nudges.js?v=b959f777ab"></script>
+<script src="/js/backup.js?v=7b5c27b9a4"></script>
+<script src="/js/team-trial.js?v=8a71e5ea0d"></script>
+<script src="/js/vendor/JsBarcode.code128.min.js?v=8d5e78f54d"></script>
+<script src="/js/vendor/qrcode-generator.js?v=76889b589e"></script>
+<script src="/js/barcode.js?v=53cdab0307"></script>
+<script src="/js/review.js?v=0b2835100c"></script>
+<script src="/js/views/packages.js?v=488027ca6f"></script>
+<script src="/js/fl-pane.js?v=3f69627b54"></script>
+<script src="/js/talk.js?v=8862f8eb06"></script>
+<script src="/js/recents-favorites.js?v=a587c80b0b"></script>
+<script src="/js/attachments.js?v=b9eeaeca06"></script>
+<script src="/js/doc-blobs.js?v=35474d4f6f"></script>
+<script src="/js/struct-cache.js?v=22af44a79f"></script>
+<script src="/js/instruments.js?v=e5a617e5f2"></script>
+<script src="/js/instrument-serial.js?v=29aa3ad035"></script>
+<script src="/js/list-shell.js?v=2ff2abccee"></script>
+<script src="/js/report-engine.js?v=b1a48751bb"></script>
+<script src="/js/charts.js?v=eebf546237"></script>
+<script src="/js/picker-tools.js?v=a32e65aa17"></script>
+<script src="/js/readings-menu.js?v=545c03feac"></script>
+<script src="/js/cost.js?v=10ab867c67"></script>
+<script src="/js/quick-calc.js?v=e069eb2b58"></script>
+<script src="/js/nesting.js?v=6e986c8be1"></script>
+<script src="/js/inventory.js?v=85c9d2b8cd"></script>
+<script src="/js/inventory-lots.js?v=2a342160ed"></script>
+<script src="/js/inventory-sources.js?v=ac7aed63b7"></script>
+<script src="/js/safety.js?v=7bebaac00c"></script>
+<script src="/js/ghs-label.js?v=610fe093cc"></script>
+<script src="/js/documents.js?v=06366964a0"></script>
+<script src="/js/notebook.js?v=c67b25489b"></script>
+<script src="/js/properties.js?v=571420c813"></script>
+<script src="/js/reactive.js?v=76510e3797"></script>
+<script src="/js/rdkit.js?v=5998c7caff"></script>
+<script src="/js/sorting.js?v=1025df386b"></script>
+<script src="/js/columns.js?v=5de706dbdc"></script>
+<script src="/js/xlsx-export.js?v=85abfc254e"></script>
+<script src="/js/compare-export.js?v=991fd43d65"></script>
+<script src="/js/code-boxes.js?v=edebe5e37a"></script>
+<script src="/js/mfa-recovery.js?v=20d5dfe466"></script>
+<script src="/js/modals.js?v=1cc824ef02"></script>
+<script src="/js/role-gate-map.js?v=fed42496c9"></script>
+<script src="/js/viewer-gate.js?v=a5c2a22994"></script>
+<script src="/js/sketcher.js?v=c961ab5886"></script>
+<script src="/js/structure.js?v=89ea0cbf89"></script>
+<script src="/js/onboarding.js?v=97d5cbeee7"></script>
+<script src="/js/workflow-strip.js?v=9b7ef1e8b5"></script>
+<script src="/js/router.js?v=7c74a6881d"></script>
+<script src="/js/hotkeys.js?v=aa4f871705"></script>
+
+
+<!-- Views -->
+<script src="/js/views/dashboard.js?v=3f38b75096"></script>
+<script src="/js/views/smart-search.js?v=593370e1bb"></script>
+<script src="/js/ingredient-classes.js?v=80b157d94b"></script>
+<script src="/js/peptide-compute.js?v=15d22c5a2f"></script>
+<script src="/js/views/ingredients.js?v=9648b66feb"></script>
+<script src="/js/views/ingredients-form.js?v=0e2ea21c72"></script>
+<script src="/js/views/ingredients-usda.js?v=a9fb81c88d"></script>
+<script src="/js/views/nutrition-label.js?v=a65775c669"></script>
+<script src="/js/fragrance.js?v=06ecaa5ff7"></script>
+<script src="/js/views/ingredients-examples.js?v=f735a58a86"></script>
+<script src="/js/views/inventory-engine.js?v=bc1bff71d2"></script>
+<script src="/js/views/inventory.js?v=d5d411af21"></script>
+<script src="/js/views/finished-goods.js?v=10d7c8204c"></script>
+<script src="/js/views/suppliers.js?v=0469982c2d"></script>
+<script src="/js/views/shipments.js?v=cf40e4153e"></script>
+<script src="/js/views/locations.js?v=5bec0a7984"></script>
+<script src="/js/views/clients.js?v=a06a17d01b"></script>
+<script src="/js/views/ingredients-csv-import.js?v=a19b668ad4"></script>
+<script src="/js/views/ingredients-price-import.js?v=fb1bd40a32"></script>
+<script src="/js/views/documents-library.js?v=8d81020ea6"></script>
+<script src="/js/views/formulations.js?v=c085ee2e8f"></script>
+<script src="/js/views/formulations-print.js?v=c5a09c7e56"></script>
+<script src="/js/views/ingredients-print.js?v=68dedd5ce5"></script>
+<script src="/js/views/formulations-analyze.js?v=d4ed03a5ce"></script>
+<script src="/js/views/theoretical-params.js?v=fc9bd3ba77"></script>
+<script src="/js/views/batches.js?v=5580c13230"></script>
+<script src="/js/views/batch-stock.js?v=dd6a91ebac"></script>
+<script src="/js/views/batches-compare.js?v=49e8478d73"></script>
+<script src="/js/views/batches-print.js?v=54f51c24f1"></script>
+<script src="/js/views/samples.js?v=eda28c9e7a"></script>
+<script src="/js/views/samples-print.js?v=4d73e0d7dc"></script>
+<!-- Viz engine — must load BEFORE testing.js / stability.js so they can
+     reference vizEngine + _vizState at module load (cross-file globals). -->
+<script src="/js/viz/engine.js?v=5d65f73426"></script>
+<script src="/js/views/testing.js?v=e3bfb217d1"></script>
+<script src="/js/views/spec-change.js?v=652a571c25"></script>
+<script src="/js/views/testing-compare.js?v=fdfb60bf97"></script>
+<script src="/js/views/stability.js?v=1a4cc1a4ed"></script>
+<script src="/js/views/test-analytics.js?v=23a8e7dd16"></script>
+<script src="/js/views/templates.js?v=349ae56a5f"></script>
+<script src="/js/views/procedureTemplates.js?v=6dab864e54"></script>
+<script src="/js/views/parameters.js?v=54882e6552"></script>
+<script src="/js/views/equipment.js?v=2400d8ad4c"></script>
+<script src="/js/equipment-calibration.js?v=0e8ff3c8e1"></script>
+<script src="/js/audit-pack.js?v=b49e293179"></script>
+<script src="/js/views/projects.js?v=b38681399b"></script>
+<script src="/js/views/tree-columns.js?v=1bb0dc59e2"></script>
+<script src="/js/views/projects-pivot.js?v=960be09fa5"></script>
+<script src="/js/views/assembler-stats.js?v=987b899d5a"></script>
+<script src="/js/views/assembler-gp.js?v=9199faf970"></script>
+<script src="/js/views/assembler.js?v=d1ef11263e"></script>
+<script src="/js/views/assembler-designer.js?v=0afcdd38e8"></script>
+<script src="/js/views/assembler-plots.js?v=d8764b2e40"></script>
+<script src="/js/views/assembler-doegen.js?v=f0e6f93925"></script>
+<script src="/js/views/assembler-designspace.js?v=7faffbc09b"></script>
+<script src="/js/views/assembler-paste.js?v=b932d04437"></script>
+<script src="/js/views/data.js?v=347d8456b9"></script>
+<script src="/js/glass-lens.js?v=6edac3d457"></script>
+<script src="/js/views/appearance-screen.js?v=c5dc5b5d40"></script>
+<script src="/js/views/appearance.js?v=983238055f"></script>
+<script src="/js/views/find-results.js?v=65dea5fbc1"></script>
+<script src="/js/views/dataDemo.js?v=7ab5be4564"></script>
+<script src="/js/views/dataShowcase.js?v=dd2fbc9de9"></script>
+<script src="/js/views/dataOilsDemo.js?v=dcdbe9f868"></script>
+<script src="/js/views/dataQcSeries.js?v=4c1206fd6c"></script>
+<script src="/js/tour.js?v=1c9ef1cc2b"></script>
+<script src="/js/tour-engine.js?v=6bf800c311"></script>
+<script src="/js/tour-steps.js?v=a20081981d"></script>
+<script src="/js/views/data-stress.js?v=bb329d3654"></script>
+<script src="/js/views/trash.js?v=52ad38ee6f"></script>
+<script src="/js/views/audit.js?v=268f429e00"></script>
+<script src="/js/views/feedback.js?v=87f8bf9141"></script>
+<script src="/js/ai-context.js?v=da5ee19f8d"></script>
+<script src="/js/list-filter-reset.js?v=4ace1711f4"></script>
+<script src="/js/gemini.js?v=343fba0ab5"></script>
+<script src="/js/ai-tools.js?v=bdb26c4860"></script>
+<script src="/js/workflows.js?v=6572bba846"></script>
+<script src="/js/doc-extract.js?v=77bb3d56df"></script>
+<script src="/js/regulatory.js?v=3eb0fa7a02"></script>
+<script src="/js/topbar-overflow.js?v=931cebaf84"></script>
+<script src="/js/cell-popovers.js?v=8cb07cf7bc"></script>
+<script src="/js/backups.js?v=023eaf62c1"></script>
+<script src="/js/edit-watch.js?v=07072541c3"></script>
+
+<!-- Init (must be last) -->
+<script src="/js/init.js?v=548ca4d3b6"></script>
+<!-- PWA install + service-worker registration (independent of app boot) -->
+<script src="/js/pwa.js?v=b808b77505"></script>
+
+<!-- ============================================================
+     Settings Modal — left nav + right panel layout
+     ============================================================ -->
+<div id="settings-modal-backdrop" class="modal-backdrop" style="display:none" onclick="if(event.target===this)closeSettingsModal()">
+  <div class="modal settings-modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <!-- Back / Forward through where you've been in Settings (Dan, 22 Oct), as the app's page header. -->
+      <div class="settings-head-nav">
+        <button id="settings-back" class="tb-navbtn" onclick="settingsBack()" title="Back" aria-label="Back" disabled data-i18n-title="index.attr.button.aria-label.cac411191a" data-i18n-aria-label="index.attr.button.aria-label.cac411191a"><span class="fl-tri fl-tri-left"></span></button>
+        <h3><img src="/icns-svg/actions/cogwheel.svg?v=647f3cf745" alt="" style="width:16px;height:16px;vertical-align:-2px;object-fit:contain"> <span data-i18n="index.text.button.fc711dc92a">Settings</span></h3>
+        <button id="settings-fwd" class="tb-navbtn" onclick="settingsForward()" title="Forward" aria-label="Forward" disabled data-i18n-title="index.attr.button.aria-label.b6f3f3a1a1" data-i18n-aria-label="index.attr.button.aria-label.b6f3f3a1a1"><span class="fl-tri fl-tri-right"></span></button>
+      </div>
+      <button class="settings-close-x" onclick="closeSettingsModal()" aria-label="Close settings" data-i18n-aria-label="index.attr.button.aria-label.d3759bef02"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
+    </div>
+    <div class="settings-layout">
+
+      <!-- Left sidebar nav. The .pro-only items are hidden until the Pro
+           runtime (js/pro/index.js) reveals them on a successful sign-in. -->
+      <nav class="settings-nav" aria-label="Settings sections" data-i18n-aria-label="index.attr.nav.aria-label.d987988548">
+        <!-- Account card — shown for BOTH tiers. Default (Free/signed-out) state is
+             the placeholder avatar + "Sign In" + "Free"; the Pro runtime repaints
+             it with the real avatar, name, and plan (window._proPaintAccountCard).
+             Click: Pro → Account tab; Free → sign in. -->
+        <button class="settings-account-card" id="settings-account-card" data-tab="account" onclick="onSettingsAccountCardClick()" title="Account" data-i18n-title="index.attr.button.title.b9c268ab75">
+          <span class="sac-avatar" id="sac-avatar"><img class="sac-av-placeholder" src="/icns-svg/profile/person-in-circle.svg?v=2c003b1e08" alt="" width="34" height="34"></span>
+          <span class="sac-text">
+            <span class="sac-name" id="sac-name" data-i18n="index.text.label.b44ea50c7b">Accounts</span>
+            <span class="sac-sub" id="sac-sub" style="display:none"></span>
+          </span>
+        </button>
+        <!-- Workspaces for Free too (22 Oct): Free has one, Local storage, with its Lab defaults and Data. -->
+        <button class="settings-nav-item" data-tab="workspace" onclick="switchSettingsTab('workspace')"><span class="settings-nav-ico"><img src="/icns-svg/workspace-files/double-person.svg?v=47ddb243f5" alt="" width="14" height="14"></span><span data-i18n="index.text.button.edb32ce6a9">Workspaces</span></button>
+        <button class="settings-nav-item pro-only" data-tab="security"  onclick="switchSettingsTab('security')" style="display:none"><span class="settings-nav-ico"><img src="/icns-svg/actions/lock.svg?v=506eb4f3db" alt="" width="14" height="14"></span><span data-i18n="index.text.button.9bd85c3c97">Security</span></button>
+        <button class="settings-nav-item active"   data-tab="prefs"     onclick="switchSettingsTab('prefs')"><span class="settings-nav-ico"><img src="/icns-svg/actions/cogwheel.svg?v=647f3cf745" alt="" width="14" height="14"></span><span data-i18n="index.text.button.01079daea4">Preferences</span></button>
+        <!-- Lab defaults and Data belong to a workspace: these open the open workspace's own pages,
+             Workspaces › <it> › Lab defaults / Data (22 Oct), so every "Settings → Data" link still lands. -->
+        <button class="settings-nav-item" data-tab="labdefaults" onclick="switchSettingsTab('labdefaults')"><span class="settings-nav-ico"><img src="/icns-svg/menu-bar/test-methods.svg?v=3c68e50c27" alt="" width="14" height="14"></span><span data-i18n="index.text.button.4c2cb5e21b">Lab defaults</span></button>
+        <button class="settings-nav-item" id="settings-nav-data" data-tab="data" onclick="switchSettingsTab('data')"><span class="settings-nav-ico"><span class="fl-ar fl-bidv" aria-hidden="true"></span></span><span data-i18n="index.text.button.0a877b75dd">Data</span></button>
+        <!-- About carries the open-source licence notices. Those notices are a
+             condition of the MIT / BSD / Apache licences we ship under, so this
+             entry must stay reachable — see js/licenses.js. -->
+        <button class="settings-nav-item" data-tab="about" onclick="switchSettingsTab('about')"><span class="settings-nav-ico"><img src="/icns-svg/actions/report.svg?v=2a4ccf44a0" alt="" width="14" height="14"></span><span data-i18n="index.text.button.67e789b6a1">About</span></button>
+      </nav>
+
+      <!-- Right content panel — Data renders its real view inline (no navigating
+           away). Activity moved to the System nav group (full page); Support
+           opens the feedback modal directly from the sidebar nav. -->
+      <div class="settings-panel">
+
+        <!-- ACCOUNT tab (Pro) — window.renderAccountTab() injects profile,
+             avatar, password, subscription, sessions, and account deletion. -->
+        <div id="settings-tab-account" class="settings-tab" hidden>
+          <div id="settings-account-content"></div>
+        </div>
+
+        <!-- SECURITY tab (Pro) — window.renderSecurityTab() injects sessions,
+             password, and the danger zone. -->
+        <div id="settings-tab-security" class="settings-tab" hidden>
+          <div id="settings-security-content"></div>
+        </div>
+
+        <!-- ABOUT tab — renderAboutTab() injects version, legal links, and the
+             open-source licence notices. -->
+        <div id="settings-tab-about" class="settings-tab" hidden>
+          <div id="settings-about-content"></div>
+        </div>
+
+        <!-- PREFERENCES tab — renderPrefsView() injects app prefs (display currency).
+             This is the default landing tab (universal + non-destructive). -->
+        <div id="settings-tab-prefs" class="settings-tab">
+          <div id="settings-prefs-content"></div>
+        </div>
+
+        <!-- Preferences › Appearance — renderAppearanceTab() (js/views/appearance.js), a page of its own (Dan, 20 Dec). -->
+        <div id="settings-tab-appearance" class="settings-tab" hidden>
+          <div id="settings-appearance-content"></div>
+        </div>
+
+        <!-- SHARING tab (Pro) — window.renderWorkspaceTab() injects workspaces,
+             switching, members, invites, and invitations-to-you (one place). -->
+        <div id="settings-tab-workspace" class="settings-tab" hidden>
+          <div id="settings-workspace-content"></div>
+        </div>
+
+      </div><!-- /settings-panel -->
+    </div><!-- /settings-layout -->
+  </div>
+</div>
+
+<script>
+  function openSettingsModal(tab) {
+    document.getElementById('settings-modal-backdrop').style.display = 'flex';
+    // Preferences is the default landing tab for everyone: it's the universal,
+    // non-destructive "settings home" (appearance, currency, units). Account /
+    // Workspaces / Data are specialized and reached by an explicit click — we no
+    // longer drop Free users onto the Data tab, which holds import/export/wipe.
+    if (!tab) tab = 'prefs';
+    // Repaint the account card (avatar/name/plan) each open so it reflects the
+    // current session — no-op for Free (stays on the static "Sign In · Free").
+    try { if (window._proPaintAccountCard) window._proPaintAccountCard(); } catch (_) {}
+    _setHist = []; _setAt = -1;   // Back / Forward start fresh each time Settings opens
+    settingsGo(tab);
+  }
+  // Account card click: a signed-in (Pro) user opens the Account tab; a
+  // Free/signed-out user is sent to sign in (there's no cloud account to show).
+  // Account tab for Free / not-signed-in users: a teaser-lock upsell (what a Pro
+  // account unlocks) rendered IN the tab — never a redirect out to /signin. The
+  // real account panel (renderAccountTab) only exists once the Pro module loads.
+  function _renderAccountTeaserFree(target) {
+    var el = document.getElementById(target);
+    if (!el) return;
+    el.innerHTML =
+      (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("index.html.template.344ef129e9", { defaultValue: "<div style=\"max-width:560px\"><div style=\"font-weight:600;font-size:15px;margin-bottom:2px\">You’re on TTLab Free</div><div style=\"font-size:12.5px;color:var(--text-muted);line-height:1.5;margin-bottom:14px\">No account needed — your work lives on this device, in this browser, and Free stays free. An account is what turns on the cloud.</div><div style=\"border:1px solid #ddd6fe;border-radius:12px;overflow:hidden\"><div style=\"background:#faf9ff;padding:11px 14px;display:flex;align-items:center;gap:8px\"><strong style=\"font-size:13.5px;color:#2563eb\">An account unlocks TTLab Pro</strong><span class=\"fl-pro\" aria-hidden=\"true\" style=\"margin-left:auto\"></span></div><div style=\"padding:14px 16px\"><ul style=\"margin:0 0 12px;padding-left:18px;line-height:1.8;font-size:13px;color:#334155\"><li><strong>Cloud sync</strong> — your whole library on every device, always current</li><li><strong>Shared workspace</strong> — invite teammates as Editor or Viewer</li><li><strong>Automatic cloud backups</strong> — rolling off-device snapshots</li><li><strong>Live MCP</strong> — connect Claude to your cloud workspace, read-only</li></ul><div style=\"display:flex;gap:10px;flex-wrap:wrap;align-items:center\"><button class=\"btn btn-pro btn-sm\" onclick=\"closeSettingsModal();if(typeof openProUpgrade==='function')openProUpgrade()\">✦ Upgrade to Pro</button><button class=\"btn btn-secondary btn-sm\" onclick=\"if(typeof flAccountAction==='function')flAccountAction()\">Already have an account? Sign in</button></div><div style=\"font-size:11px;color:var(--text-muted);margin-top:10px\">Signing in keeps everything you’ve made here — nothing is lost.</div></div></div><div class=\"fl-team-teaser\" style=\"border:1px solid #f1d58a;border-radius:12px;overflow:hidden;margin-top:14px\"><div style=\"background:linear-gradient(90deg,#fffbeb,#fdf3d3);padding:11px 14px;display:flex;align-items:center;gap:8px\"><strong style=\"font-size:13.5px;color:#92400e\">Running a lab? Try TTLab Team</strong><span style=\"margin-left:auto;font-size:10.5px;font-weight:700;letter-spacing:.04em;color:#10192b;background:linear-gradient(135deg,#f6d77a,#d4a017);border-radius:999px;padding:2px 8px\">14 DAYS FREE</span></div><div style=\"padding:14px 16px\"><ul style=\"margin:0 0 12px;padding-left:18px;line-height:1.8;font-size:13px;color:#334155\"><li><strong>3 paid seats</strong> — you and two teammates who formulate, test, or review</li><li><strong>Free viewer seats</strong> — for people who only need to read</li><li><strong>Lab roles and review</strong> — QA signs off lots and batches</li><li><strong>Audit trail and client walls</strong> — every change recorded, each client kept apart</li></ul><button class=\"btn btn-team btn-sm\" type=\"button\" onclick=\"if(window.flOpenTeamTrial){closeSettingsModal();flOpenTeamTrial()}\">✦ Start your free Team trial</button><div style=\"font-size:11px;color:var(--text-muted);margin-top:10px\">No card needed. When the trial ends, buy Team to keep going, or the workspace turns read-only.</div></div></div></div>" }) : ('<div style="max-width:560px">' +
+        '<div style="font-weight:600;font-size:15px;margin-bottom:2px">You’re on TTLab Free</div>' +
+        '<div style="font-size:12.5px;color:var(--text-muted);line-height:1.5;margin-bottom:14px">No account needed — your work lives on this device, in this browser, and Free stays free. An account is what turns on the cloud.</div>' +
+        '<div style="border:1px solid #ddd6fe;border-radius:12px;overflow:hidden">' +
+          '<div style="background:#faf9ff;padding:11px 14px;display:flex;align-items:center;gap:8px">' +
+            '<strong style="font-size:13.5px;color:#2563eb">An account unlocks TTLab Pro</strong>' +
+            '<span class="fl-pro" aria-hidden="true" style="margin-left:auto"></span>' +
+          '</div>' +
+          '<div style="padding:14px 16px">' +
+            '<ul style="margin:0 0 12px;padding-left:18px;line-height:1.8;font-size:13px;color:#334155">' +
+              '<li><strong>Cloud sync</strong> — your whole library on every device, always current</li>' +
+              '<li><strong>Shared workspace</strong> — invite teammates as Editor or Viewer</li>' +
+              '<li><strong>Automatic cloud backups</strong> — rolling off-device snapshots</li>' +
+              '<li><strong>Live MCP</strong> — connect Claude to your cloud workspace, read-only</li>' +
+            '</ul>' +
+            '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">' +
+              '<button class="btn btn-pro btn-sm" onclick="closeSettingsModal();if(typeof openProUpgrade===\'function\')openProUpgrade()">✦ Upgrade to Pro</button>' +
+              '<button class="btn btn-secondary btn-sm" onclick="if(typeof flAccountAction===\'function\')flAccountAction()">Already have an account? Sign in</button>' +
+            '</div>' +
+            '<div style="font-size:11px;color:var(--text-muted);margin-top:10px">Signing in keeps everything you’ve made here — nothing is lost.</div>' +
+          '</div>' +
+        '</div>' +
+        // 0270 (TR-7): a lab can try Team straight from Free; js/team-trial.js asks for a free account first if needed.
+        '<div class="fl-team-teaser" style="border:1px solid #f1d58a;border-radius:12px;overflow:hidden;margin-top:14px">' +
+          '<div style="background:linear-gradient(90deg,#fffbeb,#fdf3d3);padding:11px 14px;display:flex;align-items:center;gap:8px">' +
+            '<strong style="font-size:13.5px;color:#92400e">Running a lab? Try TTLab Team</strong>' +
+            '<span style="margin-left:auto;font-size:10.5px;font-weight:700;letter-spacing:.04em;color:#10192b;background:linear-gradient(135deg,#f6d77a,#d4a017);border-radius:999px;padding:2px 8px">14 DAYS FREE</span>' +
+          '</div>' +
+          '<div style="padding:14px 16px">' +
+            '<ul style="margin:0 0 12px;padding-left:18px;line-height:1.8;font-size:13px;color:#334155">' +
+              '<li><strong>3 paid seats</strong> — you and two teammates who formulate, test, or review</li>' +
+              '<li><strong>Free viewer seats</strong> — for people who only need to read</li>' +
+              '<li><strong>Lab roles and review</strong> — QA signs off lots and batches</li>' +
+              '<li><strong>Audit trail and client walls</strong> — every change recorded, each client kept apart</li>' +
+            '</ul>' +
+            '<button class="btn btn-team btn-sm" type="button" onclick="if(window.flOpenTeamTrial){closeSettingsModal();flOpenTeamTrial()}">✦ Start your free Team trial</button>' +
+            '<div style="font-size:11px;color:var(--text-muted);margin-top:10px">No card needed. When the trial ends, buy Team to keep going, or the workspace turns read-only.</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>'));
+  }
+  function onSettingsAccountCardClick() {
+    // Always open the Account tab in place. Signed-in users get the real account
+    // panel (renderAccountTab, Pro module); Free / not-signed-in users get a
+    // teaser-lock upsell (see switchSettingsTab) instead of a hard bounce out to
+    // /signin — a local-first Free user has no reason to be thrown at a login wall.
+    switchSettingsTab('account');
+  }
+  function closeSettingsModal() {
+    // Flush any in-flight profile edit (e.g. a display name changed but never
+    // blurred) so closing the window auto-saves it.
+    try { if (window._proFlushProfileEdits) window._proFlushProfileEdits(); } catch (_) {}
+    if (typeof flCloseAppearance === 'function') flCloseAppearance();
+    document.getElementById('settings-modal-backdrop').style.display = 'none';
+  }
+  // ---- Where you are in Settings, with Back / Forward (Dan, 22 Oct) ----
+  // A place is { tab } or, under Workspaces, { tab: 'workspace', ws, sub }: ws is a workspace id or
+  // 'local' (this device), sub is 'labdefaults' or 'data'. The Lab defaults and Data items in the
+  // sidebar open the open workspace's own pages, so `switchSettingsTab('data')` still lands.
+  var _setHist = [], _setAt = -1;
+  var SETTINGS_SUB = { labdefaults: (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("index.text.button.4c2cb5e21b", { defaultValue: "Lab defaults" }) : ('Lab defaults')), data: (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("index.text.button.0a877b75dd", { defaultValue: "Data" }) : ('Data')), security: (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("index.ui.object.ab4e9eede6", { defaultValue: "Security & compliance" }) : ('Security & compliance')) };
+  function _setOpenWs() {
+    try {
+      if (typeof flIsLocalMode === 'function' && flIsLocalMode()) return 'local';
+      var u = (window.__pro && window.__pro.getCurrentUser) ? window.__pro.getCurrentUser() : null;
+      return (u && u.workspaceId) || 'local';
+    } catch (_) { return 'local'; }
+  }
+  function _setSame(a, b) {
+    return !!(a && b) && a.tab === b.tab && (a.ws || null) === (b.ws || null) && (a.sub || null) === (b.sub || null);
+  }
+  function settingsLoc() { return _setHist[_setAt] || null; }
+  function settingsGo(loc, opts) {
+    if (typeof loc === 'string') loc = { tab: loc };
+    if (loc.tab === 'data' || loc.tab === 'labdefaults') loc = { tab: 'workspace', ws: _setOpenWs(), sub: loc.tab };
+    if (!_setSame(loc, _setHist[_setAt])) { _setHist = _setHist.slice(0, _setAt + 1); _setHist.push(loc); _setAt = _setHist.length - 1; }
+    _renderSettingsAt(loc);
+  }
+  function settingsBack() { if (_setAt > 0) _renderSettingsAt(_setHist[--_setAt]); }
+  function settingsForward() { if (_setAt < _setHist.length - 1) _renderSettingsAt(_setHist[++_setAt]); }
+  function switchSettingsTab(name) { settingsGo({ tab: name }); }
+
+  // "Workspaces › Team workspace › Data": every part but the last goes there.
+  function _setEsc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+  // `tail`: controls that belong to the place itself (a workspace's ⋮ menu, Switch to), on the same line.
+  function settingsCrumbs(parts, tail) {
+    return '<div class="md-crumb set-crumb">' + parts.map(function (p, i) {
+      var lab = _setEsc(p.label);
+      return (i ? '<span class="md-crumb-sep">›</span>' : '') + (i === parts.length - 1
+        ? '<span class="md-crumb-cur">' + lab + '</span>'
+        : '<a onclick="settingsGo(' + _setEsc(JSON.stringify(p.loc)) + ')">' + lab + '</a>');
+    }).join('') + (tail || '') + '</div>';
+  }
+  // The links on a workspace's page. Security & compliance (Jun, 23 Oct) only points at Settings › Security, where
+  // those rules live, so they exist in one place: a cloud workspace's only (Local storage has none).
+  function settingsWsLinks(ws) {
+    var row = function (sub, desc) {
+      return '<button type="button" class="set-ws-link" onclick="settingsGo(' + _setEsc(JSON.stringify({ tab: 'workspace', ws: ws, sub: sub })) + ')">' +
+        '<span><span class="set-ws-link-t">' + SETTINGS_SUB[sub] + '</span><span class="set-ws-link-d">' + desc + '</span></span>' +
+        '<span class="fl-ar fl-ar-e" aria-hidden="true"></span></button>';
+    };
+    return '<div class="set-ws-links">' + row('labdefaults', (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("index.ui.call.70b756cddc", { defaultValue: "Custom units, default shelf life, lot consumption" }) : ('Custom units, default shelf life, lot consumption'))) +
+      row('data', (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("index.ui.call.4c21e29b68", { defaultValue: "Import, export, backups and demo data" }) : ('Import, export, backups and demo data'))) +
+      (ws === 'local' ? '' : row('security', (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("index.ui.call.3c1e8f4e6c", { defaultValue: "Exports & AI, reviews, Part 11 controls, the audit trail (in Security)" }) : ('Exports & AI, reviews, Part 11 controls, the audit trail (in Security)')))) + '</div>';
+  }
+  // A workspace's Lab defaults or Data page. Only the open workspace's records are on this device, so
+  // another workspace's page says so (with the way to switch) rather than showing the open one's.
+  function settingsWsSubPage(el, crumbs, loc, isOpen, wsName, switchHtml) {
+    // Security & compliance: the rules live in Settings › Security, for the workspace that's open.
+    if (loc.sub === 'security') {
+      if (isOpen) { settingsGo({ tab: 'security' }); return; }
+      el.innerHTML = (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("index.html.template.909ed46938", { defaultValue: "{{p0}}<div class=\"set-ws-note\"><p>{{p1}}’s security and compliance settings are in Settings › Security while it is the open workspace. Switch to it to see and change them.</p>{{p2}}</div>", p0: crumbs, p1: _setEsc(wsName), p2: switchHtml || '' }) : (crumbs + '<div class="set-ws-note"><p>' + _setEsc(wsName) + '\u2019s security and compliance settings are in Settings \u203a Security' +
+        ' while it is the open workspace. Switch to it to see and change them.</p>' + (switchHtml || '') + '</div>'));
+      return;
+    }
+    if (!isOpen) {
+      el.innerHTML = (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("index.html.template.98f1e02c24", { defaultValue: "{{p0}}<div class=\"set-ws-note\"><p>{{p1}}’s {{p2}} are on this device only while it is open. Switch to it to see and change them.</p>{{p3}}</div>", p0: crumbs, p1: _setEsc(wsName), p2: SETTINGS_SUB[loc.sub].toLowerCase(), p3: switchHtml || '' }) : (crumbs + '<div class="set-ws-note"><p>' + _setEsc(wsName) + '\u2019s ' + SETTINGS_SUB[loc.sub].toLowerCase() +
+        ' are on this device only while it is open. Switch to it to see and change them.</p>' + (switchHtml || '') + '</div>'));
+      return;
+    }
+    if (loc.sub === 'labdefaults') {
+      el.innerHTML = crumbs + '<div id="settings-labdefaults-content"></div>';   // the view says it applies to everyone
+      if (typeof renderLabDefaultsView === 'function') renderLabDefaultsView('settings-labdefaults-content');
+    } else {
+      // Its storage and backup boxes keep what they showed until their fetch answers (15 Nov).
+      var _kept = (typeof flKeepFilled === 'function' && typeof FL_DATA_FILLED !== 'undefined') ? flKeepFilled(FL_DATA_FILLED) : null;
+      el.innerHTML = crumbs + '<div id="settings-data-content"></div>';
+      if (typeof renderDataView === 'function') renderDataView('settings-data-content');
+      if (_kept) flPutFilled(_kept);
+    }
+  }
+  // Free: one workspace, this device's Local storage. Pro renders its own (window.renderWorkspaceTab).
+  function settingsWorkspaceFree(target, loc) {
+    var el = document.getElementById(target); if (!el) return;
+    var W = { label: (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("index.text.button.edb32ce6a9", { defaultValue: "Workspaces" }) : ('Workspaces')), loc: { tab: 'workspace' } }, L = { label: (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("index.ui.object.02a196120d", { defaultValue: "Local storage" }) : ('Local storage')), loc: { tab: 'workspace', ws: 'local' } };
+    if (loc && loc.sub) return settingsWsSubPage(el, settingsCrumbs([W, L, { label: SETTINGS_SUB[loc.sub] }]), loc, true, 'Local storage');
+    var card = (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("index.ui.var.80f1c56054", { defaultValue: "<div class=\"ws-card ws-card-current ws-card-go\"{{p0}}><div class=\"ws-card-head\"><div class=\"ws-card-left\"><span class=\"ws-check\">✓</span></div><div class=\"ws-card-main\"><div class=\"ws-card-name\">Local storage</div><div class=\"ws-card-desc\">On this device · Free keeps everything in this browser</div></div>{{p1}}</div></div>", p0: loc && loc.ws ? '' : ' onclick="settingsGo({tab:\'workspace\',ws:\'local\'})"', p1: loc && loc.ws ? '' : '<span class="ws-go fl-ar fl-ar-e" aria-hidden="true"></span>' }) : ('<div class="ws-card ws-card-current ws-card-go"' + (loc && loc.ws ? '' : ' onclick="settingsGo({tab:\'workspace\',ws:\'local\'})"') + '>' +
+      '<div class="ws-card-head"><div class="ws-card-left"><span class="ws-check">✓</span></div>' +
+      '<div class="ws-card-main"><div class="ws-card-name">Local storage</div><div class="ws-card-desc">On this device · Free keeps everything in this browser</div></div>' +
+      (loc && loc.ws ? '' : '<span class="ws-go fl-ar fl-ar-e" aria-hidden="true"></span>') + '</div></div>'));
+    el.innerHTML = loc && loc.ws
+      ? settingsCrumbs([W, L]) + '<div class="ws-list">' + card + '</div>' + settingsWsLinks('local')
+      : (globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("index.html.template.b7eecd6c8f", { defaultValue: "<div class=\"ws-head\">Workspaces</div><div class=\"ws-list\">{{p0}}</div>", p0: card }) : ('<div class="ws-head">Workspaces</div><div class="ws-list">' + card + '</div>'));
+  }
+
+  function _renderSettingsAt(loc) {
+    var name = loc.tab === 'prefs' && loc.sub === 'appearance' ? 'appearance' : loc.tab;
+    if (typeof flCloseAppearance === 'function') flCloseAppearance();
+    var navTab = (name === 'workspace' && loc.sub) ? loc.sub : loc.tab;   // the Lab defaults / Data shortcut lights up on its page
+    document.querySelectorAll('.settings-tab').forEach(el => el.hidden = true);
+    document.querySelectorAll('.settings-nav-item').forEach(el => el.classList.toggle('active', el.dataset.tab === navTab));
+    try { var _an = document.querySelector('.settings-nav-item.active'); if (_an && _an.parentElement.scrollWidth > _an.parentElement.clientWidth) _an.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (_) {}
+    const _sac = document.getElementById('settings-account-card');
+    if (_sac) _sac.classList.toggle('active', name === 'account');
+    const tab = document.getElementById('settings-tab-' + name);
+    if (tab) tab.hidden = false;
+    var _b = document.getElementById('settings-back'), _f = document.getElementById('settings-fwd');
+    if (_b) _b.disabled = _setAt <= 0;
+    if (_f) _f.disabled = _setAt >= _setHist.length - 1;
+    // Render the real view inline so nothing redirects out of Settings.
+    if (name === 'account' && typeof window.renderAccountTab === 'function') {
+      window.renderAccountTab('settings-account-content');
+    } else if (name === 'account') {
+      _renderAccountTeaserFree('settings-account-content');
+    } else if (name === 'prefs' && typeof renderPrefsView === 'function') {
+      renderPrefsView('settings-prefs-content');
+    } else if (name === 'appearance') {
+      renderAppearanceTab('settings-appearance-content');
+    } else if (name === 'workspace') {
+      if (typeof window.renderWorkspaceTab === 'function') window.renderWorkspaceTab('settings-workspace-content', loc);
+      else settingsWorkspaceFree('settings-workspace-content', loc);
+    } else if (name === 'security' && typeof window.renderSecurityTab === 'function') {
+      window.renderSecurityTab('settings-security-content');
+    } else if (name === 'about' && typeof window.renderAboutTab === 'function') {
+      window.renderAboutTab('settings-about-content');
+    }
+  }
+</script>
+
+</body>
+</html>
+

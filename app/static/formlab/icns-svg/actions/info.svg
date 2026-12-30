@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="64mm"
+   height="64mm"
+   viewBox="0 0 64 64"
+   version="1.1"
+   id="svg1"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <g
+     id="g42">
+    <path
+       id="path42"
+       style="fill:#000000;stroke:none;stroke-width:3.98113;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+       d="M 32.000114,3.9997559 A 28,28 0 0 0 3.9997559,32.000114 28,28 0 0 0 32.000114,59.999955 28,28 0 0 0 59.999955,32.000114 28,28 0 0 0 32.000114,3.9997559 Z m 0,4.0002726 A 24,24 0 0 1 56.000199,32.000114 24,24 0 0 1 32.000114,56.000199 24,24 0 0 1 8.0000285,32.000114 24,24 0 0 1 32.000114,8.0000285 Z" />
+    <path
+       d="M 34.30377,27.762806 V 47.708214 H 29.696258 V 27.762806 Z m -5.303758,-8.293522 q 0,-1.208192 0.880547,-2.088738 0.880547,-0.880547 2.109217,-0.880547 1.249147,0 2.129694,0.880547 0.880547,0.860068 0.880547,2.109216 0,1.249148 -0.880547,2.129695 -0.860069,0.880546 -2.109217,0.880546 -1.249147,0 -2.129694,-0.880546 -0.880547,-0.880547 -0.880547,-2.150173 z"
+       id="text43"
+       style="font-weight:500;font-size:41.9386px;font-family:Futura;-inkscape-font-specification:'Futura Medium';stroke-width:11.8881;stroke-linejoin:round"
+       aria-label="i" />
+  </g>
+</svg>

@@ -116,6 +116,71 @@ def favicon():
     return app.send_static_file("icon-192.png"), 200, {"Cache-Control": "public, max-age=604800"}
 
 
+# ---------------------------------------------------------------------------
+# FormLab bridge: serve the FormLab SPA from app/static/formlab/ under
+# /formlab/.  The HTML's absolute paths (/js/…, /css/…) are rewritten to
+# relative so <base href="/formlab/"> resolves them correctly.
+# ---------------------------------------------------------------------------
+import os as _os
+from flask import send_from_directory as _send_from_directory, abort as _abort
+
+_FORMLAB_DIST = _os.path.join(app.static_folder, "formlab")
+
+
+@app.route("/formlab/")
+def _formlab_index():
+    with open(_os.path.join(_FORMLAB_DIST, "index.html"), encoding="utf-8") as f:
+        html = f.read()
+    # Absolute paths -> relative, so <base href="/formlab/"> does the resolving.
+    html = html.replace('src="/', 'src="').replace('href="/', 'href="')
+    html = html.replace('<base href="">', '<base href="/formlab/">')
+    # Inject fv_dev_supabase guard: formlab's db-hosts.js blocks the page
+    # if localStorage has no Supabase config. This sets a default (local
+    # Supabase) only when the user hasn't set their own.
+    import json as _json
+    _seed = '{"url":"http://127.0.0.1:54321","key":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InN1cGFiYXNlIiwiaWF0IjoxNzk3ODYxMzQ2LCJleHAiOjE5NTU1NDEzNDZ9.ZUKToNHKjNhWk6loPi0qJBTbiQ22FB9eUuPf1X4V8YY"}'
+    _guard = ('<script>if(!localStorage.getItem("fv_dev_supabase"))'
+              'localStorage.setItem("fv_dev_supabase",' + _json.dumps(_seed) + ');</script>')
+    html = html.replace("<head>", "<head>" + _guard, 1)
+    return html
+
+
+@app.route("/formlab/<path:sub>")
+def _formlab_asset(sub):
+    full = _os.path.join(_FORMLAB_DIST, sub)
+    if _os.path.isfile(full):
+        return _send_from_directory(_FORMLAB_DIST, sub)
+    # SPA fallback: any path that isn't a file serves index.html so the
+    # client-side router can handle deep links (/formlab/samples, /formlab/batches/42).
+    return _formlab_index()
+
+
+# FormLab's JavaScript loads some assets with absolute paths (e.g.
+# src="/icns-svg/…", src="/js/pro/index.js") that bypass <base href="/formlab/">.
+# These routes catch those prefixes and serve from the formlab directory.
+# BioManager has no /js/ or /icns-svg/ of its own, so no conflict.
+@app.route("/js/<path:sub>")
+def _formlab_js(sub):
+    full = _os.path.join(_FORMLAB_DIST, "js", sub)
+    if _os.path.isfile(full):
+        return _send_from_directory(_os.path.join(_FORMLAB_DIST, "js"), sub)
+    abort(404)
+
+@app.route("/icns-svg/<path:sub>")
+def _formlab_icns(sub):
+    full = _os.path.join(_FORMLAB_DIST, "icns-svg", sub)
+    if _os.path.isfile(full):
+        return _send_from_directory(_os.path.join(_FORMLAB_DIST, "icns-svg"), sub)
+    abort(404)
+
+@app.route("/fonts/<path:sub>")
+def _formlab_fonts(sub):
+    full = _os.path.join(_FORMLAB_DIST, "fonts", sub)
+    if _os.path.isfile(full):
+        return _send_from_directory(_os.path.join(_FORMLAB_DIST, "fonts"), sub)
+    abort(404)
+
+
 @app.route("/healthz")
 def healthz():
     """For a load balancer or container health check: is the app up and
@@ -671,6 +736,13 @@ NAV_SECTIONS: list[dict] = [
              "endpoint": "organisms.new_module", "match": ("organisms.new_module",)},
         ],
     },
+    {
+        "label": "FormLab",
+        "links": [
+            {"key": "formlab", "label": "FormLab", "icon": "flask",
+             "url": "/formlab/", "hint": "Chemistry: samples, batches, formulas, inventory"},
+        ],
+    },
 ]
 
 if module_registry.enabled("chem"):
@@ -722,6 +794,7 @@ TAB_ICON_RULES: list[tuple[str, str]] = [
     ("/admin/users", "users"),
     ("/groups", "users"),
     ("/organisms", "database"),
+    ("/formlab", "flask"),
 ]
 
 
@@ -746,7 +819,9 @@ def _resolve_nav_item(item: dict, active_endpoint: str) -> dict | None:
         "active": False,
     }
     endpoint = item.get("endpoint")
-    if endpoint:
+    if item.get("url"):
+        resolved["url"] = item["url"]
+    elif endpoint:
         resolved["url"] = url_for(endpoint, **item.get("args", {}))
         resolved["active"] = active_endpoint in item.get("match", (endpoint,))
     return resolved
