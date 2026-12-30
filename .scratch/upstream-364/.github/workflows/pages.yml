@@ -1,0 +1,62 @@
+name: pages
+
+# The website, site/, served at https://biomanager.org/.
+# A push to master that changes site/ publishes it within a minute, so push
+# site changes with the app change they describe.
+
+on:
+  push:
+    branches: [master]
+    paths: ["site/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
+      # The whole English guide as one Markdown file, for AI assistants
+      # (site/llms.txt links it). Kept in the repository too, for Cloudflare
+      # Pages; made again here in case it is behind.
+      - name: llms-full.txt
+        run: python3 scripts/llms-full.py
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  # A job of its own: deploy-pages run straight after the upload, in the
+  # same job, often found no artifact yet ("No artifacts named
+  # github-pages"), since GitHub lists a new artifact a moment later.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+      - uses: actions/checkout@v7
+      # Tell Bing and the other IndexNow engines which pages this push changed
+      # (every page when run by hand), so they crawl them again now. A failure
+      # here leaves the site published.
+      - name: Tell search engines what changed
+        continue-on-error: true
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "${{ github.event_name }}" = push ] && git fetch -q --depth=1 origin "$BEFORE" 2>/dev/null; then
+            python3 scripts/indexnow.py $(git diff --name-only "$BEFORE" HEAD -- site)
+          else
+            python3 scripts/indexnow.py --all
+          fi

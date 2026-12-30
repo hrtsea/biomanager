@@ -1,0 +1,2159 @@
+{% extends "base.html" %}
+{% from "_db_actions.html" import db_actions with context %}
+{% from "_icon_picker.html" import icon_picker with context %}
+{% import "organisms/_fields.html" as F with context %}
+{% import "_sheet.html" as sheet_ui with context %}
+{% from "_rack_grid.html" import rack_grid, rack_dialog, view_switch with context %}
+{% from "_experiments_tab.html" import experiments_tab as experiments_panel with context %}
+
+{% set view_label = (views | selectattr('key', 'equalto', active_view) | map(attribute='label') | first) or _('Configure') %}
+{# The module's own words (a lab may have typed its own), in the page's
+   language when they are a preset's: "vial" reads 果蝇管. #}
+{% set n_org = module.organism_noun|tr('noun') %}
+{% set n_orgs = module.organism_noun_plural|tr('noun') %}
+{% set n_unit = module.housing_noun|tr('noun') %}
+{% set n_units = module.housing_noun_plural|tr('noun') %}
+{% set n_box = module.container_noun|tr('noun') %}
+{% set n_line = module.line_noun|tr('noun') %}
+{% set n_lines = module.line_noun_plural|tr('noun') %}
+{% set n_cohort = module.cohort_noun|tr('noun') %}
+{% set n_cohorts = module.cohort_noun_plural|tr('noun') %}
+{% set n_cross = module.cross_noun|tr('noun') %}
+{% set n_crosses = module.cross_noun_plural|tr('noun') %}
+
+{% block page_title %}{{ module.label|tr }} · {{ view_label }}{% endblock %}
+{% block page_heading %}{{ module.label|tr }}{% endblock %}
+{% block page_subtitle %}{{ module.blurb|tr if module.blurb else _('%(things)s in %(units)s', things=n_orgs, units=n_units) }}{% endblock %}
+{% block page_shell_class %}shell-page-wide workbench{% endblock %}
+
+{% block page_actions %}
+  {{ db_actions(url_for('organisms.module', key=module.key, view='settings'), can_configure) }}
+{% endblock %}
+
+{# Sortable header cell. A record's code (its ID) stays first when the
+   other columns are dragged into another order (data-dt-fixed). #}
+{% macro th(key, label, glyph, width, title='') %}
+  <th class="dt-sortable" data-sort-key="{{ key }}" style="width: {{ width }};"{% if title %} title="{{ title }}"{% endif %}{% if key == 'code' %} data-dt-fixed{% endif %}{% if key in ('age', 'count') %} data-num{% endif %}>
+    <span class="dt-col-head">{{ icon(glyph, 'dt-col-icon') }}{{ label|head }}<span class="dt-sort-indicator"></span></span>
+  </th>
+{% endmacro %}
+
+{# Options for a select, keeping a stored value that is no longer in the list. #}
+{% macro choice_options(values, selected, blank='—') %}
+  <option value="">{{ blank }}</option>
+  {% for value in values %}<option value="{{ value }}" {% if value == selected %}selected{% endif %}>{{ value|tr('organism') }}</option>{% endfor %}
+  {% if selected and selected not in values %}<option value="{{ selected }}" selected>{{ selected }}</option>{% endif %}
+{% endmacro %}
+
+{% macro housing_options(selected=None, blank='—') %}
+  <option value="">{{ blank }}</option>
+  {% for unit in housing_units %}<option value="{{ unit.id }}" {% if unit.id == selected %}selected{% endif %}>{{ unit.code }}</option>{% endfor %}
+{% endmacro %}
+
+{% macro line_options(selected=None, blank='—') %}
+  <option value="">{{ blank }}</option>
+  {% for line in lines %}<option value="{{ line.id }}" {% if line.id == selected %}selected{% endif %}>{{ line.code }}{% if line.name %} · {{ line.name }}{% endif %}</option>{% endfor %}
+{% endmacro %}
+
+{% macro location_options(selected=None, blank='—') %}
+  <option value="">{{ blank }}</option>
+  {% for loc in locations %}<option value="{{ loc.id }}" {% if loc.id == selected %}selected{% endif %}>{{ loc.name }}</option>{% endfor %}
+{% endmacro %}
+
+{% macro owner_options() %}
+  <option value="">—</option>
+  {% for username in usernames %}<option value="{{ username }}">{{ username }}</option>{% endfor %}
+{% endmacro %}
+
+{# The note a read-only dialog shows (filled by orgEdit). #}
+{% macro locked_note() %}
+  <p class="org-locked-note col-span-full" data-locked-note hidden>
+    {{ icon('lock') }} <span>{{ _('Read only: this record belongs to someone else.') }}</span>
+  </p>
+{% endmacro %}
+
+{# The seed lot dialog: a new lot, an edit, or a harvest from a plant, a
+   sowing or a cross (the payload's source_kind and source_id; the From and
+   "mark harvested" rows show only then). Every view with Harvest buttons
+   includes it. #}
+{% macro seedlot_dialog(return_view) %}
+  {% set own_fields = fields.get('seedlot', []) %}
+  <dialog id="seedlot-dialog" class="record-dialog" aria-labelledby="seedlot-dialog-title">
+    <form method="post" action="{{ url_for('organisms.save_seedlot', key=module.key) }}" data-entity-form>
+      <header class="record-dialog-head">
+        <div><h3 id="seedlot-dialog-title">{{ _('Seed lot') }}</h3></div>
+        <button type="button" class="modal-close" data-on-click="close-dialog" aria-label="{{ _('Close') }}">{{ icon('close') }}</button>
+      </header>
+      <div class="record-dialog-body"><div class="modal-grid">
+      <input type="hidden" name="id">
+      <input type="hidden" name="_full" value="1">
+      <input type="hidden" name="return_view" value="{{ return_view }}">
+      <input type="hidden" name="source_kind">
+      <input type="hidden" name="source_id">
+      {{ locked_note() }}
+      <label class="field-label" data-source-only>{{ _('Harvested from') }}<input name="source_label" readonly tabindex="-1"></label>
+      <label class="field-label">{{ _('Lot') }}<input name="code" placeholder="{{ _('auto') }}"></label>
+      {% if module.has('lines') %}
+        <label class="field-label">{{ n_line|capitalize }}<select name="line_id_fk">{{ line_options() }}</select></label>
+      {% endif %}
+      <label class="field-label">{{ _('Generation') }}<input name="generation" placeholder="{{ _('e.g. T2, F3') }}" class="font-mono text-[12px]">
+        <span class="field-hint normal-case tracking-normal">{{ _('Selfed seed is one generation on from the plants; seed from a cross is F1.') }}</span>
+      </label>
+      <label class="field-label">{{ _('Harvested') }}<input type="date" name="harvested_on"></label>
+      <label class="field-label">{{ _('Amount harvested') }}<input type="number" step="any" min="0" name="amount"></label>
+      <label class="field-label">{{ _('Left') }}<input type="number" step="any" min="0" name="amount_left">
+        <span class="field-hint normal-case tracking-normal">{{ _('Goes down as it is sown. Empty on a new lot: all of it.') }}</span>
+      </label>
+      <label class="field-label">{{ _('Unit') }}<input name="unit" list="org-seed-units" placeholder="{{ module.seed_units[0] }}"></label>
+      <label class="field-label">{{ _('Storage') }}<input name="storage_text" placeholder="{{ _('e.g. Seed cabinet, box 3') }}"></label>
+      <label class="field-label">{{ _('Position') }}<input name="position" placeholder="{{ _('box / slot') }}"></label>
+      <label class="field-label">{{ _('Germination tested') }}<input type="date" name="germination_tested_on"></label>
+      <label class="field-label">{{ _('Germination') }} (%)<input type="number" step="any" min="0" max="100" name="germination_pct"></label>
+      <label class="field-label">{{ _('Selection') }}<input name="selection" placeholder="{{ _('e.g. kanamycin') }}"></label>
+      <label class="field-label">{{ _('Resistant') }}<input type="number" min="0" name="resistant">
+        <span class="field-hint normal-case tracking-normal">{{ _('Seedlings that grew on the selection plate.') }}</span>
+      </label>
+      <label class="field-label">{{ _('Sensitive') }}<input type="number" min="0" name="sensitive">
+        <span class="field-hint normal-case tracking-normal">{{ _('Seedlings that died on it. With both, the sheet says whether they fit 3:1 or 15:1.') }}</span>
+      </label>
+      <label class="field-label">{{ _('Owner') }}<select name="owner">{{ owner_options() }}</select></label>
+      {% for field in own_fields %}{{ F.field_input(field, {}, lines, usernames) }}{% endfor %}
+      <label class="inline-check col-span-full" data-source-only>
+        <input type="checkbox" name="end_source" value="1">
+        {{ _('Mark what it was harvested from as harvested (a cross as collected)') }}
+      </label>
+      <label class="field-label col-span-full">{{ _('Notes') }}<textarea name="notes" rows="2"></textarea></label>
+      </div></div>
+      <footer class="record-dialog-foot">
+        <button type="button" class="btn" data-on-click="close-dialog">{{ _('Cancel') }}</button>
+        <button type="submit" class="btn btn-primary">{{ _('Save') }}</button>
+      </footer>
+    </form>
+  </dialog>
+  <datalist id="org-seed-units">{% for unit in module.seed_units %}<option value="{{ unit }}"></option>{% endfor %}</datalist>
+{% endmacro %}
+
+{# A Harvest button: opens the seed lot dialog for this plant, sowing or
+   cross, with its line and the generation its seed will be. #}
+{% macro harvest_button(kind, row_id, label, line_id, generation, locked=false) %}
+  <button type="button" class="row-icon-btn" title="{{ _('Harvest seed') }}" aria-label="{{ _('Harvest seed from %(name)s', name=label) }}"
+          data-org-edit="seedlot-dialog" {% if locked %}disabled{% endif %}
+          data-org-payload="{{ {'source_kind': kind, 'source_id': row_id, 'source_label': label, 'line_id_fk': line_id or '',
+                                'generation': generation, 'harvested_on': today, 'code': next_seed_code,
+                                'unit': module.seed_units[0], 'end_source': 1,
+                                'heading': _('Harvest seed from %(name)s', name=label),
+                                'attrs': attr_defaults.get('seedlot', {})} | tojson | forceescape }}">{{ icon('wheat') }}</button>
+{% endmacro %}
+
+{% block page_nav %}
+  <div class="page-tabs-row">
+    <nav class="seg page-tabs max-w-full overflow-x-auto" role="tablist" aria-label="{{ _('%(name)s views', name=module.label|tr) }}">
+      {% for v in views %}
+        <a class="seg-item {% if active_view == v.key %}is-active{% endif %}"
+           href="{{ url_for('organisms.module', key=module.key, view=v.key) }}" role="tab"
+           aria-selected="{{ 'true' if active_view == v.key else 'false' }}">
+          {{ icon(v.icon) }}{{ v.label }}
+          {% if v.key == 'schedule' and census.overdue %}<span class="seg-count is-alert">{{ census.overdue }}</span>{% endif %}
+        </a>
+      {% endfor %}
+    </nav>
+
+    <div class="page-tabs-side page-stats">
+      <span class="page-stat">{{ census.animals }} {{ n_org if census.animals == 1 else n_orgs }}</span>
+      {% if module.has('housing') %}<span class="page-stat">{{ census.housing }} {{ n_unit if census.housing == 1 else n_units }}</span>{% endif %}
+      {% if module.has('lines') %}<span class="page-stat">{{ census.lines }} {{ n_line if census.lines == 1 else n_lines }}</span>{% endif %}
+      {% if census.overdue %}<span class="badge badge-warn">{{ _('%(n)s overdue', n=census.overdue) }}</span>{% endif %}
+      {% if module.has('preservation') and census.frozen_vials %}
+        <span class="page-stat">{% trans count=census.frozen_vials %}{{ count }} vial frozen{% pluralize %}{{ count }} vials frozen{% endtrans %}</span>
+      {% endif %}
+      {% if module.has('seed_bank') and census.seed_lots %}
+        <span class="page-stat">{% trans count=census.seed_lots %}{{ count }} seed lot{% pluralize %}{{ count }} seed lots{% endtrans %}</span>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}
+
+{% block content %}
+{% from "_switched_off.html" import switched_off_notice with context %}
+{{ switched_off_notice(module.row) }}
+{{ sheet_ui.owners_list(usernames, 'org-owners') }}
+{% if plasmid_options %}
+  <datalist id="org-plasmid-options">{% for number, pname in plasmid_options %}<option value="{{ number }}">#{{ number }} · {{ pname }}</option>{% endfor %}</datalist>
+{% endif %}
+
+{# =====================================================================
+   ANIMALS
+   ===================================================================== #}
+{% if active_view == 'animals' %}
+  {% if hidden_old %}
+    <p class="mb-3 text-[12px] text-muted" data-hidden-ended>{% trans trimmed n='{:,}'.format(hidden_old), units=n_orgs, days=recent_days, url=request.path ~ '?' ~ (dict(request.args, ended='all') | urlencode) %}{{ n }} {{ units }} that ended over {{ days }} days ago aren't listed.
+      <a href="{{ url }}">Show them</a>.{% endtrans %}</p>
+  {% elif show_ended %}
+    <p class="mb-3 text-[12px] text-muted">{% trans trimmed url=request.path ~ '?' ~ (dict(request.args) | urlencode | replace('ended=all', '')) %}Showing everything, however long ago it ended.
+      <a href="{{ url }}">Only recent</a>.{% endtrans %}</p>
+  {% endif %}
+  {% set own_fields = fields.get('organism', []) %}
+  {% set dead_values = module.dead_statuses | join(',') %}
+  {% set new_payload = {'count': 1, 'code': next_code, 'attrs': attr_defaults.get('organism', {})} %}
+  <section class="data-table-card sheet dt-held" data-table-id="org-{{ module.key }}-animals-v2" data-dt-views="org-{{ module.key }}" data-dt-inspector data-dt-kind="org_animal" data-autosave-sheet
+           data-noun="{{ n_org }}" data-noun-plural="{{ n_orgs }}"
+           data-selection-scope data-selection-noun="{{ n_org }}" data-selection-noun-plural="{{ n_orgs }}"{% if animal_rows_url %} data-dt-rows-url="{{ animal_rows_url }}"{% endif %}>
+    <div class="dt-toolbar">
+      <div class="dt-toolbar-search">
+        {{ icon('search', 'search-icon') }}
+        <input type="text" class="dt-search" placeholder="{{ _('Search %(nouns)s…', nouns=n_orgs) }}" autocomplete="off" aria-label="{{ _('Search') }}">
+      </div>
+      <div class="dt-chips" role="group" aria-label="{{ _('Show') }}">
+        <button type="button" class="dt-chip" data-dt-filter="" aria-pressed="false">{{ _('All') }} <span class="dt-chip-count">{{ chip_counts.all }}</span></button>
+        <button type="button" class="dt-chip" data-dt-filter="active:true" aria-pressed="true">{{ _('Alive') }} <span class="dt-chip-count">{{ chip_counts.alive }}</span></button>
+        <button type="button" class="dt-chip" data-dt-filter="mine:true" aria-pressed="false">{{ _('Mine') }} <span class="dt-chip-count">{{ chip_counts.mine }}</span></button>
+      </div>
+      <div class="dt-toolbar-spacer"></div>
+      {{ sheet_ui.tools() }}
+      <a class="dt-toolbar-btn" data-dt-more href="{{ sheet_import_url('organisms:' ~ module.key) }}" title="{{ _('Bring in the Excel or CSV sheet you kept your %(nouns)s in', nouns=n_orgs) }}">{{ icon('import') }} {{ _('Import from Excel') }}</a>
+      <button type="button" class="dt-toolbar-btn" title="{{ _('Add several %(nouns)s with the same details', nouns=n_orgs) }}"
+              data-org-edit="animal-dialog" data-org-payload="{{ dict(new_payload, how_many=10) | tojson | forceescape }}">
+        {{ icon('copy') }} {{ _('Add many') }}
+      </button>
+      <button type="button" class="btn btn-primary h-8 gap-1.5 px-2.5 text-[12px]"
+              data-org-edit="animal-dialog" data-org-payload="{{ new_payload | tojson | forceescape }}">
+        {{ icon('plus') }} {{ _('New %(noun)s', noun=n_org) }}
+      </button>
+    </div>
+
+    <div class="dt-scroll">
+      <table class="dt sheet-table" data-resizable="1">
+        <thead>
+          <tr>
+            <th class="sheet-pin sheet-pin-start" style="width: 48px; min-width: 48px;"><input type="checkbox" data-select-all aria-label="{{ _('Select all visible %(nouns)s', nouns=n_orgs) }}"></th>
+            {{ th('code', _('ID'), module.icon, '104px', _('The dot shows a living one; where the database sets ages for it (Configure), its colour is its age: blue young, green adult, red old')) }}
+            {% if module.tracks_groups %}{{ th('count', _('Count'), 'count', '64px') }}{% endif %}
+            {% if module.has('housing') %}{{ th('housing', n_unit|capitalize, housing_icon, '112px') }}{% endif %}
+            {% if module.has('lines') %}{{ th('line', n_line|capitalize, 'sitemap', '128px') }}{% endif %}
+            {% if module.sexes %}{{ th('sex', _('Sex'), 'sex', '80px') }}{% endif %}
+            {{ th('status', _('Status'), 'status', '104px') }}
+            {{ th('birth_on', module.born_word|tr, 'born', '112px') }}
+            {{ th('age', _('Age'), 'age', '60px') }}
+            {% if module.has('seed_bank') %}{{ th('generation', _('Generation'), 'sitemap', '76px', _('Its sowing’s generation')) }}{% endif %}
+            {{ th('death_on', module.ended_word|tr, 'died', '112px') }}
+            {% if module.has('genotyping') %}
+              {{ th('genotype', _('Genotype'), 'dna', '136px') }}
+              {{ th('call', _('Latest call'), 'microscope', '136px', _('The most recent genotyping call (Genotyping tab)')) }}
+            {% endif %}
+            {{ F.table_headers(own_fields) }}
+            {{ th('owner', _('Owner'), 'user', '80px') }}
+            <th style="min-width: 152px;"><span class="dt-col-head">{{ icon('note', 'dt-col-icon') }}{{ _('Notes') }}</span></th>
+            <th class="sheet-pin sheet-pin-end" style="width: {{ 112 if module.has('seed_bank') else 84 }}px; min-width: {{ 112 if module.has('seed_bank') else 84 }}px;"><span class="sr-only">{{ _('Actions') }}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {# A long sheet draws its first page; the other animals are stubs (organism_routes.animal_stubs), their rows fetched as shown. #}
+          {% for r in sheet_animal_rows %}
+            {% set row = r.o %}
+            {% set f = 'row-a-' ~ row.id %}
+            {% set locked = not r.editable %}
+            {% set attrs = row.attrs_dict %}
+            {% set call = latest_calls.get(row.id) if module.has('genotyping') else none %}
+            <tr data-id="{{ row.id }}" data-code="{{ row.code or '' }}"
+                data-active="{{ 'true' if r.alive else 'false' }}" data-mine="{{ 'true' if r.mine else 'false' }}"
+                data-housing="{{ row.housing.code if row.housing else '' }}" data-line="{{ row.line.code if row.line else '' }}"
+                data-age="{{ ((row.death_on or today_date) - row.birth_on).days if row.birth_on else '' }}"
+                {% if call %}data-call="{{ (call.result ~ ' ' ~ call.zygosity) | trim }}"{% endif %}
+                class="{% if not r.alive %}is-inactive{% endif %}{% if locked %} is-locked{% endif %}">
+              <td class="sheet-pin sheet-pin-start"><input type="checkbox" data-select-row value="{{ row.id }}" aria-label="{{ _('Select %(name)s', name=row.code or n_org) }}"></td>
+              {# The dot's colour is its age, in the database's own bands or its preset's (app/life_stage.py). #}
+              {% set st = org_stage(module, (today_date - row.birth_on).days) if row.birth_on else '' %}
+              <td>{{ sheet_ui.id_cell(row.code or '—', alive=r.alive, locked=locked, owner=row.owner, noun=n_org,
+                                      alive_title='Alive', dead_title='Dead or removed',
+                                      stage=st, stage_title=org_stage_title(module, st)) }}</td>
+              {% if module.tracks_groups %}
+                <td><input type="number" min="1" class="sheet-num" name="count" form="{{ f }}" value="{{ row.count }}" data-autosave="1" aria-label="{{ _('Count') }}" {% if locked %}disabled{% endif %}></td>
+              {% endif %}
+              {% if module.has('housing') %}
+                <td><select name="housing_id_fk" form="{{ f }}" data-autosave="1" aria-label="{{ n_unit|capitalize }}" {% if locked %}disabled{% endif %}>{{ housing_options(row.housing_id_fk, '–') }}</select></td>
+              {% endif %}
+              {% if module.has('lines') %}
+                <td><select name="line_id_fk" form="{{ f }}" data-autosave="1" aria-label="{{ n_line|capitalize }}" {% if locked %}disabled{% endif %}>{{ line_options(row.line_id_fk, '–') }}</select></td>
+              {% endif %}
+              {% if module.sexes %}<td><select name="sex" form="{{ f }}" data-autosave="1" aria-label="{{ _('Sex') }}" {% if locked %}disabled{% endif %}>{{ choice_options(module.sexes, row.sex, '–') }}</select></td>{% endif %}
+              <td>
+                <select class="status-pill" name="status" form="{{ f }}" data-status="{{ row.status|lower }}" data-autosave="1"
+                        data-dead-values="{{ dead_values }}" aria-label="{{ _('Status') }}" {% if locked %}disabled{% endif %}>
+                  {{ choice_options(module.statuses, row.status, '–') }}
+                </select>
+              </td>
+              <td><input type="date" name="birth_on" form="{{ f }}" value="{{ row.birth_on or '' }}" data-empty="{{ '0' if row.birth_on else '1' }}" data-autosave="1" aria-label="{{ module.born_word|tr }}" {% if locked %}disabled{% endif %}></td>
+              <td class="sheet-num" {% if module_row.age_unit in ('passages', 'generations') %}title="{{ _('From its Passage column; days since born when that is empty') if module_row.age_unit == 'passages' else _('From its Generation column; days since born when that is empty') }}"{% endif %}>{{ age_label(module_row, row.birth_on, row.death_on, attrs) or '–' }}</td>
+              {% if module.has('seed_bank') %}<td><span class="ident">{{ generations.get(row.cohort_id_fk, '') }}</span></td>{% endif %}
+              <td><input type="date" name="death_on" form="{{ f }}" value="{{ row.death_on or '' }}" data-empty="{{ '0' if row.death_on else '1' }}" data-autosave="1" data-dead-if-set aria-label="{{ module.ended_word|tr }}" {% if locked %}disabled{% endif %}></td>
+              {% if module.has('genotyping') %}
+                <td><input class="ident" name="genotype" form="{{ f }}" value="{{ row.genotype }}" title="{{ row.genotype }}" data-autosave="1" aria-label="{{ _('Genotype') }}" {% if locked %}disabled{% endif %}></td>
+                <td>
+                  {% if call %}
+                    <span class="org-call" title="{{ call.assay or _('Call') }} · {{ call.called_on | day }}{% if call.called_by %} · {{ call.called_by }}{% endif %}">
+                      <span class="ident">{{ call.result }}</span>
+                      {% if call.zygosity %}<span class="badge badge-quiet">{{ call.zygosity }}</span>{% endif %}
+                    </span>
+                  {% else %}
+                    <span class="text-sand-300">—</span>
+                  {% endif %}
+                </td>
+              {% endif %}
+              {{ F.table_cells(own_fields, attrs, form=f, locked=locked) }}
+              <td>{{ sheet_ui.owner_cell(row.owner, f, locked, list_id='org-owners') }}</td>
+              <td><input class="note-cell" name="notes" form="{{ f }}" value="{{ row.notes }}" title="{{ row.notes }}" placeholder="{{ _('Add a note') }}" data-autosave="1" aria-label="{{ _('Notes') }}" {% if locked %}disabled{% endif %}></td>
+              <td class="sheet-pin sheet-pin-end">
+                <div class="sheet-actions">
+                  <button type="button" class="row-icon-btn" title="{{ 'View'|tr('action') if locked else _('Edit') }}"
+                          data-org-edit="animal-dialog" data-org-payload="{{ org_animal_payload(row, module) | tojson | forceescape }}">{{ icon('eye' if locked else 'edit') }}</button>
+                  {% if module.has('seed_bank') and r.alive %}
+                    {{ harvest_button('organism', row.id, row.code or (n_org ~ ' #' ~ row.id), row.line_id_fk,
+                                      next_generation(generations.get(row.cohort_id_fk, '')), locked) }}
+                  {% endif %}
+                  <form method="post" action="{{ url_for('organisms.delete_row', key=module.key, entity='animal', row_id=row.id) }}"
+                        data-confirm="{{ _('Delete %(name)s?', name=row.code) if row.code else _('Delete this %(noun)s?', noun=n_org) }}">
+                    <button type="submit" class="row-icon-btn danger-button" title="{{ _('Delete') }}" {% if locked %}disabled{% endif %}>{{ icon('trash') }}</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          {% else %}
+            <tr><td class="dt-empty" colspan="18"><span class="dt-empty-msg">
+              {% trans nouns=n_orgs, noun=n_org %}No {{ nouns }} yet. Use <strong>New {{ noun }}</strong> to add the first one.{% endtrans %}
+            </span></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>{% if animal_stubs %}<script type="application/json" data-dt-stubs>{{ animal_stubs | stubs_json }}</script>{% endif %}
+    </div>
+    <template data-row-forms>
+    {% for r in sheet_animal_rows %}
+      <form id="row-a-{{ r.o.id }}" method="post" action="{{ url_for('organisms.save_animal', key=module.key) }}" data-record-label="{{ r.o.code or n_org }}">
+        <input type="hidden" name="id" value="{{ r.o.id }}">
+      </form>
+    {% endfor %}
+    </template>
+    <div class="dt-bottom-bar">
+      {{ sheet_ui.quick_add(url_for('organisms.save_animal', key=module.key), _('New %(noun)s', noun=n_org),
+                            {'owner': current_user.username, 'count': 1}) }}
+      <span class="dt-bottom-count dt-count">{% trans count=census.records %}{{ count }} alive record{% pluralize %}{{ count }} alive records{% endtrans %} · {{ census.animals }} {{ n_orgs }}</span>
+      <div class="dt-bottom-spacer"></div>
+      <div class="dt-pagination">
+        <span class="dt-page-label">{{ _('Page %(n)s', n=1) }}</span>
+        <button type="button" class="dt-prev" aria-label="{{ _('Previous page') }}">{{ icon('chevron-left') }}</button>
+        <button type="button" class="dt-next" aria-label="{{ _('Next page') }}">{{ icon('chevron-right') }}</button>
+        <select class="dt-page-size" aria-label="{{ _('Rows per page') }}"><option value="100" selected>100</option><option value="100000">{{ _('All') }}</option></select>
+      </div>
+    </div>
+
+    <div class="selbar" data-selection-bar hidden>
+      <span class="selbar-count" data-selection-count></span>
+      <form method="post" action="{{ url_for('organisms.bulk_animals', key=module.key) }}" class="selbar-group" data-selection-form>
+        <input type="hidden" name="action" value="set"><input type="hidden" name="field" value="status">
+        <select name="value" aria-label="{{ _('Status') }}">{{ choice_options(module.statuses, None, '–') }}</select>
+        <button type="submit" class="btn btn-sm">{{ _('Set status') }}</button>
+      </form>
+      {% if module.has('housing') %}
+        <form method="post" action="{{ url_for('organisms.bulk_animals', key=module.key) }}" class="selbar-group" data-selection-form>
+          <input type="hidden" name="action" value="set"><input type="hidden" name="field" value="housing_id_fk">
+          <select name="value" aria-label="{{ n_unit|capitalize }}">{{ housing_options(None, _('No %(noun)s', noun=n_unit)) }}</select>
+          <button type="submit" class="btn btn-sm">{{ _('Move') }}</button>
+        </form>
+      {% endif %}
+      {{ F.bulk_set_field(own_fields, url_for('organisms.bulk_animals', key=module.key)) }}
+      <form method="post" action="{{ url_for('organisms.bulk_animals', key=module.key) }}" class="selbar-group" data-selection-form>
+        <input type="hidden" name="action" value="set"><input type="hidden" name="field" value="owner">
+        <input name="value" list="org-owners" placeholder="{{ _('owner') }}" aria-label="{{ _('Owner') }}" class="w-[110px]">
+        <button type="submit" class="btn btn-sm">{{ _('Set owner') }}</button>
+      </form>
+      {% if module.has('genotyping') %}
+        <form method="post" action="{{ url_for('organisms.genotype_batch', key=module.key) }}" class="selbar-group" data-selection-form
+              title="{{ _('One call for every ticked %(noun)s', noun=n_org) }}">
+          <input type="hidden" name="return_view" value="animals">
+          <input name="assay" list="org-assays" placeholder="{{ _('assay') }}" aria-label="{{ _('Assay') }}" class="w-[96px]">
+          <input name="result" placeholder="{{ _('result') }}" aria-label="{{ _('Result') }}" class="w-[96px] font-mono">
+          <select name="zygosity" aria-label="{{ _('Zygosity') }}">{{ choice_options(zygosities, None, _('zygosity')) }}</select>
+          <button type="submit" class="btn btn-sm">{{ _('Record genotype') }}</button>
+        </form>
+      {% endif %}
+      <form method="post" action="{{ url_for('organisms.bulk_animals', key=module.key) }}" class="selbar-group" data-selection-form
+            data-confirm="{{ _('Delete {n} %(noun)s record(s)?', noun=n_org) }}">
+        <input type="hidden" name="action" value="delete">
+        <button type="submit" class="btn btn-sm btn-danger">{{ _('Delete') }}</button>
+      </form>
+      <div class="selbar-spacer"></div>
+      <button type="button" class="btn btn-sm btn-ghost" data-selection-clear>{{ _('Clear') }}</button>
+    </div>
+  </section>
+
+  <dialog id="animal-dialog" class="record-dialog" aria-labelledby="animal-dialog-title">
+    <form method="post" action="{{ url_for('organisms.save_animal', key=module.key) }}" data-entity-form>
+      <header class="record-dialog-head">
+        <div><h3 id="animal-dialog-title">{{ n_org|capitalize }}</h3></div>
+        <button type="button" class="modal-close" data-on-click="close-dialog" aria-label="{{ _('Close') }}">{{ icon('close') }}</button>
+      </header>
+      <div class="record-dialog-body"><div class="modal-grid">
+      <input type="hidden" name="id">
+      <input type="hidden" name="_full" value="1">
+      {{ locked_note() }}
+      {% if module.tracks_individuals %}
+        <label class="field-label">{{ _('ID') }}<input name="code" placeholder="{{ _('auto') }}"></label>
+      {% endif %}
+      {% if module.tracks_groups %}
+        <label class="field-label">{{ _('Count') }}<input type="number" name="count" min="1" value="1"></label>
+      {% endif %}
+      <label class="field-label" data-new-only>{{ _('How many') }}
+        <input type="number" name="how_many" min="1" max="50" value="1">
+        <span class="field-hint normal-case tracking-normal">
+          {% if module.identity_mode == 'group' %}{{ _('Separate %(nouns)s, all with these details.', nouns=n_orgs) }}{% else %}{{ _('Consecutive IDs from the one above, all with these details.') }}{% endif %}
+        </span>
+      </label>
+      {% if module.has('housing') %}
+        <label class="field-label">{{ n_unit|capitalize }}<select name="housing_id_fk">{{ housing_options() }}</select></label>
+      {% endif %}
+      {% if module.has('lines') %}
+        <label class="field-label">{{ n_line|capitalize }}<select name="line_id_fk">{{ line_options() }}</select></label>
+      {% endif %}
+      {% if module.has('cohorts') %}
+        <label class="field-label">{{ n_cohort|capitalize }}
+          <select name="cohort_id_fk">
+            <option value="">—</option>
+            {% for cohort in cohorts %}<option value="{{ cohort.id }}">{{ cohort.code }}</option>{% endfor %}
+          </select>
+        </label>
+      {% endif %}
+      {% if module.sexes %}<label class="field-label">{{ _('Sex') }}<select name="sex">{{ choice_options(module.sexes, None) }}</select></label>{% endif %}
+      <label class="field-label">{{ _('Status') }}
+        <select name="status" data-dead-values="{{ dead_values }}">{{ choice_options(module.statuses, None) }}</select>
+        {% if module.dead_statuses %}<span class="field-hint normal-case tracking-normal">{{ _('%(statuses)s set the date removed.', statuses=module.dead_statuses | map('tr', 'organism') | join(', ')) }}</span>{% endif %}
+      </label>
+      <label class="field-label">{{ module.born_word|tr }}<input type="date" name="birth_on"></label>
+      <label class="field-label">{{ module.ended_word|tr }}<input type="date" name="death_on"></label>
+      {% if module.has('genotyping') %}
+        <label class="field-label">{{ _('Genotype') }}<input name="genotype" class="font-mono text-[12px]"></label>
+      {% endif %}
+      <label class="field-label">{{ _('Owner') }}<select name="owner">{{ owner_options() }}</select></label>
+      {% if module.has('protocol') %}
+        <label class="field-label">{{ 'Protocol'|tr('animal') }}<input name="protocol"></label>
+      {% endif %}
+      {% for field in own_fields %}{{ F.field_input(field, {}, lines, usernames) }}{% endfor %}
+      <label class="field-label col-span-full">{{ _('Notes') }}<textarea name="notes" rows="2"></textarea></label>
+      </div></div>
+      <footer class="record-dialog-foot">
+        <button type="button" class="btn" data-on-click="close-dialog">{{ _('Cancel') }}</button>
+        <button type="submit" class="btn btn-primary">{{ _('Save') }}</button>
+      </footer>
+    </form>
+  </dialog>
+  {% if module.has('genotyping') %}
+    <datalist id="org-assays">{% for assay in assays %}<option value="{{ assay }}"></option>{% endfor %}</datalist>
+  {% endif %}
+  {% if module.has('seed_bank') %}{{ seedlot_dialog('animals') }}{% endif %}
+{% endif %}
+
+{# =====================================================================
+   HOUSING
+   ===================================================================== #}
+{% if active_view == 'housing' %}
+  {% set own_fields = fields.get('housing', []) %}
+  {% set new_payload = {'code': next_code, 'established_on': today, 'attrs': attr_defaults.get('housing', {})} %}
+  <div data-layout-scope>
+  {% if module.has('housing_grid') %}
+    <div class="mb-3 flex flex-wrap items-center gap-2.5">
+      {{ view_switch('org-' ~ module.key ~ '-housing', 'Table', 'Rack grid') }}
+      <span class="text-[12px] text-muted">
+        {{ _('The rack grid shows each %(noun)s where it sits. Drag to move, click to edit, click an empty cell to add one there.', noun=n_unit) }}
+      </span>
+    </div>
+    <div data-layout-panel="grid" hidden>
+      <section class="data-table-card">
+        {{ rack_grid('org-' ~ module.key ~ '-housing', housing_racks,
+                     url_for('organisms.place_housing', key=module.key, unit_id=0)|replace('/0/', '/{id}/'),
+                     rack_noun=n_box, rack_dialog_id='org-rack-dialog',
+                     new_rack_payload={'rows': 8, 'cols': 10, 'kind': module.container_noun},
+                     empty_text=_('No %(noun)s has rows and columns yet. Use New %(noun)s to add one.', noun=n_box)) }}
+      </section>
+    </div>
+  {% endif %}
+  <div data-layout-panel="table">
+  <section class="data-table-card sheet dt-held" data-table-id="org-{{ module.key }}-housing-v2" data-dt-views="orgh-{{ module.key }}" data-dt-inspector data-dt-kind="org_housing" data-autosave-sheet
+           data-noun="{{ n_unit }}" data-noun-plural="{{ n_units }}"
+           data-selection-scope data-selection-noun="{{ n_unit }}" data-selection-noun-plural="{{ n_units }}">
+    <div class="dt-toolbar">
+      <div class="dt-toolbar-search">
+        {{ icon('search', 'search-icon') }}
+        <input type="text" class="dt-search" placeholder="{{ _('Search %(nouns)s…', nouns=n_units) }}" autocomplete="off" aria-label="{{ _('Search') }}">
+      </div>
+      <div class="dt-chips" role="group" aria-label="{{ _('Show') }}">
+        <button type="button" class="dt-chip" data-dt-filter="" aria-pressed="false">{{ _('All') }} <span class="dt-chip-count">{{ chip_counts.all }}</span></button>
+        <button type="button" class="dt-chip" data-dt-filter="active:true" aria-pressed="true">{{ _('Active') }} <span class="dt-chip-count">{{ chip_counts.active }}</span></button>
+        <button type="button" class="dt-chip" data-dt-filter="mine:true" aria-pressed="false">{{ _('Mine') }} <span class="dt-chip-count">{{ chip_counts.mine }}</span></button>
+      </div>
+      <div class="dt-toolbar-spacer"></div>
+      {{ sheet_ui.tools() }}
+      <button type="button" class="dt-toolbar-btn" data-on-click="open-dialog" data-arg="location-dialog">
+        {{ icon('grid') }} {{ _('%(noun)ss', noun=n_box|capitalize) }}
+      </button>
+      <a class="dt-toolbar-btn" href="{{ url_for('labels.module_cards', module_key=module.key) }}">{{ icon('print') }} {{ _('Labels') }}</a>
+      <button type="button" class="dt-toolbar-btn" title="{{ _('Add several %(nouns)s side by side', nouns=n_units) }}"
+              data-org-edit="housing-dialog" data-org-payload="{{ dict(new_payload, how_many=10) | tojson | forceescape }}">
+        {{ icon('copy') }} {{ _('Add many') }}
+      </button>
+      <button type="button" class="btn btn-primary h-8 gap-1.5 px-2.5 text-[12px]"
+              data-org-edit="housing-dialog" data-org-payload="{{ new_payload | tojson | forceescape }}">
+        {{ icon('plus') }} {{ _('New %(noun)s', noun=n_unit) }}
+      </button>
+    </div>
+
+    <div class="dt-scroll">
+      <table class="dt sheet-table" data-resizable="1">
+        <thead>
+          <tr>
+            <th class="sheet-pin sheet-pin-start" style="width: 48px; min-width: 48px;"><input type="checkbox" data-select-all aria-label="{{ _('Select all visible %(nouns)s', nouns=n_units) }}"></th>
+            {{ th('code', n_unit|capitalize, housing_icon, '104px', _('The dot is green while the %(noun)s is in use', noun=n_unit)) }}
+            {{ th('location', n_box|capitalize, 'grid', '128px') }}
+            {% if module.has('housing_grid') %}{{ th('position', _('Position'), 'position', '72px') }}{% endif %}
+            {{ th('purpose', _('Purpose'), 'tag', '104px') }}
+            {% if module.has('lines') %}{{ th('line', n_line|capitalize, 'sitemap', '128px') }}{% endif %}
+            {{ th('held', _('Held'), 'count', '60px') }}
+            {{ th('last_serviced_on', _('Last serviced'), 'calendar-clock', '112px') }}
+            {{ F.table_headers(own_fields) }}
+            {{ th('owner', _('Owner'), 'user', '80px') }}
+            <th style="min-width: 152px;"><span class="dt-col-head">{{ icon('note', 'dt-col-icon') }}{{ _('Notes') }}</span></th>
+            <th class="sheet-pin sheet-pin-end" style="width: 84px; min-width: 84px;"><span class="sr-only">{{ _('Actions') }}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in housing_rows %}
+            {% set unit = r.u %}
+            {% set f = 'row-h-' ~ unit.id %}
+            {% set locked = not r.editable %}
+            {% set attrs = unit.attrs_dict %}
+            <tr data-id="{{ unit.id }}" data-code="{{ unit.code }}"
+                data-active="{{ 'true' if unit.active else 'false' }}" data-mine="{{ 'true' if r.mine else 'false' }}"
+                data-location="{{ unit.location.name if unit.location else '' }}"
+                data-line="{{ unit.line.code if unit.line else '' }}" data-held="{{ occupancy.get(unit.id, 0) }}"
+                class="{% if not unit.active %}is-inactive{% endif %}{% if locked %} is-locked{% endif %}">
+              <td class="sheet-pin sheet-pin-start"><input type="checkbox" data-select-row value="{{ unit.id }}" aria-label="{{ _('Select %(name)s', name=unit.code) }}"></td>
+              <td>
+                {{ sheet_ui.id_cell(unit.code, alive=unit.active, locked=locked, owner=unit.owner, noun=n_unit,
+                                    alive_title=_('In use'), dead_title=_('Retired')) }}
+                {% if unit.needs_attention %}<span class="sr-only">{{ _('needs attention') }}</span>{% endif %}
+              </td>
+              <td><select name="location_id_fk" form="{{ f }}" data-autosave="1" aria-label="{{ n_box|capitalize }}" {% if locked %}disabled{% endif %}>{{ location_options(unit.location_id_fk, '–') }}</select></td>
+              {% if module.has('housing_grid') %}
+                <td><input class="ident" name="position" form="{{ f }}" value="{{ unit_positions.get(unit.id, '') }}" placeholder="–" data-autosave="1" aria-label="{{ _('Position') }}" {% if locked %}disabled{% endif %}></td>
+              {% endif %}
+              <td><select class="status-pill" name="purpose" form="{{ f }}" data-status="{{ unit.purpose|lower }}" data-autosave="1" aria-label="{{ _('Purpose') }}" {% if locked %}disabled{% endif %}>{{ choice_options(module.housing_purposes, unit.purpose, '–') }}</select></td>
+              {% if module.has('lines') %}
+                <td><select name="line_id_fk" form="{{ f }}" data-autosave="1" aria-label="{{ n_line|capitalize }}" {% if locked %}disabled{% endif %}>{{ line_options(unit.line_id_fk, '–') }}</select></td>
+              {% endif %}
+              <td class="sheet-num">{{ occupancy.get(unit.id, 0) }}</td>
+              <td><input type="date" name="last_serviced_on" form="{{ f }}" value="{{ unit.last_serviced_on or '' }}" data-empty="{{ '0' if unit.last_serviced_on else '1' }}" data-autosave="1" aria-label="{{ _('Last serviced') }}" {% if locked %}disabled{% endif %}></td>
+              {{ F.table_cells(own_fields, attrs, form=f, locked=locked) }}
+              <td>{{ sheet_ui.owner_cell(unit.owner, f, locked, list_id='org-owners') }}</td>
+              <td><input class="note-cell" name="notes" form="{{ f }}" value="{{ unit.notes }}" title="{{ unit.notes }}" placeholder="{{ _('Add a note') }}" data-autosave="1" aria-label="{{ _('Notes') }}" {% if locked %}disabled{% endif %}></td>
+              <td class="sheet-pin sheet-pin-end">
+                <div class="sheet-actions">
+                  <button type="button" class="row-icon-btn" title="{{ 'View'|tr('action') if locked else _('Edit') }}"
+                          data-org-edit="housing-dialog" data-org-payload="{{ org_housing_payload(unit) | tojson | forceescape }}">{{ icon('eye' if locked else 'edit') }}</button>
+                  <form method="post" action="{{ url_for('organisms.delete_row', key=module.key, entity='housing', row_id=unit.id) }}"
+                        data-confirm="{{ _('Delete %(name)s? Anything in it stays, without a %(noun)s.', name=unit.code, noun=n_unit) }}">
+                    <button type="submit" class="row-icon-btn danger-button" title="{{ _('Delete') }}" {% if locked %}disabled{% endif %}>{{ icon('trash') }}</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          {% else %}
+            <tr><td class="dt-empty" colspan="16"><span class="dt-empty-msg">
+              {% if module.has('housing_grid') %}{% trans nouns=n_units, noun=n_unit, box=n_box %}No {{ nouns }} yet. Use <strong>New {{ noun }}</strong>; add a {{ box }} first if you want positions.{% endtrans %}{% else %}{% trans nouns=n_units, noun=n_unit %}No {{ nouns }} yet. Use <strong>New {{ noun }}</strong>.{% endtrans %}{% endif %}
+            </span></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <template data-row-forms>
+    {% for r in housing_rows %}
+      <form id="row-h-{{ r.u.id }}" method="post" action="{{ url_for('organisms.save_housing', key=module.key) }}" data-record-label="{{ r.u.code }}">
+        <input type="hidden" name="id" value="{{ r.u.id }}">
+        <input type="hidden" name="location_id_fk_was" value="{{ r.u.location_id_fk or '' }}">
+        <input type="hidden" name="position_was" value="{{ unit_positions.get(r.u.id, '') }}">
+      </form>
+    {% endfor %}
+    </template>
+    <div class="dt-bottom-bar">
+      {{ sheet_ui.quick_add(url_for('organisms.save_housing', key=module.key), _('New %(noun)s', noun=n_unit),
+                            {'owner': current_user.username, 'established_on': today}) }}
+      <span class="dt-bottom-count dt-count">{{ _('%(n)s active %(nouns)s', n=chip_counts.active, nouns=n_unit if chip_counts.active == 1 else n_units) }}</span>
+      <div class="dt-bottom-spacer"></div>
+      <div class="dt-pagination">
+        <span class="dt-page-label">{{ _('Page %(n)s', n=1) }}</span>
+        <button type="button" class="dt-prev" aria-label="{{ _('Previous page') }}">{{ icon('chevron-left') }}</button>
+        <button type="button" class="dt-next" aria-label="{{ _('Next page') }}">{{ icon('chevron-right') }}</button>
+        <select class="dt-page-size" aria-label="{{ _('Rows per page') }}"><option value="100" selected>100</option><option value="100000">{{ _('All') }}</option></select>
+      </div>
+    </div>
+
+    <div class="selbar" data-selection-bar hidden>
+      <span class="selbar-count" data-selection-count></span>
+      {{ F.bulk_set_field(own_fields, url_for('organisms.bulk_housing', key=module.key)) }}
+      <form method="post" action="{{ url_for('organisms.bulk_housing', key=module.key) }}" class="selbar-group" data-selection-form>
+        <input type="hidden" name="action" value="set"><input type="hidden" name="field" value="purpose">
+        <select name="value" aria-label="{{ _('Purpose') }}">{{ choice_options(module.housing_purposes, None, '–') }}</select>
+        <button type="submit" class="btn btn-sm">{{ _('Set purpose') }}</button>
+      </form>
+      <form method="post" action="{{ url_for('organisms.bulk_housing', key=module.key) }}" class="selbar-group" data-selection-form>
+        <input type="hidden" name="action" value="set"><input type="hidden" name="field" value="owner">
+        <input name="value" list="org-owners" placeholder="{{ _('owner') }}" aria-label="{{ _('Owner') }}" class="w-[110px]">
+        <button type="submit" class="btn btn-sm">{{ _('Set owner') }}</button>
+      </form>
+      <form method="post" action="{{ url_for('organisms.bulk_housing', key=module.key) }}" class="selbar-group" data-selection-form>
+        <input type="hidden" name="action" value="set"><input type="hidden" name="field" value="location_id_fk">
+        <select name="value" aria-label="{{ n_box|capitalize }}">{{ location_options(None, _('No %(noun)s', noun=n_box)) }}</select>
+        <button type="submit" class="btn btn-sm">{{ _('Move') }}</button>
+      </form>
+      <form method="post" action="{{ url_for('organisms.bulk_housing', key=module.key) }}" class="selbar-group" data-selection-form
+            data-confirm="{{ _('Delete {n} %(noun)s(s)? Anything in them stays, without a %(noun)s.', noun=n_unit) }}">
+        <input type="hidden" name="action" value="delete">
+        <button type="submit" class="btn btn-sm btn-danger">{{ _('Delete') }}</button>
+      </form>
+      <div class="selbar-spacer"></div>
+      <button type="button" class="btn btn-sm btn-ghost" data-selection-clear>{{ _('Clear') }}</button>
+    </div>
+  </section>
+
+  </div>
+  </div>
+
+  {% if module.has('housing_grid') %}
+    {% call rack_dialog('org-rack-dialog', url_for('organisms.save_location', key=module.key),
+                        url_for('organisms.save_location', key=module.key),
+                        url_for('organisms.delete_row', key=module.key, entity='location', row_id=0),
+                        noun=n_box) %}
+      <label>{{ _('Kind') }}
+        <select name="kind">
+          {% for kind in ['rack', 'incubator', 'shelf', 'tray', 'system', 'room'] %}
+            <option value="{{ kind }}">{{ kind|tr('noun')|capitalize }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>{{ _('Inside') }}
+        <select name="parent_id_fk">
+          <option value="">{{ _('Nothing') }}</option>
+          {% for loc in locations %}<option value="{{ loc.id }}">{{ loc.name }}</option>{% endfor %}
+        </select>
+      </label>
+    {% endcall %}
+  {% endif %}
+
+  <dialog id="housing-dialog" class="record-dialog" aria-labelledby="housing-dialog-title">
+    <form method="post" action="{{ url_for('organisms.save_housing', key=module.key) }}" data-entity-form>
+      <header class="record-dialog-head">
+        <div><h3 id="housing-dialog-title">{{ n_unit|capitalize }}</h3></div>
+        <button type="button" class="modal-close" data-on-click="close-dialog" aria-label="{{ _('Close') }}">{{ icon('close') }}</button>
+      </header>
+      <div class="record-dialog-body"><div class="modal-grid">
+      <input type="hidden" name="id">
+      <input type="hidden" name="_full" value="1">
+      {{ locked_note() }}
+      <label class="field-label">{{ _('%(noun)s ID', noun=n_unit|capitalize) }}<input name="code" placeholder="{{ _('auto') }}"></label>
+      <label class="field-label">{{ n_box|capitalize }}
+        <select name="location_id_fk">
+          <option value="">—</option>
+          {% for loc in locations %}<option value="{{ loc.id }}">{{ loc.name }} ({{ loc.kind|tr('noun') }})</option>{% endfor %}
+        </select>
+      </label>
+      {% if module.has('housing_grid') %}
+        <label class="field-label">{{ _('Position') }}<input name="position" class="font-mono" placeholder="{{ _('e.g. D7') }}">
+          <span class="field-hint normal-case tracking-normal">{{ _('Named the way the %(noun)s names it.', noun=n_box) }}</span>
+        </label>
+      {% endif %}
+      <label class="field-label" data-new-only>{{ _('How many') }}
+        <input type="number" name="how_many" min="1" max="30" value="1">
+        <span class="field-hint normal-case tracking-normal">
+          {% if module.has('housing_grid') %}{{ _('Consecutive IDs, side by side from the position (or the first free cell).') }}{% else %}{{ _('Consecutive IDs.') }}{% endif %}
+        </span>
+      </label>
+      <label class="field-label">{{ _('Purpose') }}<select name="purpose">{{ choice_options(module.housing_purposes, None) }}</select></label>
+      {% if module.has('lines') %}
+        <label class="field-label">{{ n_line|capitalize }}<select name="line_id_fk">{{ line_options() }}</select></label>
+      {% endif %}
+      <label class="field-label">{{ _('Owner') }}<select name="owner">{{ owner_options() }}</select></label>
+      {% if module.has('protocol') %}<label class="field-label">{{ 'Protocol'|tr('animal') }}<input name="protocol"></label>{% endif %}
+      <label class="field-label">{{ _('Card ID') }}<input name="card_id"></label>
+      <label class="field-label">{{ _('Set up on') }}<input type="date" name="established_on"></label>
+      <label class="field-label">{{ _('Last serviced') }}<input type="date" name="last_serviced_on">
+        <span class="field-hint normal-case tracking-normal">{{ _('Anchors recurring maintenance.') }}</span>
+      </label>
+      {% for field in own_fields %}{{ F.field_input(field, {}, lines, usernames) }}{% endfor %}
+      <label class="inline-check col-span-full"><input type="checkbox" name="needs_attention" value="1"> {{ _('Needs attention') }}</label>
+      <label class="inline-check col-span-full"><input type="checkbox" name="retired" value="1"> {{ _('Retired / inactive') }}</label>
+      <label class="field-label col-span-full">{{ _('Notes') }}<textarea name="notes" rows="2"></textarea></label>
+      </div></div>
+      <footer class="record-dialog-foot">
+        <button type="button" class="btn" data-on-click="close-dialog">{{ _('Cancel') }}</button>
+        <button type="submit" class="btn btn-primary">{{ _('Save') }}</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="location-dialog" class="record-dialog" aria-labelledby="location-dialog-title">
+   <div class="flex max-h-[86dvh] flex-col">
+    <header class="record-dialog-head">
+      <div><h3 id="location-dialog-title">{{ _('%(noun)ss &amp; locations', noun=n_box|capitalize) }}</h3></div>
+      <button type="button" class="modal-close" data-on-click="close-dialog" aria-label="{{ _('Close') }}">{{ icon('close') }}</button>
+    </header>
+    <div class="record-dialog-body">
+      {% if locations %}
+        <div class="table-wrap">
+          <table class="dense-table fit-table">
+            <thead><tr><th>{{ _('Name') }}</th><th>{{ _('Kind') }}</th><th>{{ _('Grid') }}</th><th></th></tr></thead>
+            <tbody>
+              {% for loc in locations %}
+                <tr>
+                  <td>{{ loc.name }}</td>
+                  <td>{{ loc.kind|tr('noun') }}</td>
+                  <td>{% if loc.rows %}{{ loc.rows }} × {{ loc.cols }}{% endif %}</td>
+                  <td class="flex items-center justify-end gap-0.5">
+                    {% if can_configure %}
+                      <button type="button" class="row-icon-btn" title="{{ _('Edit %(name)s', name=loc.name) }}" data-location-edit
+                              data-location="{{ {'id': loc.id, 'name': loc.name, 'kind': loc.kind, 'parent_id_fk': loc.parent_id_fk or '', 'rows': loc.rows or '', 'cols': loc.cols or ''} | tojson | forceescape }}">{{ icon('edit') }}</button>
+                      <form method="post" action="{{ url_for('organisms.delete_row', key=module.key, entity='location', row_id=loc.id) }}"
+                            data-confirm="{{ _('Delete %(name)s? Anything in it stays, unplaced.', name=loc.name) }}">
+                        <button type="submit" class="row-icon-btn danger-button" title="{{ _('Delete') }}">{{ icon('trash') }}</button>
+                      </form>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endif %}
+      {% if can_configure %}
+        <form method="post" action="{{ url_for('organisms.save_location', key=module.key) }}" class="modal-grid" data-location-form>
+          <input type="hidden" name="return_view" value="housing">
+          <input type="hidden" name="id" value="">
+          <label class="field-label">{{ _('Name') }}<input name="name" required placeholder="{{ _('e.g. Incubator 25 °C') }}"></label>
+          <label class="field-label">{{ _('Kind') }}
+            <select name="kind">
+              {% for kind in module.location_kinds %}
+                <option value="{{ kind }}" {% if kind == module.container_noun %}selected{% endif %}>{{ kind|tr('noun') }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <label class="field-label">{{ _('Parent') }}<select name="parent_id_fk">{{ location_options() }}</select></label>
+          {% if module.has('housing_grid') %}
+            {# Real values, not placeholders: a rack saved without them had no grid. Clear them for a room. #}
+            <label class="field-label">{{ _('Rows') }}<input type="number" name="rows" min="1" value="8"></label>
+            <label class="field-label">{{ _('Columns') }}<input type="number" name="cols" min="1" value="10"></label>
+          {% endif %}
+          <div class="col-span-full flex justify-end gap-2">
+            <button type="button" class="btn" data-location-cancel hidden>{{ _('Cancel edit') }}</button>
+            <button type="submit" class="btn btn-primary" data-location-submit>{{ _('Add location') }}</button>
+          </div>
+        </form>
+        <script nonce="{{ csp_nonce() }}">
+          /* Edit a rack or room in the same form that adds one. */
+          (function () {
+            const form = document.querySelector('[data-location-form]');
+            if (!form) return;
+            const submit = form.querySelector('[data-location-submit]');
+            const cancel = form.querySelector('[data-location-cancel]');
+            document.addEventListener('click', (event) => {
+              const button = event.target.closest('[data-location-edit]');
+              if (!button) return;
+              let loc = {};
+              try { loc = JSON.parse(button.dataset.location); } catch (_) { return; }
+              Object.entries(loc).forEach(([name, value]) => { if (form.elements[name]) form.elements[name].value = value; });
+              submit.textContent = t('Save %(name)s', { name: loc.name });
+              cancel.hidden = false;
+              form.elements.name.focus();
+            });
+            cancel.addEventListener('click', () => {
+              form.reset();
+              form.elements.id.value = '';
+              submit.textContent = t('Add location');
+              cancel.hidden = true;
+            });
+          })();
+        </script>
+      {% else %}
+        <p class="text-[13px] text-muted">{{ _('Only an admin or whoever created this database can add or remove %(noun)ss.', noun=n_box) }}</p>
+      {% endif %}
+    </div>
+    <footer class="record-dialog-foot">
+      <button type="button" class="btn" data-on-click="close-dialog">{{ _('Done') }}</button>
+    </footer>
+   </div>
+  </dialog>
+{% endif %}
+
+{# =====================================================================
+   LINES
+   ===================================================================== #}
+{% if active_view == 'lines' %}
+  {% set own_fields = fields.get('line', []) %}
+  <section class="data-table-card sheet dt-held" data-table-id="org-{{ module.key }}-lines-v2"
+           data-noun="{{ n_line }}" data-noun-plural="{{ n_lines }}">
+    <div class="dt-toolbar">
+      <div class="dt-toolbar-search">
+        {{ icon('search', 'search-icon') }}
+        <input type="text" class="dt-search" placeholder="{{ _('Search %(nouns)s…', nouns=n_lines) }}" autocomplete="off" aria-label="{{ _('Search') }}">
+      </div>
+      <div class="dt-chips" role="group" aria-label="{{ _('Show') }}">
+        <button type="button" class="dt-chip" data-dt-filter="" aria-pressed="false">{{ _('All') }} <span class="dt-chip-count">{{ lines|length }}</span></button>
+        <button type="button" class="dt-chip" data-dt-filter="active:true" aria-pressed="true">{{ _('In use') }} <span class="dt-chip-count">{{ lines | rejectattr('retired') | list | length }}</span></button>
+      </div>
+      <div class="dt-toolbar-spacer"></div>
+      {{ sheet_ui.tools() }}
+      <button type="button" class="btn btn-primary h-8 gap-1.5 px-2.5 text-[12px]"
+              data-org-edit="line-dialog" data-org-payload="{{ {'code': next_code, 'attrs': attr_defaults.get('line', {})} | tojson | forceescape }}">
+        {{ icon('plus') }} {{ _('New %(noun)s', noun=n_line) }}
+      </button>
+    </div>
+
+    <div class="dt-scroll">
+      <table class="dt sheet-table" data-resizable="1">
+        <thead>
+          <tr>
+            {{ th('code', 'Code'|tr('record'), 'barcode', '120px') }}
+            {{ th('name', _('Name'), 'type', '160px') }}
+            {{ th('genotype', _('Genotype'), 'dna', '188px') }}
+            {{ F.table_headers(own_fields) }}
+            {{ th('alive', _('Alive'), 'count', '68px') }}
+            {% if module.has('preservation') %}{{ th('frozen', _('Last frozen'), 'snowflake', '104px') }}{% endif %}
+            {{ th('owner', _('Owner'), 'user', '80px') }}
+            <th class="sheet-pin sheet-pin-end" style="width: 84px; min-width: 84px;"><span class="sr-only">{{ _('Actions') }}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for line in lines %}
+            {% set attrs = line.attrs_dict %}
+            {% set locked = line.owner and line.owner != me and current_user.role != 'admin' %}
+            <tr data-id="{{ line.id }}" data-code="{{ line.code }}" data-name="{{ line.name }}" data-genotype="{{ line.genotype }}"
+                data-alive="{{ line_counts.get(line.id, 0) }}" data-frozen="{{ line.last_frozen_on or '' }}" data-owner="{{ line.owner }}"
+                data-active="{{ 'false' if line.retired else 'true' }}"
+                class="{% if line.retired %}is-inactive{% endif %}{% if locked %} is-locked{% endif %}">
+              <td>{{ sheet_ui.id_cell(line.code, alive=not line.retired, locked=locked, owner=line.owner, noun=n_line, alive_title=_('In use'), dead_title=_('Retired')) }}</td>
+              <td><span class="sheet-cell-text">{{ line.name }}</span></td>
+              <td><span class="sheet-cell-text ident" title="{{ line.genotype }}">{{ line.genotype }}</span></td>
+              {{ F.table_cells(own_fields, attrs) }}
+              <td class="sheet-num">{{ line_counts.get(line.id, 0) }}</td>
+              {% if module.has('preservation') %}<td><span class="sheet-cell-text">{{ line.last_frozen_on | day }}</span></td>{% endif %}
+              <td>{% if line.owner %}{{ line.owner | owner_badge }}{% endif %}</td>
+              <td class="sheet-pin sheet-pin-end">
+                <div class="sheet-actions">
+                  <button type="button" class="row-icon-btn" title="{{ 'View'|tr('action') if locked else _('Edit') }}"
+                          data-org-edit="line-dialog" data-org-payload="{{ {
+                            'id': line.id, 'code': line.code, 'name': line.name,
+                            'genotype': line.genotype, 'owner': line.owner,
+                            'protocol': line.protocol, 'source': line.source,
+                            'external_ref': line.external_ref,
+                            'parent_line_id_fk': line.parent_line_id_fk,
+                            'last_refreshed_on': line.last_refreshed_on.isoformat() if line.last_refreshed_on else '',
+                            'last_frozen_on': line.last_frozen_on.isoformat() if line.last_frozen_on else '',
+                            'retired': line.retired, 'notes': line.notes, 'attrs': attrs, 'locked': locked } | tojson | forceescape }}">{{ icon('eye' if locked else 'edit') }}</button>
+                  <form method="post" action="{{ url_for('organisms.delete_row', key=module.key, entity='line', row_id=line.id) }}"
+                        data-confirm="{{ _('Delete %(name)s?', name=line.code) }}">
+                    <button type="submit" class="row-icon-btn danger-button" title="{{ _('Delete') }}" {% if locked %}disabled{% endif %}>{{ icon('trash') }}</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          {% else %}
+            <tr><td class="dt-empty" colspan="12"><span class="dt-empty-msg">{% trans nouns=n_lines, noun=n_line %}No {{ nouns }} yet. Use <strong>New {{ noun }}</strong> to register one.{% endtrans %}</span></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="dt-bottom-bar"><span class="dt-bottom-count dt-count">{{ lines|length }} {{ n_line if lines|length == 1 else n_lines }}</span></div>
+  </section>
+
+  <dialog id="line-dialog" class="record-dialog" aria-labelledby="line-dialog-title">
+    <form method="post" action="{{ url_for('organisms.save_line', key=module.key) }}" data-entity-form>
+      <header class="record-dialog-head">
+        <div><h3 id="line-dialog-title">{{ n_line|capitalize }}</h3></div>
+        <button type="button" class="modal-close" data-on-click="close-dialog" aria-label="{{ _('Close') }}">{{ icon('close') }}</button>
+      </header>
+      <div class="record-dialog-body"><div class="modal-grid">
+      <input type="hidden" name="id">
+      <input type="hidden" name="_full" value="1">
+      {{ locked_note() }}
+      <label class="field-label">{{ 'Code'|tr('record') }}<input name="code" placeholder="{{ _('auto') }}"></label>
+      <label class="field-label">{{ _('Name') }}<input name="name"></label>
+      <label class="field-label col-span-full">{{ _('Genotype') }}
+        <input name="genotype" class="font-mono text-[12px]">
+      </label>
+      <label class="field-label">{{ _('Source') }}<input name="source" placeholder="{{ _('stock centre, gift, own') }}"></label>
+      <label class="field-label">{{ _('External reference') }}<input name="external_ref" placeholder="{{ _('stock no. / database ID') }}"></label>
+      {% if module.has('pedigree') %}
+        <label class="field-label">{{ _('Derived from') }}
+          <select name="parent_line_id_fk">
+            <option value="">—</option>
+            {% for other in lines %}<option value="{{ other.id }}">{{ other.code }}</option>{% endfor %}
+          </select>
+        </label>
+      {% endif %}
+      <label class="field-label">{{ _('Owner') }}<select name="owner">{{ owner_options() }}</select></label>
+      {% if module.has('protocol') %}<label class="field-label">{{ 'Protocol'|tr('animal') }}<input name="protocol"></label>{% endif %}
+      <label class="field-label">{{ _('Last refreshed') }}<input type="date" name="last_refreshed_on"></label>
+      {% if module.has('preservation') %}
+        <label class="field-label">{{ _('Last frozen') }}<input type="date" name="last_frozen_on"></label>
+      {% endif %}
+      {% for field in own_fields %}{{ F.field_input(field, {}, lines, usernames) }}{% endfor %}
+      <label class="inline-check col-span-full"><input type="checkbox" name="retired" value="1"> {{ _('Retired') }}</label>
+      <label class="field-label col-span-full">{{ _('Notes') }}<textarea name="notes" rows="2"></textarea></label>
+      </div></div>
+      <footer class="record-dialog-foot">
+        <button type="button" class="btn" data-on-click="close-dialog">{{ _('Cancel') }}</button>
+        <button type="submit" class="btn btn-primary">{{ _('Save') }}</button>
+      </footer>
+    </form>
+  </dialog>
+{% endif %}
+
+{# =====================================================================
+   CROSSES
+   ===================================================================== #}
+{% if active_view == 'crosses' %}
+  {% set own_fields = fields.get('cross', []) %}
+  <section class="data-table-card sheet dt-held" data-table-id="org-{{ module.key }}-crosses-v2"
+           data-noun="{{ n_cross }}" data-noun-plural="{{ n_crosses }}">
+    <div class="dt-toolbar">
+      <div class="dt-toolbar-search">
+        {{ icon('search', 'search-icon') }}
+        <input type="text" class="dt-search" placeholder="{{ _('Search %(nouns)s…', nouns=n_crosses) }}" autocomplete="off" aria-label="{{ _('Search') }}">
+      </div>
+      <div class="dt-chips" role="group" aria-label="{{ _('Show') }}">
+        <button type="button" class="dt-chip" data-dt-filter="" aria-pressed="true">{{ _('All') }} <span class="dt-chip-count">{{ crosses|length }}</span></button>
+        <button type="button" class="dt-chip" data-dt-filter="active:true" aria-pressed="false">{{ 'Open'|tr('cross') }} <span class="dt-chip-count">{{ crosses | rejectattr('collected_on') | list | length }}</span></button>
+      </div>
+      <div class="dt-toolbar-spacer"></div>
+      {{ sheet_ui.tools() }}
+      <button type="button" class="btn btn-primary h-8 gap-1.5 px-2.5 text-[12px]"
+              data-org-edit="cross-dialog" data-org-payload="{{ {'code': next_code, 'set_up_on': today, 'cross_type': 'pair', 'attrs': attr_defaults.get('cross', {})} | tojson | forceescape }}">
+        {{ icon('plus') }} {{ _('New %(noun)s', noun=n_cross) }}
+      </button>
+    </div>
+    <div class="dt-scroll">
+      <table class="dt sheet-table" data-resizable="1">
+        <thead>
+          <tr>
+            {{ th('code', 'Code'|tr('record'), 'barcode', '112px') }}
+            {{ th('type', _('Type'), 'tag', '76px') }}
+            {{ th('sire', _('Male / sire'), 'male', '144px') }}
+            {{ th('dam', _('Female / dam'), 'female', '144px') }}
+            {% if module.has('housing') %}{{ th('housing', n_unit|capitalize, housing_icon, '104px') }}{% endif %}
+            {{ th('set_up', 'Set up'|tr('cross'), 'calendar', '92px') }}
+            {{ th('collected', _('Collected'), 'calendar', '92px') }}
+            {{ F.table_headers(own_fields) }}
+            {{ th('owner', _('Owner'), 'user', '80px') }}
+            <th class="sheet-pin sheet-pin-end" style="width: {{ 112 if module.has('seed_bank') else 84 }}px; min-width: {{ 112 if module.has('seed_bank') else 84 }}px;"><span class="sr-only">{{ _('Actions') }}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for cross in crosses %}
+            {% set attrs = cross.attrs_dict %}
+            {% set locked = cross.owner and cross.owner != me and current_user.role != 'admin' %}
+            {% set sire = cross.sire_label or (cross.sire_line.code if cross.sire_line else '') %}
+            {% set dam = cross.dam_label or (cross.dam_line.code if cross.dam_line else '') %}
+            <tr data-id="{{ cross.id }}" data-code="{{ cross.code }}" data-type="{{ cross.cross_type }}"
+                data-sire="{{ sire }}" data-dam="{{ dam }}" data-housing="{{ cross.housing.code if cross.housing else '' }}"
+                data-set_up="{{ cross.set_up_on or '' }}" data-collected="{{ cross.collected_on or '' }}" data-owner="{{ cross.owner }}"
+                data-active="{{ 'false' if cross.collected_on else 'true' }}"
+                class="{% if cross.collected_on %}is-inactive{% endif %}{% if locked %} is-locked{% endif %}">
+              <td>{{ sheet_ui.id_cell(cross.code, locked=locked, owner=cross.owner, noun=n_cross) }}</td>
+              <td><span class="badge badge-quiet">{{ cross.cross_type|tr('organism') }}</span></td>
+              <td><span class="sheet-cell-text">{{ sire }}</span></td>
+              <td><span class="sheet-cell-text">{{ dam }}</span></td>
+              {% if module.has('housing') %}
+                <td>{% if cross.housing %}<span class="ident">{{ cross.housing.code }}</span>{% endif %}</td>
+              {% endif %}
+              <td><span class="sheet-cell-text">{{ cross.set_up_on | day }}</span></td>
+              <td>{% if cross.collected_on %}<span class="sheet-cell-text">{{ cross.collected_on | day }}</span>{% else %}
+                <span class="dt-status" data-status="active">{{ 'open'|tr('cross') }}</span>{% endif %}</td>
+              {{ F.table_cells(own_fields, attrs) }}
+              <td>{% if cross.owner %}{{ cross.owner | owner_badge }}{% endif %}</td>
+              <td class="sheet-pin sheet-pin-end">
+                <div class="sheet-actions">
+                  <button type="button" class="row-icon-btn" title="{{ 'View'|tr('action') if locked else _('Edit') }}"
+                          data-org-edit="cross-dialog" data-org-payload="{{ {
+                            'id': cross.id, 'code': cross.code, 'cross_type': cross.cross_type,
+                            'housing_id_fk': cross.housing_id_fk,
+                            'sire_line_id_fk': cross.sire_line_id_fk, 'dam_line_id_fk': cross.dam_line_id_fk,
+                            'sire_label': cross.sire_label, 'dam_label': cross.dam_label,
+                            'set_up_on': cross.set_up_on.isoformat() if cross.set_up_on else '',
+                            'expected_on': cross.expected_on.isoformat() if cross.expected_on else '',
+                            'collected_on': cross.collected_on.isoformat() if cross.collected_on else '',
+                            'owner': cross.owner, 'notes': cross.notes, 'attrs': attrs, 'locked': locked } | tojson | forceescape }}">{{ icon('eye' if locked else 'edit') }}</button>
+                  {% if module.has('seed_bank') %}
+                    {{ harvest_button('cross', cross.id, cross.code, cross.dam_line_id_fk or cross.sire_line_id_fk,
+                                      '' if cross.cross_type == 'self' else 'F1', locked) }}
+                  {% endif %}
+                  <form method="post" action="{{ url_for('organisms.delete_row', key=module.key, entity='cross', row_id=cross.id) }}"
+                        data-confirm="{{ _('Delete %(name)s?', name=cross.code) }}">
+                    <button type="submit" class="row-icon-btn danger-button" title="{{ _('Delete') }}" {% if locked %}disabled{% endif %}>{{ icon('trash') }}</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          {% else %}
+            <tr><td class="dt-empty" colspan="12"><span class="dt-empty-msg">{% trans nouns=n_crosses, noun=n_cross %}No {{ nouns }} recorded yet. Use <strong>New {{ noun }}</strong> to set one up.{% endtrans %}</span></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="dt-bottom-bar"><span class="dt-bottom-count dt-count">{{ crosses|length }} {{ n_cross if crosses|length == 1 else n_crosses }}</span></div>
+  </section>
+
+  <dialog id="cross-dialog" class="record-dialog" aria-labelledby="cross-dialog-title">
+    <form method="post" action="{{ url_for('organisms.save_cross', key=module.key) }}" data-entity-form>
+      <header class="record-dialog-head">
+        <div><h3 id="cross-dialog-title">{{ n_cross|capitalize }}</h3></div>
+        <button type="button" class="modal-close" data-on-click="close-dialog" aria-label="{{ _('Close') }}">{{ icon('close') }}</button>
+      </header>
+      <div class="record-dialog-body"><div class="modal-grid">
+      <input type="hidden" name="id">
+      <input type="hidden" name="_full" value="1">
+      {{ locked_note() }}
+      <label class="field-label">{{ 'Code'|tr('record') }}<input name="code" placeholder="{{ _('auto') }}"></label>
+      <label class="field-label">{{ _('Type') }}
+        <select name="cross_type">
+          {% for value in ['pair', 'trio', 'bulk', 'group', 'self'] %}
+            <option value="{{ value }}">{{ value|tr('organism') }}</option>
+          {% endfor %}
+        </select>
+        <span class="field-hint normal-case tracking-normal">
+          {% trans word='self'|tr('organism') %}Use <em>{{ word }}</em> for self-fertilising strains — the female side may stay empty.{% endtrans %}
+        </span>
+      </label>
+      {% if module.has('lines') %}
+        <label class="field-label">{{ _('Male %(noun)s', noun=n_line) }}<select name="sire_line_id_fk">{{ line_options() }}</select></label>
+        <label class="field-label">{{ _('Female %(noun)s', noun=n_line) }}<select name="dam_line_id_fk">{{ line_options() }}</select></label>
+      {% endif %}
+      <label class="field-label">{{ _('Male label') }}<input name="sire_label" placeholder="{{ _('animal or %(noun)s ID', noun=n_unit) }}"></label>
+      <label class="field-label">{{ _('Female label') }}<input name="dam_label" placeholder="{{ _('animal or %(noun)s ID', noun=n_unit) }}"></label>
+      {% if module.has('housing') %}
+        <label class="field-label">{{ n_unit|capitalize }}<select name="housing_id_fk">{{ housing_options() }}</select></label>
+      {% endif %}
+      <label class="field-label">{{ _('Set up on') }}<input type="date" name="set_up_on"></label>
+      <label class="field-label">{{ _('Expected') }}<input type="date" name="expected_on"></label>
+      <label class="field-label">{{ _('Collected') }}<input type="date" name="collected_on"></label>
+      <label class="field-label">{{ _('Owner') }}<select name="owner">{{ owner_options() }}</select></label>
+      {% for field in own_fields %}{{ F.field_input(field, {}, lines, usernames) }}{% endfor %}
+      <label class="field-label col-span-full">{{ _('Notes') }}<textarea name="notes" rows="2"></textarea></label>
+      </div></div>
+      <footer class="record-dialog-foot">
+        <button type="button" class="btn" data-on-click="close-dialog">{{ _('Cancel') }}</button>
+        <button type="submit" class="btn btn-primary">{{ _('Save') }}</button>
+      </footer>
+    </form>
+  </dialog>
+  {% if module.has('seed_bank') %}{{ seedlot_dialog('crosses') }}{% endif %}
+{% endif %}
+
+{# =====================================================================
+   COHORTS
+   ===================================================================== #}
+{% if active_view == 'cohorts' %}
+  {% set own_fields = fields.get('cohort', []) %}
+  <section class="data-table-card sheet dt-held" data-table-id="org-{{ module.key }}-cohorts-v2"
+           data-noun="{{ n_cohort }}" data-noun-plural="{{ n_cohorts }}">
+    <div class="dt-toolbar">
+      <div class="dt-toolbar-search">
+        {{ icon('search', 'search-icon') }}
+        <input type="text" class="dt-search" placeholder="{{ _('Search %(nouns)s…', nouns=n_cohorts) }}" autocomplete="off" aria-label="{{ _('Search') }}">
+      </div>
+      <div class="dt-toolbar-spacer"></div>
+      {{ sheet_ui.tools() }}
+      <button type="button" class="btn btn-primary h-8 gap-1.5 px-2.5 text-[12px]"
+              data-org-edit="cohort-dialog" data-org-payload="{{ {'code': next_code, 'birth_on': today, 'attrs': attr_defaults.get('cohort', {})} | tojson | forceescape }}">
+        {{ icon('plus') }} {{ _('New %(noun)s', noun=n_cohort) }}
+      </button>
+    </div>
+    <div class="dt-scroll">
+      <table class="dt sheet-table" data-resizable="1">
+        <thead>
+          <tr>
+            {{ th('code', 'Code'|tr('record'), 'barcode', '120px') }}
+            {% if module.has('lines') %}{{ th('line', n_line|capitalize, 'sitemap', '128px') }}{% endif %}
+            {{ th('born', module.born_word|tr, 'born', '104px') }}
+            {{ th('age', _('Age'), 'age', '60px') }}
+            {% if module.has('seed_bank') %}
+              {{ th('generation', _('Generation'), 'sitemap', '76px') }}
+              {{ th('lot', _('From lot'), 'wheat', '104px', _('The seed lot it was sown from')) }}
+            {% endif %}
+            {% if module.has('nursery') %}{{ th('stage', _('Stage'), 'layers', '92px') }}{% endif %}
+            {{ th('initial', _('Initial'), 'count', '68px') }}
+            {{ th('now', _('Now'), 'count', '68px') }}
+            {{ F.table_headers(own_fields) }}
+            {{ th('owner', _('Owner'), 'user', '80px') }}
+            <th class="sheet-pin sheet-pin-end" style="width: {{ 112 if module.has('seed_bank') else 84 }}px; min-width: {{ 112 if module.has('seed_bank') else 84 }}px;"><span class="sr-only">{{ _('Actions') }}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for cohort in cohorts %}
+            {% set attrs = cohort.attrs_dict %}
+            {% set locked = cohort.owner and cohort.owner != me and current_user.role != 'admin' %}
+            {% set lot = lots_by_id.get(cohort.seed_lot_id_fk) if module.has('seed_bank') else none %}
+            <tr data-id="{{ cohort.id }}" data-code="{{ cohort.code }}" data-line="{{ cohort.line.code if cohort.line else '' }}"
+                data-generation="{{ cohort.generation }}" data-lot="{{ lot.code if lot else '' }}"
+                data-born="{{ cohort.birth_on or '' }}" data-age="{{ (today_date - cohort.birth_on).days if cohort.birth_on else '' }}" data-stage="{{ cohort.stage }}"
+                data-initial="{{ cohort.count_initial }}" data-now="{{ cohort.count_current }}" data-owner="{{ cohort.owner }}"
+                class="{% if locked %}is-locked{% endif %}">
+              <td>{{ sheet_ui.id_cell(cohort.code, locked=locked, owner=cohort.owner, noun=n_cohort) }}</td>
+              {% if module.has('lines') %}<td><span class="sheet-cell-text">{{ cohort.line.code if cohort.line else '' }}</span></td>{% endif %}
+              <td><span class="sheet-cell-text">{{ cohort.birth_on | day }}</span></td>
+              <td class="sheet-num">{{ age_label(module_row, cohort.birth_on) }}</td>
+              {% if module.has('seed_bank') %}
+                <td><span class="ident">{{ cohort.generation }}</span></td>
+                <td>{% if lot %}<a class="ident" href="{{ url_for('organisms.module', key=module.key, view='seeds') }}#lot-{{ lot.id }}">{{ lot.code }}</a>{% endif %}</td>
+              {% endif %}
+              {% if module.has('nursery') %}
+                <td>{% if cohort.stage %}<span class="badge badge-quiet">{{ cohort.stage|tr('organism') }}</span>{% endif %}</td>
+              {% endif %}
+              <td class="sheet-num">{{ cohort.count_initial }}</td>
+              <td class="sheet-num font-medium">{{ cohort.count_current }}</td>
+              {{ F.table_cells(own_fields, attrs) }}
+              <td>{% if cohort.owner %}{{ cohort.owner | owner_badge }}{% endif %}</td>
+              <td class="sheet-pin sheet-pin-end">
+                <div class="sheet-actions">
+                  <button type="button" class="row-icon-btn" title="{{ 'View'|tr('action') if locked else _('Edit') }}"
+                          data-org-edit="cohort-dialog" data-org-payload="{{ {
+                            'id': cohort.id, 'code': cohort.code, 'line_id_fk': cohort.line_id_fk,
+                            'cross_id_fk': cohort.cross_id_fk,
+                            'birth_on': cohort.birth_on.isoformat() if cohort.birth_on else '',
+                            'stage': cohort.stage, 'location_id_fk': cohort.location_id_fk,
+                            'count_initial': cohort.count_initial, 'count_current': cohort.count_current,
+                            'seed_lot_id_fk': cohort.seed_lot_id_fk or '', 'generation': cohort.generation,
+                            'owner': cohort.owner, 'notes': cohort.notes, 'attrs': attrs, 'locked': locked } | tojson | forceescape }}">{{ icon('eye' if locked else 'edit') }}</button>
+                  {% if module.has('seed_bank') %}
+                    {{ harvest_button('cohort', cohort.id, cohort.code, cohort.line_id_fk, next_generation(cohort.generation), locked) }}
+                  {% endif %}
+                  <form method="post" action="{{ url_for('organisms.delete_row', key=module.key, entity='cohort', row_id=cohort.id) }}"
+                        data-confirm="{{ _('Delete %(name)s?', name=cohort.code) }}">
+                    <button type="submit" class="row-icon-btn danger-button" title="{{ _('Delete') }}" {% if locked %}disabled{% endif %}>{{ icon('trash') }}</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          {% else %}
+            <tr><td class="dt-empty" colspan="12"><span class="dt-empty-msg">
+              {% trans nouns=n_cohorts, noun=n_cohort, date=module.cohort_born_word|tr|lower %}No {{ nouns }} yet. Use <strong>New {{ noun }}</strong>: its date ({{ date }}) drives every derived date.{% endtrans %}
+            </span></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="dt-bottom-bar"><span class="dt-bottom-count dt-count">{{ cohorts|length }} {{ n_cohort if cohorts|length == 1 else n_cohorts }}</span></div>
+  </section>
+
+  <dialog id="cohort-dialog" class="record-dialog" aria-labelledby="cohort-dialog-title">
+    <form method="post" action="{{ url_for('organisms.save_cohort', key=module.key) }}" data-entity-form>
+      <header class="record-dialog-head">
+        <div><h3 id="cohort-dialog-title">{{ n_cohort|capitalize }}</h3></div>
+        <button type="button" class="modal-close" data-on-click="close-dialog" aria-label="{{ _('Close') }}">{{ icon('close') }}</button>
+      </header>
+      <div class="record-dialog-body"><div class="modal-grid">
+      <input type="hidden" name="id">
+      <input type="hidden" name="_full" value="1">
+      {{ locked_note() }}
+      <label class="field-label">{{ 'Code'|tr('record') }}<input name="code" placeholder="{{ _('auto') }}"></label>
+      {% if module.has('lines') %}
+        <label class="field-label">{{ n_line|capitalize }}<select name="line_id_fk">{{ line_options() }}</select></label>
+      {% endif %}
+      {% if module.has('crosses') %}
+        <label class="field-label">{{ _('From %(noun)s', noun=n_cross) }}
+          <select name="cross_id_fk">
+            <option value="">—</option>
+            {% for cross in crosses %}<option value="{{ cross.id }}">{{ cross.code }}</option>{% endfor %}
+          </select>
+        </label>
+      {% endif %}
+      <label class="field-label">{{ module.cohort_born_word|tr }}<input type="date" name="birth_on"></label>
+      {% if module.has('seed_bank') %}
+        <label class="field-label">{{ _('Sown from lot') }}
+          <select name="seed_lot_id_fk">
+            <option value="">—</option>
+            {% for lot in seed_lots %}<option value="{{ lot.id }}">{{ lot.code }}{% if lot.generation %} · {{ lot.generation }}{% endif %}{% if lot.amount_left is not none %} · {{ fmt_amount(lot.amount_left) }} {{ lot.unit }}{% endif %}</option>{% endfor %}
+          </select>
+          <span class="field-hint normal-case tracking-normal">{{ _('Its line and generation come with it unless you set them.') }}</span>
+        </label>
+        <label class="field-label" data-new-only>{{ _('Seed taken') }}<input type="number" step="any" min="0" name="seed_taken">
+          <span class="field-hint normal-case tracking-normal">{{ _('In the lot’s own unit; it comes off what is left.') }}</span>
+        </label>
+        <label class="field-label">{{ _('Generation') }}<input name="generation" class="font-mono text-[12px]" placeholder="{{ _('e.g. T2, F3') }}"></label>
+      {% endif %}
+      {% if module.has('nursery') %}
+        <label class="field-label">{{ _('Stage') }}
+          <select name="stage">{{ choice_options(module.stages, None) }}</select>
+        </label>
+        <label class="field-label">{{ n_box|capitalize }}<select name="location_id_fk">{{ location_options() }}</select></label>
+      {% endif %}
+      <label class="field-label">{{ _('Initial count') }}<input type="number" name="count_initial" min="0"></label>
+      <label class="field-label">{{ _('Current count') }}<input type="number" name="count_current" min="0"></label>
+      <label class="field-label">{{ _('Owner') }}<select name="owner">{{ owner_options() }}</select></label>
+      {% for field in own_fields %}{{ F.field_input(field, {}, lines, usernames) }}{% endfor %}
+      <label class="field-label col-span-full">{{ _('Notes') }}<textarea name="notes" rows="2"></textarea></label>
+      </div></div>
+      <footer class="record-dialog-foot">
+        <button type="button" class="btn" data-on-click="close-dialog">{{ _('Cancel') }}</button>
+        <button type="submit" class="btn btn-primary">{{ _('Save') }}</button>
+      </footer>
+    </form>
+  </dialog>
+  {% if module.has('seed_bank') %}{{ seedlot_dialog('cohorts') }}{% endif %}
+{% endif %}
+
+{# =====================================================================
+   GENOTYPING
+   One row per call, newest first; Pending lists the living records that
+   have never been called, each with a Record button.
+   ===================================================================== #}
+{% if active_view == 'genotyping' %}
+  {% set new_call = {'called_on': today} %}
+  <section class="data-table-card sheet dt-held" data-table-id="org-{{ module.key }}-genotyping-v1"
+           data-noun="{{ _('genotype call') }}" data-noun-plural="{{ _('genotype calls') }}">
+    <div class="dt-toolbar">
+      <div class="dt-toolbar-search">
+        {{ icon('search', 'search-icon') }}
+        <input type="text" class="dt-search" placeholder="{{ _('Search calls…') }}" autocomplete="off" aria-label="{{ _('Search') }}">
+      </div>
+      <div class="dt-chips" role="group" aria-label="{{ _('Show') }}">
+        <button type="button" class="dt-chip" data-dt-filter="call:true" aria-pressed="true" title="{{ _('Every call made') }}">{{ _('All') }} <span class="dt-chip-count">{{ chip_counts.calls }}</span></button>
+        <button type="button" class="dt-chip" data-dt-filter="pending:true" aria-pressed="false" title="{{ _('Living %(nouns)s with no call yet', nouns=n_orgs) }}">{{ _('Pending') }} <span class="dt-chip-count">{{ chip_counts.pending }}</span></button>
+        <button type="button" class="dt-chip" data-dt-filter="mine:true" aria-pressed="false" title="{{ _('Calls you made') }}">{{ _('Mine') }} <span class="dt-chip-count">{{ chip_counts.mine }}</span></button>
+      </div>
+      <div class="dt-toolbar-spacer"></div>
+      {{ sheet_ui.tools() }}
+      <button type="button" class="btn btn-primary h-8 gap-1.5 px-2.5 text-[12px]"
+              data-org-edit="genotype-dialog" data-org-payload="{{ new_call | tojson | forceescape }}">
+        {{ icon('plus') }} {{ _('New call') }}
+      </button>
+    </div>
+
+    <div class="dt-scroll">
+      <table class="dt sheet-table" data-resizable="1">
+        <thead>
+          <tr>
+            {{ th('subject', n_org|capitalize, module.icon, '112px') }}
+            {% if module.has('housing') %}{{ th('housing', n_unit|capitalize, housing_icon, '104px') }}{% endif %}
+            {{ th('assay', _('Assay'), 'flask-vial', '112px') }}
+            {{ th('result', _('Result'), 'dna', '144px') }}
+            {{ th('zygosity', _('Zygosity'), 'tag', '84px') }}
+            {{ th('called_on', _('Called on'), 'calendar', '96px') }}
+            {{ th('called_by', _('Called by'), 'user', '88px') }}
+            <th style="width: 76px;"><span class="dt-col-head">{{ icon('file', 'dt-col-icon') }}{{ _('Gel image') }}</span></th>
+            <th style="min-width: 152px;"><span class="dt-col-head">{{ icon('note', 'dt-col-icon') }}{{ _('Notes') }}</span></th>
+            <th class="sheet-pin sheet-pin-end" style="width: 84px; min-width: 84px;"><span class="sr-only">{{ _('Actions') }}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in genotype_rows %}
+            {% set call = r.call %}
+            <tr data-id="c{{ call.id }}" data-call="true" data-pending="false" data-mine="{{ 'true' if r.mine else 'false' }}"
+                data-subject="{{ r.label }}" data-housing="{{ r.housing }}" data-assay="{{ call.assay }}"
+                data-result="{{ call.result }}" data-zygosity="{{ call.zygosity }}"
+                data-called_on="{{ call.called_on or '' }}" data-called_by="{{ call.called_by }}"
+                class="{% if not r.editable %}is-locked{% endif %}">
+              <td>
+                {{ sheet_ui.id_cell(r.label, locked=not r.editable, owner=r.subject.owner if r.subject else '', noun=n_org) }}
+                {% if r.kind != 'organism' %}<span class="badge badge-quiet">{{ n_unit if r.kind == 'housing' else r.kind|tr('subject') }}</span>{% endif %}
+                {% if r.subject is none %}<span class="badge badge-warn" title="{{ _('The record this call was for has been deleted') }}">{{ _('deleted') }}</span>{% endif %}
+              </td>
+              {% if module.has('housing') %}<td>{% if r.housing %}<span class="ident">{{ r.housing }}</span>{% endif %}</td>{% endif %}
+              <td><span class="sheet-cell-text">{{ call.assay }}</span></td>
+              <td><span class="sheet-cell-text ident" title="{{ call.result }}">{{ call.result }}</span></td>
+              <td>{% if call.zygosity %}<span class="badge badge-quiet">{{ call.zygosity }}</span>{% endif %}</td>
+              <td><span class="sheet-cell-text">{{ call.called_on | day }}</span></td>
+              <td>{% if call.called_by %}{{ call.called_by | owner_badge }}{% endif %}</td>
+              <td>{% if call.image_path %}<a class="org-gel-link" href="{{ call.image_path }}" target="_blank" rel="noopener">{{ icon('external') }} {{ _('Open') }}</a>{% endif %}</td>
+              <td><span class="sheet-cell-text text-muted" title="{{ call.notes }}">{{ call.notes }}</span></td>
+              <td class="sheet-pin sheet-pin-end">
+                <div class="sheet-actions">
+                  {% if r.subject is not none and r.kind == 'organism' %}
+                    <button type="button" class="row-icon-btn" title="{{ _('Record another call for %(name)s', name=r.label) }}" {% if not r.editable %}disabled{% endif %}
+                            data-org-edit="genotype-dialog" data-org-payload="{{ {'subject': r.label, 'assay': call.assay, 'called_on': today} | tojson | forceescape }}">{{ icon('plus') }}</button>
+                  {% endif %}
+                  <form method="post" action="{{ url_for('organisms.delete_genotype', key=module.key, call_id=call.id) }}"
+                        data-confirm="{{ _('Remove this %(assay)s call for %(name)s?', assay=call.assay, name=r.label) if call.assay else _('Remove this genotype call for %(name)s?', name=r.label) }}">
+                    <button type="submit" class="row-icon-btn danger-button" title="{{ _('Remove') }}" {% if not r.editable and not (r.subject is none and (call.called_by == me or current_user.role == 'admin')) %}disabled{% endif %}>{{ icon('trash') }}</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+          {% for p in pending_rows %}
+            <tr data-id="p{{ p.subject.id }}" data-call="false" data-pending="true" data-mine="false"
+                data-subject="{{ p.label }}" data-housing="{{ p.housing }}"
+                class="{% if not p.editable %}is-locked{% endif %}">
+              <td>{{ sheet_ui.id_cell(p.label, alive=true, locked=not p.editable, owner=p.subject.owner, noun=n_org, alive_title=_('Alive')) }}</td>
+              {% if module.has('housing') %}<td>{% if p.housing %}<span class="ident">{{ p.housing }}</span>{% endif %}</td>{% endif %}
+              <td></td>
+              <td><span class="org-pending">{{ _('no call yet') }}</span></td>
+              <td></td><td></td><td></td><td></td>
+              <td><span class="sheet-cell-text text-muted">{{ p.subject.genotype }}</span></td>
+              <td class="sheet-pin sheet-pin-end">
+                <div class="sheet-actions">
+                  <button type="button" class="row-icon-btn" title="{{ _('Record a call for %(name)s', name=p.label) }}" {% if not p.editable %}disabled{% endif %}
+                          data-org-edit="genotype-dialog" data-org-payload="{{ {'subject': p.label, 'called_on': today} | tojson | forceescape }}">{{ icon('plus') }}</button>
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+          {% if not genotype_rows and not pending_rows %}
+            <tr><td class="dt-empty" colspan="10"><span class="dt-empty-msg">
+              {{ _('No %(nouns)s to genotype yet.', nouns=n_orgs) }}
+            </span></td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+    <div class="dt-bottom-bar">
+      <span class="dt-bottom-count dt-count">{% trans count=chip_counts.calls %}{{ count }} call{% pluralize %}{{ count }} calls{% endtrans %} · {{ _('%(n)s pending', n=chip_counts.pending) }}</span>
+      <div class="dt-bottom-spacer"></div>
+      <div class="dt-pagination">
+        <span class="dt-page-label">{{ _('Page %(n)s', n=1) }}</span>
+        <button type="button" class="dt-prev" aria-label="{{ _('Previous page') }}">{{ icon('chevron-left') }}</button>
+        <button type="button" class="dt-next" aria-label="{{ _('Next page') }}">{{ icon('chevron-right') }}</button>
+        <select class="dt-page-size" aria-label="{{ _('Rows per page') }}"><option value="100" selected>100</option><option value="100000">{{ _('All') }}</option></select>
+      </div>
+    </div>
+  </section>
+
+  <datalist id="org-subjects">{% for s in subject_choices %}<option value="{{ s.value }}">{{ s.hint }}</option>{% endfor %}</datalist>
+  <datalist id="org-assays">{% for assay in assays %}<option value="{{ assay }}"></option>{% endfor %}</datalist>
+
+  <dialog id="genotype-dialog" class="record-dialog" aria-labelledby="genotype-dialog-title">
+    <form method="post" action="{{ url_for('organisms.save_genotype', key=module.key) }}" data-entity-form>
+      <header class="record-dialog-head">
+        <div><h3 id="genotype-dialog-title">{{ _('Genotype call') }}</h3></div>
+        <button type="button" class="modal-close" data-on-click="close-dialog" aria-label="{{ _('Close') }}">{{ icon('close') }}</button>
+      </header>
+      <div class="record-dialog-body"><div class="modal-grid">
+      <input type="hidden" name="return_view" value="genotyping">
+      <label class="field-label">{{ n_org|capitalize }}
+        <input name="subject" list="org-subjects" required autocomplete="off" class="font-mono" placeholder="{{ _('ID') }}">
+        <span class="field-hint normal-case tracking-normal">{% if module.has('housing') %}{{ _('An ID from this database, or a %(noun)s to call it as a whole.', noun=n_unit) }}{% else %}{{ _('An ID from this database.') }}{% endif %}</span>
+      </label>
+      <label class="field-label">{{ _('Assay') }}<input name="assay" list="org-assays" autocomplete="off" placeholder="{{ _('e.g. PCR, fin clip') }}"></label>
+      <label class="field-label">{{ _('Result') }}<input name="result" class="font-mono text-[12px]" placeholder="{{ _('e.g. tg/+') }}"></label>
+      <label class="field-label">{{ _('Zygosity') }}<select name="zygosity">{{ choice_options(zygosities, None) }}</select></label>
+      <label class="field-label">{{ _('Called on') }}<input type="date" name="called_on"></label>
+      <label class="field-label">{{ _('Gel image') }}<input type="url" name="image_path" placeholder="https://"></label>
+      <label class="field-label col-span-full">{{ _('Notes') }}<textarea name="notes" rows="2"></textarea></label>
+      </div></div>
+      <footer class="record-dialog-foot">
+        <button type="button" class="btn" data-on-click="close-dialog">{{ _('Cancel') }}</button>
+        <button type="submit" class="btn btn-primary">{{ _('Save') }}</button>
+      </footer>
+    </form>
+  </dialog>
+{% endif %}
+
+{# =====================================================================
+   SCHEDULE
+   ===================================================================== #}
+{% if active_view == 'schedule' %}
+  <section class="card">
+    <header class="card-head">
+      <h2>{{ icon('calendar-clock') }} {{ _("What's due") }}</h2>
+      <div class="flex items-center gap-1.5">
+        {% for days in [7, 21, 60] %}
+          <a class="btn btn-sm {% if horizon == days %}btn-primary{% endif %}"
+             href="{{ url_for('organisms.module', key=module.key, view='schedule', horizon=days) }}">{{ _('%(n)sd', n=days) }}</a>
+        {% endfor %}
+      </div>
+    </header>
+
+    {% if due %}
+      <div class="flex flex-col">
+        {% for item in due %}
+          <div class="row-line">
+            {{ icon(item.icon, "shrink-0 " + ("text-danger-600" if item.overdue else "text-sand-400")) }}
+            <span class="w-[150px] shrink-0 font-medium text-ink">{{ item.label|tr('rule') }}</span>
+            <span class="ident w-[140px] shrink-0">{{ item.subject_label }}</span>
+            <span class="hidden w-[90px] shrink-0 text-[12px] text-muted sm:block">{{ item.subject_kind|tr('subject') }}</span>
+            <span class="min-w-0 flex-1 text-[12px] text-muted">{{ item.due_on | day }}</span>
+            {% if item.overdue %}
+              <span class="badge badge-danger shrink-0">{{ _('%(n)sd overdue', n=-item.days) }}</span>
+            {% elif item.days == 0 %}
+              <span class="badge badge-brand shrink-0">{{ _('today') }}</span>
+            {% else %}
+              <span class="badge shrink-0">{{ _('in %(n)sd', n=item.days) }}</span>
+            {% endif %}
+            {% if item.assigned_to %}{{ item.assigned_to | owner_badge }}{% endif %}
+            <form method="post" action="{{ url_for('organisms.complete_due', key=module.key, due_id=item.id) }}" class="flex shrink-0 items-center gap-1">
+              {# Done today, or on the day it was really done (it moves the next one with it). #}
+              <input type="date" name="done_on" class="field h-7 w-[132px] text-[12px]" max="{{ today_iso }}" value="{{ today_iso }}"
+                     aria-label="{{ _('Done on') }}" title="{{ _('The day it was done') }}" {% if not item.editable %}disabled{% endif %}>
+              <button type="submit" class="btn btn-sm" {% if not item.editable %}disabled title="{{ _('Only the owner or an admin can mark this done') }}"{% endif %}>{{ icon('check') }} {{ _('Done') }}</button>
+            </form>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        {{ icon('check') }}
+        <p>{{ _('Nothing due in the next %(n)s days.', n=horizon) }}</p>
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="card mt-3">
+    <header class="card-head">
+      <h2>{{ icon('repeat') }} {{ _('Rules generating this list') }}</h2>
+      <a class="card-head-link" href="{{ url_for('organisms.module', key=module.key, view='settings') }}">{{ _('Edit rules') }}</a>
+    </header>
+    {% if module.schedule_rules %}
+      <div class="table-wrap m-4">
+        <table class="dense-table fit-table">
+          <thead><tr><th>{{ _('Rule') }}</th><th>{{ _('Applies to') }}</th><th>{{ _('Anchor') }}</th><th>{{ _('Offset') }}</th><th>{{ _('Recurring') }}</th><th>{{ _('By temperature') }}</th></tr></thead>
+          <tbody>
+            {% for rule in module.schedule_rules %}
+              <tr>
+                <td class="font-medium">{{ rule.label|tr('rule') }}</td>
+                <td>{{ rule.applies_to|tr('subject') }}</td>
+                <td><span class="ident">{{ rule.anchor }}</span></td>
+                <td>+{{ _('%(n)sd', n=rule.offset_days) }}</td>
+                <td>{% if rule.recurring %}{{ icon('check', 'size-3.5 text-ok-600') }}{% endif %}</td>
+                <td>
+                  {% if rule.temp_offsets %}
+                    {% for temp, days in rule.temp_offsets.items() %}
+                      <span class="badge badge-quiet">{{ temp }}°C → {{ _('%(n)sd', n=days) }}</span>
+                    {% endfor %}
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty-state">{{ icon('repeat') }}<p>{{ _('No schedule rules defined.') }}</p></div>
+    {% endif %}
+  </section>
+{% endif %}
+
+{# =====================================================================
+   ENVIRONMENT
+   ===================================================================== #}
+{% if active_view == 'environment' %}
+  <div class="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
+    <section class="card self-start">
+      <header class="card-head"><h2>{{ icon('plus') }} {{ _('Log a reading') }}</h2></header>
+      <form method="post" action="{{ url_for('organisms.save_reading', key=module.key) }}"
+            class="flex flex-col gap-3 p-4">
+        <label class="field-label">{{ n_box|capitalize }}
+          <select name="location_id_fk" required>{{ location_options() }}</select>
+        </label>
+        {% for metric in metrics %}
+          <label class="field-label">{{ metric.label|tr('field') }}{% if metric.unit %} ({{ metric.unit }}){% endif %}
+            <input type="number" step="any" name="metric_{{ metric.key }}">
+          </label>
+        {% endfor %}
+        <label class="field-label">{{ _('Notes') }}<textarea name="notes" rows="2"></textarea></label>
+        <button type="submit" class="btn btn-primary">{{ _('Save reading') }}</button>
+      </form>
+    </section>
+
+    <section class="data-table-card">
+      <header class="card-head">
+        <h2>{{ icon('droplet') }} {{ _('Recent readings') }}</h2>
+        <span class="badge badge-quiet">{{ readings|length }}</span>
+      </header>
+      {% if readings %}
+        <div class="dt-scroll">
+          <table class="dt">
+            <thead>
+              <tr>
+                <th style="width: 136px;">{{ _('When') }}</th>
+                <th style="width: 128px;">{{ n_box|capitalize }}</th>
+                <th style="width: 120px;">{{ _('Metric') }}</th>
+                <th style="width: 92px;">{{ _('Value') }}</th>
+                <th style="width: 76px;">{{ _('By') }}</th>
+                <th>{{ _('Notes') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for reading in readings %}
+                <tr>
+                  <td>{{ reading.recorded_at | local | day_time }}</td>
+                  <td>
+                    {% for loc in locations if loc.id == reading.subject_id %}{{ loc.name }}{% endfor %}
+                  </td>
+                  <td>{{ reading.metric }}</td>
+                  <td class="font-medium {% if reading.alarm %}text-danger-600{% endif %}">
+                    {{ reading.value_num }}{% if reading.unit %} {{ reading.unit }}{% endif %}
+                  </td>
+                  <td>{% if reading.recorded_by %}{{ reading.recorded_by | owner_badge }}{% endif %}</td>
+                  <td class="text-muted">{{ reading.notes }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="empty-state">{{ icon('droplet') }}<p>{{ _('No readings logged yet.') }}</p></div>
+      {% endif %}
+    </section>
+  </div>
+{% endif %}
+
+{# =====================================================================
+   PRESERVATION
+   ===================================================================== #}
+{% if active_view == 'preservation' %}
+  <section class="data-table-card sheet dt-held" data-table-id="org-{{ module.key }}-lots-v2" data-noun="{{ _('lot') }}" data-noun-plural="{{ _('lots') }}">
+    <div class="dt-toolbar">
+      <div class="dt-toolbar-search">
+        {{ icon('search', 'search-icon') }}
+        <input type="text" class="dt-search" placeholder="{{ _('Search frozen lots…') }}" autocomplete="off" aria-label="{{ _('Search') }}">
+      </div>
+      <div class="dt-toolbar-spacer"></div>
+      {{ sheet_ui.tools() }}
+      <button type="button" class="btn btn-primary h-8 gap-1.5 px-2.5 text-[12px]"
+              data-org-edit="lot-dialog" data-org-payload="{{ {'frozen_on': today} | tojson | forceescape }}">
+        {{ icon('plus') }} {{ _('Freeze a lot') }}
+      </button>
+    </div>
+    <div class="dt-scroll">
+      <table class="dt sheet-table" data-resizable="1">
+        <thead>
+          <tr>
+            {{ th('code', _('Lot'), 'barcode', '120px') }}
+            {{ th('line', n_line|capitalize, 'sitemap', '128px') }}
+            {{ th('method', _('Method'), 'flask-vial', '128px') }}
+            {{ th('frozen', _('Frozen'), 'snowflake', '92px') }}
+            {{ th('left', _('Vials left'), 'count', '92px') }}
+            {{ th('storage', _('Storage'), 'box', '144px') }}
+            {{ th('recovery', _('Recovery'), 'heart-pulse', '128px') }}
+            <th class="sheet-pin sheet-pin-end" style="width: 84px; min-width: 84px;"><span class="sr-only">{{ _('Actions') }}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for lot in lots %}
+            <tr data-id="{{ lot.id }}" data-code="{{ lot.code }}" data-line="{{ lot.line.code if lot.line else '' }}" data-method="{{ lot.method }}"
+                data-frozen="{{ lot.frozen_on or '' }}" data-left="{{ lot.vials_remaining }}" data-storage="{{ lot.storage_text }}"
+                data-recovery="{{ '' if lot.recovery_ok is none else ('ok' if lot.recovery_ok else 'failed') }}">
+              <td><span class="dt-row-name">{{ lot.code or ('#' ~ lot.id) }}</span></td>
+              <td>{{ lot.line.code if lot.line else '' }}</td>
+              <td>{{ lot.method|tr('organism') }}</td>
+              <td>{{ lot.frozen_on | day }}</td>
+              <td class="font-medium">{{ lot.vials_remaining }} / {{ lot.vial_count }}</td>
+              <td>{{ lot.storage_text }}{% if lot.position %} · <span class="ident">{{ lot.position }}</span>{% endif %}</td>
+              <td>
+                {% if lot.recovery_ok is none %}
+                  <span class="badge badge-warn">{{ _('untested') }}</span>
+                {% elif lot.recovery_ok %}
+                  <span class="badge badge-ok">{{ _('recovered %(day)s', day=lot.recovery_tested_on | day) }}</span>
+                {% else %}
+                  <span class="badge badge-danger">{{ _('failed') }}</span>
+                {% endif %}
+              </td>
+              <td class="sheet-pin sheet-pin-end">
+                <div class="sheet-actions">
+                  <button type="button" class="row-icon-btn" title="{{ _('Edit') }}"
+                          data-org-edit="lot-dialog" data-org-payload="{{ {
+                            'id': lot.id, 'line_id_fk': lot.line_id_fk, 'code': lot.code,
+                            'method': lot.method,
+                            'frozen_on': lot.frozen_on.isoformat() if lot.frozen_on else '',
+                            'vial_count': lot.vial_count, 'vials_remaining': lot.vials_remaining,
+                            'storage_text': lot.storage_text, 'position': lot.position,
+                            'recovery_tested_on': lot.recovery_tested_on.isoformat() if lot.recovery_tested_on else '',
+                            'recovery_ok': ('' if lot.recovery_ok is none else ('yes' if lot.recovery_ok else 'no')),
+                            'notes': lot.notes } | tojson | forceescape }}">{{ icon('edit') }}</button>
+                  <form method="post" action="{{ url_for('organisms.delete_row', key=module.key, entity='lot', row_id=lot.id) }}"
+                        data-confirm="{{ _('Delete lot %(name)s?', name=lot.code or ('#' ~ lot.id)) }}">
+                    <button type="submit" class="row-icon-btn danger-button" title="{{ _('Delete') }}">{{ icon('trash') }}</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          {% else %}
+            <tr><td class="dt-empty" colspan="8"><span class="dt-empty-msg">
+              {% trans %}Nothing frozen yet. Use <strong>Freeze a lot</strong> to record how many vials went in, where they are, and whether a test thaw came back.{% endtrans %}
+            </span></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <dialog id="lot-dialog" class="record-dialog" aria-labelledby="lot-dialog-title">
+    <form method="post" action="{{ url_for('organisms.save_lot', key=module.key) }}" data-entity-form>
+      <header class="record-dialog-head">
+        <div><h3 id="lot-dialog-title">{{ _('Frozen lot') }}</h3></div>
+        <button type="button" class="modal-close" data-on-click="close-dialog" aria-label="{{ _('Close') }}">{{ icon('close') }}</button>
+      </header>
+      <div class="record-dialog-body"><div class="modal-grid">
+      <input type="hidden" name="id">
+      <label class="field-label">{{ n_line|capitalize }}
+        <select name="line_id_fk" required>{{ line_options() }}</select>
+      </label>
+      <label class="field-label">{{ _('Lot code') }}<input name="code" placeholder="{{ _('optional') }}"></label>
+      <label class="field-label">{{ _('Method') }}
+        <select name="method">
+          {% for method in methods %}<option value="{{ method }}">{{ method|tr('organism') }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="field-label">{{ _('Frozen on') }}<input type="date" name="frozen_on"></label>
+      <label class="field-label">{{ _('Vials frozen') }}<input type="number" name="vial_count" min="0"></label>
+      <label class="field-label">{{ _('Vials remaining') }}<input type="number" name="vials_remaining" min="0">
+        <span class="field-hint normal-case tracking-normal">{{ _('No more than were frozen.') }}</span>
+      </label>
+      <label class="field-label">{{ _('Storage') }}<input name="storage_text" placeholder="{{ _('e.g. Freezer B, LN2 tank 2') }}"></label>
+      <label class="field-label">{{ _('Position') }}<input name="position" placeholder="{{ _('rack / box / slot') }}"></label>
+      <label class="field-label">{{ _('Recovery tested') }}<input type="date" name="recovery_tested_on"></label>
+      <label class="field-label">{{ _('Recovery result') }}
+        <select name="recovery_ok">
+          <option value="">{{ _('untested') }}</option>
+          <option value="yes">{{ _('recovered') }}</option>
+          <option value="no">{{ _('failed') }}</option>
+        </select>
+      </label>
+      <label class="field-label col-span-full">{{ _('Notes') }}<textarea name="notes" rows="2"></textarea></label>
+      </div></div>
+      <footer class="record-dialog-foot">
+        <button type="button" class="btn" data-on-click="close-dialog">{{ _('Cancel') }}</button>
+        <button type="submit" class="btn btn-primary">{{ _('Save') }}</button>
+      </footer>
+    </form>
+  </dialog>
+{% endif %}
+
+{# =====================================================================
+   SEEDS
+   One row per seed lot, those with seed left first: where it came from
+   and its descent, how much is left and where, germination and the
+   selection plate. Sow makes a sowing from it (the Sowings tab).
+   ===================================================================== #}
+{% if active_view == 'seeds' %}
+  {% set own_fields = fields.get('seedlot', []) %}
+  {% set verdicts = {
+    'one_insertion': (_('fits 3:1, one insertion'), 'badge-ok'),
+    'two_insertions': (_('fits 15:1, two insertions'), 'badge-ok'),
+    'either': (_('fits 3:1 or 15:1: count more'), 'badge-warn'),
+    'neither': (_('fits neither 3:1 nor 15:1'), 'badge-danger'),
+    'homozygous': (_('all resistant: homozygous'), 'badge-ok'),
+    'all_resistant_few': (_('all resistant: count more to be sure'), 'badge-warn'),
+    'all_sensitive': (_('all sensitive'), 'badge-danger'),
+  } %}
+  {% set kinds = {'organism': n_org, 'cohort': n_cohort, 'cross': n_cross} %}
+  <section class="data-table-card sheet dt-held" data-table-id="org-{{ module.key }}-seeds-v1"
+           data-noun="{{ _('seed lot') }}" data-noun-plural="{{ _('seed lots') }}">
+    <div class="dt-toolbar">
+      <div class="dt-toolbar-search">
+        {{ icon('search', 'search-icon') }}
+        <input type="text" class="dt-search" placeholder="{{ _('Search seed lots…') }}" autocomplete="off" aria-label="{{ _('Search') }}">
+      </div>
+      <div class="dt-chips" role="group" aria-label="{{ _('Show') }}">
+        <button type="button" class="dt-chip" data-dt-filter="" aria-pressed="false">{{ _('All') }} <span class="dt-chip-count">{{ chip_counts.all }}</span></button>
+        <button type="button" class="dt-chip" data-dt-filter="active:true" aria-pressed="true">{{ _('With seed left') }} <span class="dt-chip-count">{{ chip_counts.left }}</span></button>
+        <button type="button" class="dt-chip" data-dt-filter="mine:true" aria-pressed="false">{{ _('Mine') }} <span class="dt-chip-count">{{ chip_counts.mine }}</span></button>
+      </div>
+      <div class="dt-toolbar-spacer"></div>
+      {{ sheet_ui.tools() }}
+      <a class="dt-toolbar-btn" href="{{ url_for('labels.seed_cards', key=module.key) }}" title="{{ _('Labels for the seed lots with seed left') }}">{{ icon('print') }} {{ _('Labels') }}</a>
+      <button type="button" class="btn btn-primary h-8 gap-1.5 px-2.5 text-[12px]"
+              data-org-edit="seedlot-dialog" data-org-payload="{{ {'code': next_seed_code, 'harvested_on': today, 'unit': module.seed_units[0], 'attrs': attr_defaults.get('seedlot', {})} | tojson | forceescape }}">
+        {{ icon('plus') }} {{ _('New seed lot') }}
+      </button>
+    </div>
+    <div class="dt-scroll">
+      <table class="dt sheet-table" data-resizable="1">
+        <thead>
+          <tr>
+            {{ th('code', _('Lot'), 'wheat', '112px') }}
+            {% if module.has('lines') %}{{ th('line', n_line|capitalize, 'sitemap', '120px') }}{% endif %}
+            {{ th('generation', _('Generation'), 'sitemap', '76px') }}
+            {{ th('from', _('Harvested from'), 'seedling', '200px', _('Its descent, newest first: lot ‹ plant ‹ sowing ‹ the lot that was sown')) }}
+            {{ th('harvested', _('Harvested'), 'calendar', '96px') }}
+            {{ th('left', _('Left'), 'amount', '104px') }}
+            {{ th('germination', _('Germination'), 'seedling', '104px') }}
+            {{ th('selection', _('Selection'), 'resistance', '264px', _('Resistant : sensitive on the selection plate, against 3:1 (one insertion) and 15:1 (two)')) }}
+            {{ th('storage', _('Storage'), 'box', '144px') }}
+            {{ F.table_headers(own_fields) }}
+            {{ th('owner', _('Owner'), 'user', '80px') }}
+            <th class="sheet-pin sheet-pin-end" style="width: 112px; min-width: 112px;"><span class="sr-only">{{ _('Actions') }}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in seed_rows %}
+            {% set lot = r.lot %}
+            {% set attrs = lot.attrs_dict %}
+            {% set locked = not r.editable %}
+            {% set seg = r.segregation %}
+            {% set descent = r.descent[1:] %}
+            <tr id="lot-{{ lot.id }}" data-id="{{ lot.id }}" data-code="{{ lot.code }}" data-line="{{ lot.line.code if lot.line else '' }}"
+                data-generation="{{ lot.generation }}" data-from="{{ r.source }}" data-harvested="{{ lot.harvested_on or '' }}"
+                data-left="{{ '' if lot.amount_left is none else lot.amount_left }}" data-storage="{{ lot.storage_text }}"
+                data-germination="{{ '' if lot.germination_pct is none else lot.germination_pct }}"
+                data-selection="{{ seg.pct if seg else '' }}" data-owner="{{ lot.owner }}"
+                data-active="{{ 'true' if r.left else 'false' }}" data-mine="{{ 'true' if r.mine else 'false' }}"
+                class="{% if not r.left %}is-inactive{% endif %}{% if locked %} is-locked{% endif %}">
+              <td>{{ sheet_ui.id_cell(lot.code, alive=r.left, locked=locked, owner=lot.owner, noun=_('seed lot'),
+                                      alive_title='Seed left', dead_title='None left') }}</td>
+              {% if module.has('lines') %}<td><span class="sheet-cell-text">{{ lot.line.code if lot.line else '' }}</span></td>{% endif %}
+              <td><span class="ident">{{ lot.generation }}</span></td>
+              <td>
+                {% if descent %}
+                  <span class="sheet-cell-text" title="{% for step in r.descent %}{{ step.code }}{% if step.generation %} ({{ step.generation }}){% endif %}{% if not loop.last %} ‹ {% endif %}{% endfor %}">
+                    {%- for step in descent -%}
+                      {%- if step.kind == 'seedlot' -%}<a class="ident" href="#lot-{{ step.id }}">{{ step.code }}</a>{%- else -%}<span class="ident">{{ step.code }}</span>{%- endif -%}
+                      {%- if not loop.last %} ‹ {% endif -%}
+                    {%- endfor -%}
+                  </span>
+                {% else %}<span class="text-sand-300">—</span>{% endif %}
+              </td>
+              <td><span class="sheet-cell-text">{{ lot.harvested_on | day }}</span></td>
+              <td class="font-medium">
+                {% if lot.amount_left is not none %}{{ fmt_amount(lot.amount_left) }}{% if lot.amount is not none %} / {{ fmt_amount(lot.amount) }}{% endif %} {{ lot.unit }}{% else %}<span class="text-sand-300">—</span>{% endif %}
+              </td>
+              <td>
+                {% if lot.germination_pct is not none %}
+                  <span class="badge {{ 'badge-ok' if lot.germination_pct >= 80 else ('badge-warn' if lot.germination_pct >= 50 else 'badge-danger') }}"
+                        title="{{ lot.germination_tested_on | day }}">{{ fmt_amount(lot.germination_pct) }}%</span>
+                {% else %}<span class="badge badge-quiet">{{ _('untested') }}</span>{% endif %}
+              </td>
+              <td>
+                {% if seg %}
+                  {% set v = verdicts[seg.verdict] %}
+                  <span class="whitespace-nowrap" title="{{ lot.selection }} · χ² 3:1 {{ seg.chi_3 }}, 15:1 {{ seg.chi_15 }}">
+                    <span class="ident">{{ lot.resistant }} : {{ lot.sensitive }}</span> <span class="badge {{ v[1] }}">{{ v[0] }}</span>
+                  </span>
+                {% elif lot.selection %}<span class="sheet-cell-text">{{ lot.selection }}</span>{% endif %}
+              </td>
+              <td><span class="sheet-cell-text">{{ lot.storage_text }}{% if lot.position %} · <span class="ident">{{ lot.position }}</span>{% endif %}</span></td>
+              {{ F.table_cells(own_fields, attrs) }}
+              <td>{% if lot.owner %}{{ lot.owner | owner_badge }}{% endif %}</td>
+              <td class="sheet-pin sheet-pin-end">
+                <div class="sheet-actions">
+                  <button type="button" class="row-icon-btn" title="{{ 'View'|tr('action') if locked else _('Edit') }}"
+                          data-org-edit="seedlot-dialog" data-org-payload="{{ {
+                            'id': lot.id, 'code': lot.code, 'line_id_fk': lot.line_id_fk or '', 'generation': lot.generation,
+                            'harvested_on': lot.harvested_on.isoformat() if lot.harvested_on else '',
+                            'amount': '' if lot.amount is none else lot.amount,
+                            'amount_left': '' if lot.amount_left is none else lot.amount_left, 'unit': lot.unit,
+                            'storage_text': lot.storage_text, 'position': lot.position,
+                            'germination_tested_on': lot.germination_tested_on.isoformat() if lot.germination_tested_on else '',
+                            'germination_pct': '' if lot.germination_pct is none else lot.germination_pct,
+                            'selection': lot.selection, 'resistant': '' if lot.resistant is none else lot.resistant,
+                            'sensitive': '' if lot.sensitive is none else lot.sensitive,
+                            'owner': lot.owner, 'notes': lot.notes, 'attrs': attrs, 'locked': locked } | tojson | forceescape }}">{{ icon('eye' if locked else 'edit') }}</button>
+                  {% if module.has('cohorts') and r.left %}
+                    <button type="button" class="row-icon-btn" title="{{ _('Sow') }}" aria-label="{{ _('Sow from %(name)s', name=lot.code) }}"
+                            {% if locked %}disabled{% endif %} data-org-edit="sow-dialog" data-org-payload="{{ {
+                              'seed_lot_id_fk': lot.id, 'lot_label': lot.code ~ (' · ' ~ fmt_amount(lot.amount_left) ~ ' ' ~ lot.unit if lot.amount_left is not none else ''),
+                              'code': next_cohort_code, 'birth_on': today, 'heading': _('Sow from %(name)s', name=lot.code),
+                              'attrs': attr_defaults.get('cohort', {}) } | tojson | forceescape }}">{{ icon('seedling') }}</button>
+                  {% endif %}
+                  <form method="post" action="{{ url_for('organisms.delete_row', key=module.key, entity='seedlot', row_id=lot.id) }}"
+                        data-confirm="{{ _('Delete seed lot %(name)s? Sowings from it keep their line and generation.', name=lot.code) }}">
+                    <button type="submit" class="row-icon-btn danger-button" title="{{ _('Delete') }}" {% if locked %}disabled{% endif %}>{{ icon('trash') }}</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          {% else %}
+            <tr><td class="dt-empty" colspan="14"><span class="dt-empty-msg">
+              {% trans plants=n_orgs, sowings=n_cohorts %}No seed lots yet. Harvest seed with the wheat button on {{ plants }} or {{ sowings }}, or use <strong>New seed lot</strong> for seed you already have.{% endtrans %}
+            </span></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="dt-bottom-bar"><span class="dt-bottom-count dt-count">{% trans count=chip_counts.left %}{{ count }} lot with seed left{% pluralize %}{{ count }} lots with seed left{% endtrans %}</span></div>
+  </section>
+  {{ seedlot_dialog('seeds') }}
+
+  {% if module.has('cohorts') %}
+    {# Sow: a new sowing from the lot, on the Sowings tab. #}
+    <dialog id="sow-dialog" class="record-dialog" aria-labelledby="sow-dialog-title">
+      <form method="post" action="{{ url_for('organisms.save_cohort', key=module.key) }}" data-entity-form>
+        <header class="record-dialog-head">
+          <div><h3 id="sow-dialog-title">{{ n_cohort|capitalize }}</h3></div>
+          <button type="button" class="modal-close" data-on-click="close-dialog" aria-label="{{ _('Close') }}">{{ icon('close') }}</button>
+        </header>
+        <div class="record-dialog-body"><div class="modal-grid">
+        <input type="hidden" name="seed_lot_id_fk">
+        <input type="hidden" name="owner">
+        <label class="field-label">{{ _('From lot') }}<input name="lot_label" readonly tabindex="-1"></label>
+        <label class="field-label">{{ 'Code'|tr('record') }}<input name="code" placeholder="{{ _('auto') }}"></label>
+        <label class="field-label">{{ module.cohort_born_word|tr }}<input type="date" name="birth_on"></label>
+        <label class="field-label">{{ _('Seed taken') }}<input type="number" step="any" min="0" name="seed_taken">
+          <span class="field-hint normal-case tracking-normal">{{ _('In the lot’s own unit; it comes off what is left.') }}</span>
+        </label>
+        <label class="field-label">{{ _('Initial count') }}<input type="number" name="count_initial" min="0">
+          <span class="field-hint normal-case tracking-normal">{{ _('How many were sown, if counted.') }}</span>
+        </label>
+        {% if module.has('nursery') %}
+          <label class="field-label">{{ _('Stage') }}<select name="stage">{{ choice_options(module.stages, None) }}</select></label>
+        {% endif %}
+        <label class="field-label col-span-full">{{ _('Notes') }}<textarea name="notes" rows="2"></textarea></label>
+        </div></div>
+        <footer class="record-dialog-foot">
+          <button type="button" class="btn" data-on-click="close-dialog">{{ _('Cancel') }}</button>
+          <button type="submit" class="btn btn-primary">{{ _('Save') }}</button>
+        </footer>
+      </form>
+    </dialog>
+  {% endif %}
+{% endif %}
+
+{# =====================================================================
+   CONFIGURE
+   ===================================================================== #}
+{% if active_view == 'experiments' and experiments_tab %}
+  {{ experiments_panel(experiments_tab) }}
+{% endif %}
+
+{% if active_view == 'settings' %}
+  <div class="grid max-w-[1000px] grid-cols-1 gap-3">
+    {% if not can_configure %}
+      <p class="org-locked-note">{{ icon('lock') }} <span>{% if module_row.created_by %}{{ _('Only an admin or %(name)s can change how this database is set up. You can still add and edit your own records.', name=module_row.created_by) }}{% else %}{{ _('Only an admin or whoever created it can change how this database is set up. You can still add and edit your own records.') }}{% endif %}</span></p>
+    {% endif %}
+
+    {# ---- Identity & vocabulary ---- #}
+    {# Its words in the page's language; what comes back unchanged is kept as
+       stored, so each member still reads them in their own (organism_routes.configure). #}
+    <form method="post" action="{{ url_for('organisms.configure', key=module.key) }}" class="card">
+      <input type="hidden" name="_full" value="1">
+      <fieldset {% if not can_configure %}disabled{% endif %} class="contents">
+      <header class="card-head">
+        <h2>{{ icon('type') }} {{ _('Vocabulary &amp; behaviour') }}</h2>
+        <span class="badge badge-quiet">{{ module.key }}</span>
+      </header>
+      <div class="p-4">
+        <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+          <label class="field-label">{{ _('Name') }}<input name="label" value="{{ module.label|tr }}" required></label>
+          <label class="field-label">{{ _('Plural') }}<input name="label_plural" value="{{ module.label_plural|tr }}"></label>
+          <div class="sm:col-span-2 lg:col-span-3">{{ icon_picker('icon', module.icon) }}</div>
+          <label class="field-label sm:col-span-2 lg:col-span-3">{{ _('Description') }}
+            <input name="blurb" value="{{ module.blurb|tr }}">
+          </label>
+
+          <label class="field-label">{{ _('One animal is a…') }}<input name="organism_noun" value="{{ module.organism_noun|tr('noun') }}"></label>
+          <label class="field-label">{{ _('Many are…') }}<input name="organism_noun_plural" value="{{ module.organism_noun_plural|tr('noun') }}"></label>
+          <label class="field-label">{{ _('Housing unit') }}<input name="housing_noun" value="{{ module.housing_noun|tr('noun') }}"></label>
+          <label class="field-label">{{ _('Housing units') }}<input name="housing_noun_plural" value="{{ module.housing_noun_plural|tr('noun') }}"></label>
+          <label class="field-label">{{ _('Container') }}<input name="container_noun" value="{{ module.container_noun|tr('noun') }}"></label>
+          <label class="field-label">{{ _('Genetic entity') }}<input name="line_noun" value="{{ module.line_noun|tr('noun') }}"></label>
+          <label class="field-label">{{ _('Genetic entities') }}<input name="line_noun_plural" value="{{ module.line_noun_plural|tr('noun') }}"></label>
+          <label class="field-label">{{ _('Birth cohort') }}<input name="cohort_noun" value="{{ module.cohort_noun|tr('noun') }}"></label>
+          <label class="field-label">{{ _('Birth cohorts') }}<input name="cohort_noun_plural" value="{{ module.cohort_noun_plural|tr('noun') }}"></label>
+          <label class="field-label">{{ _('Breeding event') }}<input name="cross_noun" value="{{ module.cross_noun|tr('noun') }}"></label>
+          <label class="field-label">{{ _('Breeding events') }}<input name="cross_noun_plural" value="{{ module.cross_noun_plural|tr('noun') }}"></label>
+
+          <label class="field-label">{{ _('Counted as') }}
+            <select name="identity_mode">
+              {% for value, label, _blurb in identity_modes %}
+                <option value="{{ value }}" {% if module.identity_mode == value %}selected{% endif %}>{{ label|tr }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <label class="field-label">{{ _('Age unit') }}
+            <select name="age_unit">
+              {% for value, label in age_units %}
+                <option value="{{ value }}" {% if module.age_unit == value %}selected{% endif %}>{{ label|tr }}</option>
+              {% endfor %}
+            </select>
+          </label>
+
+          <label class="field-label sm:col-span-2 lg:col-span-3">{{ _('%(noun)s purposes', noun=n_unit|capitalize) }}
+            <input name="housing_purposes" value="{{ module.housing_purposes|map('tr', 'organism')|join(', ') }}">
+            <span class="field-hint normal-case tracking-normal">{{ _('Comma-separated.') }}</span>
+          </label>
+          <label class="field-label sm:col-span-2">{{ _('Statuses') }}
+            <input name="statuses" value="{{ module.statuses|map('tr', 'organism')|join(', ') }}">
+          </label>
+          <label class="field-label">{{ _('Sexes') }}
+            <input name="sexes" value="{{ module.sexes|map('tr', 'organism')|join(', ') }}">
+            <span class="field-hint normal-case tracking-normal">{{ _('Empty for none: the Sex column goes.') }}</span>
+          </label>
+          <label class="field-label sm:col-span-2 lg:col-span-3">{{ _('Statuses that end a record') }}
+            <input name="dead_statuses" value="{{ module.dead_statuses|map('tr', 'organism')|join(', ') }}">
+            <span class="field-hint normal-case tracking-normal">
+              {{ _('Choosing one of these sets the date died / removed to today (if empty) and stops the record counting as alive; changing back to any other status clears it again.') }}
+            </span>
+          </label>
+
+          {# The database's own words for its two dates, and its lists. #}
+          <label class="field-label">{{ _('Start date is called') }}
+            <input name="born_word" value="{{ module.settings.get('born_word', '')|tr }}" placeholder="{{ 'Born'|tr }}">
+            <span class="field-hint normal-case tracking-normal">{{ _('e.g. Sown. Empty: Born.') }}</span>
+          </label>
+          <label class="field-label">{{ _('End date is called') }}
+            <input name="ended_word" value="{{ module.settings.get('ended_word', '')|tr }}" placeholder="{{ 'Died / removed'|tr }}">
+            <span class="field-hint normal-case tracking-normal">{{ _('e.g. Harvested / removed. Empty: Died / removed.') }}</span>
+          </label>
+          <label class="field-label">{{ _('Kinds of place') }}
+            <input name="location_kinds" value="{{ module.location_kinds|map('tr', 'noun')|join(', ') }}">
+            <span class="field-hint normal-case tracking-normal">{{ _('What a rack or room can be: greenhouse, field, nursery…') }}</span>
+          </label>
+          {% if module.has('nursery') %}
+            <label class="field-label sm:col-span-2 lg:col-span-3">{{ _('Stages') }}
+              <input name="stages" value="{{ module.stages|map('tr', 'organism')|join(', ') }}">
+              <span class="field-hint normal-case tracking-normal">{{ _('What a %(noun)s goes through, in order. Comma-separated.', noun=n_cohort) }}</span>
+            </label>
+          {% endif %}
+          {% if module.has('seed_bank') %}
+            <label class="field-label sm:col-span-2">{{ _('Seed amounts in') }}
+              <input name="seed_units" value="{{ module.seed_units | join(', ') }}">
+              <span class="field-hint normal-case tracking-normal">{{ _('The units a seed lot offers, the first the usual one.') }}</span>
+            </label>
+          {% endif %}
+          <label class="field-label">{{ _('Young until (days)') }}
+            <input type="number" min="1" name="stage_young" value="{{ module.stage_bands[0] if module.stage_bands else '' }}">
+          </label>
+          <label class="field-label">{{ _('Old after (days)') }}
+            <input type="number" min="1" name="stage_old" value="{{ module.stage_bands[1] if module.stage_bands else '' }}">
+            <span class="field-hint normal-case tracking-normal">{{ _('The dot before an ID: blue while young, green, then red. Empty for none.') }}</span>
+          </label>
+        </div>
+
+        <h4>{{ _('Capabilities') }}</h4>
+        <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
+          {% for group, capabilities in capability_groups %}
+            {% for cap in capabilities %}
+              <label class="flex cursor-pointer gap-2.5 rounded-xl border border-hairline bg-sand-50 px-3 py-2.5
+                            transition-colors hover:border-sand-300 has-checked:border-brand-300 has-checked:bg-brand-50/50">
+                <input type="checkbox" name="capabilities" value="{{ cap.key }}" class="mt-0.5"
+                       {% if cap.key in module.capabilities %}checked{% endif %}
+                       {% if cap.core %}onclick="event.preventDefault()"{% endif %}>
+                <span class="min-w-0">
+                  <span class="flex items-center gap-1.5 text-[13px] font-semibold text-ink">
+                    {# Named as this database names them: Sowings, not Birth cohorts. #}
+                    {% set own = {'cohorts': n_cohorts, 'crosses': n_crosses, 'lines': n_lines}.get(cap.key) %}
+                    {{ icon(cap.icon, "text-sand-500") }}{{ own|capitalize if own else cap.label|tr('capability') }}
+                  </span>
+                  <span class="block text-[12px] leading-snug text-muted">{{ cap.blurb|tr }}</span>
+                </span>
+              </label>
+            {% endfor %}
+          {% endfor %}
+        </div>
+
+        {% if module.has('environment') %}
+          <h4>{{ _('Environment metrics') }}</h4>
+          <label class="field-label">
+            {% trans %}One per line, as <span class="ident">key:label:unit</span>{% endtrans %}
+            <textarea name="environment_metrics" rows="6" class="font-mono text-[12px]">{{ metrics_text }}</textarea>
+            <span class="field-hint normal-case tracking-normal">
+              {% trans %}These become the inputs on the Environment tab, e.g. <span class="ident">conductivity:Conductivity:µS</span>.{% endtrans %}
+            </span>
+          </label>
+        {% endif %}
+
+        <label class="inline-check mt-3.5">
+          <input type="checkbox" name="disabled" value="1" {% if not module_row.enabled %}checked{% endif %}>
+          {{ _('Hide this database from the sidebar') }}
+        </label>
+      </div>
+      <footer class="flex justify-end border-t border-sand-100 bg-sand-50/60 px-4 py-3">
+        <button type="submit" class="btn btn-primary">{{ _('Save configuration') }}</button>
+      </footer>
+      </fieldset>
+    </form>
+
+    {# ---- Custom fields ---- #}
+    <section class="card" id="fields">
+      <header class="card-head">
+        <h2>{{ icon('columns') }} {{ _('Fields') }}</h2>
+        <span class="badge badge-quiet">
+          {{ _('%(n)s defined', n=(fields.get('organism', []) + fields.get('housing', []) + fields.get('line', [])
+              + fields.get('cohort', []) + fields.get('cross', []))|length) }}
+        </span>
+      </header>
+
+      {% set all_fields = [] %}
+      {% for entity, entity_label in field_entities %}
+        {% for field in fields.get(entity, []) %}
+          {% set _discard = all_fields.append((entity_label, field)) %}
+        {% endfor %}
+      {% endfor %}
+
+      {% if all_fields %}
+        <div class="table-wrap m-4">
+          <table class="dense-table fit-table">
+            <thead>
+              <tr><th style="width:112px;">{{ _('On') }}</th><th>{{ _('Label') }}</th><th style="width:92px;">{{ 'Key'|tr('field') }}</th>
+                  <th style="width:92px;">{{ _('Type') }}</th><th style="width:128px;">{{ _('Choices') }}</th>
+                  <th style="width:76px;">{{ _('Default') }}</th><th style="width:68px;">{{ _('In table') }}</th><th style="width:{{ 104 if can_configure else 48 }}px;"></th></tr>
+            </thead>
+            <tbody>
+              {% for entity_label, field in all_fields %}
+                <tr>
+                  <td><span class="badge badge-quiet">{{ entity_label|tr }}</span></td>
+                  <td class="font-medium">{{ field.label|tr('field') }}{% if field.required %} <span class="text-danger-600">*</span>{% endif %}
+                    {% if field.help_text %}<span class="block text-[11px] text-muted">{{ field.help_text|tr('field') }}</span>{% endif %}
+                  </td>
+                  <td><span class="ident">{{ field.key }}</span></td>
+                  <td>{{ field.field_type|tr('fieldtype') }}</td>
+                  <td class="text-muted">{{ field.options_list | join(', ') }}</td>
+                  <td class="text-muted">{{ field.default_value }}</td>
+                  <td>{% if field.show_in_table %}{{ icon('check', 'size-3.5 text-ok-600') }}{% endif %}</td>
+                  <td class="whitespace-nowrap">
+                    {% if can_configure %}
+                      {# Move up / Move down among the fields of the same record:
+                         the order their columns take on the sheet. #}
+                      <form method="post" action="{{ url_for('organisms.move_field', key=module.key, field_id=field.id) }}" class="inline">
+                        <button type="submit" name="step" value="-1" class="row-icon-btn" title="{{ _('Move up') }}" aria-label="{{ _('Move %(name)s up', name=field.label|tr('field')) }}"
+                                {% if loop.first or loop.previtem[0] != entity_label %}disabled{% endif %}>{{ icon('arrow-up') }}</button>
+                        <button type="submit" name="step" value="1" class="row-icon-btn" title="{{ _('Move down') }}" aria-label="{{ _('Move %(name)s down', name=field.label|tr('field')) }}"
+                                {% if loop.last or loop.nextitem[0] != entity_label %}disabled{% endif %}>{{ icon('arrow-down') }}</button>
+                      </form>
+                      <form method="post" class="inline" action="{{ url_for('organisms.delete_field', key=module.key, field_id=field.id) }}"
+                            data-confirm="{{ _('Remove %(name)s? Stored values stay in the database.', name=field.label|tr('field')) }}">
+                        <button type="submit" class="row-icon-btn danger-button" title="{{ _('Remove') }}">{{ icon('trash') }}</button>
+                      </form>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="empty-state">{{ icon('columns') }}<p>{{ _('No extra fields yet.') }}</p></div>
+      {% endif %}
+
+      {% if can_configure %}
+        <form method="post" action="{{ url_for('organisms.add_field', key=module.key) }}"
+              class="modal-grid border-t border-sand-100 bg-sand-50/60 p-4">
+          <label class="field-label">{{ _('Attach to') }}
+            <select name="entity">
+              {% for value, label in field_entities %}<option value="{{ value }}">{{ label|tr }}</option>{% endfor %}
+            </select>
+          </label>
+          <label class="field-label">{{ _('Label') }}<input name="label" required placeholder="{{ _('e.g. Balancers') }}"></label>
+          <label class="field-label">{{ _('Type') }}
+            <select name="field_type">
+              {% for ft in field_types %}<option value="{{ ft.key }}">{{ ft.label|tr('fieldtype') }} — {{ ft.blurb|tr }}</option>{% endfor %}
+            </select>
+          </label>
+          <label class="field-label">{{ _('Choices') }}
+            <input name="options" placeholder="{{ _('one, two, three') }}">
+            <span class="field-hint normal-case tracking-normal">{{ _('Only for “Choice”.') }}</span>
+          </label>
+          <label class="field-label">{{ _('Default') }}<input name="default_value">
+            <span class="field-hint normal-case tracking-normal">{{ _('Filled in on new records.') }}</span>
+          </label>
+          <label class="field-label">{{ _('Hint') }}<input name="help_text"></label>
+          <label class="inline-check"><input type="checkbox" name="show_in_table" value="1"> {{ _('Show as a table column') }}</label>
+          <label class="inline-check"><input type="checkbox" name="required" value="1"> {{ _('Required') }}</label>
+          <button type="submit">{{ _('Add field') }}</button>
+        </form>
+      {% endif %}
+    </section>
+
+    {# ---- Schedule rules ---- #}
+    {% if module.has('schedule') %}
+      <section class="card">
+        <header class="card-head">
+          <h2>{{ icon('calendar-clock') }} {{ _('Schedule rules') }}</h2>
+          <span class="badge badge-quiet">{{ module.schedule_rules|length }}</span>
+        </header>
+
+        {% if module.schedule_rules %}
+          <div class="table-wrap m-4">
+            <table class="dense-table fit-table">
+              <thead>
+                <tr><th>{{ _('Rule') }}</th><th style="width:84px;">{{ _('Subject') }}</th><th style="width:128px;">{{ _('Anchor') }}</th>
+                    <th style="width:68px;">{{ _('Offset') }}</th><th style="width:68px;">{{ _('Repeats') }}</th>
+                    <th style="width:152px;">{{ _('By temperature') }}</th><th style="width:48px;"></th></tr>
+              </thead>
+              <tbody>
+                {% for rule in module.schedule_rules %}
+                  <tr>
+                    <td class="font-medium">{{ rule.label|tr('rule') }} <span class="ident">{{ rule.key }}</span></td>
+                    <td>{{ rule.applies_to|tr('subject') }}</td>
+                    <td><span class="ident">{{ rule.anchor }}</span></td>
+                    <td>+{{ _('%(n)sd', n=rule.offset_days) }}</td>
+                    <td>{% if rule.recurring %}{{ icon('check', 'size-3.5 text-ok-600') }}{% endif %}</td>
+                    <td>
+                      {% for temp, days in (rule.temp_offsets or {}).items() %}
+                        <span class="badge badge-quiet">{{ temp }}→{{ _('%(n)sd', n=days) }}</span>
+                      {% endfor %}
+                    </td>
+                    <td>
+                      {% if can_configure %}
+                        <form method="post" action="{{ url_for('organisms.delete_rule', key=module.key, rule_key=rule.key) }}"
+                              data-confirm="{{ _('Remove the rule %(name)s?', name=rule.label|tr('rule')) }}">
+                          <button type="submit" class="row-icon-btn danger-button" title="{{ _('Remove') }}">{{ icon('trash') }}</button>
+                        </form>
+                      {% endif %}
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="empty-state">{{ icon('calendar-clock') }}<p>{{ _('No rules yet.') }}</p></div>
+        {% endif %}
+
+        {% if can_configure %}
+          <form method="post" action="{{ url_for('organisms.save_rule', key=module.key) }}"
+                class="modal-grid border-t border-sand-100 bg-sand-50/60 p-4">
+            <label class="field-label">{{ _('Label') }}<input name="label" required placeholder="{{ _('e.g. Flip to fresh food') }}"></label>
+            <label class="field-label">{{ _('Applies to') }}
+              <select name="applies_to" id="rule-subject">
+                {% for subject in schedule_anchors.keys() if subject != 'seedlot' or module.has('seed_bank') %}
+                  <option value="{{ subject }}">{{ subject|tr('subject') }}</option>
+                {% endfor %}
+              </select>
+            </label>
+            <label class="field-label">{{ _('Counting from') }}
+              <select name="anchor" id="rule-anchor">
+                {% for subject, anchors in schedule_anchors.items() if subject != 'seedlot' or module.has('seed_bank') %}
+                  {% for value, label in anchors %}
+                    <option value="{{ value }}" data-subject="{{ subject }}">{{ module.born_word|tr if value == 'birth_on' and module.settings.get('born_word') else label|tr }}</option>
+                  {% endfor %}
+                {% endfor %}
+              </select>
+              <span class="field-hint normal-case tracking-normal">
+                {{ _('Marking a recurring item Done (today, or the day it was done) restarts its “last …” date; when two recurring rules share that date, each counts from its own last Done instead. Birth and set-up dates are never changed.') }}
+              </span>
+            </label>
+            <label class="field-label">{{ _('Days after') }}<input type="number" name="offset_days" value="14" min="0" required></label>
+            <div style="grid-column: 1 / -1">{{ icon_picker('icon', 'calendar-clock', label=_('Icon on the schedule')) }}</div>
+            <label class="field-label">{{ _('By temperature') }}
+              <input name="temp_offsets" placeholder="18:28, 25:14">
+              <span class="field-hint normal-case tracking-normal">
+                {{ _('Overrides the interval per °C — how one flip rule covers both incubators.') }}
+              </span>
+            </label>
+            <label class="inline-check"><input type="checkbox" name="recurring" value="1"> {{ _('Falls due again after completion') }}</label>
+            <button type="submit">{{ _('Add rule') }}</button>
+          </form>
+        {% endif %}
+      </section>
+    {% endif %}
+
+    {# ---- Danger zone ---- #}
+    {% if can_configure %}
+      <section class="card border-danger-200">
+        <header class="card-head">
+          <h2>{{ icon('warning') }} {{ _('Delete this database') }}</h2>
+        </header>
+        <form method="post" action="{{ url_for('organisms.delete_module', key=module.key) }}"
+              class="flex flex-wrap items-end gap-3 p-4">
+          <p class="w-full text-[13px] leading-snug text-muted">
+            {% trans count=census.all_records, noun=n_org, units=census.housing ~ ' ' ~ n_units, lines=census.lines ~ ' ' ~ n_lines %}Removes the module and every record in it — {{ count }} {{ noun }} record, {{ units }}, {{ lines }}. This cannot be undone.{% pluralize %}Removes the module and every record in it — {{ count }} {{ noun }} records, {{ units }}, {{ lines }}. This cannot be undone.{% endtrans %}
+          </p>
+          <label class="field-label">{% trans name=module.label %}Type <strong class="font-semibold text-ink">{{ name }}</strong> to confirm{% endtrans %}
+            <input name="confirm" placeholder="{{ module.label }}" autocomplete="off">
+          </label>
+          <button type="submit" class="btn btn-danger">{{ _('Delete database') }}</button>
+        </form>
+      </section>
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}
+
+{% block body_end %}
+<script type="application/json" id="organism-page-data">{{ {"currentUser": (current_user.username if current_user else "")}|tojson }}</script>
+<script src="{{ url_for('static', filename='organism-page.js') }}?v={{ asset_version('organism-page.js') }}"></script>
+{% endblock %}

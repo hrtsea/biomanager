@@ -1,0 +1,479 @@
+{% extends "base.html" %}
+{% from "_db_actions.html" import db_actions with context %}
+{% import "_sheet.html" as sheet_ui with context %}
+{% import "_sharing.html" as sharing with context %}
+{% from "_rack_grid.html" import rack_grid, rack_dialog with context %}
+{% from "_sequence_fetch.html" import fetch_row with context %}
+
+{% block page_actions %}{{ db_actions(url_for('organisms.configure_builtin', key='plasmids'), current_user.role == 'admin') }}{% endblock %}
+{% block page_title %}{{ db_labels.get('plasmids', 'Plasmids')|tr }}{% endblock %}
+{% block page_heading %}{{ db_labels.get('plasmids', 'Plasmids')|tr }}{% endblock %}
+{% block page_subtitle %}{% trans %}Reference a plasmid in the notebook with <code class="ident">@plasmid 123</code>{% endtrans %}{% endblock %}
+{% block page_shell_class %}shell-page-wide workbench{% endblock %}
+
+{% block page_nav %}
+  <div class="page-tabs-row">
+    {% include "_plasmid_tabs.html" %}
+    <div class="page-tabs-side page-stats">
+      <span class="page-stat">{% trans count=counts.all %}{{ count }} plasmid{% pluralize %}{{ count }} plasmids{% endtrans %}</span>
+      <span class="page-stat">{% trans n=counts.sequence %}{{ n }} with a sequence{% endtrans %}</span>
+      <span class="page-stat">{% trans n=counts.stored %}{{ n }} in a box{% endtrans %}</span>
+      <span class="page-stat">{% trans count=boxes|length %}{{ count }} box{% pluralize %}{{ count }} boxes{% endtrans %}</span>
+    </div>
+  </div>
+{% endblock %}
+
+{# Box choices, grouped by the freezer (or shelf) each box is kept in. #}
+{% macro box_options(selected='', empty='') %}
+  <option value="">{{ empty or _('Not in a box') }}</option>
+  {% for location, group in boxes | group_in_order('location') %}
+    {% if location %}<optgroup label="{{ location }}">{% endif %}
+    {% for b in group %}<option value="{{ b.id }}" {% if selected and b.id == selected %}selected{% endif %}>{{ b.name }}</option>{% endfor %}
+    {% if location %}</optgroup>{% endif %}
+  {% endfor %}
+{% endmacro %}
+
+{% block content %}
+{{ sheet_ui.owners_list(usernames) }}
+{# Backbone and Insert: one of the lab's plasmids ("#42 pcDNA3.1"; picked,
+   the plasmid is Made from it), or what the column already holds. #}
+{% for column, values in column_choices.items() %}
+  <datalist id="plasmid-{{ column }}-choices">{% for v in values %}<option value="{{ v }}"></option>{% endfor %}</datalist>
+{% endfor %}
+{% if unlinked %}
+  <form method="post" action="{{ url_for('plasmid_link_columns') }}" class="mb-3 flex flex-wrap items-center gap-2 text-[12px] text-muted" data-unlinked>
+    <span>{{ ngettext('%(num)s Backbone or Insert names one of the lab\'s plasmids, but is not listed under its Made from.',
+                      '%(num)s Backbones and Inserts name one of the lab\'s plasmids, but are not listed under their Made from.', unlinked) }}</span>
+    <button type="submit" class="btn btn-sm">{{ icon('link') }} {{ _('Link them') }}</button>
+  </form>
+{% endif %}
+<datalist id="plasmid-resistance">
+  <option value="Amp"></option><option value="Kan"></option><option value="Cam"></option>
+  <option value="Spec"></option><option value="Hyg"></option><option value="Puro"></option>
+</datalist>
+<datalist id="plasmid-box-locations">
+  {% for location in boxes | map(attribute='location') | unique %}{% if location %}<option value="{{ location }}"></option>{% endif %}{% endfor %}
+</datalist>
+
+{# Table, boxes or list: above the sheet, where every database has it. #}
+<div class="mb-3 flex flex-wrap items-center gap-2.5">
+  <div class="dt-chips view-switch plasmid-view-switcher" role="group" aria-label="{{ _('Layout') }}">
+    <button type="button" class="dt-chip plasmid-view-btn is-active" data-view="table" aria-pressed="true">{{ icon('table') }}{{ _('Table') }}</button>
+    <button type="button" class="dt-chip plasmid-view-btn" data-view="cards" aria-pressed="false" title="{{ _('Where each plasmid sits in its storage box') }}">{{ icon('grid') }}{{ _('Boxes') }}</button>
+    <button type="button" class="dt-chip plasmid-view-btn" data-view="list" aria-pressed="false">{{ icon('list') }}{{ _('List') }}</button>
+  </div>
+  <a class="btn btn-sm" href="{{ url_for('feature_library_page') }}">{{ icon('dna') }} {{ _('Feature library') }}</a>
+  <a class="btn btn-sm" href="{{ url_for('cloning.wizard') }}">{{ icon('plasmid') }} {{ _('Assemble a plasmid') }}</a>
+  <details class="info-tip" data-popover>
+    <summary aria-label="{{ _('Whose records these are') }}" title="{{ _('Whose records these are') }}">{{ icon('info') }}</summary>
+    <div class="info-tip-pop">
+      {% if current_user.role == 'admin' %}{{ _('Admin — you can edit anything.') }}
+      {% else %}{{ _('Plasmids owned by other people are read-only, unless they are lab common.') }}{% endif %}
+    </div>
+  </details>
+</div>
+
+<section class="data-table-card sheet plasmid-sheet dt-held" data-table-id="plasmids-v5" data-dt-views="plasmids" data-dt-inspector data-dt-kind="plasmid" data-noun="plasmid" id="plasmids-section"
+         data-autosave-sheet data-export-name="plasmids"
+         data-selection-scope data-selection-noun="{{ _('plasmid') }}" data-selection-noun-plural="{{ _('plasmids') }}"{% if rows_url %} data-dt-rows-url="{{ rows_url }}"{% endif %}>
+  <div class="dt-toolbar">
+    <div class="dt-toolbar-search">
+      {{ icon('search', 'search-icon') }}
+      <input type="text" class="dt-search" placeholder="{{ _('Search name, backbone, insert, owner…') }}" autocomplete="off" aria-label="{{ _('Search plasmids') }}">
+    </div>
+    <div class="dt-chips" role="group" aria-label="{{ _('Show') }}">
+      <button type="button" class="dt-chip" data-dt-filter="" aria-pressed="true">{{ _('All') }} <span class="dt-chip-count">{{ counts.all }}</span></button>
+      <button type="button" class="dt-chip" data-dt-filter="mine:true" aria-pressed="false">{{ _('Mine') }} <span class="dt-chip-count">{{ counts.mine }}</span></button>
+      <button type="button" class="dt-chip" data-dt-filter="shared:true" aria-pressed="false">{{ _('Lab common') }} <span class="dt-chip-count">{{ counts.lab }}</span></button>
+      <button type="button" class="dt-chip" data-dt-filter="seq:true" aria-pressed="false">{{ _('Has sequence') }} <span class="dt-chip-count">{{ counts.sequence }}</span></button>
+      <button type="button" class="dt-chip" data-dt-filter="active:true" aria-pressed="false">{{ _('In a box') }} <span class="dt-chip-count">{{ counts.stored }}</span></button>
+    </div>
+    <div class="dt-toolbar-spacer"></div>
+    {{ sheet_ui.tools() }}
+    <a class="dt-toolbar-btn" data-dt-more href="{{ sheet_import_url('plasmids') }}" title="{{ _('Bring in the Excel or CSV sheet you kept your plasmids in') }}">{{ icon('import') }} {{ _('Import from Excel') }}</a>
+    <button type="button" class="dt-toolbar-btn" data-record-edit="plasmid-dialog"
+            data-record-payload='{{ dict(new_payload, count=10) | tojson }}'
+            title="{{ _('Several plasmids at once: the same construct, or a list of names, with consecutive numbers side by side in a box') }}">{{ icon('duplicate') }} {{ _('Add many') }}</button>
+    <button type="button" class="btn btn-primary h-8 gap-1.5 px-2.5 text-[12px]"
+            data-record-edit="plasmid-dialog" data-record-payload='{{ new_payload | tojson }}'>
+      {{ icon('plus') }} {{ _('New plasmid') }}
+    </button>
+  </div>
+  {# What the search names, on the maps of the lab's plasmids (plasmids_on_map):
+     a gene there whatever each plasmid's Insert says. #}
+  <p class="plasmid-on-map" data-on-map data-src="{{ url_for('plasmids_on_map') }}" aria-live="polite" hidden></p>
+
+  <div class="plasmid-view plasmid-view-table is-active" data-view="table">
+    <div class="dt-scroll">
+      <table class="dt sheet-table" data-resizable="1">
+        <thead>
+          <tr>
+            <th class="sheet-pin sheet-pin-0" style="width: 40px; min-width: 40px;">
+              <input type="checkbox" data-select-all aria-label="{{ _('Select all visible plasmids') }}">
+            </th>
+            <th class="dt-sortable sheet-pin sheet-pin-1" data-sort-key="pid" style="width: 172px; min-width: 172px;"
+                title="{{ _('Plasmid number. The dot is green while the plasmid has a place in a box; Sequence opens its sequence and map.') }}">
+              <span class="dt-col-head">{{ icon('plasmid', 'dt-col-icon') }}{{ _('Plasmid') }}<span class="dt-sort-indicator"></span></span>
+            </th>
+            <th class="dt-sortable" data-sort-key="name" style="width: 204px;">
+              <span class="dt-col-head">{{ icon('type', 'dt-col-icon') }}{{ _('Name') }}<span class="dt-sort-indicator"></span></span>
+            </th>
+            <th class="dt-sortable" data-sort-key="backbone" style="width: 128px;" title="{{ _('The vector the insert is cloned into') }}">
+              <span class="dt-col-head">{{ icon('layers', 'dt-col-icon') }}{{ _('Backbone') }}<span class="dt-sort-indicator"></span></span>
+            </th>
+            <th class="dt-sortable" data-sort-key="insert_seq" style="width: 144px;">
+              <span class="dt-col-head">{{ icon('dna', 'dt-col-icon') }}{{ _('Insert') }}<span class="dt-sort-indicator"></span></span>
+            </th>
+            <th class="dt-sortable" data-sort-key="resistance" style="width: 96px;">
+              <span class="dt-col-head">{{ icon('resistance', 'dt-col-icon') }}{{ _('Resistance') }}<span class="dt-sort-indicator"></span></span>
+            </th>
+            <th class="dt-sortable" data-sort-key="shared" style="width: 96px;" title="{{ _('Lab common: anyone in the lab can edit it') }}">
+              <span class="dt-col-head">{{ icon('users', 'dt-col-icon') }}{{ _('Belongs to') }}<span class="dt-sort-indicator"></span></span>
+            </th>
+            <th class="dt-sortable" data-sort-key="owner" style="width: 76px;">
+              <span class="dt-col-head">{{ icon('user', 'dt-col-icon') }}{{ _('Owner') }}<span class="dt-sort-indicator"></span></span>
+            </th>
+            <th class="dt-sortable" data-sort-key="box" style="width: 128px;" title="{{ _('The freezer box it is kept in. Add or change boxes in the box view.') }}">
+              <span class="dt-col-head">{{ icon('box', 'dt-col-icon') }}{{ _('Box') }}<span class="dt-sort-indicator"></span></span>
+            </th>
+            <th class="dt-sortable" data-sort-key="position" style="width: 68px;" title="{{ _('Cell in the box, named the way the box names them (e.g. D7)') }}">
+              <span class="dt-col-head">{{ icon('position', 'dt-col-icon') }}{{ pgettext('plasmid', 'Position') }}<span class="dt-sort-indicator"></span></span>
+            </th>
+            <th class="dt-sortable" data-sort-key="location" style="width: 128px;" title="{{ _('Where the tube is when it is not in a box: freezer, shelf…') }}">
+              <span class="dt-col-head">{{ icon('location', 'dt-col-icon') }}{{ _('Location') }}<span class="dt-sort-indicator"></span></span>
+            </th>
+            <th class="dt-sortable" data-sort-key="concentration" style="width: 80px;" title="{{ _('DNA concentration of the tube, ng/µL') }}">
+              <span class="dt-col-head">{{ icon('amount', 'dt-col-icon') }}{{ 'ng/µL'|head }}<span class="dt-sort-indicator"></span></span>
+            </th>
+            <th class="dt-sortable" data-sort-key="a260_280" style="width: 68px;" data-num title="{{ _('Purity: A260/A280 (about 1.8 for clean DNA)') }}">
+              <span class="dt-col-head">{{ icon('amount', 'dt-col-icon') }}260/280<span class="dt-sort-indicator"></span></span>
+            </th>
+            <th class="dt-sortable" data-sort-key="length" style="width: 100px;" data-num title="{{ _("Sequence length and topology; edit it on the plasmid's page") }}">
+              <span class="dt-col-head">{{ icon('count', 'dt-col-icon') }}{{ _('Sequence') }}<span class="dt-sort-indicator"></span></span>
+            </th>
+            <th class="dt-sortable" data-sort-key="notes" style="min-width: 188px;">
+              <span class="dt-col-head">{{ icon('note', 'dt-col-icon') }}{{ _('Notes') }}<span class="dt-sort-indicator"></span></span>
+            </th>
+            {# Columns this lab added (Configure → Your own columns). #}
+            {% for fd in custom_columns %}
+              <th class="dt-sortable" data-sort-key="attr_{{ fd.key }}" style="width: {{ fd.width }}px;">
+                <span class="dt-col-head">{% if fd.icon %}{{ icon(fd.icon, 'dt-col-icon') }}{% endif %}{{ fd.label|tr }}<span class="dt-sort-indicator"></span></span>
+              </th>
+            {% endfor %}
+            <th class="sheet-pin sheet-pin-end" style="width: 96px; min-width: 96px;"><span class="sr-only">{{ _('Actions') }}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {# In Chromium, its cells drawn as text until used (app.py, as_text_cells; static/text-cells.js). #}
+          {# A long sheet draws its first page; the other plasmids are stubs (plasmid_routes.plasmid_stubs), their rows fetched as shown. #}
+          {% filter as_text_cells(text_cells_on()) %}
+          {% for r in sheet_rows %}
+            {% set p = r.p %}
+            {% set f = 'plasmid-' ~ p.id %}
+            {% set locked = not r.editable %}
+            <tr data-id="{{ p.id }}" data-pid="{{ p.plasmid_id }}" data-length="{{ r.length }}"
+                data-mine="{{ 'true' if r.mine else 'false' }}" data-seq="{{ 'true' if r.length else 'false' }}"
+                data-shared="{{ 'true' if p.is_shared else 'false' }}"
+                data-active="{{ 'true' if r.stored else 'false' }}"
+                class="{% if locked %}is-locked{% endif %}">
+              <td class="sheet-pin sheet-pin-0">
+                <input type="checkbox" data-select-row value="{{ p.id }}" aria-label="{{ _('Select plasmid %(id)s', id=p.plasmid_id) }}">
+              </td>
+              <td class="sheet-pin sheet-pin-1">
+                <div class="plasmid-id-cell">
+                  <a href="{{ url_for('plasmid_page', number=p.plasmid_id) }}" class="sheet-link" title="{{ _('Open the page of plasmid #%(id)s (sequence map)', id=p.plasmid_id) }}">
+                    {{ sheet_ui.id_cell('#' ~ p.plasmid_id, alive=r.stored, locked=locked, owner=p.owner, noun='plasmid',
+                                        alive_title='In a box', dead_title='Not stored') }}
+                  </a>
+                  {# Said in words: the number opens the sequence too, but nobody guesses that. #}
+                  <a href="{{ url_for('plasmid_page', number=p.plasmid_id) }}" class="plasmid-seq-btn{% if not r.length %} is-empty{% endif %}"
+                     title="{{ _('Open the sequence and map of #%(id)s (%(length)s bp)', id=p.plasmid_id, length=r.length) if r.length else _('#%(id)s has no sequence yet: add one on its page', id=p.plasmid_id) }}">
+                    {{ icon('dna') }}{{ _('Sequence') if r.length else _('Add sequence') }}
+                  </a>
+                </div>
+              </td>
+              <td><input class="font-medium" form="{{ f }}" name="name" value="{{ p.name }}" title="{{ p.name }}" data-autosave="1" aria-label="{{ _('Name') }}" {% if locked %}disabled{% endif %}></td>
+              <td><input form="{{ f }}" name="backbone" value="{{ p.backbone }}" list="plasmid-backbone-choices" data-autosave="1" aria-label="{{ _('Backbone') }}" {% if locked %}disabled{% endif %}></td>
+              <td><input form="{{ f }}" name="insert_seq" value="{{ p.insert_seq }}" title="{{ p.insert_seq }}" list="plasmid-insert_seq-choices" data-autosave="1" aria-label="{{ _('Insert') }}" {% if locked %}disabled{% endif %}></td>
+              <td><input form="{{ f }}" name="resistance" value="{{ p.resistance }}" list="plasmid-resistance" data-autosave="1" aria-label="{{ _('Resistance') }}" {% if locked %}disabled{% endif %}></td>
+              <td>
+                {% set share_value = groups_api.value(p) %}
+                <select class="scope-pill" name="is_shared" form="{{ f }}" data-scope="{{ sharing.scope_of(share_value) }}" data-autosave="1"
+                        aria-label="{{ _('Belongs to') }}" {% if not r.manageable %}disabled {% if not locked %}title="{{ _('Only %(owner)s or an admin can change whose it is', owner=p.owner or _('its owner')) }}"{% endif %}{% endif %}>
+                  {{ sharing.sharing_options(share_value, p.share_group_id, lab="Lab common") }}
+                </select>
+              </td>
+              <td {% if not r.manageable and not locked %}title="{{ _('Lab common: only %(owner)s or an admin can change whose it is', owner=p.owner or _('its owner')) }}"{% endif %}>{{ sheet_ui.owner_cell(p.owner, f, not r.manageable) }}</td>
+              <td>
+                <select form="{{ f }}" name="box_id" data-autosave="1" data-dead-values="" aria-label="{{ _('Box') }}" {% if locked %}disabled{% endif %}>
+                  {{ box_options(p.box_id_fk, '–') }}
+                </select>
+              </td>
+              <td><input class="ident" form="{{ f }}" name="position" value="{{ r.position }}"
+                         placeholder="{{ '–' if not r.box else _('no cell') }}"
+                         data-autosave="1" data-dead-values="" aria-label="{{ _('Position in the box') }}" {% if locked %}disabled{% endif %}></td>
+              <td><input form="{{ f }}" name="location" value="{{ p.location }}" title="{{ p.location }}" data-autosave="1" aria-label="{{ _('Location') }}" {% if locked %}disabled{% endif %}></td>
+              <td><input class="sheet-num" form="{{ f }}" name="concentration" value="{{ p.concentration }}" inputmode="decimal"
+                         data-autosave="1" aria-label="{{ _('Concentration, ng/µL') }}" {% if locked %}disabled{% endif %}></td>
+              <td><input class="sheet-num" form="{{ f }}" name="a260_280" value="{{ p.a260_280 }}" inputmode="decimal"
+                         data-autosave="1" aria-label="260/280" {% if locked %}disabled{% endif %}></td>
+              <td class="sheet-num">
+                {% if r.length %}{{ '{:,}'.format(r.length) }}<span class="sheet-unit">bp</span><span class="sheet-unit">{{ _('circ') if p.is_circular else _('lin') }}</span>
+                {% else %}<span class="sheet-empty">–</span>{% endif %}
+              </td>
+              <td><input class="note-cell" form="{{ f }}" name="notes" value="{{ p.notes }}" title="{{ p.notes }}" placeholder="{{ _('Add a note') }}"
+                         data-autosave="1" aria-label="{{ _('Notes') }}" {% if locked %}disabled{% endif %}></td>
+              {% for fd in custom_columns %}
+                <td>{{ sheet_ui.custom_cell(fd, r.payload.get('attr_' ~ fd.key, ''), f, locked, 'owner-name-options') }}</td>
+              {% endfor %}
+              <td class="sheet-pin sheet-pin-end">
+                <div class="sheet-actions">
+                  <button type="button" class="row-icon-btn" title="{{ _('Open plasmid #%(id)s', id=p.plasmid_id) }}" data-record-edit="plasmid-dialog"
+                          data-open-payload data-record-payload='{{ r.payload | tojson }}'>{{ icon('edit') }}</button>
+                  <form method="post" action="{{ url_for('duplicate_plasmid', row_id=p.id) }}">
+                    <button type="submit" class="row-icon-btn" title="{{ _('Duplicate plasmid #%(id)s (sequence included)', id=p.plasmid_id) }}">{{ icon('copy') }}</button>
+                  </form>
+                  <form method="post" action="{{ url_for('delete_plasmid', row_id=p.id) }}"
+                        data-confirm="{{ _('Delete plasmid #%(id)s? You can undo it from Batch history.', id=p.plasmid_id) }}">
+                    <button type="submit" class="row-icon-btn danger-button"
+                            title="{{ _('Delete plasmid #%(id)s', id=p.plasmid_id) if r.manageable else _('Only %(owner)s or an admin can delete it', owner=p.owner or _('its owner')) }}"
+                            {% if not r.manageable %}disabled{% endif %}>{{ icon('trash') }}</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          {% else %}
+            <tr><td class="dt-empty" colspan="13">{% trans %}No plasmids yet. Use <strong>New plasmid</strong>, <strong>Add many</strong>, or <strong>Import from Excel</strong>.{% endtrans %}</td></tr>
+          {% endfor %}
+          {% endfilter %}
+        </tbody>
+      </table>{% if stubs %}<script type="application/json" data-dt-stubs>{{ stubs | stubs_json }}</script>{% endif %}
+    </div>
+    {# One form per row; each cell joins it through form="…". The _was
+       fields are what the row showed for the box and position: the box
+       grid can move a plasmid while its row is on screen, and the server
+       only moves it when these differ (app/formutil.py). #}
+    <template data-row-forms>
+    {% for r in sheet_rows %}
+      <form id="plasmid-{{ r.p.id }}" method="post" action="{{ url_for('update_plasmid', row_id=r.p.id) }}"
+            data-record-label="{{ _('plasmid #%(id)s', id=r.p.plasmid_id) }}">
+        <input type="hidden" name="box_id_was" value="{{ r.p.box_id_fk or '' }}">
+        <input type="hidden" name="position_was" value="{{ r.position }}">
+      </form>
+    {% endfor %}
+    </template>
+  </div>{# /plasmid-view-table #}
+
+  {# The shared rack grid (static/rack-grid.js): pick the freezer, then the
+     box. Moves post box_id + 0-based box_row / box_col to /plasmids/<id>/move. #}
+  <div class="plasmid-view plasmid-view-cards" data-view="cards">
+    {{ rack_grid('plasmid-boxes', {}, url_for('plasmid_move_in_box', row_id=0)|replace('/0/', '/{id}/'),
+                 rack_noun='box', rack_dialog_id='plasmid-box-dialog',
+                 new_rack_payload={'rows': 9, 'cols': 9},
+                 index_base=0, rack_field='box_id', row_field='box_row', col_field='box_col',
+                 empty_text=_('No boxes yet. Use New box to add one, with its size and how its positions are named.'),
+                 hint=_('Drag a plasmid onto a cell to place it (onto another to swap them), or here to take it out of its cell. Click a plasmid to open it; click an empty cell to add one there.'),
+                 group_label='freezer', src=url_for('plasmid_grid')) }}
+  </div>
+
+  <div class="plasmid-view plasmid-view-list" data-view="list" data-list-src="{{ url_for('plasmid_list') }}">
+    {# Its rows come when the List is first shown (_plasmid_list.html). #}
+  </div>
+
+  <div class="dt-bottom-bar">
+    {# A plasmid needs its name first, so this opens its form. #}
+    <button type="button" class="dt-bottom-action is-primary" data-record-edit="plasmid-dialog" data-record-payload='{{ new_payload | tojson }}'>
+      {{ icon('plus') }} {{ _('New plasmid') }}
+    </button>
+    <span class="dt-bottom-count dt-count">{% trans count=rows|length %}{{ count }} plasmid{% pluralize %}{{ count }} plasmids{% endtrans %}</span>
+    <div class="dt-bottom-spacer"></div>
+    <div class="dt-pagination">
+      <span class="dt-page-label">{{ _('Page %(page)s', page=1) }}</span>
+      <button type="button" class="dt-prev" aria-label="{{ _('Previous page') }}">{{ icon('chevron-left') }}</button>
+      <button type="button" class="dt-next" aria-label="{{ _('Next page') }}">{{ icon('chevron-right') }}</button>
+      <select class="dt-page-size" aria-label="{{ _('Rows per page') }}">
+        <option value="100" selected>100</option>
+        <option value="100000">{{ _('All') }}</option>
+      </select>
+    </div>
+  </div>
+
+  {# Batch actions on the ticked plasmids. Each is one batch in Batch
+     history, so it can be undone; plasmids you may not edit are skipped. #}
+  <div class="selbar" data-selection-bar hidden>
+    <span class="selbar-count" data-selection-count></span>
+    <form method="post" action="{{ url_for('bulk_plasmids') }}" class="selbar-group" data-selection-form>
+      <input type="hidden" name="action" value="owner">
+      <input name="value" list="sheet-owners" placeholder="{{ _('owner') }}" aria-label="{{ _('New owner') }}">
+      <button type="submit" class="btn btn-sm">{{ _('Set owner') }}</button>
+    </form>
+    <form method="post" action="{{ url_for('bulk_plasmids') }}" class="selbar-group" data-selection-form>
+      <input type="hidden" name="action" value="shared">
+      <select name="value" aria-label="{{ _('Belongs to') }}"><option value="1">{{ _('Lab common') }}</option>{% for gid, name in groups_api.choices() %}<option value="g{{ gid }}">{{ _('Shared with %(name)s', name=name) }}</option>{% endfor %}<option value="0">{{ _('Personal') }}</option></select>
+      <button type="submit" class="btn btn-sm">{{ _('Set') }}</button>
+    </form>
+    <form method="post" action="{{ url_for('bulk_plasmids') }}" class="selbar-group" data-selection-form>
+      <input type="hidden" name="action" value="resistance">
+      <input name="value" list="plasmid-resistance" placeholder="{{ _('resistance') }}" aria-label="{{ _('New resistance') }}">
+      <button type="submit" class="btn btn-sm">{{ _('Set resistance') }}</button>
+    </form>
+    {% if custom_columns_all %}
+      {# Columns the lab added (Configure → Your own columns). #}
+      <form method="post" action="{{ url_for('bulk_plasmids') }}" class="selbar-group" data-selection-form>
+        <select name="action" aria-label="{{ _('Column to set') }}">
+          {% for fd in custom_columns_all %}<option value="attr_{{ fd.key }}">{{ fd.label|tr }}</option>{% endfor %}
+        </select>
+        <input name="value" placeholder="{{ _('value') }}" aria-label="{{ _('Value') }}">
+        <button type="submit" class="btn btn-sm">{{ _('Set field') }}</button>
+      </form>
+    {% endif %}
+    <form method="post" action="{{ url_for('bulk_plasmids') }}" class="selbar-group" data-selection-form
+          title="{{ _("Places them in the box's first free cells; “Out of any box” takes them out") }}">
+      <input type="hidden" name="action" value="move">
+      <select name="box_id" aria-label="{{ _('Box to move to') }}">{{ box_options('', _('Out of any box')) }}</select>
+      <button type="submit" class="btn btn-sm">{{ icon('box') }} {{ _('Move to box') }}</button>
+    </form>
+    <form method="post" action="{{ url_for('bulk_plasmids') }}" class="selbar-group" data-selection-form
+          data-confirm="{{ _('Delete {n} plasmid(s)? You can undo it from Batch history.') }}">
+      <input type="hidden" name="action" value="delete">
+      <button type="submit" class="btn btn-sm btn-danger">{{ _('Delete') }}</button>
+    </form>
+    <div class="selbar-spacer"></div>
+    <button type="button" class="btn btn-sm btn-ghost" data-selection-clear>{{ _('Clear') }}</button>
+  </div>
+</section>
+
+{# New and Open share one dialog (static/record-dialog.js). The sequence
+   upload and "How many" are for new plasmids; an existing one changes its
+   sequence on its own page, where the map shows what you are replacing. #}
+<dialog id="plasmid-dialog" class="record-dialog" aria-labelledby="plasmid-dialog-title">
+  <form method="post" enctype="multipart/form-data" id="plasmid-dialog-form" data-record-form
+        data-create-action="{{ url_for('plasmids') }}"
+        data-update-action="{{ url_for('update_plasmid', row_id=0) }}"
+        data-new-title="{{ _('New plasmid') }}" data-edit-title="{{ _('Plasmid {label}') }}"
+        data-new-submit="{{ _('Create plasmid') }}" data-edit-submit="{{ _('Save') }}">
+    <header class="record-dialog-head">
+      <div>
+        <h3 id="plasmid-dialog-title" data-record-title>{{ _('New plasmid') }}</h3>
+        <p class="record-dialog-sub" data-plasmid-sub data-next-id="{{ next_plasmid_id }}">{{ _('It will be plasmid #%(n)s, or the next free number if that is taken when you save.', n=next_plasmid_id) }}</p>
+      </div>
+      <button type="button" class="modal-close" data-on-click="close-dialog" aria-label="{{ _('Close') }}">{{ icon('close') }}</button>
+    </header>
+    <div class="record-dialog-body">
+      <input type="hidden" name="id">
+      <input type="hidden" name="plasmid_id" value="{{ next_plasmid_id }}">
+      <input type="hidden" name="box_id_was">
+      <input type="hidden" name="position_was">
+      <label class="record-wide" data-plasmid-name>{{ _('Name') }} <input name="name" required placeholder="{{ _('e.g. %(example)s', example='pCMV-mCherry-NLS') }}" autocomplete="off"
+             data-already-url="{{ url_for('plasmids_same_name') }}" data-already-seen="seen_name"></label>
+      <fieldset class="record-group" data-new-only>
+        <legend>{{ _('How many') }}</legend>
+        <label>{{ _('How many') }} <input type="number" name="count" min="1" max="{{ max_batch }}" value="1" data-plasmid-count></label>
+        <p class="plasmid-many-hint" data-plasmid-many-hint>{{ _('Each gets its own number, one after another, side by side in the box.') }}</p>
+        <details class="record-wide dropzone-paste" data-plasmid-names-box>
+          <summary>{{ _('Or paste a list of names, one per line') }}</summary>
+          <textarea name="names" rows="5" placeholder="pAAV-hSyn-GFP&#10;pAAV-hSyn-mCherry&#10;…" data-plasmid-names></textarea>
+        </details>
+      </fieldset>
+      <fieldset class="record-group">
+        <legend>{{ _('Construct') }}</legend>
+        <label>{{ _('Backbone') }} <input name="backbone" list="plasmid-backbone-choices" placeholder="{{ _('e.g. %(example)s', example='pcDNA3.1') }}"></label>
+        <label>{{ _('Insert') }} <input name="insert_seq" list="plasmid-insert_seq-choices" placeholder="{{ _('What is cloned in') }}"></label>
+        <p class="record-wide record-fill-hint">{{ _('Pick one of the lab\'s plasmids, or type @ and its name, and it is listed under Made from.') }}</p>
+        <label>{{ _('Resistance') }} <input name="resistance" list="plasmid-resistance"></label>
+        <label>{{ _('Owner') }} <input name="owner" list="sheet-owners"></label>
+        <label>{{ _('Belongs to') }}
+          <select name="is_shared"><option value="0">{{ _('Personal: only the owner (and admins) can edit') }}</option><option value="1">{{ _('Lab common: anyone can edit') }}</option>{% for gid, name in groups_api.choices() %}<option value="g{{ gid }}">{{ _('%(name)s: its members can edit', name=name) }}</option>{% endfor %}</select>
+        </label>
+      </fieldset>
+      <fieldset class="record-group">
+        <legend>{{ _('Storage') }}</legend>
+        <label>{{ _('Box') }} <select name="box_id">{{ box_options() }}</select></label>
+        <label>{{ pgettext('plasmid', 'Position') }} <input name="position" class="font-mono" placeholder="{{ _('blank = next free') }}" autocomplete="off"
+                               title="{{ _('Named the way the box names its cells, e.g. D7') }}"></label>
+        <label class="record-wide">{{ _('Location') }} <input name="location" placeholder="{{ _('e.g. −80 freezer, shelf 2 (when not in a box)') }}"></label>
+        <label>{{ _('Concentration (ng/µL)') }} <input name="concentration" inputmode="decimal" autocomplete="off" placeholder="{{ _('e.g. %(example)s', example='412') }}"></label>
+        <label>260/280 <input name="a260_280" inputmode="decimal" autocomplete="off" placeholder="{{ _('e.g. %(example)s', example='1.86') }}"></label>
+      </fieldset>
+      <fieldset class="record-group" data-new-only>
+        <legend>{{ _('Sequence (optional)') }}</legend>
+        {{ fetch_row() }}
+        <div id="plasmid-new-dropzone" class="dropzone record-wide">
+          <input type="file" id="plasmid-new-file" name="sequence_file" accept=".dna,.fasta,.fa,.gb,.gbk,.txt" hidden>
+          {{ icon('upload') }}
+          <div>
+            <strong>{{ _('Drop a .dna, .gb, .gbk or .fasta file') }}</strong>
+            <span>{% trans %}or <button type="button" class="dropzone-browse" data-on-click="click" data-arg="plasmid-new-file">choose one</button>{% endtrans %}</span>
+          </div>
+          <div class="dropzone-file" id="plasmid-new-filename"></div>
+        </div>
+        <details class="record-wide dropzone-paste">
+          <summary>{{ _('Paste sequence text instead') }}</summary>
+          <textarea name="sequence_text" rows="5" placeholder="{{ _('LOCUS … (GenBank), >name … (FASTA), or bases only (IUPAC letters)') }}"></textarea>
+        </details>
+      </fieldset>
+      <label class="record-wide">{{ _('Notes') }} <textarea name="notes" rows="3" placeholder="{{ _('Source, reference…') }}"></textarea></label>
+    </div>
+    <footer class="record-dialog-foot">
+      <span class="record-dialog-hint" data-plasmid-hint></span>
+      <button type="button" class="btn" data-on-click="close-dialog">{{ _('Cancel') }}</button>
+      <button type="submit" class="btn btn-primary" data-record-submit>{{ _('Create plasmid') }}</button>
+    </footer>
+  </form>
+</dialog>
+
+{# Boxes: size, position names and freezer. Resizing, renaming and deleting
+   are for whoever made the box, or an admin (access.can_edit_rack). #}
+{% call rack_dialog('plasmid-box-dialog', url_for('save_plasmid_box'), url_for('save_plasmid_box'),
+                    url_for('delete_plasmid_box', box_id=0), noun='box', layout_kind='plasmid_box') %}
+  <label class="col-span-full">{{ _('Freezer / shelf') }} <input name="location" list="plasmid-box-locations" placeholder="{{ _('e.g. −80 freezer 2, shelf 3') }}" autocomplete="off"></label>
+  <label class="col-span-full">{{ _('Notes') }} <input name="notes" placeholder="{{ _('Optional') }}"></label>
+  <p class="plasmid-box-locked col-span-full" data-box-locked hidden></p>
+{% endcall %}
+{% endblock %}
+
+{% block head_extra %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='plasmid.css') }}?v={{ asset_version('plasmid.css') }}">
+{% endblock %}
+
+{% block body_end %}
+<script src="{{ url_for('static', filename='plasmid-map.js') }}?v={{ asset_version('plasmid-map.js') }}"></script>
+<script src="{{ url_for('static', filename='sequence-fetch.js') }}?v={{ asset_version('sequence-fetch.js') }}" defer></script>
+<script src="{{ url_for('static', filename='already-check.js') }}?v={{ asset_version('already-check.js') }}" defer></script>
+<script nonce="{{ csp_nonce() }}">
+// The List, fetched as it is first shown (plasmid_routes.plasmid_list), and
+// its small maps (static/plasmid-map.js).
+(function () {
+  const list = document.querySelector('.plasmid-view-list[data-list-src]');
+  let asked = null;
+  const drawMaps = () => document.querySelectorAll('.plasmid-mini[data-mini]:not([data-drawn])').forEach((box) => {
+    box.dataset.drawn = '1';
+    box.insertAdjacentHTML('afterbegin', window.BioPlasmidMap.circular({
+      length: Number(box.dataset.length), features: JSON.parse(box.dataset.mini), mini: true, size: 64 }));
+  });
+  const draw = () => {
+    if (!list) return;
+    if (!asked) {
+      asked = fetch(list.dataset.listSrc, { credentials: 'same-origin' })
+        .then((r) => (r.ok ? r.text() : Promise.reject(new Error(String(r.status)))))
+        .then((html) => {
+          list.innerHTML = html;
+          // As the toolbar search would have left it.
+          const search = document.querySelector('#plasmids-section .dt-search');
+          if (search && search.value) search.dispatchEvent(new Event('input'));
+        }, () => {
+          asked = null;   // the next time it is shown asks again
+          const say = window.BiomanagerShell && window.BiomanagerShell.toast;
+          if (say) say(t('Some rows could not be loaded. Check the connection and try again.'), 'error');
+        });
+    }
+    asked.then(drawMaps);
+  };
+  document.querySelectorAll('.plasmid-view-btn[data-view="list"]').forEach((b) => b.addEventListener('click', draw));
+  if (document.querySelector('.plasmid-view-list.is-active')) draw();
+  document.addEventListener('plasmids:view', (e) => { if (e.detail === 'list') draw(); });
+})();
+</script>
+<script type="application/json" id="plasmids-page-data">{{ {"maxBatch": max_batch}|tojson }}</script>
+<script src="{{ url_for('static', filename='plasmids-page.js') }}?v={{ asset_version('plasmids-page.js') }}"></script>
+{% endblock %}

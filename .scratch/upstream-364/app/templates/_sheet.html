@@ -1,0 +1,100 @@
+{# Shared sheet parts: the mouse sheet's look for every database.
+
+   {% import "_sheet.html" as sheet_ui with context %}   (context: icon())
+
+   id_cell     the pinned ID: availability (or life-stage) dot, the ID, a lock when read-only
+   owner_cell  owner badge + editable name with the lab's usernames
+   owners_list the <datalist> owner_cell points at (once per page)
+   tools       save indicator, Sort, Columns, Export, Print (toolbar right)
+   quick_add   the bottom bar's New button: an empty row at the bottom to type in
+
+   Behaviour for editable cells lives in static/sheet.js; see there for the
+   data-* hooks (autosave, live availability dot). #}
+
+{% macro id_cell(code, alive=None, locked=False, owner='', noun='record',
+                 alive_title='Available', dead_title='Not available', stage='', stage_title='', aside='') %}
+  {# stage: "young", "adult" or "old" colours a living animal's dot blue,
+     green or red (app/life_stage.py); "expired" makes it red. #}
+  {% set alive_title = [alive_title|tr, stage_title|tr] | select | join(' · ') %}
+  {% set dead_title = dead_title|tr %}
+  <span class="sheet-id">
+    {% if alive is not none %}
+      <span class="life-dot{% if alive %} is-alive{% endif %}"{% if stage %} data-stage="{{ stage }}"{% endif %}
+            data-alive-title="{{ alive_title }}" data-dead-title="{{ dead_title }}"
+            title="{{ alive_title if alive else dead_title }}"></span>
+    {% endif %}
+    {# `aside` is what the record carries besides its number — a mouse's ear
+       tag — so hovering the number tells you, whether or not its column is
+       shown. #}
+    <span class="ident"{% if aside %} title="{{ aside }}"{% endif %}>{{ code }}</span>
+    {% if locked %}<span class="sheet-lock" title="{{ _('%(owner)s’s %(noun)s: read only', owner=owner or _('Someone else'), noun=noun|tr) }}">{{ icon('lock') }}</span>{% endif %}
+  </span>
+{% endmacro %}
+
+{% macro owner_cell(value, form_id, locked=False, list_id='sheet-owners', name='owner', label='Owner') %}
+  <div class="owner-cell-wrap{% if value %} has-badge{% endif %}">
+    {% if value %}{{ value | owner_badge }}{% endif %}
+    <input name="{{ name }}" form="{{ form_id }}" value="{{ value or '' }}" list="{{ list_id }}"
+           data-autosave="1" aria-label="{{ label|tr }}" {% if locked %}disabled{% endif %}>
+  </div>
+{% endmacro %}
+
+{% macro owners_list(usernames, id='sheet-owners') %}
+  <datalist id="{{ id }}">{% for u in usernames %}<option value="{{ u }}"></option>{% endfor %}</datalist>
+{% endmacro %}
+
+{% macro tools(export=True, print=True) %}
+  <span class="sheet-save" data-save-status aria-live="polite"></span>
+  <button type="button" class="dt-toolbar-btn dt-btn-sort">{{ icon('sort') }} {{ _('Sort') }}</button>
+  <button type="button" class="dt-toolbar-btn dt-btn-hide">{{ icon('columns') }} {{ _('Columns') }}</button>
+  {% if export %}<button type="button" class="dt-toolbar-btn dt-btn-export" title="{{ _('Download the rows shown as CSV') }}">{{ icon('download') }} {{ _('Export') }}</button>{% endif %}
+  {% if print %}<button type="button" class="dt-toolbar-btn dt-btn-print" data-dt-more title="{{ _('Print the rows shown') }}">{{ icon('print') }} {{ _('Print') }}</button>{% endif %}
+{% endmacro %}
+
+{# The bottom bar's New button (bottom left, staying in view as the sheet
+   scrolls): it makes an empty record at once, and the page comes back with
+   it as the sheet's last row, its first cell ready to type in
+   (static/data-table.js). `fields` go with it, e.g. the owner. Where a new
+   record needs something first (a name, a tank), use a button that opens
+   the record's form instead. #}
+{% macro quick_add(action, label, fields={}) %}
+  <form method="post" action="{{ action }}" class="dt-quick-add" data-quick-add>
+    {% for name, value in fields.items() %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
+    <button type="submit" class="dt-bottom-action is-primary" title="{{ _('Add an empty row at the bottom to type in') }}">{{ icon('plus') }} {{ label|tr }}</button>
+  </form>
+{% endmacro %}
+
+{% macro custom_cell(field, value, form_id, locked, usernames='sheet-owners') %}
+  {# A column the lab added to a built-in database (app/custom_fields.py).
+     It autosaves like every other cell; the inventory sheet's own
+     field_cell does the same for an inventory's columns, with the two
+     types — a source animal, a plasmid — that only an inventory has. #}
+  {% set name = 'attr_' ~ field.key %}
+  {% set flabel = field.label|tr %}
+  {% if field.type == 'select' %}
+    <select name="{{ name }}" form="{{ form_id }}" data-autosave="1" aria-label="{{ flabel }}" {% if locked %}disabled{% endif %}>
+      <option value="">–</option>
+      {% for o in field.options %}<option value="{{ o }}" {% if o == value %}selected{% endif %}>{{ o|tr }}</option>{% endfor %}
+      {% if value and value not in field.options %}<option value="{{ value }}" selected>{{ value }}</option>{% endif %}
+    </select>
+  {% elif field.type == 'date' %}
+    <input type="date" name="{{ name }}" form="{{ form_id }}" value="{{ value }}" data-empty="{{ '0' if value else '1' }}"
+           data-autosave="1" aria-label="{{ flabel }}" {% if locked %}disabled{% endif %}>
+  {% elif field.type == 'number' %}
+    <input type="text" inputmode="decimal" name="{{ name }}" form="{{ form_id }}" value="{{ value }}"
+           data-autosave="1" aria-label="{{ flabel }}" {% if locked %}disabled{% endif %}>
+  {% elif field.type == 'user' %}
+    <input name="{{ name }}" form="{{ form_id }}" value="{{ value }}" list="{{ usernames }}"
+           data-autosave="1" aria-label="{{ flabel }}" {% if locked %}disabled{% endif %}>
+  {% elif field.type == 'url' %}
+    <span class="plasmid-cell">
+      <input name="{{ name }}" form="{{ form_id }}" value="{{ value }}" data-autosave="1"
+             aria-label="{{ flabel }}" {% if locked %}disabled{% endif %}>
+      {% if value %}<a class="plasmid-cell-link flex-none" href="{{ value }}" target="_blank" rel="noopener"
+         title="{{ _('Open the link') }}">{{ icon('external') }}</a>{% endif %}
+    </span>
+  {% else %}
+    <input name="{{ name }}" form="{{ form_id }}" value="{{ value }}" data-autosave="1"
+           aria-label="{{ flabel }}" {% if locked %}disabled{% endif %}>
+  {% endif %}
+{% endmacro %}

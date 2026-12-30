@@ -1,0 +1,2335 @@
+[
+  {
+    "view": "仪表板（首页）",
+    "url": "http://team-owner.localhost:60003/",
+    "title": "TTLab ELN",
+    "rows": [
+      {
+        "sel": "div.pro-ws-selector",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "text": "JLJL"
+      },
+      {
+        "sel": "div.nav-item",
+        "text": "DOE 矩阵"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "text": "JL"
+      },
+      {
+        "sel": "button.btn.btn-secondary",
+        "text": "打印 PDF"
+      },
+      {
+        "sel": "button.emap-chip",
+        "text": "原料 8 大类 · SDS/CoA · 法规"
+      },
+      {
+        "sel": "button.emap-chip",
+        "text": "测试方法 共享参数 / SOP 定义"
+      },
+      {
+        "sel": "button.emap-chip",
+        "text": "DOE 矩阵 组成 × 参数透视"
+      },
+      {
+        "sel": "th.",
+        "text": "ID"
+      },
+      {
+        "sel": "button.fl-i18n-toggle-btn",
+        "text": "EN"
+      }
+    ],
+    "attrs": [
+      {
+        "sel": "a.logo-site",
+        "attr": "title",
+        "text": "TTLab v1.16.20 (build 47p)"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "attr": "title",
+        "text": "You, click to manage people"
+      },
+      {
+        "sel": "span.",
+        "attr": "title",
+        "text": "You (you)"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "title",
+        "text": "TTLab Free"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "aria-label",
+        "text": "账户（TTLab Free）"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "title",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "aria-label",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.fl-viewer-ok",
+        "attr": "title",
+        "text": "全部事项，包括在探索（DOE）运行中暂缓的提醒"
+      }
+    ],
+    "mixed": [
+      {
+        "sel": "span.",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "button.btn.btn-secondary",
+        "text": "打印 PDF"
+      },
+      {
+        "sel": "span.emap-chip-role",
+        "text": "8 大类 · SDS/CoA · 法规"
+      },
+      {
+        "sel": "span.emap-chip-role",
+        "text": "共享参数 / SOP 定义"
+      },
+      {
+        "sel": "span.emap-chip-name",
+        "text": "DOE 矩阵"
+      }
+    ]
+  },
+  {
+    "view": "项目",
+    "url": "http://team-owner.localhost:60003/",
+    "title": "TTLab ELN",
+    "rows": [
+      {
+        "sel": "div.pro-ws-selector",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "text": "JLJL"
+      },
+      {
+        "sel": "div.nav-item",
+        "text": "DOE 矩阵"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "text": "JL"
+      },
+      {
+        "sel": "th.",
+        "text": "ID"
+      },
+      {
+        "sel": "button.fl-i18n-toggle-btn",
+        "text": "EN"
+      }
+    ],
+    "attrs": [
+      {
+        "sel": "a.logo-site",
+        "attr": "title",
+        "text": "TTLab v1.16.20 (build 47p)"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "attr": "title",
+        "text": "You, click to manage people"
+      },
+      {
+        "sel": "span.",
+        "attr": "title",
+        "text": "You (you)"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "title",
+        "text": "TTLab Free"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "aria-label",
+        "text": "账户（TTLab Free）"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "title",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "aria-label",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "input.",
+        "attr": "title",
+        "text": "搜索，或输入查询式：status == Active AND priority == High。字段：name、status、phase、lead、client、dates、自定义字段。"
+      },
+      {
+        "sel": "input.bulk-all-cb",
+        "attr": "title",
+        "text": "Select all"
+      },
+      {
+        "sel": "button.card-kebab",
+        "attr": "title",
+        "text": "Row actions"
+      },
+      {
+        "sel": "button.card-kebab",
+        "attr": "aria-label",
+        "text": "Row actions"
+      }
+    ],
+    "mixed": [
+      {
+        "sel": "span.",
+        "text": "Team 工作区"
+      }
+    ]
+  },
+  {
+    "view": "库存",
+    "url": "http://team-owner.localhost:60003/",
+    "title": "TTLab ELN",
+    "rows": [
+      {
+        "sel": "div.pro-ws-selector",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "text": "JLJL"
+      },
+      {
+        "sel": "div.nav-item",
+        "text": "DOE 矩阵"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "text": "JL"
+      },
+      {
+        "sel": "button.btn.btn-info-subtle",
+        "text": "About"
+      },
+      {
+        "sel": "th.",
+        "text": "ID"
+      },
+      {
+        "sel": "th.",
+        "text": "Actions"
+      },
+      {
+        "sel": "button.fl-i18n-toggle-btn",
+        "text": "EN"
+      }
+    ],
+    "attrs": [
+      {
+        "sel": "a.logo-site",
+        "attr": "title",
+        "text": "TTLab v1.16.20 (build 47p)"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "attr": "title",
+        "text": "You, click to manage people"
+      },
+      {
+        "sel": "span.",
+        "attr": "title",
+        "text": "You (you)"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "title",
+        "text": "TTLab Free"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "aria-label",
+        "text": "账户（TTLab Free）"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "title",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "aria-label",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.btn.btn-info-subtle",
+        "attr": "title",
+        "text": "About 库存"
+      },
+      {
+        "sel": "button.btn.btn-info-subtle",
+        "attr": "aria-label",
+        "text": "About"
+      },
+      {
+        "sel": "button.btn.btn-secondary",
+        "attr": "title",
+        "text": "Bring a physical count in (Stocktake), or take the current view out (CSV, Excel, PDF)"
+      },
+      {
+        "sel": "button.",
+        "attr": "title",
+        "text": "已跟踪 — click to filter"
+      },
+      {
+        "sel": "button.",
+        "attr": "title",
+        "text": "未跟踪 — click to filter"
+      },
+      {
+        "sel": "button.",
+        "attr": "title",
+        "text": "低库存 — click to filter"
+      },
+      {
+        "sel": "button.",
+        "attr": "title",
+        "text": "14 天内耗尽 — click to filter"
+      },
+      {
+        "sel": "button.",
+        "attr": "title",
+        "text": "30 天内到期 — click to filter"
+      },
+      {
+        "sel": "button.",
+        "attr": "title",
+        "text": "已过期 — click to filter"
+      },
+      {
+        "sel": "button.",
+        "attr": "title",
+        "text": "已冻结 — click to filter"
+      },
+      {
+        "sel": "input.bulk-all-cb",
+        "attr": "title",
+        "text": "Select all"
+      }
+    ],
+    "mixed": [
+      {
+        "sel": "span.",
+        "text": "Team 工作区"
+      }
+    ]
+  },
+  {
+    "view": "原料",
+    "url": "http://team-owner.localhost:60003/",
+    "title": "TTLab ELN",
+    "rows": [
+      {
+        "sel": "div.pro-ws-selector",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "text": "JLJL"
+      },
+      {
+        "sel": "div.nav-item",
+        "text": "DOE 矩阵"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "text": "JL"
+      },
+      {
+        "sel": "option.",
+        "text": "分组依据：Function"
+      },
+      {
+        "sel": "option.",
+        "text": "分组依据：Class"
+      },
+      {
+        "sel": "option.",
+        "text": "分组依据：Grade"
+      },
+      {
+        "sel": "option.",
+        "text": "分组依据：Physical State"
+      },
+      {
+        "sel": "option.",
+        "text": "分组依据：Supplier"
+      },
+      {
+        "sel": "option.",
+        "text": "列顺序： Follow item sort"
+      },
+      {
+        "sel": "option.",
+        "text": "列顺序： Most items first"
+      },
+      {
+        "sel": "option.",
+        "text": "列顺序： Fewest items first"
+      },
+      {
+        "sel": "button.fl-i18n-toggle-btn",
+        "text": "EN"
+      }
+    ],
+    "attrs": [
+      {
+        "sel": "a.logo-site",
+        "attr": "title",
+        "text": "TTLab v1.16.20 (build 47p)"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "attr": "title",
+        "text": "You, click to manage people"
+      },
+      {
+        "sel": "span.",
+        "attr": "title",
+        "text": "You (you)"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "title",
+        "text": "TTLab Free"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "aria-label",
+        "text": "账户（TTLab Free）"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "title",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "aria-label",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.btn.btn-secondary",
+        "attr": "title",
+        "text": "从精选清单导入常见原料。Pro：起始套装与 ✦ 建议会为你的产品挑选它们。"
+      },
+      {
+        "sel": "button.btn.btn-secondary",
+        "attr": "title",
+        "text": "导入数据（表格、价格、ERP 源）或导出当前视图（CSV、Excel、PDF）"
+      },
+      {
+        "sel": "input.",
+        "attr": "title",
+        "text": "按名称 / CAS / 供应商 / 危害 / 批号自由文本搜索，或使用智能查询。"
+      }
+    ],
+    "mixed": [
+      {
+        "sel": "span.",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "option.",
+        "text": "分组依据：Function"
+      },
+      {
+        "sel": "option.",
+        "text": "分组依据：Class"
+      },
+      {
+        "sel": "option.",
+        "text": "分组依据：Grade"
+      },
+      {
+        "sel": "option.",
+        "text": "分组依据：Physical State"
+      },
+      {
+        "sel": "option.",
+        "text": "分组依据：Supplier"
+      },
+      {
+        "sel": "option.",
+        "text": "列顺序： Follow item sort"
+      },
+      {
+        "sel": "option.",
+        "text": "列顺序： Most items first"
+      },
+      {
+        "sel": "option.",
+        "text": "列顺序： Fewest items first"
+      },
+      {
+        "sel": "div.",
+        "text": "暂无ingredients。"
+      }
+    ]
+  },
+  {
+    "view": "配方",
+    "url": "http://team-owner.localhost:60003/",
+    "title": "TTLab ELN",
+    "rows": [
+      {
+        "sel": "div.pro-ws-selector",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "text": "JLJL"
+      },
+      {
+        "sel": "div.nav-item",
+        "text": "DOE 矩阵"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "text": "JL"
+      },
+      {
+        "sel": "button.view-toggle-btn",
+        "text": "Columns"
+      },
+      {
+        "sel": "button.fl-i18n-toggle-btn",
+        "text": "EN"
+      }
+    ],
+    "attrs": [
+      {
+        "sel": "a.logo-site",
+        "attr": "title",
+        "text": "TTLab v1.16.20 (build 47p)"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "attr": "title",
+        "text": "You, click to manage people"
+      },
+      {
+        "sel": "span.",
+        "attr": "title",
+        "text": "You (you)"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "title",
+        "text": "TTLab Free"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "aria-label",
+        "text": "账户（TTLab Free）"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "title",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "aria-label",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "input.",
+        "attr": "title",
+        "text": "搜索，或输入查询条件：status == Active AND cost < 5。字段：name、uid、status、type、cost、测试结果。"
+      }
+    ],
+    "mixed": [
+      {
+        "sel": "span.",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "div.",
+        "text": "暂无formulas。"
+      }
+    ]
+  },
+  {
+    "view": "步骤预设",
+    "url": "http://team-owner.localhost:60003/",
+    "title": "TTLab ELN",
+    "rows": [
+      {
+        "sel": "div.pro-ws-selector",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "text": "JLJL"
+      },
+      {
+        "sel": "div.nav-item",
+        "text": "DOE 矩阵"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "text": "JL"
+      },
+      {
+        "sel": "button.view-toggle-btn.on",
+        "text": "Table"
+      },
+      {
+        "sel": "button.view-toggle-btn",
+        "text": "Cards"
+      },
+      {
+        "sel": "th.",
+        "text": "Actions"
+      },
+      {
+        "sel": "button.fl-i18n-toggle-btn",
+        "text": "EN"
+      }
+    ],
+    "attrs": [
+      {
+        "sel": "a.logo-site",
+        "attr": "title",
+        "text": "TTLab v1.16.20 (build 47p)"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "attr": "title",
+        "text": "You, click to manage people"
+      },
+      {
+        "sel": "span.",
+        "attr": "title",
+        "text": "You (you)"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "title",
+        "text": "TTLab Free"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "aria-label",
+        "text": "账户（TTLab Free）"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "title",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "aria-label",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "input.",
+        "attr": "title",
+        "text": "Free-text or smart query over name / industry / description / steps."
+      },
+      {
+        "sel": "input.",
+        "attr": "placeholder",
+        "text": "Search & filter"
+      },
+      {
+        "sel": "button.ing-search-info",
+        "attr": "aria-label",
+        "text": "Search and filter help"
+      },
+      {
+        "sel": "button.btn.btn-secondary",
+        "attr": "title",
+        "text": "Show only favorited step presets"
+      },
+      {
+        "sel": "div.view-toggle.fl-seg-has-pill",
+        "attr": "aria-label",
+        "text": "View mode"
+      },
+      {
+        "sel": "button.btn.btn-secondary",
+        "attr": "title",
+        "text": "Show filters"
+      },
+      {
+        "sel": "button.btn.btn-secondary",
+        "attr": "aria-label",
+        "text": "Filter"
+      },
+      {
+        "sel": "input.bulk-all-cb",
+        "attr": "title",
+        "text": "Select all"
+      }
+    ],
+    "mixed": [
+      {
+        "sel": "span.",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "td.",
+        "text": "还没有步骤预设。点击 \"+ Preset\" 创建，或点击 \"Examples\" 导入精选预设。"
+      }
+    ]
+  },
+  {
+    "view": "测试面板",
+    "url": "http://team-owner.localhost:60003/",
+    "title": "TTLab ELN",
+    "rows": [
+      {
+        "sel": "div.pro-ws-selector",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "text": "JLJL"
+      },
+      {
+        "sel": "div.nav-item",
+        "text": "DOE 矩阵"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "text": "JL"
+      },
+      {
+        "sel": "th.",
+        "text": "ID"
+      },
+      {
+        "sel": "button.fl-i18n-toggle-btn",
+        "text": "EN"
+      }
+    ],
+    "attrs": [
+      {
+        "sel": "a.logo-site",
+        "attr": "title",
+        "text": "TTLab v1.16.20 (build 47p)"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "attr": "title",
+        "text": "You, click to manage people"
+      },
+      {
+        "sel": "span.",
+        "attr": "title",
+        "text": "You (you)"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "title",
+        "text": "TTLab Free"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "aria-label",
+        "text": "账户（TTLab Free）"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "title",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "aria-label",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.btn.btn-secondary",
+        "attr": "title",
+        "text": "涂料、化妆品、聚合物、制药、食品等示例测试面板。用于 QA 前请先核验。"
+      },
+      {
+        "sel": "input.bulk-all-cb",
+        "attr": "title",
+        "text": "Select all"
+      }
+    ],
+    "mixed": [
+      {
+        "sel": "span.",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "td.",
+        "text": "还没有面板。点击 \"+ Panel\" 创建一个。"
+      }
+    ]
+  },
+  {
+    "view": "测试方法",
+    "url": "http://team-owner.localhost:60003/",
+    "title": "TTLab ELN",
+    "rows": [
+      {
+        "sel": "div.pro-ws-selector",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "text": "JLJL"
+      },
+      {
+        "sel": "div.nav-item",
+        "text": "DOE 矩阵"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "text": "JL"
+      },
+      {
+        "sel": "th.",
+        "text": "ID"
+      },
+      {
+        "sel": "button.fl-i18n-toggle-btn",
+        "text": "EN"
+      }
+    ],
+    "attrs": [
+      {
+        "sel": "a.logo-site",
+        "attr": "title",
+        "text": "TTLab v1.16.20 (build 47p)"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "attr": "title",
+        "text": "You, click to manage people"
+      },
+      {
+        "sel": "span.",
+        "attr": "title",
+        "text": "You (you)"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "title",
+        "text": "TTLab Free"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "aria-label",
+        "text": "账户（TTLab Free）"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "title",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "aria-label",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.btn.btn-secondary",
+        "attr": "title",
+        "text": "按类别浏览示例测试方法（黏度、光泽、pH、硬度、DSC Tg 等）。导入后可编辑。"
+      },
+      {
+        "sel": "input.bulk-all-cb",
+        "attr": "title",
+        "text": "Select all"
+      }
+    ],
+    "mixed": [
+      {
+        "sel": "span.",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "td.",
+        "text": "还没有测试方法。点击 \"+ Method\"——或点击 \"Examples\" 导入精选预设——或在测试面板上保存参数后它会自动出现在这里。"
+      }
+    ]
+  },
+  {
+    "view": "设备",
+    "url": "http://team-owner.localhost:60003/",
+    "title": "TTLab ELN",
+    "rows": [
+      {
+        "sel": "div.pro-ws-selector",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "text": "JLJL"
+      },
+      {
+        "sel": "div.nav-item",
+        "text": "DOE 矩阵"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "text": "JL"
+      },
+      {
+        "sel": "th.",
+        "text": "ID"
+      },
+      {
+        "sel": "button.fl-i18n-toggle-btn",
+        "text": "EN"
+      }
+    ],
+    "attrs": [
+      {
+        "sel": "a.logo-site",
+        "attr": "title",
+        "text": "TTLab v1.16.20 (build 47p)"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "attr": "title",
+        "text": "You, click to manage people"
+      },
+      {
+        "sel": "span.",
+        "attr": "title",
+        "text": "You (you)"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "title",
+        "text": "TTLab Free"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "aria-label",
+        "text": "账户（TTLab Free）"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "title",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "aria-label",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "input.bulk-all-cb",
+        "attr": "title",
+        "text": "Select all"
+      }
+    ],
+    "mixed": [
+      {
+        "sel": "span.",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "td.",
+        "text": "还没有设备。点击 \"+ Equipment\"——或点击 \"Examples\" 导入精选预设——或在测试面板 / 步骤预设上添加仪器后它会自动出现在这里。"
+      }
+    ]
+  },
+  {
+    "view": "文档",
+    "url": "http://team-owner.localhost:60003/",
+    "title": "TTLab ELN",
+    "rows": [
+      {
+        "sel": "div.pro-ws-selector",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "text": "JLJL"
+      },
+      {
+        "sel": "div.nav-item",
+        "text": "DOE 矩阵"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "text": "JL"
+      },
+      {
+        "sel": "button.fl-i18n-toggle-btn",
+        "text": "EN"
+      }
+    ],
+    "attrs": [
+      {
+        "sel": "a.logo-site",
+        "attr": "title",
+        "text": "TTLab v1.16.20 (build 47p)"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "attr": "title",
+        "text": "You, click to manage people"
+      },
+      {
+        "sel": "span.",
+        "attr": "title",
+        "text": "You (you)"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "title",
+        "text": "TTLab Free"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "aria-label",
+        "text": "账户（TTLab Free）"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "title",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "aria-label",
+        "text": "AI 助手"
+      }
+    ],
+    "mixed": [
+      {
+        "sel": "span.",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "div.card-body",
+        "text": "标签页附加 SDS / PDS / CoA / 其他 PDF，为检测结果或记录本条目附加文件，或使用任意记录的"
+      }
+    ]
+  },
+  {
+    "view": "批次",
+    "url": "http://team-owner.localhost:60003/",
+    "title": "TTLab ELN",
+    "rows": [
+      {
+        "sel": "div.pro-ws-selector",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "text": "JLJL"
+      },
+      {
+        "sel": "div.nav-item",
+        "text": "DOE 矩阵"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "text": "JL"
+      },
+      {
+        "sel": "th.",
+        "text": "ID"
+      },
+      {
+        "sel": "button.fl-i18n-toggle-btn",
+        "text": "EN"
+      }
+    ],
+    "attrs": [
+      {
+        "sel": "a.logo-site",
+        "attr": "title",
+        "text": "TTLab v1.16.20 (build 47p)"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "attr": "title",
+        "text": "You, click to manage people"
+      },
+      {
+        "sel": "span.",
+        "attr": "title",
+        "text": "You (you)"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "title",
+        "text": "TTLab Free"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "aria-label",
+        "text": "账户（TTLab Free）"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "title",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "aria-label",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.btn.btn-primary",
+        "attr": "aria-label",
+        "text": "新建批次>+<span class="
+      },
+      {
+        "sel": "input.",
+        "attr": "title",
+        "text": "搜索或输入查询：status == Completed AND Viscosity > 100。检测结果为字段，并有 _mean / _min / _max / _n。"
+      },
+      {
+        "sel": "button.ing-search-info",
+        "attr": "aria-label",
+        "text": "Search and filter help"
+      },
+      {
+        "sel": "input.bulk-all-cb",
+        "attr": "title",
+        "text": "Select all"
+      }
+    ],
+    "mixed": [
+      {
+        "sel": "span.",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "td.",
+        "text": "还没有批次。点击 \"+ Batch\" 开始。"
+      }
+    ]
+  },
+  {
+    "view": "样品",
+    "url": "http://team-owner.localhost:60003/",
+    "title": "TTLab ELN",
+    "rows": [
+      {
+        "sel": "div.pro-ws-selector",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "text": "JLJL"
+      },
+      {
+        "sel": "div.nav-item",
+        "text": "DOE 矩阵"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "text": "JL"
+      },
+      {
+        "sel": "option.",
+        "text": "列顺序： Follow item sort"
+      },
+      {
+        "sel": "option.",
+        "text": "列顺序： Most items first"
+      },
+      {
+        "sel": "option.",
+        "text": "列顺序： Fewest items first"
+      },
+      {
+        "sel": "button.fl-i18n-toggle-btn",
+        "text": "EN"
+      }
+    ],
+    "attrs": [
+      {
+        "sel": "a.logo-site",
+        "attr": "title",
+        "text": "TTLab v1.16.20 (build 47p)"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "attr": "title",
+        "text": "You, click to manage people"
+      },
+      {
+        "sel": "span.",
+        "attr": "title",
+        "text": "You (you)"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "title",
+        "text": "TTLab Free"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "aria-label",
+        "text": "账户（TTLab Free）"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "title",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "aria-label",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "input.",
+        "attr": "title",
+        "text": "搜索，或输入查询条件：status == Completed AND Viscosity > 100。检测结果为字段，另有 _mean / _min / _max / _n。"
+      }
+    ],
+    "mixed": [
+      {
+        "sel": "span.",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "option.",
+        "text": "列顺序： Follow item sort"
+      },
+      {
+        "sel": "option.",
+        "text": "列顺序： Most items first"
+      },
+      {
+        "sel": "option.",
+        "text": "列顺序： Fewest items first"
+      },
+      {
+        "sel": "div.",
+        "text": "暂无samples。"
+      }
+    ]
+  },
+  {
+    "view": "测试报告",
+    "url": "http://team-owner.localhost:60003/",
+    "title": "TTLab ELN",
+    "rows": [
+      {
+        "sel": "div.pro-ws-selector",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "text": "JLJL"
+      },
+      {
+        "sel": "div.nav-item",
+        "text": "DOE 矩阵"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "text": "JL"
+      },
+      {
+        "sel": "option.",
+        "text": "列顺序： Follow item sort"
+      },
+      {
+        "sel": "option.",
+        "text": "列顺序： Most items first"
+      },
+      {
+        "sel": "option.",
+        "text": "列顺序： Fewest items first"
+      },
+      {
+        "sel": "button.fl-i18n-toggle-btn",
+        "text": "EN"
+      }
+    ],
+    "attrs": [
+      {
+        "sel": "a.logo-site",
+        "attr": "title",
+        "text": "TTLab v1.16.20 (build 47p)"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "attr": "title",
+        "text": "You, click to manage people"
+      },
+      {
+        "sel": "span.",
+        "attr": "title",
+        "text": "You (you)"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "title",
+        "text": "TTLab Free"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "aria-label",
+        "text": "账户（TTLab Free）"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "title",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "aria-label",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "input.",
+        "attr": "title",
+        "text": "搜索，或输入查询：Viscosity > 100 AND lab == QC。字段：reportName、performedBy、lab、sampleUid、batchUid。"
+      }
+    ],
+    "mixed": [
+      {
+        "sel": "span.",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "option.",
+        "text": "列顺序： Follow item sort"
+      },
+      {
+        "sel": "option.",
+        "text": "列顺序： Most items first"
+      },
+      {
+        "sel": "option.",
+        "text": "列顺序： Fewest items first"
+      }
+    ]
+  },
+  {
+    "view": "DOE 矩阵",
+    "url": "http://team-owner.localhost:60003/",
+    "title": "TTLab ELN",
+    "rows": [
+      {
+        "sel": "div.pro-ws-selector",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "text": "JLJL"
+      },
+      {
+        "sel": "div.nav-item.active",
+        "text": "DOE 矩阵"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "text": "JL"
+      },
+      {
+        "sel": "button.btn.btn-secondary",
+        "text": "Export"
+      },
+      {
+        "sel": "button.btn.btn-secondary",
+        "text": "See it in the Tour"
+      },
+      {
+        "sel": "button.fl-seg.asm-matrix-tab",
+        "text": "Analyze 查看、筛选并分析已有运行"
+      },
+      {
+        "sel": "button.fl-seg.asm-matrix-tab",
+        "text": "Generate 设计一批新的运行"
+      },
+      {
+        "sel": "button.fl-dd-trigger",
+        "text": "Formulas"
+      },
+      {
+        "sel": "button.btn.btn-doe-cta",
+        "text": "Analyze 散点图 · 热力图 · 3D · 设计器"
+      },
+      {
+        "sel": "th.",
+        "text": "Formula"
+      },
+      {
+        "sel": "button.btn.btn-secondary",
+        "text": "CSV"
+      },
+      {
+        "sel": "button.btn.btn-secondary",
+        "text": "JSON"
+      },
+      {
+        "sel": "button.fl-i18n-toggle-btn",
+        "text": "EN"
+      }
+    ],
+    "attrs": [
+      {
+        "sel": "a.logo-site",
+        "attr": "title",
+        "text": "TTLab v1.16.20 (build 47p)"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "attr": "title",
+        "text": "You, click to manage people"
+      },
+      {
+        "sel": "span.",
+        "attr": "title",
+        "text": "You (you)"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "title",
+        "text": "TTLab Free"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "aria-label",
+        "text": "账户（TTLab Free）"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "title",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "aria-label",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.btn.btn-secondary",
+        "attr": "title",
+        "text": "Discuss this view with the workspace: it is shared first, under a name, so everyone can open what you're talking about"
+      },
+      {
+        "sel": "button.fl-tour-hint-x",
+        "attr": "aria-label",
+        "text": "Don't show this again"
+      },
+      {
+        "sel": "div.fl-seg-group.asm-matrix-switch",
+        "attr": "aria-label",
+        "text": "DOE Matrix"
+      },
+      {
+        "sel": "input.asm-zoom-range",
+        "attr": "aria-label",
+        "text": "Zoom the table"
+      }
+    ],
+    "mixed": [
+      {
+        "sel": "span.",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "td.",
+        "text": "还没有配方。请添加一个，或用上方的 Generate 设计运行。"
+      }
+    ]
+  },
+  {
+    "view": "按结果查找",
+    "url": "http://team-owner.localhost:60003/",
+    "title": "TTLab ELN",
+    "rows": [
+      {
+        "sel": "div.pro-ws-selector",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "text": "JLJL"
+      },
+      {
+        "sel": "div.nav-item",
+        "text": "DOE 矩阵"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "text": "JL"
+      },
+      {
+        "sel": "button.btn.btn-secondary",
+        "text": "See it in the Tour"
+      },
+      {
+        "sel": "button.fl-i18n-toggle-btn",
+        "text": "EN"
+      }
+    ],
+    "attrs": [
+      {
+        "sel": "a.logo-site",
+        "attr": "title",
+        "text": "TTLab v1.16.20 (build 47p)"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "attr": "title",
+        "text": "You, click to manage people"
+      },
+      {
+        "sel": "span.",
+        "attr": "title",
+        "text": "You (you)"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "title",
+        "text": "TTLab Free"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "aria-label",
+        "text": "账户（TTLab Free）"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "title",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "aria-label",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.btn.btn-secondary",
+        "attr": "title",
+        "text": "Discuss this view with the workspace: it is shared first, under a name, so everyone can open what you're talking about"
+      },
+      {
+        "sel": "button.btn.btn-ai",
+        "attr": "aria-label",
+        "text": "询问 AI"
+      },
+      {
+        "sel": "button.fl-tour-hint-x",
+        "attr": "aria-label",
+        "text": "Don't show this again"
+      }
+    ],
+    "mixed": [
+      {
+        "sel": "span.",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "span.tb-cta-label",
+        "text": "询问 AI"
+      }
+    ]
+  },
+  {
+    "view": "对比结果",
+    "url": "http://team-owner.localhost:60003/",
+    "title": "TTLab ELN",
+    "rows": [
+      {
+        "sel": "div.pro-ws-selector",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "text": "JLJL"
+      },
+      {
+        "sel": "div.nav-item",
+        "text": "DOE 矩阵"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "text": "JL"
+      },
+      {
+        "sel": "button.btn.btn-secondary",
+        "text": "See it in the Tour"
+      },
+      {
+        "sel": "button.fl-i18n-toggle-btn",
+        "text": "EN"
+      }
+    ],
+    "attrs": [
+      {
+        "sel": "a.logo-site",
+        "attr": "title",
+        "text": "TTLab v1.16.20 (build 47p)"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "attr": "title",
+        "text": "You, click to manage people"
+      },
+      {
+        "sel": "span.",
+        "attr": "title",
+        "text": "You (you)"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "title",
+        "text": "TTLab Free"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "aria-label",
+        "text": "账户（TTLab Free）"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "title",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "aria-label",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.btn.btn-secondary",
+        "attr": "title",
+        "text": "Discuss this view with the workspace: it is shared first, under a name, so everyone can open what you're talking about"
+      },
+      {
+        "sel": "button.btn.btn-ai",
+        "attr": "aria-label",
+        "text": "询问 AI"
+      },
+      {
+        "sel": "button.fl-tour-hint-x",
+        "attr": "aria-label",
+        "text": "Don't show this again"
+      }
+    ],
+    "mixed": [
+      {
+        "sel": "span.",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "span.tb-cta-label",
+        "text": "询问 AI"
+      }
+    ]
+  },
+  {
+    "view": "稳定性与趋势",
+    "url": "http://team-owner.localhost:60003/",
+    "title": "TTLab ELN",
+    "rows": [
+      {
+        "sel": "div.pro-ws-selector",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "text": "JLJL"
+      },
+      {
+        "sel": "div.nav-item",
+        "text": "DOE 矩阵"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "text": "JL"
+      },
+      {
+        "sel": "button.btn.btn-secondary",
+        "text": "See it in the Tour"
+      },
+      {
+        "sel": "button.fl-i18n-toggle-btn",
+        "text": "EN"
+      }
+    ],
+    "attrs": [
+      {
+        "sel": "a.logo-site",
+        "attr": "title",
+        "text": "TTLab v1.16.20 (build 47p)"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "attr": "title",
+        "text": "You, click to manage people"
+      },
+      {
+        "sel": "span.",
+        "attr": "title",
+        "text": "You (you)"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "title",
+        "text": "TTLab Free"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "aria-label",
+        "text": "账户（TTLab Free）"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "title",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "aria-label",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.btn.btn-info-subtle",
+        "attr": "aria-label",
+        "text": "About Stability & Trends"
+      },
+      {
+        "sel": "button.btn.btn-secondary",
+        "attr": "title",
+        "text": "Discuss this view with the workspace: it is shared first, under a name, so everyone can open what you're talking about"
+      },
+      {
+        "sel": "button.fl-tour-hint-x",
+        "attr": "aria-label",
+        "text": "Don't show this again"
+      }
+    ],
+    "mixed": [
+      {
+        "sel": "span.",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "strong.",
+        "text": "暂无符合条件的formulations"
+      },
+      {
+        "sel": "div.",
+        "text": "至少需要一份有 2 次以上检测的formulation才能建立稳定性视图。请先记录几次检测。"
+      }
+    ]
+  },
+  {
+    "view": "测试分析",
+    "url": "http://team-owner.localhost:60003/",
+    "title": "TTLab ELN",
+    "rows": [
+      {
+        "sel": "div.pro-ws-selector",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "text": "JLJL"
+      },
+      {
+        "sel": "div.nav-item",
+        "text": "DOE 矩阵"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "text": "JL"
+      },
+      {
+        "sel": "option.",
+        "text": "Last…"
+      },
+      {
+        "sel": "option.",
+        "text": "30 days"
+      },
+      {
+        "sel": "option.",
+        "text": "90 days"
+      },
+      {
+        "sel": "option.",
+        "text": "1 year"
+      },
+      {
+        "sel": "option.",
+        "text": "All dates"
+      },
+      {
+        "sel": "button.ta-multi-btn",
+        "text": "项目: All"
+      },
+      {
+        "sel": "button.ta-multi-btn",
+        "text": "配方: All"
+      },
+      {
+        "sel": "button.ta-multi-btn",
+        "text": "测试面板: All"
+      },
+      {
+        "sel": "button.ta-multi-btn",
+        "text": "实验室: All"
+      },
+      {
+        "sel": "button.ta-multi-btn",
+        "text": "执行人: All"
+      },
+      {
+        "sel": "button.fl-i18n-toggle-btn",
+        "text": "EN"
+      }
+    ],
+    "attrs": [
+      {
+        "sel": "a.logo-site",
+        "attr": "title",
+        "text": "TTLab v1.16.20 (build 47p)"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "attr": "title",
+        "text": "You, click to manage people"
+      },
+      {
+        "sel": "span.",
+        "attr": "title",
+        "text": "You (you)"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "title",
+        "text": "TTLab Free"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "aria-label",
+        "text": "账户（TTLab Free）"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "title",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "aria-label",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.btn.btn-secondary",
+        "attr": "title",
+        "text": "Discuss this view with the workspace: it is shared first, under a name, so everyone can open what you're talking about"
+      },
+      {
+        "sel": "select.fl-dq-range",
+        "attr": "title",
+        "text": "Quick range"
+      }
+    ],
+    "mixed": [
+      {
+        "sel": "span.",
+        "text": "Team 工作区"
+      }
+    ]
+  },
+  {
+    "view": "工作流",
+    "url": "http://team-owner.localhost:60003/",
+    "title": "TTLab ELN",
+    "rows": [
+      {
+        "sel": "div.pro-ws-selector",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "text": "JLJL"
+      },
+      {
+        "sel": "div.nav-item",
+        "text": "DOE 矩阵"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "text": "JL"
+      },
+      {
+        "sel": "button.fl-i18n-toggle-btn",
+        "text": "EN"
+      }
+    ],
+    "attrs": [
+      {
+        "sel": "a.logo-site",
+        "attr": "title",
+        "text": "TTLab v1.16.20 (build 47p)"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "attr": "title",
+        "text": "You, click to manage people"
+      },
+      {
+        "sel": "span.",
+        "attr": "title",
+        "text": "You (you)"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "title",
+        "text": "TTLab Free"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "aria-label",
+        "text": "账户（TTLab Free）"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "title",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "aria-label",
+        "text": "AI 助手"
+      }
+    ],
+    "mixed": [
+      {
+        "sel": "span.",
+        "text": "Team 工作区"
+      }
+    ]
+  },
+  {
+    "view": "活动日志",
+    "url": "http://team-owner.localhost:60003/",
+    "title": "TTLab ELN",
+    "rows": [
+      {
+        "sel": "div.pro-ws-selector",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "text": "JLJL"
+      },
+      {
+        "sel": "div.nav-item",
+        "text": "DOE 矩阵"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "text": "JL"
+      },
+      {
+        "sel": "button.btn.btn-secondary",
+        "text": "CSV"
+      },
+      {
+        "sel": "option.",
+        "text": "Ana Ruiz"
+      },
+      {
+        "sel": "option.",
+        "text": "Ava Novak"
+      },
+      {
+        "sel": "option.",
+        "text": "FormLab (server)"
+      },
+      {
+        "sel": "option.",
+        "text": "Ivy Tran"
+      },
+      {
+        "sel": "option.",
+        "text": "Jun Liu"
+      },
+      {
+        "sel": "option.",
+        "text": "Leo Park"
+      },
+      {
+        "sel": "option.",
+        "text": "Maria Chen"
+      },
+      {
+        "sel": "option.",
+        "text": "Olu Ade"
+      },
+      {
+        "sel": "option.",
+        "text": "Raj Patel"
+      },
+      {
+        "sel": "option.",
+        "text": "synctest-sandbox+team-author@example.com"
+      },
+      {
+        "sel": "option.",
+        "text": "synctest-sandbox+team-technician@example.com"
+      },
+      {
+        "sel": "option.",
+        "text": "synctest-sandbox+team-viewer@example.com"
+      },
+      {
+        "sel": "option.",
+        "text": "Zoe Kim"
+      },
+      {
+        "sel": "option.",
+        "text": "已邀请 IT 管理员"
+      },
+      {
+        "sel": "option.",
+        "text": "IT 管理员已加入"
+      },
+      {
+        "sel": "button.fl-i18n-toggle-btn",
+        "text": "EN"
+      }
+    ],
+    "attrs": [
+      {
+        "sel": "a.logo-site",
+        "attr": "title",
+        "text": "TTLab v1.16.20 (build 47p)"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "attr": "title",
+        "text": "You, click to manage people"
+      },
+      {
+        "sel": "span.",
+        "attr": "title",
+        "text": "You (you)"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "title",
+        "text": "TTLab Free"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "aria-label",
+        "text": "账户（TTLab Free）"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "title",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "aria-label",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.btn.btn-secondary",
+        "attr": "title",
+        "text": "将筛选后的活动导出为 CSV（当前筛选条件）"
+      },
+      {
+        "sel": "td.",
+        "attr": "title",
+        "text": "synctest-sandbox+team-owner@example.com"
+      },
+      {
+        "sel": "td.",
+        "attr": "title",
+        "text": "synctest-sandbox+team-it@example.com"
+      },
+      {
+        "sel": "td.",
+        "attr": "title",
+        "text": "synctest-sandbox+team-auditor@example.com"
+      },
+      {
+        "sel": "td.",
+        "attr": "title",
+        "text": "synctest-sandbox+team-zoe@example.com"
+      },
+      {
+        "sel": "td.",
+        "attr": "title",
+        "text": "synctest-sandbox+team-olu@example.com"
+      },
+      {
+        "sel": "td.",
+        "attr": "title",
+        "text": "synctest-sandbox+team-raj@example.com"
+      },
+      {
+        "sel": "td.",
+        "attr": "title",
+        "text": "synctest-sandbox+team-ana@example.com"
+      },
+      {
+        "sel": "td.",
+        "attr": "title",
+        "text": "synctest-sandbox+team-leo@example.com"
+      },
+      {
+        "sel": "td.",
+        "attr": "title",
+        "text": "synctest-sandbox+team-maria@example.com"
+      }
+    ],
+    "mixed": [
+      {
+        "sel": "span.",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "option.",
+        "text": "已邀请 IT 管理员"
+      },
+      {
+        "sel": "option.",
+        "text": "IT 管理员已加入"
+      },
+      {
+        "sel": "div.",
+        "text": "显示最近记录。点击 \"Load older\" 或导出 CSV 查看完整历史。"
+      }
+    ]
+  },
+  {
+    "view": "回收站",
+    "url": "http://team-owner.localhost:60003/",
+    "title": "TTLab ELN",
+    "rows": [
+      {
+        "sel": "div.pro-ws-selector",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "text": "JLJL"
+      },
+      {
+        "sel": "div.nav-item",
+        "text": "DOE 矩阵"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "text": "JL"
+      },
+      {
+        "sel": "option.",
+        "text": "Never"
+      },
+      {
+        "sel": "option.",
+        "text": "After 30 days"
+      },
+      {
+        "sel": "option.",
+        "text": "After 90 days"
+      },
+      {
+        "sel": "option.",
+        "text": "After 365 days"
+      },
+      {
+        "sel": "button.fl-i18n-toggle-btn",
+        "text": "EN"
+      }
+    ],
+    "attrs": [
+      {
+        "sel": "a.logo-site",
+        "attr": "title",
+        "text": "TTLab v1.16.20 (build 47p)"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "attr": "title",
+        "text": "You, click to manage people"
+      },
+      {
+        "sel": "span.",
+        "attr": "title",
+        "text": "You (you)"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "title",
+        "text": "TTLab Free"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "aria-label",
+        "text": "账户（TTLab Free）"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "title",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "aria-label",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "select.",
+        "attr": "title",
+        "text": "Automatically delete trashed items older than this (owner only)"
+      }
+    ],
+    "mixed": [
+      {
+        "sel": "span.",
+        "text": "Team 工作区"
+      }
+    ]
+  },
+  {
+    "view": "反馈",
+    "url": "http://team-owner.localhost:60003/",
+    "title": "TTLab ELN",
+    "rows": [
+      {
+        "sel": "div.pro-ws-selector",
+        "text": "Team 工作区"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "text": "JLJL"
+      },
+      {
+        "sel": "div.nav-item",
+        "text": "DOE 矩阵"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "text": "JL"
+      },
+      {
+        "sel": "option.",
+        "text": "Never"
+      },
+      {
+        "sel": "option.",
+        "text": "After 30 days"
+      },
+      {
+        "sel": "option.",
+        "text": "After 90 days"
+      },
+      {
+        "sel": "option.",
+        "text": "After 365 days"
+      },
+      {
+        "sel": "button.fl-i18n-toggle-btn",
+        "text": "EN"
+      }
+    ],
+    "attrs": [
+      {
+        "sel": "a.logo-site",
+        "attr": "title",
+        "text": "TTLab v1.16.20 (build 47p)"
+      },
+      {
+        "sel": "span.pro-sync-presence",
+        "attr": "title",
+        "text": "You, click to manage people"
+      },
+      {
+        "sel": "span.",
+        "attr": "title",
+        "text": "You (you)"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "title",
+        "text": "TTLab Free"
+      },
+      {
+        "sel": "button.sidebar-account",
+        "attr": "aria-label",
+        "text": "账户（TTLab Free）"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "title",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "button.sidebar-ai",
+        "attr": "aria-label",
+        "text": "AI 助手"
+      },
+      {
+        "sel": "select.",
+        "attr": "title",
+        "text": "Automatically delete trashed items older than this (owner only)"
+      },
+      {
+        "sel": "button.fl-modal-x",
+        "attr": "title",
+        "text": "Close"
+      },
+      {
+        "sel": "button.fl-modal-x",
+        "attr": "aria-label",
+        "text": "Close"
+      },
+      {
+        "sel": "input.",
+        "attr": "placeholder",
+        "text": "name@example.com"
+      }
+    ],
+    "mixed": [
+      {
+        "sel": "span.",
+        "text": "Team 工作区"
+      }
+    ]
+  }
+]

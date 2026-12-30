@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="{{ 'zh-CN' if current_language() == 'zh' else 'en' }}"{% if ui_font in ('inter', 'system') %} data-font="{{ ui_font }}"{% endif %}{% if ui_look in ('solid', 'mono') %} data-look="{{ ui_look }}"{% endif %}{% if ui and ui.mode != 'auto' %} data-theme="{{ ui.mode }}"{% endif %}{% if ui and ui.density != 'roomy' %} data-density="{{ ui.density }}"{% endif %}{% if ui and ui.rows != 'lines' %} data-rows="{{ ui.rows }}"{% endif %}>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    {# BioManager has a dark theme of its own: dark-mode extensions that
+       honour this (Dark Reader) leave its colours alone. #}
+    <meta name="darkreader-lock">
+    <title>{% block page_title %}BioManager{% endblock %} · BioManager</title>
+    <link rel="icon" type="image/svg+xml" href="{{ app_icon_url }}" id="app-icon-link">
+    {# Add to Home Screen: Android reads the manifest, iPhone the touch icon. #}
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='apple-touch-icon.png') }}">
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <meta name="theme-color" content="#e9edf3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b0c10" media="(prefers-color-scheme: dark)">
+    <meta name="apple-mobile-web-app-title" content="BioManager">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    {# Cascade layers, lowest first. "vendor" holds third-party stylesheets
+       (the plasmid editor's): above the reset in "base", so they keep their
+       own look, but below the app's components, which they must not restyle. #}
+    <style>@layer properties, theme, base, vendor, components, utilities;</style>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='tailwind.css') }}?v={{ asset_version('tailwind.css') }}">
+    {# A small animation while a page is slow to come; static/loader.js says when. #}
+    <link rel="stylesheet" href="{{ url_for('static', filename='loader.css') }}?v={{ asset_version('loader.css') }}">
+    {# Settings → Appearance (app/appearance.py): dark mode when it is chosen
+       rather than the computer's (theme-dark.css, built from tailwind.css by
+       scripts/theme-dark-css.py), and the rows of a sheet (appearance.css). #}
+    <link rel="stylesheet" href="{{ url_for('static', filename='theme-dark.css') }}?v={{ asset_version('theme-dark.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='appearance.css') }}?v={{ asset_version('appearance.css') }}">
+    {# The accent that matches the person's app icon (app/appearance.py). #}
+    <style id="brand-css">{{ brand_css|safe }}</style>
+
+    {# Page scripts translate their words with t("…"), from app/translations/<lang>/js.json
+       (app/i18n.py); English when there is no entry. #}
+    <script nonce="{{ csp_nonce() }}">
+      window.BM_LANG = {{ current_language()|tojson }};
+      (function (words) {
+        window.t = function (text, values) {
+          var out = Object.prototype.hasOwnProperty.call(words, text) ? words[text] : text;
+          return values ? out.replace(/%\((\w+)\)[sd]/g, function (m, k) { return k in values ? values[k] : m; }) : out;
+        };
+      })({{ js_catalog()|tojson }});
+    </script>
+    {% set remembered_account = session.pop('remember_account', None) %}
+    {% if remembered_account %}
+    {# Just signed in with "Remember me on this computer": the sign-in page
+       offers this account by name next time (static/door.js). #}
+    <script nonce="{{ csp_nonce() }}">
+      try {
+        var KEY = 'biomanager:accounts', me = {{ remembered_account|tojson }};
+        var list = JSON.parse(localStorage.getItem(KEY) || '[]').filter(function (a) { return a && a.u && a.u !== me.u; });
+        localStorage.setItem(KEY, JSON.stringify([{ u: me.u, n: me.n }].concat(list).slice(0, 6)));
+      } catch (_) { /* storage off */ }
+    </script>
+    {% endif %}
+    {# Declarative handlers (data-on-click=…); before any page script registers its actions. #}
+    <script src="{{ url_for('static', filename='html.js') }}?v={{ asset_version('html.js') }}"></script>
+    <script src="{{ url_for('static', filename='actions.js') }}?v={{ asset_version('actions.js') }}"></script>
+    {# In-app confirm / prompt / alert (BioDialog), for every page script. #}
+    <script src="{{ url_for('static', filename='dialogs.js') }}?v={{ asset_version('dialogs.js') }}"></script>
+    {# A sheet's row forms, put on the page when used (BioRowForms), for every page script. #}
+    <script src="{{ url_for('static', filename='row-forms.js') }}?v={{ asset_version('row-forms.js') }}"></script>
+    {# A sheet's cells drawn as text until used (app.py, as_text_cells): here, before the page's own scripts use it. #}
+    <script src="{{ url_for('static', filename='text-cells.js') }}?v={{ asset_version('text-cells.js') }}"></script>
+    {# A field's suggestions (<input list>) in the app's own menu, not the browser's. #}
+    <script src="{{ url_for('static', filename='combobox.js') }}?v={{ asset_version('combobox.js') }}" defer></script>
+    {% block head_extra %}{% endblock %}
+
+    <script nonce="{{ csp_nonce() }}">
+      (function () {
+        var state = 'closed';
+        try { state = localStorage.getItem('biomanager:rail') || 'closed'; } catch (e) {}
+        document.documentElement.dataset.railBoot = state;
+      })();
+    </script>
+  </head>
+
+  <body data-rail="closed">
+    {#- The page's icons come first (icon_sprite_first): a browser that paints
+        a long page before it has all of it (Safari, the Mac app) draws the
+        sidebar's and toolbar's icons from the start, not blanks. #}
+    {{- icon_sprite_start() }}{% filter icon_sprite_first %}
+    <script nonce="{{ csp_nonce() }}">
+      document.body.dataset.rail = document.documentElement.dataset.railBoot || 'closed';
+    </script>
+
+    {% if current_user %}
+      {% set heading_text = self.page_heading()|striptags|trim %}
+      {% set subtitle_text = self.page_subtitle()|striptags|trim %}
+      {% set title_text = self.page_title()|striptags|trim %}
+
+      <div class="shell">
+        <div class="rail-scrim" data-drawer-close aria-hidden="true"></div>
+
+        {# ---- Sidebar ---- #}
+        <aside class="rail" aria-label="{{ _('Sidebar') }}">
+          <div class="rail-top">
+            {# The lab's own icon when an admin chose one (app/lab_icon.py), else BioManager's. #}
+            <a class="rail-brand{% if lab_icon_url %} is-lab{% endif %}" href="{{ url_for('home_dashboard') }}" aria-label="{{ _('BioManager home') }}">
+              {% if lab_icon_url %}<img src="{{ lab_icon_url }}" alt="" data-lab-icon>{% else %}<img src="{{ app_icon_url }}" alt="" data-app-icon>{% endif %}
+              <span class="rail-brand-word">{{ lab_icon_name or 'BioManager' }}</span>
+            </a>
+            <button type="button" class="rail-toggle" data-rail-toggle
+                    aria-label="{{ _('Hide or show the sidebar') }}" title="{{ _('Hide or show the sidebar') }}">
+              {{ icon('chevrons-right') }}
+            </button>
+          </div>
+
+          <div class="rail-places">
+          {% for section in nav_sections %}
+            <div class="rail-group"{% if section.sortable %} data-rail-order="{{ url_for('organisms.reorder') }}"{% endif %}>
+              <div class="rail-group-label">{{ section.label|tr }}</div>
+              {% for item in section.links %}
+                {% if item.url %}
+                  <a class="rail-item {% if item.active %}is-active{% endif %}"
+                     href="{{ item.url }}" data-label="{{ item.label|tr }}"
+                     {% if section.label == 'Databases' and item.key != 'new-db' %}data-db-key="{{ item.key }}"{% if section.sortable %} draggable="true"{% endif %}{% endif %}
+                     {% if item.hint %}title="{{ item.hint|tr }}"{% endif %}
+                     {% if item.active %}aria-current="page"{% endif %}>
+                    {{ icon(item.icon) }}<span class="rail-label">{{ item.short|tr }}</span>
+                  </a>
+                {% else %}
+                  <button type="button" class="rail-item" data-label="{{ item.label|tr }}"
+                          data-soon="{{ item.soon|tr if item.soon else item.soon }}">
+                    {{ icon(item.icon) }}<span class="rail-label">{{ item.short|tr }}</span>
+                  </button>
+                {% endif %}
+              {% endfor %}
+            </div>
+          {% endfor %}
+          </div>
+
+          <div class="rail-foot">
+            {% for item in nav_footer %}
+              <a class="rail-item {% if item.active %}is-active{% endif %}"
+                 href="{{ item.url }}" data-label="{{ item.label|tr }}"
+                 {% if item.hint %}title="{{ item.hint|tr }}"{% endif %}>
+                {{ icon(item.icon) }}<span class="rail-label">{{ item.short|tr }}</span>
+              </a>
+            {% endfor %}
+            <div class="rail-menu" data-rail-menu>
+              <button type="button" class="rail-item {% if request.endpoint == 'feedback.index' %}is-active{% endif %}"
+                      data-label="{{ _('Help') }}" data-rail-menu-toggle aria-haspopup="menu" aria-expanded="false">
+                {{ icon('info') }}<span class="rail-label">{{ _('Help') }}</span>{{ icon('chevron-right', 'rail-chev') }}
+              </button>
+              <div class="menu rail-pop" role="menu" hidden>
+                {# The user guide is on the BioManager website (app/lab.py GUIDE_URL). #}
+                <a class="menu-item" role="menuitem" href="{{ guide_url }}" target="_blank" rel="noopener"
+                   data-label="{{ _('User guide') }}" data-milestone="guide">{{ icon('info') }} {{ _('User guide') }}</a>
+                <a class="menu-item" role="menuitem"
+                   href="{{ url_for('feedback.index', **({'from': request.full_path.rstrip('?')} if request.endpoint and not request.endpoint.startswith('feedback.') else {})) }}"
+                   data-label="{{ _('Send feedback') }}" title="{{ _('Something went wrong, an idea or a question') }}">{{ icon('mail') }} {{ _('Send feedback') }}</a>
+                {% if current_user and not current_user.expires_at %}
+                <a class="menu-item" role="menuitem" href="{{ url_for('oauth.connect_page') }}"
+                   data-label="{{ _('Connect an AI assistant') }}" title="{{ _('Claude, ChatGPT, Cursor or another assistant app: it reads your lab and proposes changes for you to approve.') }}">{{ icon('sparkle') }} {{ _('Connect an AI assistant') }}</a>
+                {% endif %}
+                {% if current_user and not current_user.expires_at %}
+                <a class="menu-item" role="menuitem" href="{{ url_for('year_in_review') }}"
+                   data-label="{{ _('Year in review') }}" title="{{ _('The lab’s year in a few numbers, and a picture of them to share') }}">{{ icon('calendar') }} {{ _('Year in review') }}</a>
+                {% endif %}
+                <a class="menu-item" role="menuitem" href="{{ url_for('lab.welcome') }}"
+                   data-label="{{ _('Welcome tour') }}" title="{{ _('The lab’s databases, one page, as a new member first sees them') }}">{{ icon('book-open') }} {{ _('Welcome tour') }}</a>
+                <a class="menu-item" role="menuitem" href="#whats-new" data-whats-new-open
+                   data-label="{{ _("What's new") }}" title="{{ _('What changed in this version') }}">{{ icon('sparkle') }} {{ _("What's new") }}</a>
+              </div>
+            </div>
+          </div>
+        </aside>
+        <script nonce="{{ csp_nonce() }}">
+          document.addEventListener('click', function (event) {
+            var link = event.target.closest && event.target.closest('a[data-milestone]');
+            if (link && navigator.sendBeacon) navigator.sendBeacon('/milestone/' + link.dataset.milestone);
+          });
+        </script>
+
+        {# The Mac window's own tools, on the top row after its close, minimise
+           and zoom buttons, as in Safari or Claude: the sidebar, search, back
+           and forward (html.mac-window; elsewhere the sidebar keeps its own
+           toggle and the browser has back and forward). #}
+        <div class="wtools" role="toolbar" aria-label="{{ _('Window') }}">
+          <button type="button" class="wtool" data-rail-toggle
+                  aria-label="{{ _('Hide or show the sidebar') }}" title="{{ _('Hide or show the sidebar') }}">{{ icon('sidebar') }}</button>
+          <button type="button" class="wtool" data-wtool-search
+                  aria-label="{{ _('Search everything') }}" title="{{ _('Search everything') }} (⌘K)">{{ icon('search') }}</button>
+          <button type="button" class="wtool" data-wtool-back
+                  aria-label="{{ _('Go back') }}" title="{{ _('Go back') }} (⌘[)">{{ icon('back') }}</button>
+          <button type="button" class="wtool" data-wtool-forward
+                  aria-label="{{ _('Go forward') }}" title="{{ _('Go forward') }} (⌘])">{{ icon('back', 'is-forward') }}</button>
+        </div>
+
+        <div class="shell-main">
+
+          {# ---- Top row: tabs, search, notifications, account ---- #}
+          {% set current_url = request.path + ('?' + request.query_string.decode('utf-8') if request.query_string else '') %}
+          <div class="topstrip">
+            {# On a phone, the sidebar comes in as a sheet from here. #}
+            <button type="button" class="strip-btn drawer-trigger" data-drawer-toggle
+                    aria-label="{{ _('Show sidebar') }}">{{ icon('menu') }}</button>
+            <div class="wtab-strip">
+              <nav class="wtabs" id="app-tabbar" aria-label="{{ _('Open tabs') }}" data-user="{{ current_user.id }}"
+                   data-current-url="{{ current_url }}"
+                   data-current-title="{{ title_text }}"></nav>
+              {# "/" sends each person to their own start page (Settings). #}
+              <button type="button" class="wtab-add" data-new-tab="{{ url_for('index') }}"
+                      aria-label="{{ _('New tab') }}" title="{{ _('New tab, on your start page') }}">{{ icon('plus') }}</button>
+            </div>
+
+            <div class="strip-actions">
+              <button type="button" class="omnibox" id="app-global-search"
+                      aria-label="{{ _('Search everything') }}">
+                {{ icon('search') }}
+                <span class="omnibox-label">{{ _('Search') }}</span>
+                <span class="kbd">⌘K</span>
+              </button>
+
+              <div class="strip-you">
+                {# Notifications (app/notify.py): the count is live, the list is fetched when opened. #}
+                <div class="bell" data-bell data-count-url="{{ url_for('lab.notification_count') }}"
+                     data-panel-url="{{ url_for('lab.notification_panel') }}">
+                  <button type="button" class="bell-btn" data-bell-toggle aria-haspopup="true" aria-expanded="false"
+                          aria-label="{% if notification_unread %}{{ _('Notifications: %(count)s unread', count=notification_unread) }}{% else %}{{ _('Notifications') }}{% endif %}">
+                    {{ icon('bell') }}
+                    <span class="bell-badge" data-bell-count {% if not notification_unread %}hidden{% endif %}>{{ notification_unread if notification_unread < 100 else '99+' }}</span>
+                  </button>
+                  <div class="menu notif-menu" data-bell-menu hidden>
+                    <div class="notif-loading">{{ _('Loading…') }}</div>
+                  </div>
+                </div>
+
+                <div class="account" data-account>
+                  <button type="button" class="account-btn" data-account-toggle
+                          aria-haspopup="menu" aria-expanded="false"
+                          aria-label="{{ _('Account menu for %(name)s', name=current_user.display_name or current_user.username) }}">
+                    {{ current_user.username | owner_badge }}
+                    {{ icon('chevron-down') }}
+                  </button>
+                  <div class="menu" data-account-menu hidden role="menu">
+                    <div class="menu-head">
+                      <span class="menu-head-name">{{ current_user.display_name or current_user.username }}</span>
+                      <span class="menu-head-meta">{{ current_user.role_title or current_user.role|tr }}</span>
+                    </div>
+                    <div class="menu-rule"></div>
+                    <a class="menu-item" href="{{ url_for('settings') }}" role="menuitem">
+                      {{ icon('user-gear') }} {{ _('Profile & settings') }}
+                    </a>
+                    <a class="menu-item" href="{{ url_for('lab.notifications') }}" role="menuitem">
+                      {{ icon('bell') }} {{ _('Notifications') }}
+                    </a>
+                    {% if held_pending %}
+                      <a class="menu-item" href="{{ url_for('sync.page') }}" role="menuitem">
+                        {{ icon('error') }} {{ _('Needs your decision') }} <span class="badge">{{ held_pending }}</span>
+                      </a>
+                    {% endif %}
+                    {% if proposals_pending is not none %}
+                      <a class="menu-item" href="{{ url_for('proposals.page') }}" role="menuitem">
+                        {{ icon('list-check') }} {{ _('Proposed changes') }}{% if proposals_pending %} <span class="badge">{{ proposals_pending }}</span>{% endif %}
+                      </a>
+                    {% endif %}
+                    {% set waiting_captures = captures_waiting() if captures_waiting is defined else 0 %}
+                    <a class="menu-item" href="{{ url_for('captures.page') }}" role="menuitem">
+                      {{ icon('note') }} {{ _('Captures') }}{% if waiting_captures %} <span class="badge">{{ waiting_captures }}</span>{% endif %}
+                    </a>
+                    <div class="menu-rule"></div>
+                    <form method="post" action="{{ url_for('logout') }}">
+                      <button type="submit" class="menu-item menu-item-danger" role="menuitem">
+                        {{ icon('sign-out') }} {{ _('Sign out') }}
+                      </button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {# ---- The page's title and actions ---- #}
+          <header class="toolbar" id="app-toolbar">
+            <div class="min-w-0">
+              <div class="toolbar-title">{{ heading_text or title_text }}</div>
+              {% if subtitle_text %}
+                <div class="toolbar-sub" title="{{ subtitle_text }}">{% block page_subtitle %}{% endblock %}</div>
+              {% endif %}
+            </div>
+
+            <div class="toolbar-spacer"></div>
+
+            <div class="toolbar-actions">{% block page_actions %}{% endblock %}</div>
+          </header>
+          <div class="chrome-edge" aria-hidden="true"></div>
+
+          {# ---- Content (it scrolls beneath both rows) ---- #}
+          <div class="shell-scroll" id="app-scroll">
+            <div class="{% block page_shell_class %}shell-page{% endblock %}">
+              {# Where the lab's master copy is, while it moves or once it has (app/devices.py). #}
+              {% set master_notice = devices_banner() if devices_banner is defined and current_user else {} %}
+              {% if master_notice.text and (master_notice.tone != 'error' or current_user.role == 'admin') %}
+                <div class="devices-banner flash-message flash-{{ {'info': 'info', 'warn': 'warning'}.get(master_notice.tone, 'error') }}" role="status">
+                  {{ master_notice.text }}
+                  {% if master_notice.url %}<a href="{{ master_notice.url }}">{{ _('Open the lab there') }}</a>{% endif %}
+                  {% if current_user.role == 'admin' %}<a href="{{ url_for('devices.page') }}">{{ _('Devices') }}</a>{% endif %}
+                </div>
+              {% endif %}
+              {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                  <section class="flash-stack">
+                    {% for category, message in messages %}
+                      <div class="flash-message flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                  </section>
+                {% endif %}
+              {% endwith %}
+
+              {# The heading lives in the toolbar; this block still has to be
+                 declared so `self.page_heading()` can be read above. #}
+              <div hidden>{% block page_heading %}{% endblock %}</div>
+
+              {% block page_nav %}{% endblock %}
+              {% block content %}{% endblock %}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {# ---- Phone: a tab bar at the bottom, Search beside it (static/shell.js, initPhone) ----
+         Home, Calendar and Notebook as the lab has them; Databases opens a sheet
+         of the lab's databases; Scan reads a card with the phone app's scanner,
+         the camera, or says to use the Camera app. #}
+      {% set ws_links = (nav_sections|selectattr('label', 'equalto', 'Workspace')|first or {'links': []}).links %}
+      {% set db_links = (nav_sections|selectattr('label', 'equalto', 'Databases')|first or {'links': []}).links %}
+      {% set phone_ws = {} %}{% for item in ws_links %}{% set _ = phone_ws.update({item.key: item}) %}{% endfor %}
+      <nav class="phone-tabs" aria-label="{{ _('Main places') }}"
+           data-not-this-lab="{{ _('That code is not a card of this lab.') }}">
+        <div class="phone-tabs-bar">
+          {% for key in ('home', 'calendar', 'databases', 'notebook') %}
+            {% if key == 'databases' %}
+              {% if db_links %}
+                <button type="button" class="phone-tab{% if db_links|selectattr('active')|list %} is-on{% endif %}"
+                        data-phone-dbs aria-haspopup="dialog">{{ icon('database') }}<span>{{ _('Databases') }}</span></button>
+              {% endif %}
+            {% elif key in phone_ws %}
+              {% set item = phone_ws[key] %}
+              <a class="phone-tab{% if item.active %} is-on{% endif %}" href="{{ item.url }}"
+                 {% if item.active %}aria-current="page"{% endif %}>{{ icon(item.icon) }}<span>{{ item.label|tr }}</span></a>
+            {% endif %}
+          {% endfor %}
+          <button type="button" class="phone-tab" data-phone-scan>{{ icon('qrcode') }}<span>{{ _('Scan') }}</span></button>
+        </div>
+        <button type="button" class="phone-search" data-phone-search aria-label="{{ _('Search') }}">{{ icon('search') }}</button>
+      </nav>
+      <dialog class="phone-sheet" id="phone-dbs" aria-label="{{ _('Databases') }}">
+        <header class="phone-sheet-head"><h3>{{ _('Databases') }}</h3>
+          <button type="button" class="modal-close" data-phone-sheet-close aria-label="{{ _('Close') }}">{{ icon('close') }}</button></header>
+        <div class="phone-sheet-list">
+          {% for item in db_links %}
+            <a class="phone-sheet-item{% if item.active %} is-on{% endif %}" href="{{ item.url }}">{{ icon(item.icon) }}<span>{{ item.label|tr }}</span>{{ icon('chevron-right', 'phone-sheet-chev') }}</a>
+          {% endfor %}
+        </div>
+      </dialog>
+      <dialog class="phone-sheet" id="phone-scan-help" aria-label="{{ _('Scan') }}">
+        <header class="phone-sheet-head"><h3>{{ _('Scan') }}</h3>
+          <button type="button" class="modal-close" data-phone-sheet-close aria-label="{{ _('Close') }}">{{ icon('close') }}</button></header>
+        <p class="phone-sheet-text">{{ _("Point your phone's Camera app at the card's QR code: it opens the record here.") }}</p>
+      </dialog>
+
+      <script id="tab-icon-rules" type="application/json">{{ tab_icon_rules | tojson }}</script>
+
+      {# What's new: once after an update, and from Help (app/whats_new.py). #}
+      {% from "_whats_new.html" import whats_new_dialog with context %}
+      {{ whats_new_dialog(whats_new_due or whats_new_current(), whats_new_due|length > 0) }}
+
+    {% else %}
+      {# ---- Sign in / register ---- #}
+      <main class="flex min-h-screen flex-col items-center justify-center gap-6 px-5 py-12">
+        <a class="flex flex-col items-center gap-3 no-underline" href="{{ url_for('index') }}" title="{{ _('About BioManager') }}">
+          <img src="{{ url_for('static', filename='icon.svg') }}" alt="" class="size-16">
+          <span class="text-[17px] font-semibold tracking-[-0.02em] text-ink">BioManager</span>
+        </a>
+
+        <div class="w-full max-w-[340px]">
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              <section class="flash-stack">
+                {% for category, message in messages %}
+                  <div class="flash-message flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+              </section>
+            {% endif %}
+          {% endwith %}
+          {{ self.content() }}
+        </div>
+
+        <p class="text-[11px] text-muted">{{ _('Lab inventory, colonies and notebook in one place.') }}</p>
+      </main>
+    {% endif %}
+
+    <script src="{{ url_for('static', filename='shell.js') }}?v={{ asset_version('shell.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='loader.js') }}?v={{ asset_version('loader.js') }}" defer></script>
+    {# A sheet's saved views, filter chips, inspector and who is here (app/sheet_views.py). #}
+    <script src="{{ url_for('static', filename='sheet-views.js') }}?v={{ asset_version('sheet-views.js') }}" defer></script>
+    {# Hover a place in the sidebar: its name, or a look inside a database (app/rail_peek.py). #}
+    <script src="{{ url_for('static', filename='rail-peek.js') }}?v={{ asset_version('rail-peek.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='tab-bar.js') }}?v={{ asset_version('tab-bar.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='selection-bar.js') }}?v={{ asset_version('selection-bar.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='data-table.js') }}?v={{ asset_version('data-table.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='record-dialog.js') }}?v={{ asset_version('record-dialog.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='form-memory.js') }}?v={{ asset_version('form-memory.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='sheet.js') }}?v={{ asset_version('sheet.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='rack-grid.js') }}?v={{ asset_version('rack-grid.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='record-forms.js') }}?v={{ asset_version('record-forms.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='csv-import.js') }}?v={{ asset_version('csv-import.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='global-search.js') }}?v={{ asset_version('global-search.js') }}" defer></script>
+    {% if ai_panel_shown() %}
+      {# The AI panel (app/ai_*.py): the button bottom-right, the panel it opens on the right. #}
+      <link rel="stylesheet" href="{{ url_for('static', filename='ai-panel.css') }}?v={{ asset_version('ai-panel.css') }}">
+      <script src="{{ url_for('static', filename='ai-cell.js') }}?v={{ asset_version('ai-cell.js') }}" defer></script>
+      <script src="{{ url_for('static', filename='ai-blocks.js') }}?v={{ asset_version('ai-blocks.js') }}" defer></script>
+      <script src="{{ url_for('static', filename='ai-panel.js') }}?v={{ asset_version('ai-panel.js') }}"
+              data-sprite="{{ url_for('static', filename='icons.svg') }}?v={{ asset_version('icons.svg') }}"
+              data-cell="{{ ai_cell_palette() }}" defer></script>
+    {% endif %}
+    {% block body_end %}{% endblock %}
+    {% endfilter %}
+  </body>
+</html>

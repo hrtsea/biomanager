@@ -1,0 +1,1081 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run it for your lab — BioManager</title>
+  <meta name="description" content="Every way to run BioManager for a whole lab: one computer, a lab computer, a university server or a cloud VM, with what each costs and exact set-up steps.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://biomanager.org/server">
+  <link rel="alternate" hreflang="en" href="https://biomanager.org/server">
+  <link rel="alternate" hreflang="zh-CN" href="https://biomanager.org/zh/server">
+  <link rel="alternate" hreflang="x-default" href="https://biomanager.org/server">
+  <!-- Someone whose browser asks for Chinese first, and who has not picked a language on this site,
+       gets the Chinese page. Search engines index both: each page names the other below. -->
+  <script>try{if(!localStorage.getItem('bm-lang')&&/^zh/i.test((navigator.languages&&navigator.languages[0])||navigator.language||''))location.replace('zh/'+location.pathname.split('/').pop()+location.hash)}catch(e){}</script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BioManager">
+  <meta property="og:url" content="https://biomanager.org/server">
+  <meta property="og:title" content="Run BioManager for your lab">
+  <meta property="og:description" content="Every way to run BioManager for a lab, with what each costs and step-by-step set-up.">
+  <meta property="og:image" content="https://biomanager.org/assets/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css?v=71f7ef363d">
+</head>
+<body class="guide-page">
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="28" height="28">BioManager</a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="features.html">Features</a>
+      <a href="server.html" aria-current="page">Run it for your lab</a>
+      <a href="guide.html">User guide</a>
+      <a href="bioanalyst.html">BioAnalyst</a>
+    </nav>
+    <a class="nav-gh" href="https://github.com/gaspolymerase/biomanager" aria-label="BioManager on GitHub"><svg aria-hidden="true"><use href="assets/icons.svg?v=0b14603361#github"/></svg><span>GitHub</span></a>
+    <a class="lang-link" href="zh/server.html" hreflang="zh-CN" lang="zh-CN" data-lang="zh">中文</a>
+    <a class="btn btn-small btn-primary" href="download.html">Download</a>
+  </div>
+</header>
+
+<div class="wrap guide">
+  <aside class="toc" aria-label="Contents">
+   <details class="toc-box" open>
+    <summary class="toc-title">Contents</summary>
+    <ol>
+      <li class="toc-part">Start here</li>
+      <li><a href="#choose">Pick a route</a></li>
+      <li><a href="#ai">Set it up with an AI assistant</a></li>
+      <li class="toc-part">Routes</li>
+      <li><a href="#desktop">A · One computer</a></li>
+      <li><a href="#lan">B · A Linux computer in the lab</a></li>
+      <li><a href="#campus">C · A university server</a></li>
+      <li><a href="#tailscale">D · Cloud VM + Tailscale</a></li>
+      <li><a href="#domain">E · Cloud VM + your own domain</a></li>
+      <li><a href="#move">Bring the desktop app's records</a></li>
+      <li><a href="#other">Other routes</a></li>
+      <li class="toc-part">Once it's running</li>
+      <li><a href="#after">After it's running</a></li>
+      <li><a href="#safe">Keeping the data safe</a></li>
+      <li><a href="#faq">Questions</a></li>
+    </ol>
+   </details>
+  </aside>
+
+  <main class="guide-body">
+    <p class="eyebrow">Run it for your lab</p>
+    <h1>One lab, one database.</h1>
+    <p class="lede-left">Set-up recipes for BioManager. Pick a route, do its steps in order, and stop at
+      <b>Done when</b>. Most labs pay nothing.</p>
+
+    <div class="part"><p class="part-label">Part one</p><h2>Start here</h2></div>
+
+    <!-- ======================================================= choose -->
+    <section id="choose">
+      <h2>Pick a route</h2>
+      <ol class="steps-list">
+        <li><b>How many people?</b> Just you: <a href="#desktop">A</a>. More than one: question 2.</li>
+        <li><b>Do they need it outside the lab network?</b> (At home, on phones on mobile data, at another site.
+          Your campus VPN counts as inside.) Yes: <a href="#tailscale">D</a>, or <a href="#domain">E</a> if some of them
+          can't install the Tailscale app. A lab already on B can add Tailscale to it instead
+          (<a href="#lan-tailscale">B, from home</a>). No: question 3.</li>
+        <li><b>Does your IT give you a server?</b> Yes: <a href="#campus">C</a>. No: <a href="#lan">B</a>.</li>
+      </ol>
+      <div class="table-scroll">
+      <table class="gtable compare">
+        <thead>
+          <tr><th>Route</th><th>Who can reach it</th><th>Cost per month</th><th>Set-up time</th></tr>
+        </thead>
+        <tbody>
+          <tr><th><a href="#desktop">A · One computer</a></th><td>That computer only</td><td>$0</td><td>2 minutes</td></tr>
+          <tr><th><a href="#lan">B · Linux computer in the lab</a></th><td>The lab or campus network, and its VPN (or anywhere, <a href="#lan-tailscale">with Tailscale</a>)</td><td>$0 with a spare computer (a new small PC is a one-off $300–600)</td><td>1 hour</td></tr>
+          <tr><th><a href="#campus">C · University server</a></th><td>The campus network and VPN</td><td>Often $0; some IT departments charge</td><td>Depends on IT, then 30 minutes</td></tr>
+          <tr class="rec"><th><a href="#tailscale">D · Cloud VM + Tailscale</a> <span class="pill">recommended</span></th><td>Your lab, from anywhere; no one else</td><td>$0 (Oracle Cloud Always Free + Tailscale's free plan), or about $5–7 for a paid VM</td><td>1 hour</td></tr>
+          <tr><th><a href="#domain">E · Cloud VM + your own domain</a></th><td>Anyone with the address (they still need an account)</td><td>As D, plus about $1 for the domain ($10–15 a year)</td><td>1–2 hours</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="fine-left">Prices as charged in September 2026; check before you sign up. Every server route (B–E)
+        includes nightly backups, a weekly restore test and HTTPS.</p>
+      <div class="callout note"><b>Or let the desktop app do it</b>In the desktop app, <b>Settings → Devices &amp; copies → Set up a lab server</b> does B, C, D or E for you, and on a Mac sets up that Mac for the whole lab. It shows each step before
+        running it and can bring your records along.</div>
+    </section>
+
+    <!-- ======================================================= ai -->
+    <section id="ai">
+      <h2>Set it up with an AI assistant</h2>
+      <p>An AI assistant with a terminal (Claude Code, Cursor, Codex and the like) can follow route B, C, D or E for you
+        from <a href="deploy-with-ai.md"><code>deploy-with-ai.md</code></a>, a version of this page written for it. Paste
+        this to your assistant:</p>
+      <div class="prompt" id="ai-prompt">Read https://biomanager.org/deploy-with-ai.md and follow it to set up a BioManager server for my lab. Start by asking me the questions it lists, recommend an option, and wait for my go-ahead before creating anything that costs money or opens the server to the internet. Never ask me to paste passwords or keys into this chat: tell me where to type them myself.</div>
+      <button type="button" class="btn btn-small copy-btn" data-copy="ai-prompt">Copy the prompt</button>
+      <p>You still create the accounts, approve sign-ins and type every password yourself; the guide makes the
+        assistant stop and ask at each of those.</p>
+    </section>
+
+    <div class="part"><p class="part-label">Part two</p><h2>Routes</h2></div>
+
+    <!-- ======================================================= A -->
+    <section id="desktop">
+      <h2>A · One computer: the desktop app</h2>
+      <div class="badges"><span class="badge who">One person</span><span class="badge">$0</span><span class="badge">2 minutes</span></div>
+      <h3>You need</h3>
+      <ul class="need">
+        <li>A Mac (Apple silicon or Intel), a Windows PC, or a Linux PC (x86-64).</li>
+        <li>Cost: $0 a month.</li>
+        <li>Time: 2 minutes.</li>
+      </ul>
+      <ol class="recipe">
+        <li>
+          <p>Download the file for your computer from the <a href="download.html">Download</a> page.</p>
+          <p class="see"><b>You should see:</b> <code>BioManager-macOS-AppleSilicon.zip</code>,
+            <code>BioManager-macOS-Intel.zip</code>, <code>BioManager-Windows.zip</code> or
+            <code>BioManager-Linux.AppImage</code> in your Downloads folder.</p>
+          <p class="ifnot"><b>If not:</b> on a Mac, <b>Apple menu → About This Mac</b> says which chip you have.</p>
+        </li>
+        <li>
+          <p>Open it.</p>
+          <p><b>Mac:</b> unzip it, drag <b>BioManager</b> into Applications, and open it; the first time, choose <b>Done</b> at the warning, then
+            <b>System Settings → Privacy &amp; Security → Open Anyway</b> (before macOS 15, right-click it → <b>Open</b>).
+            <b>Windows:</b> extract the zip, open <b>BioManager.exe</b>, and at the warning choose <b>More info → Run anyway</b>.
+            <b>Linux:</b></p>
+          <div class="cmd"><pre id="a-linux">cd ~/Downloads &amp;&amp; chmod +x BioManager-Linux.AppImage &amp;&amp; ./BioManager-Linux.AppImage</pre><button type="button" class="copy-btn" data-copy="a-linux">Copy</button></div>
+          <p class="see"><b>You should see:</b> the BioManager window, asking you to create an account.</p>
+          <p class="ifnot"><b>If not:</b> a Mac that offers only <b>Move to Trash</b>: <b>System Settings → Privacy &amp;
+            Security → Open Anyway</b>. A Linux AppImage that won't start needs FUSE: install <code>libfuse2</code>.</p>
+        </li>
+        <li>
+          <p>Create your account and answer the set-up questions (<a href="guide/install.html#first-run">user guide</a>).</p>
+          <p class="see"><b>You should see:</b> BioManager's Home page, with the databases you ticked.</p>
+        </li>
+      </ol>
+      <p class="done-when"><b>Done when:</b> BioManager opens on Home, signed in as you.</p>
+      <div class="callout warn"><b>Never put the data folder in Dropbox, OneDrive, Google Drive or iCloud Drive</b>Syncing
+        corrupts the database. The data lives in <code>~/Library/Application Support/Biomanager/</code> (Mac),
+        <code>%APPDATA%\Biomanager\</code> (Windows) or <code>~/.local/share/Biomanager/</code> (Linux): back that folder
+        up with Time Machine or File History.</div>
+      <p>A few people on one trusted network can share this computer's lab without a server: <b>Settings → Devices &amp; copies → Devices → Share this lab on the network</b>. It has no nightly backup and no encryption (<a href="guide/your-data.html#devices">Devices</a>).</p>
+    </section>
+
+    <!-- ======================================================= B -->
+    <section id="lan">
+      <h2>B · A Linux computer in the lab</h2>
+      <div class="badges"><span class="badge who">The lab network</span><span class="badge">$0 with a spare computer</span><span class="badge">1 hour</span></div>
+      <h3>You need</h3>
+      <ul class="need">
+        <li>A Linux computer that stays on (Ubuntu 24.04, or another Linux with systemd), x86-64 or ARM, with 2 CPU
+          cores, 2 GB of memory and 20 GB of free disk. For a Mac, use the desktop app: <b>Settings → Devices &amp; copies → Set up a lab server →
+          This computer, for the whole lab</b>.</li>
+        <li>A NAS that runs Docker (fnOS and the like) works too: it keeps its own web pages on ports 80 and 443,
+          and BioManager takes free ones beside them (step 7). The desktop app's <b>Settings → Devices &amp; copies → Set up a lab server →
+          A Linux computer in the lab</b> does all of this for you: choose <b>No key: sign in with a password</b> and
+          give the NAS account's password.</li>
+        <li>An account on it that can use <code>sudo</code>.</li>
+        <li>A fixed IP address or DNS name for it, from your IT.</li>
+        <li>Cost: $0 a month.</li>
+        <li>Time: about an hour.</li>
+      </ul>
+      <ol class="recipe">
+        <li>
+          <p>Ask IT for a fixed IP address or DNS name for this computer, and turn off sleep (Ubuntu: <b>Settings → Power →
+            Automatic Suspend → Off</b>). Then check its addresses:</p>
+          <div class="cmd"><pre id="b-address">hostname -I</pre><button type="button" class="copy-btn" data-copy="b-address">Copy</button></div>
+          <p class="see"><b>You should see:</b> the IP address IT gave you, among others.</p>
+          <p class="ifnot"><b>If not:</b> the address changes after a restart: ask IT for a DHCP reservation for this computer.</p>
+        </li>
+        <li>
+          <p>Install Docker. (On a NAS it is already there: go on to step 3.)</p>
+          <div class="cmd"><pre id="b-docker">curl -fsSL https://get.docker.com | sudo sh
+sudo usermod -aG docker $USER</pre><button type="button" class="copy-btn" data-copy="b-docker">Copy</button></div>
+          <p class="see"><b>You should see:</b> Docker's installer finish without an error.</p>
+          <p class="ifnot"><b>If not:</b> <code>sudo: a password is required</code> or <code>not in the sudoers file</code>: use an
+            account that can use <code>sudo</code>, or ask IT.</p>
+        </li>
+        <li>
+          <p>Log out, log in again, and check Docker.</p>
+          <div class="cmd"><pre id="b-compose">docker compose version</pre><button type="button" class="copy-btn" data-copy="b-compose">Copy</button></div>
+          <p class="see"><b>You should see:</b> <code>Docker Compose version v…</code></p>
+          <p class="ifnot"><b>If not:</b> <code>permission denied while trying to connect to the Docker daemon socket</code>: you
+            haven't logged in again since step 2. Log out and in (or restart).</p>
+        </li>
+        <li>
+          <p>Download BioManager.</p>
+          <div class="cmd"><pre id="b-bundle">sudo mkdir -p /opt/biomanager &amp;&amp; sudo chown "$USER" /opt/biomanager
+curl -fsSL -o /tmp/biomanager-server.tar.gz \
+  https://github.com/gaspolymerase/biomanager/releases/latest/download/biomanager-server.tar.gz
+tar -xzf /tmp/biomanager-server.tar.gz -C /opt/biomanager
+/opt/biomanager/Biomanager/deploy/host/load-image.sh</pre><button type="button" class="copy-btn" data-copy="b-bundle">Copy</button></div>
+          <p class="see"><b>You should see:</b> <code>Downloading BioManager &lt;version&gt; for amd64…</code> (or
+            <code>arm64</code>), then <code>Loaded image: ghcr.io/gaspolymerase/biomanager:&lt;version&gt;</code> and
+            <code>Loaded. Start or update with: …</code></p>
+          <p class="ifnot"><b>If not:</b> <code>No BioManager image for …</code>: BioManager runs on x86-64 and ARM64 only.
+            <code>Could not download</code>: this computer can't reach github.com; ask IT about a proxy, then run the last
+            line again.</p>
+        </li>
+        <li>
+          <p>Write the settings that need no choices: a database password, the certificate type and the backup folder.</p>
+          <div class="cmd"><pre id="b-env">cd /opt/biomanager/Biomanager/deploy
+cp .env.example .env &amp;&amp; chmod 600 .env
+sed -i "s|^POSTGRES_PASSWORD=.*|POSTGRES_PASSWORD=$(openssl rand -hex 24)|" .env
+sed -i "s|^TLS=.*|TLS=internal|; s|^BACKUP_DIR=.*|BACKUP_DIR=/opt/biomanager/backups|" .env</pre><button type="button" class="copy-btn" data-copy="b-env">Copy</button></div>
+          <p class="see"><b>You should see:</b> no output.</p>
+          <p class="ifnot"><b>If not:</b> <code>cannot stat '.env.example'</code>: step 4 didn't unpack. Run step 4 again.</p>
+        </li>
+        <li>
+          <p>Enter your address and time zone. Open the settings file:</p>
+          <div class="cmd"><pre id="b-nano">nano .env</pre><button type="button" class="copy-btn" data-copy="b-nano">Copy</button></div>
+          <p>Change these two lines to read as below, then save with <kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Enter</kbd> and close
+            with <kbd>Ctrl</kbd>+<kbd>X</kbd>:</p>
+          <div class="cmd"><pre id="b-lines">DOMAIN=&lt;your-domain&gt;
+TZ=&lt;your-time-zone&gt;</pre><button type="button" class="copy-btn" data-copy="b-lines">Copy</button></div>
+          <p class="fine-left"><code>&lt;your-domain&gt;</code>: the fixed IP address or DNS name from step 1, without
+            <code>https://</code>. <code>&lt;your-time-zone&gt;</code>: like <code>Europe/Berlin</code> or
+            <code>Asia/Shanghai</code>; <code>timedatectl</code> shows this computer's. With a second disk, also set
+            <code>BACKUP_DIR</code> to a folder on it.</p>
+          <p class="see"><b>You should see:</b> <code>DOMAIN=</code> near the top of the file, <code>TZ=</code> about halfway down.</p>
+          <p class="ifnot"><b>If not:</b> <code>nano: command not found</code>: <code>sudo apt-get install nano</code>.</p>
+        </li>
+        <li>
+          <p>Check the settings, and choose BioManager's ports.</p>
+          <div class="cmd"><pre id="b-check">grep -E '^(DOMAIN|TLS|TZ|BACKUP_DIR)=' .env
+host/ports.sh
+docker compose config --quiet &amp;&amp; echo "settings ok"</pre><button type="button" class="copy-btn" data-copy="b-check">Copy</button></div>
+          <p class="see"><b>You should see:</b> your four lines, with <code>TLS=internal</code>, then
+            <code>BioManager will be at https://&lt;your-domain&gt;</code> and <code>settings ok</code>. If this computer
+            already uses port 443 (a NAS's own pages do), it says so and gives an address with a port, such as
+            <code>https://&lt;your-domain&gt;:4443</code>: use that address, port and all, wherever this page says
+            <code>https://&lt;your-domain&gt;</code>.</p>
+          <p class="ifnot"><b>If not:</b> <code>set POSTGRES_PASSWORD in .env</code>: run step 5 again. <code>DOMAIN=biomanager.example.edu</code>:
+            the edit wasn't saved; repeat step 6.</p>
+        </li>
+        <li>
+          <p>Start BioManager.</p>
+          <div class="cmd"><pre id="b-up">docker compose up -d --build</pre><button type="button" class="copy-btn" data-copy="b-up">Copy</button></div>
+          <p class="see"><b>You should see:</b> after a minute or two, <code>biomanager-db-1</code>, <code>biomanager-app-1</code>,
+            <code>biomanager-caddy-1</code> and <code>biomanager-backup-1</code>, each <code>Started</code> or <code>Healthy</code>.</p>
+          <p class="ifnot"><b>If not:</b> <code>pull access denied for ghcr.io/gaspolymerase/biomanager</code>: run
+            <code>host/load-image.sh</code>, then this again. <code>container biomanager-app-1 is unhealthy</code>:
+            <code>docker compose logs --tail 100 app</code> says why.</p>
+        </li>
+        <li>
+          <p>Check that everything runs.</p>
+          <div class="cmd"><pre id="b-ps">docker compose ps</pre><button type="button" class="copy-btn" data-copy="b-ps">Copy</button></div>
+          <p class="see"><b>You should see:</b> <code>db</code> and <code>app</code> <code>(healthy)</code>, <code>caddy</code>
+            <code>Up</code>, and <code>backup</code> <code>(healthy)</code>, or <code>(health: starting)</code> for a few minutes
+            while it takes its first backup.</p>
+          <p class="ifnot"><b>If not:</b> a service missing or <code>Restarting</code>: <code>docker compose logs --tail 100 &lt;service&gt;</code>.</p>
+        </li>
+        <li>
+          <p>Get the setup code for the first account.</p>
+          <div class="cmd"><pre id="b-code">docker compose logs app | grep "setup code"</pre><button type="button" class="copy-btn" data-copy="b-code">Copy</button></div>
+          <p class="see"><b>You should see:</b> <code>No accounts yet. Create the first admin at /register with setup code
+            1a2b-3c4d-5e6f (also saved in /data/setup-code).</code></p>
+          <p class="ifnot"><b>If not:</b> nothing: the app is still starting. Wait a minute and repeat, or run
+            <code>docker compose exec app cat /data/setup-code</code>.</p>
+        </li>
+        <li>
+          <p>Save BioManager's certificate, for the lab's devices to trust.</p>
+          <div class="cmd"><pre id="b-cert">docker compose exec caddy cat /data/caddy/pki/authorities/local/root.crt &gt; biomanager-root.crt
+head -1 biomanager-root.crt</pre><button type="button" class="copy-btn" data-copy="b-cert">Copy</button></div>
+          <p class="see"><b>You should see:</b> <code>-----BEGIN CERTIFICATE-----</code></p>
+          <p class="ifnot"><b>If not:</b> <code>No such file or directory</code>: Caddy is still starting. Wait ten seconds and repeat.</p>
+        </li>
+        <li>
+          <p>On each computer and phone that will open BioManager, once: copy <code>biomanager-root.crt</code> to it (email,
+            USB stick, AirDrop) and install it.</p>
+          <ul>
+            <li><b>Mac:</b> double-click it; in Keychain Access, open it and set <b>Trust → When using this certificate → Always Trust</b>.</li>
+            <li><b>Windows:</b> double-click it → <b>Install Certificate → Local Machine → Place all certificates in the following
+              store → Trusted Root Certification Authorities</b>.</li>
+            <li><b>iPhone, iPad:</b> open it, install the profile in <b>Settings → General → VPN &amp; Device Management</b>, then
+              turn it on in <b>Settings → General → About → Certificate Trust Settings</b>.</li>
+            <li><b>Android:</b> <b>Settings → Security → Encryption &amp; credentials → Install a certificate → CA certificate</b>.</li>
+          </ul>
+          <p class="see"><b>You should see:</b> <code>https://&lt;your-domain&gt;</code> open on that device with no certificate warning.</p>
+          <p class="ifnot"><b>If not:</b> on an iPhone, the switch in <b>Certificate Trust Settings</b> is still off. Firefox
+            keeps its own list: <b>Settings → Privacy &amp; Security → View Certificates → Authorities → Import</b>.</p>
+        </li>
+        <li>
+          <p>On one of those devices, open <code>https://&lt;your-domain&gt;/register</code>, fill in your name, a username, a
+            password and the <b>Setup code</b> from step 10, and choose <b>Create account</b>. This first account is the lab's admin.</p>
+          <p class="see"><b>You should see:</b> you are signed in, and the lab's set-up questions open.</p>
+          <p class="ifnot"><b>If not:</b> <code>That setup code is not right.</code>: copy it again from step 10, all three
+            groups and the dashes.</p>
+        </li>
+        <li>
+          <p>Turn on alerts, the watchdog, weekly updates and <b>Update now</b>.</p>
+          <div class="cmd"><pre id="b-install">sudo host/install.sh</pre><button type="button" class="copy-btn" data-copy="b-install">Copy</button></div>
+          <p class="see"><b>You should see:</b> <code>Installed. Alerts go to ntfy topic: biomanager-…</code> and two timers,
+            <code>biomanager-watchdog.timer</code> and <code>biomanager-maintenance.timer</code>. Subscribe to that topic in the
+            <a href="https://ntfy.sh">ntfy</a> app on your phone.</p>
+          <p class="ifnot"><b>If not:</b> <code>command not found</code>: you're not in the deploy folder. Run
+            <code>cd /opt/biomanager/Biomanager/deploy</code> first.</p>
+        </li>
+      </ol>
+      <p class="done-when"><b>Done when:</b> on another computer on the lab network,
+        <code>https://&lt;your-domain&gt;/healthz</code> shows <code>ok</code> with no certificate warning, and you can sign
+        in at <code>https://&lt;your-domain&gt;</code> as the admin.</p>
+      <div class="callout warn"><b>One computer holds the lab and its backups</b>If its disk dies, both are gone. Put
+        <code>BACKUP_DIR</code> on a second disk and turn on off-site copies (<a href="#after">After it's running</a>).</div>
+
+      <h3 id="lan-tailscale">From home or travelling: add Tailscale</h3>
+      <p>The lab computer joins your Tailscale network and offers its own lab address there. Members with the Tailscale app
+        on then open the same <code>https://&lt;your-domain&gt;</code> from anywhere, with the same certificate: phones,
+        desktop apps and printed cage cards keep working as they are. In the lab, nothing changes.</p>
+      <ul class="need">
+        <li>A <a href="https://login.tailscale.com/start">Tailscale</a> account (free for up to 6 users). Members join it:
+          sharing the one machine, as in D, doesn't pass on its lab address.</li>
+        <li><code>&lt;your-domain&gt;</code> is the IP address from step 1 of B, or a DNS name that also works away from campus.</li>
+      </ul>
+      <ol class="recipe">
+        <li>
+          <p>On the lab computer, install Tailscale and join, offering this computer's address.</p>
+          <div class="cmd"><pre id="b-tailscale">curl -fsSL https://tailscale.com/install.sh | sh
+sudo tailscale up --hostname=biomanager --advertise-routes=&lt;lab-ip&gt;/32</pre><button type="button" class="copy-btn" data-copy="b-tailscale">Copy</button></div>
+          <p class="fine-left"><code>&lt;lab-ip&gt;</code>: the fixed IP address from step 1 of B. <code>/32</code> is this
+            one computer, not the rest of the lab network.</p>
+          <p class="see"><b>You should see:</b> <code>To authenticate, visit: https://login.tailscale.com/a/…</code>. Open that
+            link and sign in; the terminal then says <code>Success.</code></p>
+          <p class="ifnot"><b>If not:</b> <code>tailscale: command not found</code>: the install stopped. Run the first line again.</p>
+        </li>
+        <li>
+          <p>In the <a href="https://login.tailscale.com/admin">Tailscale admin console</a>: <b>Machines → biomanager → ⋯ →
+            Disable key expiry</b>, then <b>⋯ → Edit route settings</b>, tick <code>&lt;lab-ip&gt;/32</code> and <b>Save</b>.</p>
+          <p class="see"><b>You should see:</b> <b>Expiry disabled</b> on the biomanager row, and the route ticked.</p>
+          <p class="ifnot"><b>If not:</b> no route to tick: <code>--advertise-routes</code> was left out. Run its
+            <code>sudo tailscale up …</code> line again.</p>
+        </li>
+        <li>
+          <p>Invite the members: admin console → <b>Users → Invite users</b>. Each installs the
+            <a href="https://tailscale.com/download">Tailscale app</a> and signs in with the invite. On a Linux computer, also
+            <code>sudo tailscale set --accept-routes</code>.</p>
+          <p class="see"><b>You should see:</b> on a phone with Wi-Fi off and Tailscale on,
+            <code>https://&lt;your-domain&gt;/healthz</code> shows <code>ok</code> with no certificate warning.</p>
+          <p class="ifnot"><b>If not:</b> no answer: Tailscale is off or signed in to another account, or the route isn't
+            ticked. The name isn't found: only the campus's DNS knows it. Move to the Tailscale name instead (below).</p>
+        </li>
+      </ol>
+      <p><b>Or move it to its Tailscale name</b>, like <code>biomanager.tail1234.ts.net</code> in D: a certificate every
+        device already trusts, and <a href="#guests">guests from the internet</a>. BioManager then answers at that name only,
+        so everyone needs Tailscale on, in the lab too. First let any changes waiting in a phone or desktop app go in. Do
+        the first two Tailscale steps above without the route, turn on MagicDNS and HTTPS (<a href="#tailscale">D</a>,
+        step 8), then on the lab computer:</p>
+      <div class="cmd"><pre id="b-ts-name">cd /opt/biomanager/Biomanager/deploy
+sed -i "s|^DOMAIN=.*|DOMAIN=biomanager.&lt;tailnet&gt;|; s|^TLS=.*|TLS=tailscale|; s|^#COMPOSE_FILE=|COMPOSE_FILE=|" .env
+sudo host/install.sh
+docker compose up -d</pre><button type="button" class="copy-btn" data-copy="b-ts-name">Copy</button></div>
+      <p class="fine-left"><code>&lt;tailnet&gt;</code>: the <b>Tailnet name</b> on the admin console's DNS page, like
+        <code>tail1234.ts.net</code>.</p>
+      <p>The old address stops answering, and everything that kept it starts again from the new one: each desktop app (<b>Sign out</b>, then <b>Open your lab</b>);
+        each phone app (<b>Change server</b>; a phone that opens its offline copy instead needs the app deleted and
+        installed again, or on Android its storage cleared instead); and sign-in with Google or Microsoft
+        (<a href="#sign-in">register the new address</a>). The apps refuse cage cards printed for the old address: print
+        them again.</p>
+    </section>
+
+    <!-- ======================================================= C -->
+    <section id="campus">
+      <h2>C · A university or department server</h2>
+      <div class="badges"><span class="badge who">Campus network and VPN</span><span class="badge">Often $0</span><span class="badge">IT, then 30 minutes</span></div>
+      <h3>You need</h3>
+      <ul class="need">
+        <li>A Linux VM from IT, with an account on it that can use <code>sudo</code> (step 1 asks for both).</li>
+        <li>A certificate from IT for its name: a certificate file and its key file.</li>
+        <li>Your computer, on the campus network or VPN, with a terminal.</li>
+        <li>Cost: often $0 a month; some IT departments charge.</li>
+        <li>Time: IT's turnaround, then 30 minutes.</li>
+      </ul>
+      <ol class="recipe">
+        <li>
+          <p>Send IT this request.</p>
+          <div class="cmd"><pre id="c-request">We'd like a small Linux VM (Ubuntu 24.04, 2 vCPU, 4 GB RAM, 40 GB disk) with Docker and its compose plugin, a DNS name such as biomanager.ourdept.example.edu, a TLS certificate for that name, and port 443 open to the campus network and VPN. It runs BioManager, a lab database, in Docker containers. Please give me an account on it that can use sudo.</pre><button type="button" class="copy-btn" data-copy="c-request">Copy</button></div>
+          <p class="see"><b>You should see:</b> a reply with the DNS name, how to sign in, and the certificate: a
+            <code>.crt</code> or <code>.pem</code> file and its key.</p>
+          <p class="ifnot"><b>If not:</b> IT can't issue a certificate: set <code>TLS=internal</code> in step 6 instead of
+            <code>files</code>, skip step 5, and do route B's steps 11 and 12 after starting.</p>
+        </li>
+        <li>
+          <p>Copy IT's two certificate files to the VM, from your computer.</p>
+          <div class="cmd"><pre id="c-scp">scp &lt;certificate-file&gt; &lt;key-file&gt; &lt;you&gt;@&lt;your-domain&gt;:</pre><button type="button" class="copy-btn" data-copy="c-scp">Copy</button></div>
+          <p class="fine-left"><code>&lt;certificate-file&gt;</code>, <code>&lt;key-file&gt;</code>: the files from IT
+            (in step 5, just their names).
+            <code>&lt;you&gt;</code>: your account on the VM. <code>&lt;your-domain&gt;</code>: the VM's DNS name.</p>
+          <p class="see"><b>You should see:</b> both files copied, each at 100%.</p>
+          <p class="ifnot"><b>If not:</b> <code>Connection timed out</code>: you're off campus. Connect the VPN.</p>
+        </li>
+        <li>
+          <p>Sign in to the VM and check Docker.</p>
+          <div class="cmd"><pre id="c-ssh">ssh &lt;you&gt;@&lt;your-domain&gt;</pre><button type="button" class="copy-btn" data-copy="c-ssh">Copy</button></div>
+          <div class="cmd"><pre id="c-compose">docker compose version</pre><button type="button" class="copy-btn" data-copy="c-compose">Copy</button></div>
+          <p class="see"><b>You should see:</b> <code>Docker Compose version v…</code></p>
+          <p class="ifnot"><b>If not:</b> <code>permission denied while trying to connect to the Docker daemon socket</code>:
+            run <code>sudo usermod -aG docker $USER</code>, sign out and in again. <code>docker: command not found</code>:
+            ask IT to install Docker.</p>
+        </li>
+        <li>
+          <p>Download BioManager.</p>
+          <div class="cmd"><pre id="c-bundle">sudo mkdir -p /opt/biomanager &amp;&amp; sudo chown "$USER" /opt/biomanager
+curl -fsSL -o /tmp/biomanager-server.tar.gz \
+  https://github.com/gaspolymerase/biomanager/releases/latest/download/biomanager-server.tar.gz
+tar -xzf /tmp/biomanager-server.tar.gz -C /opt/biomanager
+/opt/biomanager/Biomanager/deploy/host/load-image.sh</pre><button type="button" class="copy-btn" data-copy="c-bundle">Copy</button></div>
+          <p class="see"><b>You should see:</b> <code>Loaded image: ghcr.io/gaspolymerase/biomanager:&lt;version&gt;</code>
+            and <code>Loaded. Start or update with: …</code></p>
+          <p class="ifnot"><b>If not:</b> <code>Could not download</code>: the VM can't reach github.com. Ask IT about a proxy,
+            then run the last line again.</p>
+        </li>
+        <li>
+          <p>Put the certificate where BioManager reads it.</p>
+          <div class="cmd"><pre id="c-certs">cp ~/&lt;certificate-file&gt; /opt/biomanager/Biomanager/deploy/certs/server.crt
+cp ~/&lt;key-file&gt; /opt/biomanager/Biomanager/deploy/certs/server.key
+ls /opt/biomanager/Biomanager/deploy/certs</pre><button type="button" class="copy-btn" data-copy="c-certs">Copy</button></div>
+          <p class="see"><b>You should see:</b> <code>server.crt  server.key</code></p>
+          <p class="ifnot"><b>If not:</b> <code>No such file</code>: check the file names with <code>ls ~</code>.</p>
+        </li>
+        <li>
+          <p>Write the settings that need no choices.</p>
+          <div class="cmd"><pre id="c-env">cd /opt/biomanager/Biomanager/deploy
+cp .env.example .env &amp;&amp; chmod 600 .env
+sed -i "s|^POSTGRES_PASSWORD=.*|POSTGRES_PASSWORD=$(openssl rand -hex 24)|" .env
+sed -i "s|^TLS=.*|TLS=files|; s|^BACKUP_DIR=.*|BACKUP_DIR=/opt/biomanager/backups|" .env</pre><button type="button" class="copy-btn" data-copy="c-env">Copy</button></div>
+          <p class="see"><b>You should see:</b> no output.</p>
+        </li>
+        <li>
+          <p>Enter your address and time zone: open the file, change the two lines, save with
+            <kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Enter</kbd>, close with <kbd>Ctrl</kbd>+<kbd>X</kbd>.</p>
+          <div class="cmd"><pre id="c-nano">nano .env</pre><button type="button" class="copy-btn" data-copy="c-nano">Copy</button></div>
+          <div class="cmd"><pre id="c-lines">DOMAIN=&lt;your-domain&gt;
+TZ=&lt;your-time-zone&gt;</pre><button type="button" class="copy-btn" data-copy="c-lines">Copy</button></div>
+          <p class="fine-left"><code>&lt;your-domain&gt;</code>: the DNS name from IT, without <code>https://</code>.
+            <code>&lt;your-time-zone&gt;</code>: like <code>Europe/Berlin</code> or <code>Asia/Shanghai</code>.</p>
+          <p class="see"><b>You should see:</b> <code>DOMAIN=</code> near the top, <code>TZ=</code> about halfway down.</p>
+        </li>
+        <li>
+          <p>Check the settings.</p>
+          <div class="cmd"><pre id="c-check">grep -E '^(DOMAIN|TLS|TZ|BACKUP_DIR)=' .env
+docker compose config --quiet &amp;&amp; echo "settings ok"</pre><button type="button" class="copy-btn" data-copy="c-check">Copy</button></div>
+          <p class="see"><b>You should see:</b> your four lines, with <code>TLS=files</code>, then <code>settings ok</code>.</p>
+          <p class="ifnot"><b>If not:</b> <code>set POSTGRES_PASSWORD in .env</code>: run step 6 again.
+            <code>DOMAIN=biomanager.example.edu</code>: the edit wasn't saved; repeat step 7.</p>
+        </li>
+        <li>
+          <p>Start BioManager.</p>
+          <div class="cmd"><pre id="c-up">docker compose up -d --build</pre><button type="button" class="copy-btn" data-copy="c-up">Copy</button></div>
+          <p class="see"><b>You should see:</b> <code>biomanager-db-1</code>, <code>biomanager-app-1</code>,
+            <code>biomanager-caddy-1</code> and <code>biomanager-backup-1</code>, each <code>Started</code> or <code>Healthy</code>.</p>
+          <p class="ifnot"><b>If not:</b> <code>pull access denied</code>: run <code>host/load-image.sh</code>, then this again.</p>
+        </li>
+        <li>
+          <p>Check that everything runs.</p>
+          <div class="cmd"><pre id="c-ps">docker compose ps</pre><button type="button" class="copy-btn" data-copy="c-ps">Copy</button></div>
+          <p class="see"><b>You should see:</b> <code>db</code> and <code>app</code> <code>(healthy)</code>, <code>caddy</code>
+            <code>Up</code>, <code>backup</code> <code>(healthy)</code> or, for a few minutes, <code>(health: starting)</code>.</p>
+          <p class="ifnot"><b>If not:</b> <code>caddy</code> restarting: <code>docker compose logs caddy</code>; usually the key
+            doesn't match the certificate, or the files are swapped.</p>
+        </li>
+        <li>
+          <p>Get the setup code for the first account.</p>
+          <div class="cmd"><pre id="c-code">docker compose logs app | grep "setup code"</pre><button type="button" class="copy-btn" data-copy="c-code">Copy</button></div>
+          <p class="see"><b>You should see:</b> <code>No accounts yet. Create the first admin at /register with setup code
+            1a2b-3c4d-5e6f …</code></p>
+          <p class="ifnot"><b>If not:</b> nothing: wait a minute and repeat.</p>
+        </li>
+        <li>
+          <p>On your computer, open <code>https://&lt;your-domain&gt;/register</code>, fill in your name, a username, a
+            password and the <b>Setup code</b>, and choose <b>Create account</b>. This first account is the lab's admin.</p>
+          <p class="see"><b>You should see:</b> you are signed in, and the lab's set-up questions open.</p>
+          <p class="ifnot"><b>If not:</b> a certificate warning on some devices: ask IT for the certificate with its full
+            chain, put it in <code>server.crt</code> again and run <code>docker compose restart caddy</code>.</p>
+        </li>
+        <li>
+          <p>Turn on alerts, the watchdog, weekly updates and <b>Update now</b>.</p>
+          <div class="cmd"><pre id="c-install">sudo host/install.sh</pre><button type="button" class="copy-btn" data-copy="c-install">Copy</button></div>
+          <p class="see"><b>You should see:</b> <code>Installed. Alerts go to ntfy topic: biomanager-…</code>. Subscribe to it in
+            the <a href="https://ntfy.sh">ntfy</a> app.</p>
+          <p class="ifnot"><b>If not:</b> <code>command not found</code>: <code>cd /opt/biomanager/Biomanager/deploy</code> first.</p>
+        </li>
+      </ol>
+      <p class="done-when"><b>Done when:</b> from a computer on the campus network or VPN,
+        <code>https://&lt;your-domain&gt;/healthz</code> shows <code>ok</code> with no certificate warning, and you can sign
+        in as the admin.</p>
+    </section>
+
+    <!-- ======================================================= D -->
+    <section id="tailscale">
+      <h2>D · A cloud VM with Tailscale <span class="pill">recommended</span></h2>
+      <div class="badges"><span class="badge who">Your lab, anywhere</span><span class="badge">$0</span><span class="badge">1 hour</span></div>
+      <p>The server has no open ports on the internet. Lab members open it at
+        <code>https://biomanager.tail1234.ts.net</code> (your own tailnet name) from any network, with the Tailscale app on.</p>
+      <h3>You need</h3>
+      <ul class="need">
+        <li>An <a href="https://www.oracle.com/cloud/free/">Oracle Cloud</a> account. It asks for a card to verify you;
+          Always Free resources are never charged. Pick your home region carefully: it can't be changed. (Or any
+          provider's Ubuntu 24.04 VM with a cloud-init box: Hetzner about €4, DigitalOcean or AWS Lightsail about $5–7 a month.)</li>
+        <li>A <a href="https://login.tailscale.com/start">Tailscale</a> account (free for up to 6 users; share the server
+          with anyone else's own free account).</li>
+        <li>Your computer, with a terminal and the <a href="https://tailscale.com/download">Tailscale app</a>.</li>
+        <li>Cost: $0 a month on Oracle Always Free.</li>
+        <li>Time: about an hour.</li>
+      </ul>
+      <ol class="recipe">
+        <li>
+          <p>On your computer, make an SSH key. Press <kbd>Enter</kbd> at each question.</p>
+          <div class="cmd"><pre id="d-key">ssh-keygen -t ed25519</pre><button type="button" class="copy-btn" data-copy="d-key">Copy</button></div>
+          <p class="see"><b>You should see:</b> <code>Your public key has been saved in …/.ssh/id_ed25519.pub</code></p>
+          <p class="ifnot"><b>If not:</b> <code>… already exists. Overwrite (y/n)?</code>: answer <kbd>n</kbd> and use the key you have.</p>
+        </li>
+        <li>
+          <p>On your computer, download the server bundle and show its first-boot script.</p>
+          <div class="cmd"><pre id="d-download">curl -fsSL -o biomanager-server.tar.gz https://github.com/gaspolymerase/biomanager/releases/latest/download/biomanager-server.tar.gz
+tar -xzf biomanager-server.tar.gz
+cat Biomanager/deploy/cloud-init.yaml</pre><button type="button" class="copy-btn" data-copy="d-download">Copy</button></div>
+          <p class="see"><b>You should see:</b> a file that starts with <code>#cloud-config</code>. You paste all of it in step 3.</p>
+          <p class="ifnot"><b>If not:</b> Windows PowerShell says a parameter can't be found: type <code>curl.exe</code> instead of <code>curl</code>.</p>
+        </li>
+        <li>
+          <p>Create the VM: Oracle Cloud console → <b>☰ → Compute → Instances → Create instance</b>, with:</p>
+          <ul>
+            <li><b>Image:</b> Change image → Ubuntu → <b>Canonical Ubuntu 24.04</b>.</li>
+            <li><b>Shape:</b> Change shape → Ampere → <b>VM.Standard.A1.Flex</b>, 2 OCPUs, 12 GB memory.</li>
+            <li><b>Networking:</b> a new virtual cloud network and public subnet; assign a public IPv4 address.</li>
+            <li><b>Add SSH keys:</b> Upload public key files (.pub) → <code>id_ed25519.pub</code> from step 1.</li>
+            <li><b>Advanced options → Management → Initialization script → Paste cloud-init script:</b> all of
+              <code>cloud-init.yaml</code> from step 2.</li>
+          </ul>
+          <p>Then <b>Create</b>.</p>
+          <p class="see"><b>You should see:</b> the instance <b>Running</b> within a few minutes, with a <b>Public IP address</b>
+            on its page. Note it: it's <code>&lt;public-ip&gt;</code> below.</p>
+          <p class="ifnot"><b>If not:</b> <code>Out of capacity for shape VM.Standard.A1.Flex</code>: pick another availability
+            domain under <b>Placement</b>, or try again later.</p>
+        </li>
+        <li>
+          <p>On your computer, sign in to the VM. Answer <code>yes</code> to the fingerprint question.</p>
+          <div class="cmd"><pre id="d-ssh">ssh ubuntu@&lt;public-ip&gt;</pre><button type="button" class="copy-btn" data-copy="d-ssh">Copy</button></div>
+          <p class="see"><b>You should see:</b> a prompt that starts <code>ubuntu@</code>.</p>
+          <p class="ifnot"><b>If not:</b> <code>Connection timed out</code>: the VM is still booting; try again in two minutes.
+            <code>Permission denied (publickey)</code>: <code>ssh -i ~/.ssh/id_ed25519 ubuntu@&lt;public-ip&gt;</code>.</p>
+        </li>
+        <li>
+          <p>Wait for the first-boot script to finish (5–10 minutes after the VM starts).</p>
+          <div class="cmd"><pre id="d-ready">test -f /var/lib/biomanager-ready &amp;&amp; echo ready</pre><button type="button" class="copy-btn" data-copy="d-ready">Copy</button></div>
+          <p class="see"><b>You should see:</b> <code>ready</code></p>
+          <p class="ifnot"><b>If not:</b> nothing: it's still running. <code>sudo tail -f /var/log/cloud-init-output.log</code>
+            shows progress (<kbd>Ctrl</kbd>+<kbd>C</kbd> to stop watching). If that log never mentions Docker, the script
+            wasn't pasted in step 3: terminate the VM and create it again.</p>
+        </li>
+        <li>
+          <p>Put the VM on your Tailscale network.</p>
+          <div class="cmd"><pre id="d-tailscale">sudo tailscale up --hostname=biomanager</pre><button type="button" class="copy-btn" data-copy="d-tailscale">Copy</button></div>
+          <p class="see"><b>You should see:</b> <code>To authenticate, visit: https://login.tailscale.com/a/…</code>. Open that
+            link on your computer and sign in; the terminal then says <code>Success.</code></p>
+          <p class="ifnot"><b>If not:</b> <code>tailscale: command not found</code>: step 5 isn't finished.</p>
+        </li>
+        <li>
+          <p>In the <a href="https://login.tailscale.com/admin">Tailscale admin console</a>: <b>Machines → biomanager → ⋯ →
+            Disable key expiry</b>.</p>
+          <p class="see"><b>You should see:</b> <b>Expiry disabled</b> on the biomanager row.</p>
+          <p class="ifnot"><b>If not:</b> it's called <code>biomanager-1</code>: an older machine has the name. Remove the
+            old one (<b>⋯ → Remove</b>) and rename this one <code>biomanager</code> (<b>⋯ → Edit machine name</b>).</p>
+        </li>
+        <li>
+          <p>In the admin console, <b>DNS</b>: enable <b>MagicDNS</b>, then under <b>HTTPS Certificates</b> choose
+            <b>Enable HTTPS</b>. Note the <b>Tailnet name</b> on that page, like <code>tail1234.ts.net</code>.</p>
+          <p class="see"><b>You should see:</b> both on. Your server's address is <code>biomanager.</code> plus your tailnet
+            name: that is <code>&lt;your-domain&gt;</code> below.</p>
+          <p class="ifnot"><b>If not:</b> no HTTPS option: turn on MagicDNS first.</p>
+        </li>
+        <li>
+          <p>On your computer, open the Tailscale app and sign in with the same account. Type <code>exit</code> in the VM's
+            window, then sign in again through Tailscale.</p>
+          <div class="cmd"><pre id="d-ssh-ts">ssh ubuntu@biomanager</pre><button type="button" class="copy-btn" data-copy="d-ssh-ts">Copy</button></div>
+          <p class="see"><b>You should see:</b> the <code>ubuntu@</code> prompt again. Use this connection from now on.</p>
+          <p class="ifnot"><b>If not:</b> <code>Could not resolve hostname biomanager</code>: Tailscale is off on your computer,
+            signed in to another account, or MagicDNS is off (step 8).</p>
+        </li>
+        <li>
+          <p>Download BioManager.</p>
+          <div class="cmd"><pre id="d-bundle">curl -fsSL -o /tmp/biomanager-server.tar.gz \
+  https://github.com/gaspolymerase/biomanager/releases/latest/download/biomanager-server.tar.gz
+tar -xzf /tmp/biomanager-server.tar.gz -C /opt/biomanager
+/opt/biomanager/Biomanager/deploy/host/load-image.sh</pre><button type="button" class="copy-btn" data-copy="d-bundle">Copy</button></div>
+          <p class="see"><b>You should see:</b> <code>Downloading BioManager &lt;version&gt; for arm64…</code>, then
+            <code>Loaded image: ghcr.io/gaspolymerase/biomanager:&lt;version&gt;</code> and <code>Loaded. Start or update with: …</code></p>
+          <p class="ifnot"><b>If not:</b> <code>permission denied while trying to connect to the Docker daemon socket</code>:
+            <code>exit</code>, <code>ssh ubuntu@biomanager</code> again, and repeat. <code>Cannot mkdir: Permission denied</code>:
+            <code>sudo chown ubuntu /opt/biomanager</code>, and repeat.</p>
+        </li>
+        <li>
+          <p>Write the settings that need no choices: a database password, Tailscale certificates and the backup folder.</p>
+          <div class="cmd"><pre id="d-env">cd /opt/biomanager/Biomanager/deploy
+cp .env.example .env &amp;&amp; chmod 600 .env
+sed -i "s|^POSTGRES_PASSWORD=.*|POSTGRES_PASSWORD=$(openssl rand -hex 24)|" .env
+sed -i "s|^TLS=.*|TLS=tailscale|; s|^#COMPOSE_FILE=|COMPOSE_FILE=|; s|^BACKUP_DIR=.*|BACKUP_DIR=/opt/biomanager/backups|" .env</pre><button type="button" class="copy-btn" data-copy="d-env">Copy</button></div>
+          <p class="see"><b>You should see:</b> no output.</p>
+        </li>
+        <li>
+          <p>Enter your address and time zone: open the file, change the two lines, save with
+            <kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Enter</kbd>, close with <kbd>Ctrl</kbd>+<kbd>X</kbd>.</p>
+          <div class="cmd"><pre id="d-nano">nano .env</pre><button type="button" class="copy-btn" data-copy="d-nano">Copy</button></div>
+          <div class="cmd"><pre id="d-lines">DOMAIN=&lt;your-domain&gt;
+TZ=&lt;your-time-zone&gt;</pre><button type="button" class="copy-btn" data-copy="d-lines">Copy</button></div>
+          <p class="fine-left"><code>&lt;your-domain&gt;</code>: <code>biomanager.</code> and your tailnet name from step 8,
+            like <code>biomanager.tail1234.ts.net</code>. <code>&lt;your-time-zone&gt;</code>: like <code>Europe/Berlin</code>
+            or <code>Asia/Shanghai</code>.</p>
+          <p class="see"><b>You should see:</b> <code>DOMAIN=</code> near the top, <code>TZ=</code> about halfway down.</p>
+        </li>
+        <li>
+          <p>Check the settings.</p>
+          <div class="cmd"><pre id="d-check">grep -E '^(DOMAIN|TLS|COMPOSE_FILE|TZ|BACKUP_DIR)=' .env
+docker compose config --quiet &amp;&amp; echo "settings ok"</pre><button type="button" class="copy-btn" data-copy="d-check">Copy</button></div>
+          <p class="see"><b>You should see:</b> <code>DOMAIN=biomanager.tail1234.ts.net</code> (with your tailnet),
+            <code>TLS=tailscale</code>, <code>COMPOSE_FILE=compose.yaml:compose.tailscale.yaml</code>, your <code>TZ</code>,
+            <code>BACKUP_DIR=/opt/biomanager/backups</code>, then <code>settings ok</code>.</p>
+          <p class="ifnot"><b>If not:</b> <code>set POSTGRES_PASSWORD in .env</code> or no <code>COMPOSE_FILE</code> line: run
+            step 11 again. <code>DOMAIN=biomanager.example.edu</code>: the edit wasn't saved; repeat step 12.</p>
+        </li>
+        <li>
+          <p>Start BioManager.</p>
+          <div class="cmd"><pre id="d-up">docker compose up -d --build</pre><button type="button" class="copy-btn" data-copy="d-up">Copy</button></div>
+          <p class="see"><b>You should see:</b> after a minute or two, <code>biomanager-db-1</code>, <code>biomanager-app-1</code>,
+            <code>biomanager-caddy-1</code> and <code>biomanager-backup-1</code>, each <code>Started</code> or <code>Healthy</code>.</p>
+          <p class="ifnot"><b>If not:</b> <code>pull access denied for ghcr.io/gaspolymerase/biomanager</code>: run
+            <code>host/load-image.sh</code>, then this again. <code>container biomanager-app-1 is unhealthy</code>:
+            <code>docker compose logs --tail 100 app</code> says why.</p>
+        </li>
+        <li>
+          <p>Check that everything runs.</p>
+          <div class="cmd"><pre id="d-ps">docker compose ps</pre><button type="button" class="copy-btn" data-copy="d-ps">Copy</button></div>
+          <p class="see"><b>You should see:</b> <code>db</code> and <code>app</code> <code>(healthy)</code>, <code>caddy</code>
+            <code>Up</code>, and <code>backup</code> <code>(healthy)</code>, or <code>(health: starting)</code> for a few minutes
+            while it takes its first backup.</p>
+          <p class="ifnot"><b>If not:</b> a service missing or <code>Restarting</code>: <code>docker compose logs --tail 100 &lt;service&gt;</code>.</p>
+        </li>
+        <li>
+          <p>Get the setup code for the first account.</p>
+          <div class="cmd"><pre id="d-code">docker compose logs app | grep "setup code"</pre><button type="button" class="copy-btn" data-copy="d-code">Copy</button></div>
+          <p class="see"><b>You should see:</b> <code>No accounts yet. Create the first admin at /register with setup code
+            1a2b-3c4d-5e6f (also saved in /data/setup-code).</code></p>
+          <p class="ifnot"><b>If not:</b> nothing: the app is still starting. Wait a minute and repeat.</p>
+        </li>
+        <li>
+          <p>On your computer, with Tailscale on, open <code>https://&lt;your-domain&gt;/register</code>, fill in your name, a
+            username, a password and the <b>Setup code</b>, and choose <b>Create account</b>. This first account is the lab's admin.</p>
+          <p class="see"><b>You should see:</b> you are signed in, and the lab's set-up questions open.</p>
+          <p class="ifnot"><b>If not:</b> no answer or a certificate error: HTTPS isn't on in Tailscale (step 8) or the
+            <code>COMPOSE_FILE</code> line is missing (step 11). Fix it, run <code>docker compose up -d</code>, and
+            <code>docker compose logs caddy</code> if it still fails.</p>
+        </li>
+        <li>
+          <p>Turn on alerts, the watchdog, weekly updates and <b>Update now</b>.</p>
+          <div class="cmd"><pre id="d-install">sudo host/install.sh</pre><button type="button" class="copy-btn" data-copy="d-install">Copy</button></div>
+          <p class="see"><b>You should see:</b> <code>Installed. Alerts go to ntfy topic: biomanager-…</code> and two timers,
+            <code>biomanager-watchdog.timer</code> and <code>biomanager-maintenance.timer</code>. Subscribe to that topic in the
+            <a href="https://ntfy.sh">ntfy</a> app on your phone.</p>
+          <p class="ifnot"><b>If not:</b> <code>command not found</code>: <code>cd /opt/biomanager/Biomanager/deploy</code> first.</p>
+        </li>
+        <li>
+          <p>Close SSH to the internet: Oracle Cloud console → the instance → <b>Subnet</b> (under Primary VNIC) →
+            <b>Security Lists → Default Security List → Ingress Rules</b>, tick the rule with destination port 22 →
+            <b>Remove</b>. Then, on your computer:</p>
+          <div class="cmd"><pre id="d-closed">ssh -o ConnectTimeout=10 ubuntu@&lt;public-ip&gt;</pre><button type="button" class="copy-btn" data-copy="d-closed">Copy</button></div>
+          <p class="see"><b>You should see:</b> <code>Connection timed out</code>, while <code>ssh ubuntu@biomanager</code> still works.</p>
+          <p class="ifnot"><b>If not:</b> it still connects: another rule opens port 22 (look for a network security group on
+            the instance) and remove it too.</p>
+        </li>
+        <li>
+          <p>Optional, recommended: keep Oracle from stopping the VM. Oracle Cloud console → <b>Billing → Upgrade and Manage
+            Payment → Upgrade to Pay As You Go</b>. Always Free resources stay free.</p>
+          <p class="see"><b>You should see:</b> the account shown as Pay As You Go.</p>
+          <p class="ifnot"><b>If you skip this:</b> Oracle stops an Always Free VM that looks idle for a week. Start it again in
+            <b>Compute → Instances</b>; nothing is lost.</p>
+        </li>
+      </ol>
+      <p class="done-when"><b>Done when:</b> on your phone or computer with Tailscale on,
+        <code>https://&lt;your-domain&gt;/healthz</code> shows <code>ok</code>, you can sign in at
+        <code>https://&lt;your-domain&gt;</code> as the admin, and <code>ssh ubuntu@&lt;public-ip&gt;</code> times out.</p>
+    </section>
+
+    <!-- ======================================================= E -->
+    <section id="domain">
+      <h2>E · A cloud VM with your own domain</h2>
+      <div class="badges"><span class="badge who">Anyone with the address</span><span class="badge">About $1 a month</span><span class="badge">1–2 hours</span></div>
+      <p>No app needed: anyone opens <code>https://biomanager.yourlab.example</code>. The sign-in page is on the open
+        internet, so use strong passwords, and consider <a href="#sign-in">sign-in with Google or Microsoft</a>.</p>
+      <h3>You need</h3>
+      <ul class="need">
+        <li>An <a href="https://www.oracle.com/cloud/free/">Oracle Cloud</a> account (free; a card verifies you; the home
+          region can't be changed), or any provider's Ubuntu 24.04 VM with a cloud-init box.</li>
+        <li>A domain (about $10–15 a year) at a registrar where you can add DNS records, such as Cloudflare, Porkbun or
+          Namecheap; or a subdomain from your department.</li>
+        <li>An email address for Let's Encrypt, which issues the certificate.</li>
+        <li>Your computer, with a terminal.</li>
+        <li>Cost: about $1 a month (the domain) on Oracle Always Free.</li>
+        <li>Time: 1–2 hours; a new DNS record can take up to an hour to work everywhere.</li>
+      </ul>
+      <ol class="recipe">
+        <li>
+          <p>On your computer, make an SSH key. Press <kbd>Enter</kbd> at each question.</p>
+          <div class="cmd"><pre id="e-key">ssh-keygen -t ed25519</pre><button type="button" class="copy-btn" data-copy="e-key">Copy</button></div>
+          <p class="see"><b>You should see:</b> <code>Your public key has been saved in …/.ssh/id_ed25519.pub</code></p>
+          <p class="ifnot"><b>If not:</b> <code>… already exists. Overwrite (y/n)?</code>: answer <kbd>n</kbd> and use the key you have.</p>
+        </li>
+        <li>
+          <p>On your computer, download the server bundle and show its first-boot script.</p>
+          <div class="cmd"><pre id="e-download">curl -fsSL -o biomanager-server.tar.gz https://github.com/gaspolymerase/biomanager/releases/latest/download/biomanager-server.tar.gz
+tar -xzf biomanager-server.tar.gz
+cat Biomanager/deploy/cloud-init.yaml</pre><button type="button" class="copy-btn" data-copy="e-download">Copy</button></div>
+          <p class="see"><b>You should see:</b> a file that starts with <code>#cloud-config</code>. You paste all of it in step 3.</p>
+          <p class="ifnot"><b>If not:</b> Windows PowerShell says a parameter can't be found: type <code>curl.exe</code> instead of <code>curl</code>.</p>
+        </li>
+        <li>
+          <p>Create the VM: Oracle Cloud console → <b>☰ → Compute → Instances → Create instance</b>, with:</p>
+          <ul>
+            <li><b>Image:</b> Change image → Ubuntu → <b>Canonical Ubuntu 24.04</b>.</li>
+            <li><b>Shape:</b> Change shape → Ampere → <b>VM.Standard.A1.Flex</b>, 2 OCPUs, 12 GB memory.</li>
+            <li><b>Networking:</b> a new virtual cloud network and public subnet; assign a public IPv4 address.</li>
+            <li><b>Add SSH keys:</b> Upload public key files (.pub) → <code>id_ed25519.pub</code> from step 1.</li>
+            <li><b>Advanced options → Management → Initialization script → Paste cloud-init script:</b> all of
+              <code>cloud-init.yaml</code> from step 2.</li>
+          </ul>
+          <p>Then <b>Create</b>.</p>
+          <p class="see"><b>You should see:</b> the instance <b>Running</b>, with a <b>Public IP address</b> on its page:
+            <code>&lt;public-ip&gt;</code> below.</p>
+          <p class="ifnot"><b>If not:</b> <code>Out of capacity for shape VM.Standard.A1.Flex</code>: pick another availability
+            domain under <b>Placement</b>, or try again later.</p>
+        </li>
+        <li>
+          <p>Open ports 80 and 443: the instance → <b>Subnet</b> (under Primary VNIC) → <b>Security Lists → Default Security
+            List → Add Ingress Rules</b>: source CIDR <code>0.0.0.0/0</code>, IP protocol TCP, destination port <code>80</code>;
+            <b>+ Another Ingress Rule</b>, the same with <code>443</code>; <b>Add Ingress Rules</b>.</p>
+          <p class="see"><b>You should see:</b> two new rows, TCP 80 and TCP 443. Let's Encrypt needs port 80 to issue the certificate.</p>
+        </li>
+        <li>
+          <p>At your registrar, add a DNS <b>A record</b>: name <code>biomanager</code>, value <code>&lt;public-ip&gt;</code>.
+            Then, on your computer:</p>
+          <div class="cmd"><pre id="e-dns">nslookup &lt;your-domain&gt;</pre><button type="button" class="copy-btn" data-copy="e-dns">Copy</button></div>
+          <p class="fine-left"><code>&lt;your-domain&gt;</code>: <code>biomanager.</code> and your domain, like
+            <code>biomanager.yourlab.example</code>.</p>
+          <p class="see"><b>You should see:</b> <code>Address: &lt;public-ip&gt;</code> under the name.</p>
+          <p class="ifnot"><b>If not:</b> no address yet: wait 10 minutes and repeat. On Cloudflare, set the record to
+            <b>DNS only</b> (grey cloud), not proxied.</p>
+        </li>
+        <li>
+          <p>Sign in to the VM. Answer <code>yes</code> to the fingerprint question.</p>
+          <div class="cmd"><pre id="e-ssh">ssh ubuntu@&lt;public-ip&gt;</pre><button type="button" class="copy-btn" data-copy="e-ssh">Copy</button></div>
+          <p class="see"><b>You should see:</b> a prompt that starts <code>ubuntu@</code>.</p>
+          <p class="ifnot"><b>If not:</b> <code>Connection timed out</code>: try again in two minutes.
+            <code>Permission denied (publickey)</code>: <code>ssh -i ~/.ssh/id_ed25519 ubuntu@&lt;public-ip&gt;</code>.</p>
+        </li>
+        <li>
+          <p>Wait for the first-boot script to finish (5–10 minutes after the VM starts).</p>
+          <div class="cmd"><pre id="e-ready">test -f /var/lib/biomanager-ready &amp;&amp; echo ready</pre><button type="button" class="copy-btn" data-copy="e-ready">Copy</button></div>
+          <p class="see"><b>You should see:</b> <code>ready</code>. Then type <code>exit</code> and sign in again (step 6), so
+            your account can use Docker.</p>
+          <p class="ifnot"><b>If not:</b> nothing: <code>sudo tail -f /var/log/cloud-init-output.log</code> shows progress. If
+            that log never mentions Docker, the script wasn't pasted in step 3: terminate the VM and create it again.</p>
+        </li>
+        <li>
+          <p>Download BioManager.</p>
+          <div class="cmd"><pre id="e-bundle">curl -fsSL -o /tmp/biomanager-server.tar.gz \
+  https://github.com/gaspolymerase/biomanager/releases/latest/download/biomanager-server.tar.gz
+tar -xzf /tmp/biomanager-server.tar.gz -C /opt/biomanager
+/opt/biomanager/Biomanager/deploy/host/load-image.sh</pre><button type="button" class="copy-btn" data-copy="e-bundle">Copy</button></div>
+          <p class="see"><b>You should see:</b> <code>Loaded image: ghcr.io/gaspolymerase/biomanager:&lt;version&gt;</code>
+            and <code>Loaded. Start or update with: …</code></p>
+          <p class="ifnot"><b>If not:</b> <code>permission denied while trying to connect to the Docker daemon socket</code>:
+            <code>exit</code>, sign in again, and repeat.</p>
+        </li>
+        <li>
+          <p>Write the settings that need no choices.</p>
+          <div class="cmd"><pre id="e-env">cd /opt/biomanager/Biomanager/deploy
+cp .env.example .env &amp;&amp; chmod 600 .env
+sed -i "s|^POSTGRES_PASSWORD=.*|POSTGRES_PASSWORD=$(openssl rand -hex 24)|" .env
+sed -i "s|^TLS=.*|TLS=acme|; s|^BACKUP_DIR=.*|BACKUP_DIR=/opt/biomanager/backups|" .env</pre><button type="button" class="copy-btn" data-copy="e-env">Copy</button></div>
+          <p class="see"><b>You should see:</b> no output.</p>
+        </li>
+        <li>
+          <p>Enter your address, email and time zone: open the file, change the three lines, save with
+            <kbd>Ctrl</kbd>+<kbd>O</kbd>, <kbd>Enter</kbd>, close with <kbd>Ctrl</kbd>+<kbd>X</kbd>.</p>
+          <div class="cmd"><pre id="e-nano">nano .env</pre><button type="button" class="copy-btn" data-copy="e-nano">Copy</button></div>
+          <div class="cmd"><pre id="e-lines">DOMAIN=&lt;your-domain&gt;
+ACME_EMAIL=&lt;your-email&gt;
+TZ=&lt;your-time-zone&gt;</pre><button type="button" class="copy-btn" data-copy="e-lines">Copy</button></div>
+          <p class="fine-left"><code>&lt;your-domain&gt;</code>: the name from step 5. <code>&lt;your-email&gt;</code>: Let's
+            Encrypt writes there before a certificate expires. <code>&lt;your-time-zone&gt;</code>: like
+            <code>Europe/Berlin</code> or <code>Asia/Shanghai</code>.</p>
+          <p class="see"><b>You should see:</b> <code>DOMAIN=</code> and <code>ACME_EMAIL=</code> near the top, <code>TZ=</code>
+            about halfway down.</p>
+        </li>
+        <li>
+          <p>Check the settings.</p>
+          <div class="cmd"><pre id="e-check">grep -E '^(DOMAIN|TLS|ACME_EMAIL|TZ|BACKUP_DIR)=' .env
+docker compose config --quiet &amp;&amp; echo "settings ok"</pre><button type="button" class="copy-btn" data-copy="e-check">Copy</button></div>
+          <p class="see"><b>You should see:</b> your five lines, with <code>TLS=acme</code>, then <code>settings ok</code>.</p>
+          <p class="ifnot"><b>If not:</b> <code>set POSTGRES_PASSWORD in .env</code>: run step 9 again.
+            <code>DOMAIN=biomanager.example.edu</code>: the edit wasn't saved; repeat step 10.</p>
+        </li>
+        <li>
+          <p>Start BioManager.</p>
+          <div class="cmd"><pre id="e-up">docker compose up -d --build</pre><button type="button" class="copy-btn" data-copy="e-up">Copy</button></div>
+          <p class="see"><b>You should see:</b> <code>biomanager-db-1</code>, <code>biomanager-app-1</code>,
+            <code>biomanager-caddy-1</code> and <code>biomanager-backup-1</code>, each <code>Started</code> or <code>Healthy</code>.</p>
+          <p class="ifnot"><b>If not:</b> <code>pull access denied</code>: run <code>host/load-image.sh</code>, then this again.</p>
+        </li>
+        <li>
+          <p>Check that Caddy got the certificate.</p>
+          <div class="cmd"><pre id="e-cert">docker compose logs caddy | grep "certificate obtained"</pre><button type="button" class="copy-btn" data-copy="e-cert">Copy</button></div>
+          <p class="see"><b>You should see:</b> a line with <code>certificate obtained successfully</code> and your domain.</p>
+          <p class="ifnot"><b>If not:</b> nothing yet: wait a minute and repeat. Lines with <code>challenge failed</code> or
+            <code>timeout</code>: the DNS record (step 5) or port 80 (step 4) isn't right yet. Fix it, then
+            <code>docker compose restart caddy</code>.</p>
+        </li>
+        <li>
+          <p>Get the setup code for the first account.</p>
+          <div class="cmd"><pre id="e-code">docker compose logs app | grep "setup code"</pre><button type="button" class="copy-btn" data-copy="e-code">Copy</button></div>
+          <p class="see"><b>You should see:</b> <code>No accounts yet. Create the first admin at /register with setup code
+            1a2b-3c4d-5e6f …</code></p>
+          <p class="ifnot"><b>If not:</b> nothing: wait a minute and repeat.</p>
+        </li>
+        <li>
+          <p>Open <code>https://&lt;your-domain&gt;/register</code>, fill in your name, a username, a password and the
+            <b>Setup code</b>, and choose <b>Create account</b>. This first account is the lab's admin.</p>
+          <p class="see"><b>You should see:</b> you are signed in, and the lab's set-up questions open.</p>
+          <p class="ifnot"><b>If not:</b> <code>That setup code is not right.</code>: copy it again, all three groups and the dashes.</p>
+        </li>
+        <li>
+          <p>Turn on alerts, the watchdog, weekly updates and <b>Update now</b>.</p>
+          <div class="cmd"><pre id="e-install">sudo host/install.sh</pre><button type="button" class="copy-btn" data-copy="e-install">Copy</button></div>
+          <p class="see"><b>You should see:</b> <code>Installed. Alerts go to ntfy topic: biomanager-…</code>. Subscribe to it in
+            the <a href="https://ntfy.sh">ntfy</a> app.</p>
+          <p class="ifnot"><b>If not:</b> <code>command not found</code>: <code>cd /opt/biomanager/Biomanager/deploy</code> first.</p>
+        </li>
+      </ol>
+      <p class="done-when"><b>Done when:</b> on a phone on mobile data, <code>https://&lt;your-domain&gt;/healthz</code> shows
+        <code>ok</code> with a padlock, and you can sign in at <code>https://&lt;your-domain&gt;</code> as the admin.</p>
+    </section>
+
+    <!-- ======================================================= move -->
+    <section id="move">
+      <h2>Bring the desktop app's records</h2>
+      <p><b>The simple way.</b> Finish the route as usual. Opened in a browser, the new server says <b>This server has no lab
+        yet</b>. Then, in the desktop app, <b>Settings → Devices → Move this lab to a server</b>, with the server's address and
+        its setup code: the whole lab goes there, records, accounts and files, and the desktop opens it from then on, keeping a
+        daily copy. Its own lab stays as it was, read only; <b>Use this computer's own lab again</b> brings it back. If the
+        desktop can't reach the server, save the lab there (<b>Settings → Your data → Save the whole lab</b>) and choose
+        <b>Bring a lab from the desktop app</b> on the server's page. Both must be the same version; everything is checked
+        first, and if anything can't go in, nothing changes. Google Calendar links are made again on the server.</p>
+      <p><b>By hand</b>, from a terminal, if you prefer. Records, history and IDs all come along. Do this on a new server, <b>before its first start</b>: in route B, C, D
+        or E, after <b>Check the settings</b>, do these steps instead of the rest of the route up to <b>Turn on alerts</b>.
+        You then sign in with your existing account: no setup code.</p>
+      <ol class="recipe">
+        <li>
+          <p>Quit the desktop app. Then, on that computer, copy its database and uploaded files to the server.</p>
+          <div class="cmd"><pre id="m-copy">scp "$HOME/Library/Application Support/Biomanager/data/biomanager.db" &lt;you&gt;@&lt;server&gt;:/tmp/lab.db
+scp -r "$HOME/Library/Application Support/Biomanager/uploads" &lt;you&gt;@&lt;server&gt;:/tmp/lab-uploads</pre><button type="button" class="copy-btn" data-copy="m-copy">Copy</button></div>
+          <p class="fine-left">That is a Mac. On Windows the folder is <code>$env:APPDATA\Biomanager</code> (PowerShell),
+            on Linux <code>~/.local/share/Biomanager</code>. <code>&lt;you&gt;@&lt;server&gt;</code>: how you sign in to the
+            server, like <code>ubuntu@biomanager</code>.</p>
+          <p class="see"><b>You should see:</b> each file copied at 100%.</p>
+          <p class="ifnot"><b>If not:</b> <code>uploads: No such file or directory</code>: the app has no uploads. Skip the
+            second line, and the second line of step 4.</p>
+        </li>
+        <li>
+          <p>On the server, test the copy. It changes nothing.</p>
+          <div class="cmd"><pre id="m-dry">cd /opt/biomanager/Biomanager/deploy
+docker compose up -d db
+docker compose run --rm --no-deps -v /tmp/lab.db:/import/lab.db:ro app \
+  sh -c 'python scripts/migrate-to-postgres.py --dry-run /import/lab.db "$DATABASE_URL"'</pre><button type="button" class="copy-btn" data-copy="m-dry">Copy</button></div>
+          <p class="see"><b>You should see:</b> <code>copied   : … rows in … tables, row counts verified</code> and
+            <code>dry run  : rolled back, nothing kept</code>.</p>
+          <p class="ifnot"><b>If not:</b> a list of values PostgreSQL would refuse: fix those records in the desktop app, then
+            repeat step 1.</p>
+        </li>
+        <li>
+          <p>Copy it for real.</p>
+          <div class="cmd"><pre id="m-copy-db">docker compose run --rm --no-deps -v /tmp/lab.db:/import/lab.db:ro app \
+  sh -c 'python scripts/migrate-to-postgres.py /import/lab.db "$DATABASE_URL"'</pre><button type="button" class="copy-btn" data-copy="m-copy-db">Copy</button></div>
+          <p class="see"><b>You should see:</b> <code>copied   : … row counts verified</code>, with no <code>dry run</code> line.</p>
+          <p class="ifnot"><b>If not:</b> <code>The copy failed and was rolled back</code>: the server's database isn't empty
+            (BioManager was started before). Ask on <a href="https://github.com/gaspolymerase/biomanager/issues">GitHub</a>.</p>
+        </li>
+        <li>
+          <p>Start BioManager and copy the uploaded files in.</p>
+          <div class="cmd"><pre id="m-up">docker compose up -d --build
+docker compose cp /tmp/lab-uploads/. app:/data/uploads/</pre><button type="button" class="copy-btn" data-copy="m-up">Copy</button></div>
+          <p class="see"><b>You should see:</b> the four services <code>Started</code>, then <code>Successfully copied</code>.</p>
+        </li>
+      </ol>
+      <p class="done-when"><b>Done when:</b> you sign in at <code>https://&lt;your-domain&gt;</code> with your desktop account
+        and see your records. Then do your route's <b>Turn on alerts</b> step.</p>
+      <p>The same steps rebuild a lost server from a lab computer's copy: use the newest <code>.db</code> in its
+        <code>lab-copies/…/db</code> folder and its <code>uploads</code> folder.</p>
+    </section>
+
+    <!-- ======================================================= other -->
+    <section id="other">
+      <h2>Other routes</h2>
+      <dl class="gdl">
+        <dt>Cloudflare Tunnel</dt>
+        <dd>An ordinary address like E, with no open port: <code>cloudflared</code> on the server connects out to Cloudflare,
+          and Cloudflare Access can ask for a lab email login first. Not packaged; <a href="deploy-with-ai.md">the AI guide</a>
+          has notes for it.</dd>
+        <dt>Without Docker</dt>
+        <dd>A Python web app (gunicorn) on PostgreSQL behind any HTTPS proxy: <a
+          href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/README.md#without-docker">deploy/README.md,
+          Without Docker</a>. With Docker, backups, updates and restores are one command each.</dd>
+      </dl>
+    </section>
+
+    <div class="part"><p class="part-label">Part three</p><h2>Once it's running</h2></div>
+
+    <!-- ======================================================= after -->
+    <section id="after">
+      <h2>After it's running</h2>
+      <p>Each item links to its checklist in the runbook, which is also in the bundle as
+        <code>deploy/RUNBOOK.md</code>. Security updates install nightly, and the containers refresh on Sundays.</p>
+      <ul class="need">
+        <li><b>Set up the lab:</b> the admin's first sign-in asks what the lab keeps (<a href="guide/install.html#first-run">user guide</a>).</li>
+        <li><b>Write down where everything is</b>, and keep it off the server:
+          <a href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/RUNBOOK.md#where-everything-is">Where everything is</a>.</li>
+        <li><b>Turn on off-site backups</b> (Backblaze B2, free at this size):
+          <code>sudo /opt/biomanager/Biomanager/deploy/host/offsite-setup.sh</code>, after
+          <a href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/README.md#off-site-copies-backblaze-b2">making the bucket</a>.</li>
+        <li><b>An alert arrived:</b>
+          <a href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/RUNBOOK.md#an-alert-arrived">what each one means</a>.</li>
+        <li><b>Someone joins:</b> share the server with them (Tailscale), approve them in <b>Settings → People &amp; access</b>.
+          Phones: the Android app, or Safari → <b>Share → Add to Home Screen</b> on iPhone.
+          <a href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/RUNBOOK.md#someone-joins">Someone joins</a>.</li>
+        <li><b>Someone leaves:</b>
+          <a href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/RUNBOOK.md#someone-leaves">Someone leaves</a>.</li>
+        <li><b>Update to a new version:</b> the server tells its admins when one is out; <b>Update now</b> in
+          <b>Settings → Version</b> backs up, installs it and restarts. By hand:
+          <a href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/RUNBOOK.md#updating-the-app">Updating the app</a>
+          (and <a href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/RUNBOOK.md#updating-went-wrong">if it goes wrong</a>).</li>
+        <li><b>Put a backup back:</b>
+          <a href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/RUNBOOK.md#restore-a-backup-the-server-is-fine">Restore a backup</a>.</li>
+        <li><b>The site is down:</b>
+          <a href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/RUNBOOK.md#the-site-is-down">The site is down</a>.</li>
+        <li><b>The server is lost, or you move to another:</b>
+          <a href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/RUNBOOK.md#the-server-is-lost">The server is lost</a>,
+          <a href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/RUNBOOK.md#moving-to-another-server">Moving to another server</a>.</li>
+        <li><b>An admin is locked out:</b>
+          <a href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/RUNBOOK.md#an-admin-is-locked-out">An admin is locked out</a>.</li>
+        <li id="guests"><b>Let a guest in from the internet</b> for a few days, with no Tailscale (route D): a code from
+          <b>Guests</b>, then <code>sudo host/internet-access.sh on</code>; they open
+          <code>https://&lt;your-domain&gt;:8443/guest</code>.
+          <a href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/RUNBOOK.md#letting-a-guest-in-from-the-internet">Letting a guest in</a>,
+          <a href="guide/people-and-guests.html#guests">user guide</a>.</li>
+        <li id="sign-in"><b>Sign in with Google, Microsoft or your institution:</b> register the server with the provider,
+          put its client ID and secret in <code>.env</code> (<code>BIOMANAGER_GOOGLE_*</code>, <code>BIOMANAGER_MICROSOFT_*</code>,
+          <code>BIOMANAGER_OIDC_*</code> for OpenID Connect, <code>BIOMANAGER_CILOGON_*</code> for a SAML-only university),
+          then <code>docker compose up -d</code>.
+          <a href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/README.md#signing-in-with-google-or-microsoft">Signing in with Google or Microsoft</a>.</li>
+      </ul>
+    </section>
+
+    <!-- ======================================================= safe -->
+    <section id="safe">
+      <h2>Keeping the data safe</h2>
+      <p>Several independent copies, so no single failure (a deleted VM, a dead disk, a stolen laptop, a bad update) loses
+        the lab's records.</p>
+      <table class="gtable layers">
+        <tr><th>1 · Every night</th><td>The server backs up the database and uploaded files, locks each backup with the
+          lab's own key (a backup that leaks can't be read), checks it can be opened, and keeps the last 30. <i>Automatic on
+          every server.</i> The key lives apart from the backups; an admin keeps its <b>recovery key</b>
+          (<b>Settings → Your data → Lab key</b>), the one way to open a backup on a new machine
+          (<a href="guide/your-data.html#lab-key">The lab's key</a>).</td></tr>
+        <tr><th>2 · Every week</th><td>The newest backup is restored into a scratch database and checked. <i>Automatic.</i></td></tr>
+        <tr><th>3 · Off-site</th><td>Encrypted copies in cloud storage, kept 30 days, 12 weeks and 24 months; with the
+          bucket's Object Lock on, safe even from someone who takes over the server. Backblaze B2's first 10 GB are free.
+          <code>sudo /opt/biomanager/Biomanager/deploy/host/offsite-setup.sh</code>.</td></tr>
+        <tr><th>4 · On lab computers</th><td>The <b>desktop app</b> keeps its own copy of the lab once it joins (<b>Open your
+          lab</b>): a fresh one every day while open, the last 14 kept, locked with the lab's key and that computer's own. An
+          admin's is the whole lab. A computer that shouldn't join can use a key instead: on the server, <b>Settings → Devices &amp;
+          copies → Make a key</b>; in the desktop app, <b>Settings → Devices &amp; copies</b>, with the address and the key.
+          An admin's Mac can also pull the server's nightly backups: <code>deploy/mac/install.sh</code>
+          (<a href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/README.md#a-copy-on-a-mac">how</a>).</td></tr>
+        <tr><th>5 · Everyone</th><td><b>Export</b> on every sheet gives a CSV; <b>Settings → Export my data</b> downloads your
+          own records and notebook pages.</td></tr>
+        <tr><th>6 · Undo and history</th><td>Every bulk change can be undone from <b>Batches</b>; the <b>Audit log</b> shows
+          every edit, who made it and what it was before.</td></tr>
+      </table>
+      <p>Restoring never deletes what it replaces:
+        <a href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/RUNBOOK.md#restore-a-backup-the-server-is-fine">Restore a backup</a>.</p>
+    </section>
+
+    <!-- ======================================================= faq -->
+    <section id="faq">
+      <h2>Questions</h2>
+      <dl class="gdl">
+        <dt>Is Oracle's free VM really free?</dt>
+        <dd>Always Free resources carry no charge; the card is for identity. Oracle may stop a free-tier VM that looks idle
+          for a week: start it again and nothing is lost, or upgrade to Pay As You Go (route D, step 20) to stop it happening.</dd>
+        <dt>Is Tailscale safe for lab data?</dt>
+        <dd>Tailscale connects devices directly with WireGuard encryption and can't read the traffic. Anyone outside your
+          tailnet can't see the server at all.</dd>
+        <dt>How big does the server need to be?</dt>
+        <dd>2 CPU cores, 2 GB of memory and 20 GB of disk. A lab with tens of thousands of animals uses well under 1 GB of database.</dd>
+        <dt>Can several labs share one server?</dt>
+        <dd>Run one BioManager per lab (each its own folder and domain), or one for a whole facility, where each lab keeps
+          its own databases.</dd>
+        <dt>A step didn't work. Who can help?</dt>
+        <dd><a href="https://github.com/gaspolymerase/biomanager/issues/new?title=Lab%20server%20set-up">Open an issue</a>
+          with your route, the step number and what it printed.</dd>
+      </dl>
+    </section>
+  </main>
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-about">
+        <div class="brand"><img src="assets/icon.svg" alt="" width="22" height="22">BioManager</div>
+        <p>BioManager is free and open source. If it helps your lab, a star on GitHub helps other labs find it; an issue there tells us what to fix or build next.</p>
+        <div class="footer-btns">
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager"><svg class="star" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg?v=0b14603361#star"/></svg>Star on GitHub</a>
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager/issues/new/choose"><svg width="16" height="16" aria-hidden="true"><use href="assets/icons.svg?v=0b14603361#github"/></svg>Send feedback</a>
+        </div>
+      </div>
+      <nav class="footer-cols" aria-label="Site map">
+        <div>
+          <p class="footer-h">Product</p>
+          <ul>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="download.html">Download</a></li>
+            <li><a href="server.html">Run it for your lab</a></li>
+            <li><a href="bioanalyst.html">BioAnalyst</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/releases">All releases</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">Learn</p>
+          <ul>
+            <li><a href="guide.html">User guide</a></li>
+            <li><a href="guide/try-it-first.html">Try it first</a></li>
+            <li><a href="guide/coming-from-excel.html">Coming from Excel</a></li>
+            <li><a href="guide/troubleshooting.html">Troubleshooting</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">Project</p>
+          <ul>
+            <li><a href="https://github.com/gaspolymerase/biomanager">Source on GitHub</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 licence</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="terms.html">Terms</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <p class="footer-legal">Released under the <a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 licence</a>. Icons from <a href="https://lucide.dev">Lucide</a> (ISC licence), with the lab's own drawn for BioManager. Text in <a href="https://vercel.com/font">Geist</a> (SIL Open Font Licence). The people and records in the screenshots and clips are made up.</p>
+  </div>
+</footer>
+
+<script src="site.js?v=e2f2c57af9"></script>
+</body>
+</html>

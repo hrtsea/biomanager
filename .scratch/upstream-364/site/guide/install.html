@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install and set up — BioManager user guide</title>
+  <meta name="description" content="Install the desktop app, open it the first time, and set up your lab.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfdfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1413" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://biomanager.org/guide/install">
+  <link rel="alternate" hreflang="en" href="https://biomanager.org/guide/install">
+  <link rel="alternate" hreflang="zh-CN" href="https://biomanager.org/zh/guide/install">
+  <link rel="alternate" hreflang="x-default" href="https://biomanager.org/guide/install">
+  <script>try{if(!localStorage.getItem('bm-lang')&&/^zh/i.test((navigator.languages&&navigator.languages[0])||navigator.language||''))location.replace('../zh/guide/install.html'+location.hash)}catch(e){}</script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BioManager">
+  <meta property="og:url" content="https://biomanager.org/guide/install">
+  <meta property="og:title" content="Install and set up — BioManager user guide">
+  <meta property="og:description" content="Install the desktop app, open it the first time, and set up your lab.">
+  <meta property="og:image" content="https://biomanager.org/assets/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/Geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=71f7ef363d">
+</head>
+<body class="docs-page">
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28">BioManager</a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="../features.html">Features</a>
+      <a href="../server.html">Run it for your lab</a>
+      <a href="../guide.html" aria-current="page">User guide</a>
+      <a href="../bioanalyst.html">BioAnalyst</a>
+    </nav>
+    <a class="nav-gh" href="https://github.com/gaspolymerase/biomanager" aria-label="BioManager on GitHub"><svg aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#github"/></svg><span>GitHub</span></a>
+    <a class="lang-link" href="../zh/guide/install.html" hreflang="zh-CN" lang="zh-CN" data-lang="zh">中文</a>
+    <a class="btn btn-small btn-primary" href="../download.html">Download</a>
+  </div>
+</header>
+
+<div class="wrap docs">
+  <aside class="docs-nav" aria-label="Contents">
+    <button type="button" class="docs-search" data-search data-pagefind="../pagefind/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>Search the guide</span><kbd>/</kbd>
+    </button>
+    <details class="docs-toc" open>
+      <summary>Contents</summary>
+      <ol>
+        <li class="docs-group"><span>Get started</span>
+          <ol>
+            <li><a href="../guide.html">Guide home</a></li>
+            <li><a href="what-it-is.html">What BioManager is</a></li>
+            <li><a href="coming-from-excel.html">Coming from Excel</a></li>
+            <li><a href="install.html" aria-current="page">Install and set up</a></li>
+            <li><a href="try-it-first.html">Try it first</a></li>
+            <li><a href="bring-your-lab-in.html">Bring your lab in</a></li>
+            <li><a href="import-from-excel.html">Import from Excel</a></li>
+            <li><a href="home-page.html">Home</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Everyday skills</span>
+          <ol>
+            <li><a href="sheets.html">Working in a sheet</a></li>
+            <li><a href="many-at-once.html">Many at once</a></li>
+            <li><a href="finding-things.html">Finding things</a></li>
+            <li><a href="undo-and-history.html">Undo and history</a></li>
+            <li><a href="notifications.html">Notifications</a></li>
+            <li><a href="keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Your mouse colony</span>
+          <ol>
+            <li><a href="mouse-colony.html">Mouse colony</a></li>
+            <li><a href="record-a-litter.html">Record a litter</a></li>
+            <li><a href="genotype-a-litter.html">Genotype a litter</a></li>
+            <li><a href="wean-a-litter.html">Wean a litter</a></li>
+            <li><a href="print-cage-cards.html">Print cage cards</a></li>
+            <li><a href="phones-and-cage-cards.html">At the bench: phones and cage cards</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Fish, flies, plants and more</span>
+          <ol>
+            <li><a href="zebrafish.html">Zebrafish</a></li>
+            <li><a href="flies-and-worms.html">Flies and worms</a></li>
+            <li><a href="plants.html">Plants and field crops</a></li>
+            <li><a href="any-organism.html">Any other organism</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Molecular biology</span>
+          <ol>
+            <li><a href="plasmids.html">Plasmids, primers and stocks</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Samples and ordering</span>
+          <ol>
+            <li><a href="samples-and-orders.html">Samples, reagents, antibodies, viruses</a></li>
+            <li><a href="receive-an-order.html">Receive an order into stock</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Experiments and the notebook</span>
+          <ol>
+            <li><a href="experiments.html">Experiments</a></li>
+            <li><a href="notebook.html">Notebook and utilities</a></li>
+            <li><a href="sign-a-notebook-page.html">Sign a notebook page</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Planning the week</span>
+          <ol>
+            <li><a href="calendar.html">Calendar</a></li>
+            <li><a href="book-equipment.html">Book equipment</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Working as a lab</span>
+          <ol>
+            <li><a href="who-can-do-what.html">Who can do what</a></li>
+            <li><a href="project-groups.html">Project groups</a></li>
+            <li><a href="people-and-guests.html">People and guests</a></li>
+            <li><a href="invite-someone.html">Invite someone to the lab</a></li>
+            <li><a href="lab-setup.html">Lab setup</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Your data</span>
+          <ol>
+            <li><a href="your-data.html">Your data and backups</a></li>
+            <li><a href="restore-a-backup.html">Restore a backup</a></li>
+            <li><a href="scripts-and-api.html">Scripts and the API</a></li>
+          </ol></li>
+        <li class="docs-group"><span>AI assistants</span>
+          <ol>
+            <li><a href="ai-assistants.html">AI assistants</a></li>
+            <li><a href="ai-panel.html">The AI panel</a></li>
+            <li><a href="connect-an-ai-assistant.html">Connect an AI assistant</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Help</span>
+          <ol>
+            <li><a href="troubleshooting.html">Troubleshooting</a></li>
+            <li><a href="feedback.html">Feedback</a></li>
+          </ol></li>
+      </ol>
+    </details>
+  </aside>
+  <main class="docs-main" data-pagefind-body>
+    <!-- page -->
+    <p class="eyebrow">Get started</p>
+    <h1>Install and set up</h1>
+    <p class="summary">Install the desktop app, open it the first time, and set up your lab.</p>
+
+      <h3 id="install-1">Get it</h3>
+      <table class="gtable">
+        <tr><th>macOS</th><td><a href="../download.html">Download</a>, unzip, drag <b>BioManager</b> into Applications. The first time, macOS
+          won't open it: choose <b>Done</b>, then <b>System Settings → Privacy &amp; Security</b>, scroll down and choose
+          <b>Open Anyway</b>. Before macOS 15, <b>right-click it → Open</b> is enough.</td></tr>
+        <tr><th>Windows</th><td>Extract the zip, open the <b>BioManager</b> folder, run <b>BioManager.exe</b>. At the warning choose
+          <b>More info → Run anyway</b>. Its window uses Microsoft Edge WebView2, which Windows 11 has; on a Windows 10 PC
+          without it, BioManager offers to download it from Microsoft and opens in your web browser meanwhile. Install it,
+          then open BioManager again for its own window.</td></tr>
+        <tr><th>Linux</th><td>Mark <code>BioManager-Linux.AppImage</code> executable (right-click → Properties, or <code>chmod +x</code>) and open it. On a computer without the graphics
+          libraries its window needs, BioManager opens in your web browser instead; leave its message open while you use it.</td></tr>
+        <tr><th>Updates</th><td>The desktop app checks for a new version once a day and offers it, with what's new, and at once
+          when the lab server it has joined has been updated past it, since its window shows that server's pages; <b>BioManager →
+          Check for Updates…</b> (on Windows and Linux, <b>Help</b>) asks now. <b>Install and Restart</b> downloads it, checks it, and
+          swaps it in as the app quits; where it can't (the Linux <code>.tar.gz</code>, a folder it can't write to), it opens the download
+          to install as above. Your data stays where it is, and before a new version changes it a copy is kept
+          (<a href="your-data.html">Your data</a>). Turn the daily check off with <b>Check for Updates Automatically</b>.</td></tr>
+        <tr><th>What's new</th><td>After an update, on a desktop or a lab server, the first page you open shows a short
+          <b>What's new</b>: what is new, what works differently and what was fixed, with a link to the full notes. <b>Got it</b> closes
+          it for good; <b>Help → What's new</b> opens it again.</td></tr>
+        <tr><th>A lab server</th><td>Nothing to install: open the address your admin gives you. It opens on your lab's sign-in, with
+          its name and what it keeps; new to the lab, choose <b>Ask to join</b>. Setting one up is on
+          <a href="../server.html">Run it for your lab</a>.</td></tr>
+        <tr><th>Updating a lab server</th><td>The server looks for a new version once a day and tells its admins. They find it in
+          <b>Settings → Version</b>, with what's new and a link to the release notes. <b>Update now</b>
+          takes a backup, installs the new version and restarts the server; BioManager is away for a minute or two, and the page
+          comes back by itself on the new version. The phone apps open the server, so they follow it; each desktop app that has joined offers its own update the next time
+          it opens a page. Turn the daily look off
+          with <b>Check for new versions every day</b>.</td></tr>
+        <tr><th>Phones</th><td>The Android app (also on HarmonyOS 4 and earlier), or your lab server added to the home screen of an iPhone or a HarmonyOS 5 phone: see
+          <a href="phones-and-cage-cards.html">Phones and cage cards</a>.</td></tr>
+      </table>
+      <div class="note"><b>Why the warning on a computer?</b> The apps aren't signed by Apple or Microsoft, so the system asks you to
+        confirm once per version.</div>
+
+      <h3 id="first-run">Starting a lab</h3>
+      <p>The first time the desktop app opens, it asks <b>Does your lab already use BioManager?</b> <b>Yes, open my lab</b> takes the
+        lab's address, then you sign in as you do at the lab (or <b>use a code</b> approved on a device already signed in), and the
+        computer joins the lab as one of your devices: its window works on the lab from then on, and it keeps a copy for when the
+        server can't be reached (<a href="your-data.html#your-devices">Your devices</a>). Nothing is made on the computer. <b>No, start a new lab</b> makes a
+        new, empty lab, and says so: you name it, choose whether it lives on this computer or a lab server, and make its first
+        account, which is the lab's <b>admin</b>. A server nobody has set up says it has no lab yet, and starts the same way, with
+        the one-time setup code printed when the server started. The admin then answers a short survey, and BioManager builds
+        exactly what you'll use — nothing more:</p>
+      <ol class="steps-list">
+        <li><b>Your lab</b> — its name, time zone, how dates are written, and the weaning and genotyping days
+          (<a href="lab-setup.html">what these do</a>).</li>
+        <li><b>What does your lab keep?</b> Tick animals and stocks (mice, zebrafish, flies, worms, other organisms) and molecular
+          and supplies (plasmids, samples, orders, reagents, chemicals, antibodies, viruses). For each, a little more: a name (e.g. <i>Mouse room B</i>);
+          for the colony how many racks, their size and how positions are labelled; for flies and worms which incubator
+          temperatures you run. Blank means the usual.</li>
+        <li><b>Which lab functions?</b> The calendar and the notebook.</li>
+        <li><b>What may members do?</b> Whether members may create databases of their own, whether they may add databases for
+          the whole lab, whether they may keep a copy of the lab on their computers, and whether they may make
+          <a href="scripts-and-api.html">API tokens</a>.</li>
+      </ol>
+      <p>Below the questions, a note says BioManager sends its makers a few anonymous counts once a day, which helps keep it
+        free and going (<a href="your-data.html#counts">what is sent</a>). To stop them, switch off
+        <b>Share anonymous counts with BioManager's makers</b> in <b>Settings → General</b>, then or any time later.</p>
+      <p>BioManager then makes those databases, the racks and incubators too, and shows the lab ready, with the address people
+        join at. Everyone who joins later gets a
+        one-page welcome tour of the lab's databases on first sign-in (<b>Help → Welcome tour</b> brings it back).</p>
+      <p><b>English or 中文.</b> BioManager shows in the language your computer or browser asks for first, English or Simplified
+        Chinese; the desktop app follows your computer's. Choose for yourself under <b>Settings → Appearance &amp; language</b>, which changes as
+        soon as you pick, or with the <b>中文 / English</b> switch on the sign-in page, which then stays your choice when you sign
+        in. Everyone in the lab chooses their own; names, notes and everything people type stay as written.</p>
+      <p><b>Easier to read.</b> Text is set in Inter, which tells I, l and 1 apart in IDs and genotypes, with your computer's own
+        Chinese font. <b>Settings → Appearance &amp; language → Font</b> switches to the computer's font instead (SF Pro on a Mac,
+        Segoe UI on Windows). <b>Text size</b> there makes everything smaller or larger in the Mac app; in a browser, its zoom does
+        the same (<kbd>⌘</kbd> <kbd>+</kbd> and <kbd>⌘</kbd> <kbd>−</kbd>, or <kbd>Ctrl</kbd> on Windows).</p>
+      <p><b>Your own look.</b> The rest of <b>Settings → Appearance &amp; language</b> is yours alone too. A <b>Theme</b> sets
+        everything at once: <b>Glass</b> (the default), <b>Paper white</b>, <b>Night</b> or <b>Mono</b> (black and white). Then change any part:
+        <b>Mode</b> keeps BioManager light or dark whatever your computer does; <b>Look</b> is Liquid Glass, Solid or Mono; <b>Row
+        height</b> and <b>Between rows</b> set how tall a sheet's rows are and whether lines, stripes or both tell them apart.
+        Your app icon (a picture, one of eight colours or ink black, on its colour, white or black) shows in the browser tab, at the top
+        of the sidebar and, in the Mac app, in the Dock.</p>
+    <section class="trouble">
+      <h2 id="troubleshooting">Troubleshooting</h2>
+      <h3>The app won't open on my Mac</h3>
+      <p>Open <b>System Settings → Privacy &amp; Security</b>, scroll down to <b>“BioManager” was blocked</b> and choose
+          <b>Open Anyway</b> (on macOS 14 and earlier, right-clicking it and choosing <b>Open</b> does the same). If macOS
+          says it's damaged, move it to Applications first, then try again.</p>
+      <h3>Linux: the AppImage does nothing</h3>
+      <p>Mark it executable. If it still won't start, install <code>libfuse2</code>, or use the
+          <code>.tar.gz</code> and run <code>BioManager/BioManager</code>.</p>
+    </section>
+    <!-- /page -->
+      <nav class="pager" aria-label="Previous / Next"><a class="prev" href="coming-from-excel.html"><small>Previous</small>Coming from Excel</a><a class="next" href="try-it-first.html"><small>Next</small>Try it first</a></nav>
+      <div class="helpful" data-pagefind-ignore>
+        <span>Was this page helpful?</span>
+        <button type="button" data-helpful="yes" aria-pressed="false">Yes</button>
+        <a class="btn btn-small" data-helpful="no" href="https://github.com/gaspolymerase/biomanager/issues/new?title=Guide: Install%20and%20set%20up&amp;body=Page: https://biomanager.org/guide/install%0A%0AWhat%20was%20unclear%20or%20missing:" target="_blank" rel="noopener">No</a>
+      </div>
+  </main>
+  <nav class="docs-rail" aria-label="On this page">
+      <p>On this page · 6 min read</p>
+      <ol>
+        <li class="lvl3"><a href="#install-1">Get it</a></li>
+        <li class="lvl3"><a href="#first-run">Starting a lab</a></li>
+        <li class="lvl2"><a href="#troubleshooting">Troubleshooting</a></li>
+      </ol>
+    </nav>
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-about">
+        <div class="brand"><img src="../assets/icon.svg" alt="" width="22" height="22">BioManager</div>
+        <p>BioManager is free and open source. If it helps your lab, a star on GitHub helps other labs find it; an issue there tells us what to fix or build next.</p>
+        <div class="footer-btns">
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager"><svg class="star" width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#star"/></svg>Star on GitHub</a>
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager/issues/new/choose"><svg width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#github"/></svg>Send feedback</a>
+        </div>
+      </div>
+      <nav class="footer-cols" aria-label="Site map">
+        <div>
+          <p class="footer-h">Product</p>
+          <ul>
+            <li><a href="../features.html">Features</a></li>
+            <li><a href="../download.html">Download</a></li>
+            <li><a href="../server.html">Run it for your lab</a></li>
+            <li><a href="../bioanalyst.html">BioAnalyst</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/releases">All releases</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">Learn</p>
+          <ul>
+            <li><a href="../guide.html">User guide</a></li>
+            <li><a href="../guide/try-it-first.html">Try it first</a></li>
+            <li><a href="../guide/coming-from-excel.html">Coming from Excel</a></li>
+            <li><a href="../guide/troubleshooting.html">Troubleshooting</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">Project</p>
+          <ul>
+            <li><a href="https://github.com/gaspolymerase/biomanager">Source on GitHub</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 licence</a></li>
+            <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="../terms.html">Terms</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <p class="footer-legal">Released under the <a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 licence</a>. Icons from <a href="https://lucide.dev">Lucide</a> (ISC licence), with the lab's own drawn for BioManager. Text in <a href="https://vercel.com/font">Geist</a> (SIL Open Font Licence). The people and records in the screenshots and clips are made up.</p>
+  </div>
+</footer>
+<script src="../site.js?v=e2f2c57af9"></script>
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your data and backups — BioManager user guide</title>
+  <meta name="description" content="Where your data is kept, how it&#x27;s backed up, and how to move it.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfdfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1413" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://biomanager.org/guide/your-data">
+  <link rel="alternate" hreflang="en" href="https://biomanager.org/guide/your-data">
+  <link rel="alternate" hreflang="zh-CN" href="https://biomanager.org/zh/guide/your-data">
+  <link rel="alternate" hreflang="x-default" href="https://biomanager.org/guide/your-data">
+  <script>try{if(!localStorage.getItem('bm-lang')&&/^zh/i.test((navigator.languages&&navigator.languages[0])||navigator.language||''))location.replace('../zh/guide/your-data.html'+location.hash)}catch(e){}</script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BioManager">
+  <meta property="og:url" content="https://biomanager.org/guide/your-data">
+  <meta property="og:title" content="Your data and backups — BioManager user guide">
+  <meta property="og:description" content="Where your data is kept, how it&#x27;s backed up, and how to move it.">
+  <meta property="og:image" content="https://biomanager.org/assets/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/Geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=71f7ef363d">
+</head>
+<body class="docs-page">
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28">BioManager</a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="../features.html">Features</a>
+      <a href="../server.html">Run it for your lab</a>
+      <a href="../guide.html" aria-current="page">User guide</a>
+      <a href="../bioanalyst.html">BioAnalyst</a>
+    </nav>
+    <a class="nav-gh" href="https://github.com/gaspolymerase/biomanager" aria-label="BioManager on GitHub"><svg aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#github"/></svg><span>GitHub</span></a>
+    <a class="lang-link" href="../zh/guide/your-data.html" hreflang="zh-CN" lang="zh-CN" data-lang="zh">中文</a>
+    <a class="btn btn-small btn-primary" href="../download.html">Download</a>
+  </div>
+</header>
+
+<div class="wrap docs">
+  <aside class="docs-nav" aria-label="Contents">
+    <button type="button" class="docs-search" data-search data-pagefind="../pagefind/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>Search the guide</span><kbd>/</kbd>
+    </button>
+    <details class="docs-toc" open>
+      <summary>Contents</summary>
+      <ol>
+        <li class="docs-group"><span>Get started</span>
+          <ol>
+            <li><a href="../guide.html">Guide home</a></li>
+            <li><a href="what-it-is.html">What BioManager is</a></li>
+            <li><a href="coming-from-excel.html">Coming from Excel</a></li>
+            <li><a href="install.html">Install and set up</a></li>
+            <li><a href="try-it-first.html">Try it first</a></li>
+            <li><a href="bring-your-lab-in.html">Bring your lab in</a></li>
+            <li><a href="import-from-excel.html">Import from Excel</a></li>
+            <li><a href="home-page.html">Home</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Everyday skills</span>
+          <ol>
+            <li><a href="sheets.html">Working in a sheet</a></li>
+            <li><a href="many-at-once.html">Many at once</a></li>
+            <li><a href="finding-things.html">Finding things</a></li>
+            <li><a href="undo-and-history.html">Undo and history</a></li>
+            <li><a href="notifications.html">Notifications</a></li>
+            <li><a href="keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Your mouse colony</span>
+          <ol>
+            <li><a href="mouse-colony.html">Mouse colony</a></li>
+            <li><a href="record-a-litter.html">Record a litter</a></li>
+            <li><a href="genotype-a-litter.html">Genotype a litter</a></li>
+            <li><a href="wean-a-litter.html">Wean a litter</a></li>
+            <li><a href="print-cage-cards.html">Print cage cards</a></li>
+            <li><a href="phones-and-cage-cards.html">At the bench: phones and cage cards</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Fish, flies, plants and more</span>
+          <ol>
+            <li><a href="zebrafish.html">Zebrafish</a></li>
+            <li><a href="flies-and-worms.html">Flies and worms</a></li>
+            <li><a href="plants.html">Plants and field crops</a></li>
+            <li><a href="any-organism.html">Any other organism</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Molecular biology</span>
+          <ol>
+            <li><a href="plasmids.html">Plasmids, primers and stocks</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Samples and ordering</span>
+          <ol>
+            <li><a href="samples-and-orders.html">Samples, reagents, antibodies, viruses</a></li>
+            <li><a href="receive-an-order.html">Receive an order into stock</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Experiments and the notebook</span>
+          <ol>
+            <li><a href="experiments.html">Experiments</a></li>
+            <li><a href="notebook.html">Notebook and utilities</a></li>
+            <li><a href="sign-a-notebook-page.html">Sign a notebook page</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Planning the week</span>
+          <ol>
+            <li><a href="calendar.html">Calendar</a></li>
+            <li><a href="book-equipment.html">Book equipment</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Working as a lab</span>
+          <ol>
+            <li><a href="who-can-do-what.html">Who can do what</a></li>
+            <li><a href="project-groups.html">Project groups</a></li>
+            <li><a href="people-and-guests.html">People and guests</a></li>
+            <li><a href="invite-someone.html">Invite someone to the lab</a></li>
+            <li><a href="lab-setup.html">Lab setup</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Your data</span>
+          <ol>
+            <li><a href="your-data.html" aria-current="page">Your data and backups</a></li>
+            <li><a href="restore-a-backup.html">Restore a backup</a></li>
+            <li><a href="scripts-and-api.html">Scripts and the API</a></li>
+          </ol></li>
+        <li class="docs-group"><span>AI assistants</span>
+          <ol>
+            <li><a href="ai-assistants.html">AI assistants</a></li>
+            <li><a href="ai-panel.html">The AI panel</a></li>
+            <li><a href="connect-an-ai-assistant.html">Connect an AI assistant</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Help</span>
+          <ol>
+            <li><a href="troubleshooting.html">Troubleshooting</a></li>
+            <li><a href="feedback.html">Feedback</a></li>
+          </ol></li>
+      </ol>
+    </details>
+  </aside>
+  <main class="docs-main" data-pagefind-body>
+    <!-- page -->
+    <p class="eyebrow">Data and help</p>
+    <h1>Your data and backups</h1>
+    <p class="summary">Where your data is kept, how it&#x27;s backed up, and how to move it.</p>
+
+      <h2 id="the-desktop-app">The desktop app</h2>
+      <table class="gtable">
+        <tr><th>macOS</th><td><code>~/Library/Application Support/Biomanager/</code></td></tr>
+        <tr><th>Windows</th><td><code>%APPDATA%\Biomanager\</code></td></tr>
+        <tr><th>Linux</th><td><code>~/.local/share/Biomanager/</code></td></tr>
+      </table>
+      <ul>
+        <li>Your data lives outside the app, so updating or reinstalling never touches it.</li>
+        <li>Before a new version changes the database an older one made, it copies it to <code>data/backups/before-upgrade-….db</code> in
+          that folder, next to the database itself, <code>data/biomanager.db</code> (the last ten are kept). Every release is tested opening a lab made by each earlier release, with nothing lost.</li>
+        <li>Back that folder up with Time Machine or File History, copying it while BioManager is closed.</li>
+      </ul>
+      <div class="note warn"><b>Don't keep BioManager's data in Dropbox, OneDrive, Google Drive or iCloud Drive.</b> Syncing corrupts
+        database files. BioManager warns you if it finds itself in one.</div>
+      <h3 id="whole-lab">The whole lab in one file</h3>
+      <p><b>Settings → Your data → Save the whole lab</b> (admins) puts every record, account and uploaded file in one
+        <code>.biomanager</code> file: in Downloads on the desktop app, downloaded from a server. It is a backup you can carry, and
+        the way to bring the lab to another computer (<b>Moving to a new computer? Bring a lab file here</b> on a new desktop app's
+        first page) or to a new server (<b>Bring a lab from the desktop app</b>). Stored connections such as Google Calendar links
+        are left out: they are made again where the lab goes.</p>
+      <h3 id="set-aside">Labs set aside</h3>
+      <p><b>Start a new lab</b> (<b>Settings → Lab</b>, or the sign-in when nobody can sign in) sets the lab aside, whole, and
+        opens an empty one. <b>Bring back a lab set aside</b> (<b>Settings → Lab</b>, the sign-in, or a new lab's first page) lists
+        them with their names and accounts; the lab there now is set aside in its place, so either step can be undone the same
+        way. Nothing is deleted.</p>
+      <h2 id="a-lab-server">A lab server</h2>
+      <p>A server backs up every night, restores the newest backup every week to prove it works, and can keep encrypted copies
+        off-site — see <a href="../server.html#safe">Keeping the data safe</a>.</p>
+      <h2 id="lab-key">The lab's key</h2>
+      <p>Every lab has its own key. The server's nightly backups, <b>Save the whole lab</b> files and the copies on your
+        computers are locked with it, so anyone who gets hold of one (a lost laptop, a backup disk, a file sent to the wrong
+        person) sees only random bytes. The server, and the desktop apps of the lab's admins that join it, hold the key and open
+        these files for you; you never type it in day to day.</p>
+      <ul>
+        <li><b>Settings → Your data → Lab key</b> (admins) shows the key and when its recovery key was last shown, and to whom.
+          <b>Show the recovery key</b> asks for your password, then shows it. Write it down or keep it in a password manager,
+          away from the backups.</li>
+        <li>If the server and every admin's computer were lost, the recovery key is the only way to open a backup. A new server
+          restores with it (<a href="restore-a-backup.html#lab-server">Restore a backup</a>), and a lab file or copy opens with it
+          under <b>A lab back without its key</b> on the same page, or when you bring the lab file in.</li>
+        <li>Anyone with the recovery key can read the lab's backups: keep it like the server's own password.</li>
+      </ul>
+      <h2 id="copies">A copy of the lab on your computer</h2>
+      <p>When the desktop app joins your lab (<b>Open your lab</b>, below), it keeps a copy of the lab on that computer by itself,
+        so the lab's records live on more than one machine: a fresh one every day while the app is open, checked, the last 14
+        kept, with the uploaded files mirrored. <b>Settings → Devices &amp; copies</b> on the computer shows when the last copy
+        was made.</p>
+      <p>A computer that shouldn't join can still keep a copy with a key: on the server, <b>Settings → Devices &amp; copies</b>,
+        name the computer and <b>Make a key</b> (shown once); in that computer's desktop app, enter the server's address and the
+        key, and <b>Save and copy now</b>. (Admins always may; members when <b>Settings → People &amp; access → What members may
+        do</b> allows it.) <b>Revoke</b> stops a computer from taking more.</p>
+      <p>Each copy is locked with the lab's key and with that computer's own, so it opens on that computer and nowhere else
+        without the recovery key. An admin's copy is the whole lab, and can rebuild the server if it's ever lost
+        (<a href="../server.html#move">how</a>): treat a computer holding one like the server itself. A member's copy holds what
+        they can see in the app: no one's password, not other people's private notebook pages, personal databases or personal
+        to-dos and events, not the Audit log. Guests can't keep a copy.</p>
+      <h2 id="devices">One lab on many devices</h2>
+      <p>One device holds the lab's <b>master copy</b>; every other one works on it through its address, so nothing is ever
+        merged and nothing written in two places is lost. <b>Settings → Devices &amp; copies → Devices</b> shows which device it is, and every
+        computer linked to the lab: how it uses the lab, its version, when it was last heard from.</p>
+      <h3 id="your-devices">Your devices</h3>
+      <p>Every computer, phone and browser you are signed in on is one of your devices, listed under <b>Your devices</b> in
+        <b>Settings → Devices &amp; copies</b>: what it is, when it was last seen and from where. Rename one by typing its new
+        name; <b>Sign out</b> ends it there at once, without changing your password (a lost phone, a shared computer). Changing
+        your password in <b>Settings → Profile</b> signs out the rest as well, your apps, API tokens and AI assistant
+        connections included, unless you untick <b>Sign out my apps, API tokens and AI assistant connections too</b>. Admins
+        also see <b>Everyone's devices</b>.</p>
+      <ul>
+        <li><b>The desktop app joins the lab as one of your devices.</b> <b>Open your lab</b> (on a new desktop app's first page,
+          or <b>Go → Your Lab's BioManager</b>) finds the lab's address, then asks you to sign in as you do at the lab. Signed in
+          with Google or Microsoft? <b>Use a code</b>: it shows a code to type under <b>A device shows a code?</b> on a
+          computer or phone already signed in. The app's window then works on the lab through the app itself, never the
+          server's page, and keeps its daily copy. <b>Go → This Computer's BioManager</b> comes back to its own lab, and
+          <b>Go → Your Lab's BioManager</b> returns to the lab. <b>Sign out</b> in its window asks <b>Sign this computer out of
+          the lab?</b>, which ends the device and forgets what it kept of the lab.</li>
+        <li><b>The phone apps</b> become one of your devices once you sign in through them, which lets them keep the facility
+          on the phone for working without a signal (<a href="phones-and-cage-cards.html#offline">Working offline</a>).</li>
+        <li><b>A browser</b> you sign in on is listed too; signing it out from another device signs it out there.</li>
+      </ul>
+      <ul>
+        <li><b>A lab server</b> is the master copy unless an admin hands it on.</li>
+        <li><b>Open the lab in this window</b> (a linked desktop): the app joins the lab as one of your devices, as above.</li>
+        <li><b>Share this lab on the network</b> (a desktop, admins): the computer becomes the master for every device on the
+          same network, which opens the address it shows and signs in with an account there. It must stay on and awake. The
+          connection isn't encrypted, so share only on a network you trust; for anywhere else, a lab server. Its own pages
+          (setting up a server, its copies, its devices) are never offered to another device.</li>
+        <li><b>Make it the master</b> (on the master, admins): for a linked desktop with an admin's key, open now, on the same
+          version. Within a minute it freezes the master (read only, so no change is lost), takes a last copy, keeps its own
+          data in <code>backups/before-taking-over-….db</code>, and shares the lab on its network. The old master stays read
+          only, with a banner pointing everyone there. Everyone signs in again with their lab account. Sign-ins to other
+          services (Google Calendar) are not carried and are connected again.</li>
+        <li><b>Give the master copy back</b> (on the desktop holding it): its database and new files go back; the other device
+          keeps what it had in <code>backups/before-taking-back-….db</code> and is the master again. The desktop turns read only
+          and opens the lab there; <b>Go back to this computer's own lab</b> restores what it had before it took over.</li>
+        <li>If the computer holding the master copy is lost, an admin on the old master chooses <b>Make this the master
+          again</b>: what was changed on the lost computer since is not there.</li>
+      </ul>
+      <h2 id="everyone">Getting your data out</h2>
+      <p><b>Export</b> on any sheet downloads what it shows as CSV, which opens in Excel. On the Mice sheet, <b>Export → Excel</b>
+        is a workbook that <b>Import from Excel</b> reads back. A note that starts with <code>=</code> stays text in every export,
+        never a formula. <b>Export my data</b> (in <b>Settings → Your data</b>) downloads your own mice, cages, weights,
+        experiments and plasmids as CSV, each plasmid's sequence as a GenBank file with its features and the files kept with it, your notebook pages and
+        your profile, in one zip.</p>
+      <h2 id="counts">What BioManager sends its makers</h2>
+      <p>Your records never leave your computer or your lab's server, except where you send them yourself: a calendar or
+        email you connect, or an AI model outside the lab that you choose (<a href="ai-panel.html#model">The AI panel</a>).
+        None of it goes to BioManager's makers. BioManager is free, and a few anonymous counts are how its
+        makers can show that labs rely on it and see which parts to improve first. Each installation sends one short message a
+        day, with counts only:</p>
+      <ul>
+        <li>the version, whether it is the desktop app or a server, the operating system and the kind of database;</li>
+        <li>how many members, and how many changed something this week, as ranges (1, 2–5, 6–15, 16–50, 51+);</li>
+        <li>which built-in functions are on, and how many databases of each kind;</li>
+        <li>a random id for the installation, so a lab counts once.</li>
+      </ul>
+      <p>Never names, email addresses, anything anyone wrote, what your databases are called, or the computer's name or address.
+        It goes to PostHog, which is asked not to work out where it came from. Admins see exactly what is sent on the
+        <b>Usage report</b> (<b>Help → Send feedback → Usage report</b>). The counts are on unless an admin switches off
+        <b>Share anonymous counts with BioManager's makers</b> in <b>Settings → General</b> (or <b>Switch off</b> on the Usage
+        report). On a
+        server, <code>BIOMANAGER_TELEMETRY=0</code> (or <code>DO_NOT_TRACK=1</code>) in <code>.env</code> turns it off for good.</p>
+      <p>Apart from these counts, the only words of yours that reach BioManager's makers are a feedback note you send them yourself,
+        with <b>Also send this to BioManager's makers</b> ticked (<a href="feedback.html">Feedback</a>): that note, its page and the
+        version, and a way to reach you if you gave one.</p>
+    <!-- /page -->
+      <nav class="pager" aria-label="Previous / Next"><a class="prev" href="lab-setup.html"><small>Previous</small>Lab setup</a><a class="next" href="restore-a-backup.html"><small>Next</small>Restore a backup</a></nav>
+      <div class="helpful" data-pagefind-ignore>
+        <span>Was this page helpful?</span>
+        <button type="button" data-helpful="yes" aria-pressed="false">Yes</button>
+        <a class="btn btn-small" data-helpful="no" href="https://github.com/gaspolymerase/biomanager/issues/new?title=Guide: Your%20data%20and%20backups&amp;body=Page: https://biomanager.org/guide/your-data%0A%0AWhat%20was%20unclear%20or%20missing:" target="_blank" rel="noopener">No</a>
+      </div>
+  </main>
+  <nav class="docs-rail" aria-label="On this page">
+      <p>On this page · 9 min read</p>
+      <ol>
+        <li class="lvl2"><a href="#the-desktop-app">The desktop app</a></li>
+        <li class="lvl3"><a href="#whole-lab">The whole lab in one file</a></li>
+        <li class="lvl3"><a href="#set-aside">Labs set aside</a></li>
+        <li class="lvl2"><a href="#a-lab-server">A lab server</a></li>
+        <li class="lvl2"><a href="#lab-key">The lab&#x27;s key</a></li>
+        <li class="lvl2"><a href="#copies">A copy of the lab on your computer</a></li>
+        <li class="lvl2"><a href="#devices">One lab on many devices</a></li>
+        <li class="lvl3"><a href="#your-devices">Your devices</a></li>
+        <li class="lvl2"><a href="#everyone">Getting your data out</a></li>
+        <li class="lvl2"><a href="#counts">What BioManager sends its makers</a></li>
+      </ol>
+    </nav>
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-about">
+        <div class="brand"><img src="../assets/icon.svg" alt="" width="22" height="22">BioManager</div>
+        <p>BioManager is free and open source. If it helps your lab, a star on GitHub helps other labs find it; an issue there tells us what to fix or build next.</p>
+        <div class="footer-btns">
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager"><svg class="star" width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#star"/></svg>Star on GitHub</a>
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager/issues/new/choose"><svg width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#github"/></svg>Send feedback</a>
+        </div>
+      </div>
+      <nav class="footer-cols" aria-label="Site map">
+        <div>
+          <p class="footer-h">Product</p>
+          <ul>
+            <li><a href="../features.html">Features</a></li>
+            <li><a href="../download.html">Download</a></li>
+            <li><a href="../server.html">Run it for your lab</a></li>
+            <li><a href="../bioanalyst.html">BioAnalyst</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/releases">All releases</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">Learn</p>
+          <ul>
+            <li><a href="../guide.html">User guide</a></li>
+            <li><a href="../guide/try-it-first.html">Try it first</a></li>
+            <li><a href="../guide/coming-from-excel.html">Coming from Excel</a></li>
+            <li><a href="../guide/troubleshooting.html">Troubleshooting</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">Project</p>
+          <ul>
+            <li><a href="https://github.com/gaspolymerase/biomanager">Source on GitHub</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 licence</a></li>
+            <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="../terms.html">Terms</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <p class="footer-legal">Released under the <a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 licence</a>. Icons from <a href="https://lucide.dev">Lucide</a> (ISC licence), with the lab's own drawn for BioManager. Text in <a href="https://vercel.com/font">Geist</a> (SIL Open Font Licence). The people and records in the screenshots and clips are made up.</p>
+  </div>
+</footer>
+<script src="../site.js?v=e2f2c57af9"></script>
+</body>
+</html>

@@ -1,0 +1,1368 @@
+{% extends "base.html" %}
+{% from "_db_actions.html" import db_actions with context %}
+{% from "_rack_grid.html" import rack_grid, rack_dialog, view_switch with context %}
+{% import "_sheet.html" as sheet_ui with context %}
+{% import "_sharing.html" as sharing with context %}
+
+{% set view_meta = colony_view_meta.get(active_view, {}) %}
+{# The mouse sheet's table, and the column number of its Transgene 1 (the
+   checkbox is 0): the Cages tab reads the Columns choice people made there,
+   which data-table.js keeps by column number. A new column before the
+   transgenes moves both: a new id, so saved choices start afresh. #}
+{% from "_mouse_sheet.html" import mouse_table_id, mouse_tg1_column, mouse_payload with context %}
+
+
+
+{% block page_actions %}{{ db_actions(url_for('organisms.configure_builtin', key='colony'), current_user.role == 'admin') }}{% endblock %}
+{% block page_title %}{{ db_labels.get('colony', 'Mouse colony')|tr }} · {{ view_meta.get('label', active_view|title)|tr }}{% endblock %}
+{% block page_heading %}{{ db_labels.get('colony', 'Mouse colony')|tr }}{% endblock %}
+{% block page_subtitle %}{{ view_meta.get('blurb', '')|tr }}{% endblock %}
+{% block page_shell_class %}shell-page-wide workbench{% endblock %}
+
+{% block page_nav %}
+  <div class="page-tabs-row">
+  <nav class="seg page-tabs max-w-full overflow-x-auto" role="tablist" aria-label="{{ _('Colony views') }}">
+    {% for view_key, _code in colony_views %}
+      {% set meta = colony_view_meta.get(view_key, {}) %}
+      <a class="seg-item {% if active_view == view_key %}is-active{% endif %}"
+         href="{{ url_for('colony', view=view_key, scope=scope) }}" title="{{ meta.get('blurb', '')|tr }}"
+         role="tab" aria-selected="{{ 'true' if active_view == view_key else 'false' }}">
+        {{ icon(meta.get('icon', 'table')) }}{{ meta.get('label', view_key|title)|tr }}
+      </a>
+    {% endfor %}
+  </nav>
+
+  {# Which slice of the colony is listed. A view filter only — what you may
+     edit is decided per record, and does not change with the scope. #}
+  <div class="page-tabs-side">
+    <nav class="seg seg-sm" aria-label="{{ _('Whose records to show') }}">
+      {% for value, label in scopes %}
+        <a class="seg-item {% if scope == value %}is-active{% endif %}"
+           href="{{ url_for('colony', view=active_view, scope=value) }}" title="{{ scope_hints[value]|tr }}">
+          {{ label|tr }}
+          <span class="seg-count">
+            {%- if value == 'mine' %}{{ totals.my_mice }}
+            {%- elif value == 'shared' %}{{ totals.shared_cages }}
+            {%- elif value == 'groups' %}{{ totals.group_mice }}
+            {%- else %}{{ totals.all_mice }}{% endif -%}
+          </span>
+        </a>
+      {% endfor %}
+    </nav>
+    <details class="info-tip info-tip-end" data-popover>
+      <summary aria-label="{{ _('Whose records these are') }}" title="{{ _('Whose records these are') }}">{{ icon('info') }}</summary>
+      <div class="info-tip-pop">
+        {% if scope != 'all' %}
+          {% trans url=url_for('colony', view=active_view, scope='all') %}Showing your animals and the shared cages you work in. <a href="{{ url }}">See everyone's</a>.{% endtrans %}
+        {% elif current_user.role != 'admin' %}
+          {{ _('Records owned by other people are read-only.') }}
+        {% else %}
+          {% trans url=url_for('settings', _anchor='stats') %}Admin — you can edit anything. <a href="{{ url }}">The lab in numbers</a>.{% endtrans %}
+        {% endif %}
+      </div>
+    </details>
+  </div>
+  </div>
+  <div class="mb-3 flex flex-wrap items-center gap-3 [&:not(:has(*))]:hidden">
+    {# The colony keeps every mouse it ever had: what ended long ago waits behind a link. #}
+    {% set hidden_here = hidden[active_view] if active_view in ('mice', 'cages', 'litters') else 0 %}
+    {% if active_view == 'breeders' and (hidden.breeder_cages or hidden.breeder_mice) %}
+      <span class="text-[12px] text-muted" data-hidden-ended>
+        {% set cages = '{:,}'.format(hidden.breeder_cages) %}{% set mice = '{:,}'.format(hidden.breeder_mice) %}{% set days = hidden.days %}
+        {% set url = url_for('colony', view='breeders', scope=scope, ended='all') %}
+        {% if hidden.breeder_cages and hidden.breeder_mice %}{% trans %}Breeder cages left empty for over {{ days }} days ({{ cages }}), and mice that ended over {{ days }} days ago ({{ mice }}), aren't listed. <a href="{{ url }}">Show them</a>.{% endtrans %}
+        {% elif hidden.breeder_cages %}{% set n_hidden = cages %}{% trans %}{{ n_hidden }} empty cages, unused for over {{ days }} days ago aren't listed. <a href="{{ url }}">Show them</a>.{% endtrans %}
+        {% else %}{% set n_hidden = mice %}{% trans %}{{ n_hidden }} mice that ended over {{ days }} days ago aren't listed. <a href="{{ url }}">Show them</a>.{% endtrans %}{% endif %}
+      </span>
+    {% elif hidden_here %}
+      <span class="text-[12px] text-muted" data-hidden-ended>
+        {% set n_hidden = '{:,}'.format(hidden_here) %}{% set days = hidden.days %}
+        {% set url = url_for('colony', view=active_view, scope=scope, ended='all') %}
+        {% if active_view == 'mice' %}{% trans %}{{ n_hidden }} mice that ended over {{ days }} days ago aren't listed. <a href="{{ url }}">Show them</a>.{% endtrans %}
+        {% elif active_view == 'cages' %}{% trans %}{{ n_hidden }} empty cages, unused for over {{ days }} days ago aren't listed. <a href="{{ url }}">Show them</a>.{% endtrans %}
+        {% else %}{% trans %}{{ n_hidden }} litters born over a year ago, all ended, aren't listed. <a href="{{ url }}">Show them</a>.{% endtrans %}{% endif %}
+      </span>
+    {% elif hidden.show_ended %}
+      <span class="text-[12px] text-muted">{% trans url=url_for('colony', view=active_view, scope=scope) %}Showing everything, however long ago it ended. <a href="{{ url }}">Only recent</a>.{% endtrans %}</span>
+    {% endif %}
+  </div>
+{% endblock %}
+
+{% block content %}
+  <div class="colony-main">
+    {% for field_name, values in dropdowns.items() %}
+      <datalist id="options-{{ field_name }}">
+        {% for value in values %}
+          <option value="{{ value }}"></option>
+        {% endfor %}
+      </datalist>
+    {% endfor %}
+    <datalist id="strain-name-options">
+      {% for strain in strain_rows %}
+        <option value="{{ strain.strain_name }}"></option>
+      {% endfor %}
+    </datalist>
+    <datalist id="owner-name-options">
+      {% for username in usernames %}
+        <option value="{{ username }}"></option>
+      {% endfor %}
+    </datalist>
+
+    {# Notifications live under the bell in the header (app/notify.py). #}
+
+    {% if active_view == "mice" %}
+      {% set sheet = mouse_sheet %}
+      {# The mouse sheet. Same card, toolbar and bottom bar as every other
+         database (data-table.js drives search, sort, columns, paging);
+         cells edit in place and autosave. Widths are sized to their
+         content so dates, statuses and IDs never truncate — the sheet
+         scrolls sideways instead, with the ID column and row actions
+         pinned. #}
+      <section class="data-table-card sheet dt-held" data-table-id="{{ mouse_table_id }}"
+               data-dt-views="colony-mice" data-dt-inspector="mice" data-dt-kind="mouse"
+               {% if mouse_rows_url %}data-dt-rows-url="{{ mouse_rows_url }}"{% endif %}
+               data-selection-scope="mice"
+               data-selection-noun="mouse" data-selection-noun-plural="mice">
+        <div class="dt-toolbar">
+          <div class="dt-toolbar-search">
+            {{ icon('search', 'search-icon') }}
+            <input type="text" class="dt-search" placeholder="{{ _('Search ID, genotype, cage, note…') }}"
+                   autocomplete="off" aria-label="{{ _('Search mice') }}">
+          </div>
+          <div class="dt-chips" role="group" aria-label="{{ _('Show') }}">
+            <button type="button" class="dt-chip" data-dt-filter="" aria-pressed="true">
+              {{ _('All') }} <span class="dt-chip-count">{{ mouse_rows|length }}</span>
+            </button>
+            <button type="button" class="dt-chip" data-dt-filter="active:true" aria-pressed="false">
+              {{ _('Alive') }} <span class="dt-chip-count">{{ sheet.active_count }}</span>
+            </button>
+          </div>
+          <div class="dt-toolbar-spacer"></div>
+          <span class="sheet-save" data-save-status aria-live="polite"></span>
+          <button type="button" class="dt-toolbar-btn dt-btn-sort">{{ icon('sort') }} {{ _('Sort') }}</button>
+          <button type="button" class="dt-toolbar-btn dt-btn-hide">{{ icon('columns') }} {{ _('Columns') }}</button>
+          <button type="button" class="dt-toolbar-btn" data-on-click="openExportModal">{{ icon('download') }} {{ _('Export') }}</button>
+          <button type="button" class="dt-toolbar-btn" data-on-click="printMouseTable" data-dt-more>{{ icon('print') }} {{ _('Print') }}</button>
+          <a class="dt-toolbar-btn" data-dt-more href="{{ sheet_import_url('mice') }}" title="{{ _('Bring in the Excel or CSV sheet you kept your mice in') }}">{{ icon('import') }} {{ _('Import from Excel') }}</a>
+          <a class="dt-toolbar-btn" href="{{ url_for('batch_mice') }}">{{ icon('duplicate') }} {{ _('Add many') }}</a>
+          <button type="button" class="btn btn-primary h-8 gap-1.5 px-2.5 text-[12px]"
+                  data-mouse-edit data-mouse-payload='{{ {"owner": current_user.username, "status": "experiment"} | tojson }}'>
+            {{ icon('plus') }} {{ _('New mouse') }}
+          </button>
+        </div>
+
+        <div class="dt-scroll">
+          <table class="dt sheet-table" data-resizable="1">
+            <thead>
+              <tr>
+                <th class="sheet-pin sheet-pin-0" style="width: 40px; min-width: 40px;">
+                  <input type="checkbox" data-select-all aria-label="{{ _('Select all visible mice') }}">
+                </th>
+                <th class="dt-sortable sheet-pin sheet-pin-1" data-sort-key="mouse_id" style="width: 64px; min-width: 64px;"
+                    title="{{ _('Mouse ID. The dot is blue for a mouse under 8 weeks, green from 8 to 30 weeks, red past 30 weeks, and grey once it is not alive.') }}">
+                  <span class="dt-col-head">{{ icon('mouse', 'dt-col-icon') }}{{ _('Mouse') }}<span class="dt-sort-indicator"></span></span>
+                </th>
+                {# What is written on the animal — a tag number, RF/LB, a tattoo —
+                   beside the number BioManager gives it (issue #39). #}
+                <th class="dt-sortable" data-sort-key="ear_tag" style="width: 80px;"
+                    title="{{ _('How the mouse itself is marked: an ear tag number, an ear punch such as RF or LB, a tail tattoo, or however your lab labels them. The Mouse number stays its identity; untick it under Columns if you don’t use it.') }}">
+                  <span class="dt-col-head">{{ icon('tag', 'dt-col-icon') }}{{ _('Custom tag') }}<span class="dt-sort-indicator"></span></span>
+                </th>
+                <th class="dt-sortable" data-sort-key="strain" style="width: 104px;"
+                    title="{{ _('The mouse’s strain or background, such as C57BL/6J. Pick one or type your own; the choices are under Dropdowns.') }}">
+                  <span class="dt-col-head">{{ icon('sitemap', 'dt-col-icon') }}{{ _('Strain') }}<span class="dt-sort-indicator"></span></span>
+                </th>
+                <th class="dt-sortable" data-sort-key="gender" style="width: 56px;">
+                  <span class="dt-col-head">{{ icon('sex', 'dt-col-icon') }}{{ _('Sex') }}<span class="dt-sort-indicator"></span></span>
+                </th>
+                <th class="dt-sortable" data-sort-key="age" style="width: 56px;" data-num title="{{ _("Age from the litter's date of birth") }}">
+                  <span class="dt-col-head">{{ icon('age', 'dt-col-icon') }}{{ _('Age') }}<span class="dt-sort-indicator"></span></span>
+                </th>
+                <th class="dt-sortable" data-sort-key="status" style="width: 108px;" title="{{ _('What the mouse is for: experiment, breeder, geno…') }}">
+                  <span class="dt-col-head">{{ icon('status', 'dt-col-icon') }}{{ _('Status') }}<span class="dt-sort-indicator"></span></span>
+                </th>
+                {% for n in range(1, 5) %}
+                  <th class="dt-sortable" data-sort-key="transgene_{{ n }}" style="width: 116px;"
+                      {% if n > 2 and not sheet.tg_used[n - 1] %}data-default-hidden="1"{% endif %}>
+                    <span class="dt-col-head">{{ icon('dna', 'dt-col-icon') }}{{ _('Transgene %(n)s', n=n) }}<span class="dt-sort-indicator"></span></span>
+                  </th>
+                {% endfor %}
+                <th class="dt-sortable" data-sort-key="cage_id" style="width: 60px;" title="{{ _('Type “new” to allocate the next cage') }}">
+                  <span class="dt-col-head">{{ icon('cage', 'dt-col-icon') }}{{ _('Cage') }}<span class="dt-sort-indicator"></span></span>
+                </th>
+                <th class="dt-sortable" data-sort-key="cage_rack" style="width: 88px;" title="{{ _("The cage's rack") }}">
+                  <span class="dt-col-head">{{ icon('grid', 'dt-col-icon') }}{{ _('Rack') }}<span class="dt-sort-indicator"></span></span>
+                </th>
+                <th class="dt-sortable" data-sort-key="cage_position" style="width: 56px;" data-dt-label="{{ _('Position') }}" title="{{ _("Position in the rack, named by the rack's scheme (e.g. D7)") }}">
+                  <span class="dt-col-head">{{ icon('position', 'dt-col-icon') }}{{ _('Pos') }}<span class="dt-sort-indicator"></span></span>
+                </th>
+                <th class="dt-sortable" data-sort-key="owner" style="width: 64px;">
+                  <span class="dt-col-head">{{ icon('user', 'dt-col-icon') }}{{ _('Owner') }}<span class="dt-sort-indicator"></span></span>
+                </th>
+                <th class="dt-sortable" data-sort-key="litter_id" data-sort-type="text" style="width: 100px;">
+                  <span class="dt-col-head">{{ icon('litter', 'dt-col-icon') }}{{ _('Litter') }}<span class="dt-sort-indicator"></span></span>
+                </th>
+                <th class="dt-sortable" data-sort-key="date_of_birth" style="width: 112px;">
+                  <span class="dt-col-head">{{ icon('born', 'dt-col-icon') }}{{ _('Born') }}<span class="dt-sort-indicator"></span></span>
+                </th>
+                <th class="dt-sortable" data-sort-key="date_of_death" style="width: 112px;">
+                  <span class="dt-col-head">{{ icon('died', 'dt-col-icon') }}{{ _('Died') }}<span class="dt-sort-indicator"></span></span>
+                </th>
+                <th class="dt-sortable" data-sort-key="cage_location" style="width: 108px;" title="{{ _('Free-text location note for the cage (room, shelf…)') }}"
+                    {% if not sheet.location_notes_used %}data-default-hidden="1"{% endif %}>
+                  <span class="dt-col-head">{{ icon('location', 'dt-col-icon') }}{{ _('Location note') }}<span class="dt-sort-indicator"></span></span>
+                </th>
+                <th class="dt-sortable" data-sort-key="note" style="min-width: 188px;">
+                  <span class="dt-col-head">{{ icon('note', 'dt-col-icon') }}{{ _('Note') }}<span class="dt-sort-indicator"></span></span>
+                </th>
+                {# Columns this lab added (Configure → Your own columns). #}
+                {% for fd in custom_columns %}
+                  <th class="dt-sortable" data-sort-key="attr_{{ fd.key }}" style="width: {{ fd.width }}px;">
+                    <span class="dt-col-head">{% if fd.icon %}{{ icon(fd.icon, 'dt-col-icon') }}{% endif %}{{ fd.label|tr }}<span class="dt-sort-indicator"></span></span>
+                  </th>
+                {% endfor %}
+                <th class="sheet-pin sheet-pin-end" style="width: 96px; min-width: 96px;"><span class="sr-only">{{ _('Actions') }}</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% with sheet_rows=mouse_sheet_rows, fragment=False %}{% include "_mouse_rows.html" %}{% endwith %}
+            </tbody>
+          </table>
+          {# A sheet the server pages: the mice not drawn, as data-table.js reads a row (app.py, mouse_stub). #}
+          {% if mouse_stubs %}<script type="application/json" data-dt-stubs>{{ mouse_stubs | stubs_json }}</script>{% endif %}
+        </div>
+
+        {# One form per row. They live outside the table so the markup stays
+           valid; each cell joins its row's form through form="…". They
+           join the page when used (static/row-forms.js, BioRowForms). #}
+        <template data-row-forms>
+        {% with sheet_rows=mouse_sheet_rows %}{% include "_mouse_row_forms.html" %}{% endwith %}
+        </template>
+
+        <div class="dt-bottom-bar">
+          {{ sheet_ui.quick_add(url_for('create_blank_mouse'), _('New mouse')) }}
+          <span class="dt-bottom-count dt-count">{{ ngettext('%(num)s mouse', '%(num)s mice', mouse_rows|length) }}</span>
+          <div class="dt-bottom-spacer"></div>
+          <div class="dt-pagination">
+            <span class="dt-page-label">{{ _('Page %(n)s', n=1) }}</span>
+            <button type="button" class="dt-prev" aria-label="{{ _('Previous page') }}">{{ icon('chevron-left') }}</button>
+            <button type="button" class="dt-next" aria-label="{{ _('Next page') }}">{{ icon('chevron-right') }}</button>
+            <select class="dt-page-size" aria-label="{{ _('Rows per page') }}">
+              <option value="50">50</option>
+              <option value="100" selected>100</option>
+              <option value="250">250</option>
+              <option value="100000">{{ _('All') }}</option>
+            </select>
+            <span>{{ _('per page') }}</span>
+          </div>
+        </div>
+
+        {# Batch actions. Appears only when rows are ticked; every form here
+           receives the checked ids from static/selection-bar.js. #}
+        {# The floating capsule (static/selection-bar.js): Move to cage, Set
+           status and Weigh on the bar, each with its key; Set a field, Add to
+           experiment and Sac under ···. #}
+        <div class="selbar" data-selection-bar hidden>
+          <span class="selbar-count" data-selection-count></span>
+
+          <form method="post" action="{{ url_for('bulk_update_mice') }}" data-selection-form
+                data-selbar-label="{{ _('Move to cage') }}" data-key="M">
+            <input type="hidden" name="field" value="cage_id">
+            <input name="value" placeholder="{{ _('Cage, or “new”') }}" list="mouse-bulk-cages"
+                   aria-label="{{ _('Cage') }}" required autocomplete="off">
+            <datalist id="mouse-bulk-cages">{% for c in mouse_rows|map(attribute='cage_id')|select|unique|sort %}<option value="{{ c }}"></option>{% endfor %}</datalist>
+            <button type="submit" class="btn btn-sm btn-primary">{{ _('Move') }}</button>
+          </form>
+
+          <form method="post" action="{{ url_for('bulk_update_mice') }}" data-selection-form
+                data-selbar-label="{{ _('Set status') }}" data-key="S">
+            <input type="hidden" name="field" value="status">
+            <select name="value" aria-label="{{ _('Status') }}">
+              {% for st in sheet.status_choices %}<option value="{{ st }}">{{ st|tr }}</option>{% endfor %}
+            </select>
+            <button type="submit" class="btn btn-sm btn-primary">{{ _('Set') }}</button>
+          </form>
+
+          {# One weight per ticked mouse, on one day: the rows are filled in
+             as the panel opens (data-weigh-form, below). #}
+          <form method="post" action="{{ url_for('bulk_weigh_mice') }}" data-selection-form
+                data-selbar-label="{{ _('Weigh') }}" data-key="W" data-weigh-form>
+            <label class="selbar-weigh-day">{{ _('Day') }} <input type="date" name="weigh_date"></label>
+            <div class="selbar-weighs" data-weigh-rows></div>
+            <button type="submit" class="btn btn-sm btn-primary">{{ _('Save weights') }}</button>
+          </form>
+
+          <form method="post" action="{{ url_for('bulk_update_mice') }}"
+                data-selection-form data-selbar-more data-selbar-label="{{ _('Set a field…') }}" data-key="F">
+            {# The value box follows the field chosen (static/selection-bar.js):
+               a date picker for a date, the field's own choices offered. #}
+            <select name="field" aria-label="{{ _('Field to set') }}" data-bulk-field>
+              <option value="owner" data-options="{{ usernames|join('\n') }}">{{ _('Owner') }}</option>
+              <option value="status" data-options="{{ sheet.status_choices|join('\n') }}">{{ _('Status') }}</option>
+              <option value="strain" data-options="{{ dropdowns.get('strain', [])|join('\n') }}">{{ _('Strain') }}</option>
+              <option value="gender" data-options="{{ sheet.gender_choices|join('\n') }}">{{ _('Sex') }}</option>
+              <option value="genotype" data-options="{{ strain_rows|map(attribute='strain_name')|join('\n') }}">{{ _('Transgenes (“Ai14; Cre”)') }}</option>
+              <option value="cage_id">{{ _('Cage') }}</option>
+              <option value="litter_id">{{ _('Litter') }}</option>
+              <option value="date_of_birth" data-type="date">{{ _('Date of birth') }}</option>
+              <option value="date_of_death" data-type="date">{{ _('Date of death') }}</option>
+              <option value="note">{{ _('Note') }}</option>
+              {% for fd in custom_columns_all %}<option value="attr_{{ fd.key }}" data-type="{{ fd.type }}"
+                {%- if fd.type == 'user' %} data-options="{{ usernames|join('\n') }}"{% elif fd.options %} data-options="{{ fd.options|join('\n') }}"{% endif %}>{{ fd.label|tr }}</option>{% endfor %}
+            </select>
+            <input name="value" placeholder="{{ _('new value') }}" list="mouse-bulk-value-options"
+                   aria-label="{{ _('New value') }}" data-bulk-value>
+            <datalist id="mouse-bulk-value-options"></datalist>
+            <button type="submit" class="btn btn-sm btn-primary">{{ _('Set') }}</button>
+          </form>
+
+          {% if open_experiments %}
+            <form method="post" action="{{ url_for('bulk_add_to_experiment') }}"
+                  data-selection-form data-selbar-more data-key="E">
+              <select name="experiment_id" aria-label="{{ _('Experiment') }}">
+                {% for exp in open_experiments %}
+                  <option value="{{ exp.id }}"{% if exp.fixed %} data-ask-reason="{{ _('%(name)s was started with a plan: adding mice changes its groups. Why?', name=exp.name) }}"{% endif %}>{{ exp.name }}</option>
+                {% endfor %}
+              </select>
+              <input name="treatment_group" placeholder="{{ _('treatment group') }}"
+                     list="options-purpose" aria-label="{{ _('Treatment group') }}">
+              <button type="submit" class="btn btn-sm btn-primary">{{ _('Add to experiment') }}</button>
+            </form>
+          {% endif %}
+
+          <form method="post" action="{{ url_for('bulk_sac_mice') }}"
+                data-selection-form data-selbar-more
+                data-confirm="{{ _("Mark {n} mouse record(s) as sac'd today?") }}">
+            <button type="submit" class="btn btn-sm btn-danger">{{ _('Sac') }}</button>
+          </form>
+
+          <div class="selbar-spacer"></div>
+          <button type="button" class="btn btn-sm btn-ghost" data-selection-clear>{{ _('Clear') }}</button>
+        </div>
+      </section>
+
+    {% elif active_view == "cages" %}
+      {% set cs = cage_sheet %}
+      <div data-layout-scope>
+        <div class="mb-3 flex flex-wrap items-center gap-2.5">
+          {{ view_switch('mouse-cages', _('Table'), _('Rack grid'), _('Cards')) }}
+          <details class="info-tip" data-popover>
+            <summary aria-label="{{ _('About racks and positions') }}" title="{{ _('About racks and positions') }}">{{ icon('info') }}</summary>
+            <div class="info-tip-pop">
+              {{ _('Set a cage’s <strong>Rack</strong> and <strong>Position</strong> here, in the mouse sheet, or by dragging on the rack grid.') }}
+              {{ _('Each rack names its positions its own way (A1, 1-1, 37…); change it with Edit beside the rack on the rack grid.') }}
+            </div>
+          </details>
+        </div>
+
+        <div data-layout-panel="grid" hidden>
+          <section class="data-table-card">
+            {{ rack_grid('mouse-cages', cage_racks,
+                         url_for('place_cage', cage_row_id=0)|replace('/0/', '/{id}/'),
+                         rack_noun='rack', rack_dialog_id='mouse-rack-dialog',
+                         empty_text=_('No racks yet. Use New rack to add one; cages whose location names it will appear.'),
+                         src=cage_grid_url) }}
+          </section>
+        </div>
+
+        {# Cards: one card per cage with its mice and actions, as the Cages tab
+           used to be. The cards are the table's own cage panels, moved here
+           while this layout is shown (so each field and button works and
+           saves the same); a card's head says where the cage is and what it is. #}
+        <div data-layout-panel="cards" hidden>
+          <section class="data-table-card cage-cards-panel" data-cage-cards-panel>
+            <div class="dt-toolbar">
+              <div class="dt-toolbar-search">
+                {{ icon('search', 'search-icon') }}
+                <input type="text" class="dt-search" placeholder="{{ _('Search cage, mouse, genotype, owner…') }}"
+                       autocomplete="off" aria-label="{{ _('Search cage cards') }}" data-cage-card-search>
+              </div>
+              {# All · Active (living mice) · one chip per purpose in the lab's
+                 purpose choices (Configure), each showing only its cages with
+                 living mice; past cages stay under All. CLAUDE.md: "The mouse colony's words". #}
+              <div class="dt-chips" role="group" aria-label="{{ _('Show') }}">
+                <button type="button" class="dt-chip" data-cage-card-filter="" aria-pressed="false">
+                  {{ _('All') }} <span class="dt-chip-count">{{ cage_rows|length }}</span>
+                </button>
+                <button type="button" class="dt-chip" data-cage-card-filter="active" aria-pressed="true" title="{{ _('Cages with living mice') }}">
+                  {{ _('Active') }} <span class="dt-chip-count">{{ cs.active_count }}</span>
+                </button>
+                {% for key, label, n in cs.purposes %}
+                  <button type="button" class="dt-chip" data-cage-card-filter="purpose:{{ key }}" aria-pressed="false"
+                          title="{{ _('%(purpose)s cages with living mice', purpose=label|tr('cage purpose')) }}">{{ label|tr('cage purpose') }} <span class="dt-chip-count">{{ n }}</span></button>
+                {% endfor %}
+              </div>
+              <div class="dt-toolbar-spacer"></div>
+              <a class="dt-toolbar-btn" href="{{ url_for('labels.cage_cards', scope=scope) }}"
+                 title="{{ _('Printable cards for the cages in this scope') }}">{{ icon('qrcode') }} {{ _('Cage cards') }}</a>
+              <button type="button" class="btn btn-primary" data-record-edit="cage-dialog"
+                      data-record-payload='{{ {"purpose": "Experiment", "count": 1} | tojson }}'>
+                {{ icon('plus') }} {{ _('New cage') }}
+              </button>
+            </div>
+            <p class="muted-inline px-3 pb-3" data-cage-cards-loading hidden>{{ _('Loading the cages…') }}</p>
+            <div class="cage-card-grid sheet-table" data-autosave-sheet data-cage-cards></div>
+            <p class="muted-inline px-3 pb-3" data-cage-cards-none hidden>{{ _('No cages match.') }}</p>
+          </section>
+        </div>
+
+        <div data-layout-panel="table">
+          {{ sheet_ui.owners_list(usernames) }}
+          {# The cage sheet: one row per cage, laid out like the mouse sheet.
+             Cells save as you type (static/sheet.js); the chevron opens a
+             sub-row with the cage's mice and its breeding actions. Its rows
+             all stay on the page (data-dt-keep-rows): the cards view, Open
+             all and a scanned cage look for them there. #}
+          <section class="data-table-card sheet cage-sheet dt-held" data-table-id="cages-v3" data-dt-keep-rows
+                   data-dt-views="colony-cages" data-dt-inspector="cages" data-dt-kind="cage"
+                   {% if cage_rows_url %}data-dt-rows-url="{{ cage_rows_url }}"{% endif %}
+                   data-noun="cage" data-noun-plural="cages" data-export-name="cages"
+                   data-autosave-sheet data-selection-scope="cages"
+                   data-selection-noun="cage" data-selection-noun-plural="cages">
+            <div class="dt-toolbar">
+              <div class="dt-toolbar-search">
+                {{ icon('search', 'search-icon') }}
+                <input type="text" class="dt-search" placeholder="{{ _('Search cage, mouse, genotype, owner…') }}"
+                       autocomplete="off" aria-label="{{ _('Search cages') }}">
+              </div>
+              <div class="dt-chips" role="group" aria-label="{{ _('Show') }}">
+                <button type="button" class="dt-chip" data-dt-filter="" aria-pressed="true">
+                  {{ _('All') }} <span class="dt-chip-count">{{ cage_rows|length }}</span>
+                </button>
+                <button type="button" class="dt-chip" data-dt-filter="active:true" aria-pressed="false"
+                        title="{{ _('Cages with living mice') }}">
+                  {{ _('Active') }} <span class="dt-chip-count">{{ cs.active_count }}</span>
+                </button>
+                {% for key, label, n in cs.purposes %}
+                  <button type="button" class="dt-chip" data-dt-filter="purpose:{{ key }}" data-dt-also="active:true" aria-pressed="false"
+                          title="{{ _('%(purpose)s cages with living mice', purpose=label|tr('cage purpose')) }}">{{ label|tr('cage purpose') }} <span class="dt-chip-count">{{ n }}</span></button>
+                {% endfor %}
+              </div>
+              <div class="dt-toolbar-spacer"></div>
+              {{ sheet_ui.tools() }}
+              <button type="button" class="dt-toolbar-btn" data-cage-expand-all aria-pressed="true"
+                      title="{{ _('Fold every cage to its row, or open them all again') }}">{{ icon('chevron-down') }} <span>{{ _('Close all') }}</span></button>
+              <a class="dt-toolbar-btn" href="{{ url_for('labels.cage_cards', scope=scope) }}"
+                 title="{{ _('Printable cards for the cages in this scope') }}">{{ icon('qrcode') }} {{ _('Cage cards') }}</a>
+              <button type="button" class="btn btn-primary" data-record-edit="cage-dialog"
+                      data-record-payload='{{ {"purpose": "Experiment", "count": 1} | tojson }}'>
+                {{ icon('plus') }} {{ _('New cage') }}
+              </button>
+            </div>
+
+            <div class="dt-scroll">
+              <table class="dt sheet-table" data-resizable="1">
+                <thead>
+                  <tr>
+                    <th class="sheet-pin sheet-pin-0" style="width: 40px; min-width: 40px;">
+                      <input type="checkbox" data-select-all aria-label="{{ _('Select all visible cages') }}">
+                    </th>
+                    <th class="dt-sortable sheet-pin sheet-pin-1" data-sort-key="cage_id" style="width: 84px; min-width: 84px;"
+                        title="{{ _('Cage ID. The dot is green while the cage holds living mice.') }}">
+                      <span class="dt-col-head">{{ icon('cage', 'dt-col-icon') }}{{ _('Cage') }}<span class="dt-sort-indicator"></span></span>
+                    </th>
+                    <th class="dt-sortable" data-sort-key="card_id" style="width: 88px;" data-default-hidden="1" title="{{ _("The number on the facility's own cage card, if it has one") }}">
+                      <span class="dt-col-head">{{ icon('barcode', 'dt-col-icon') }}{{ _('Card ID') }}<span class="dt-sort-indicator"></span></span>
+                    </th>
+                    <th class="dt-sortable" data-sort-key="rack_name" style="width: 84px;">
+                      <span class="dt-col-head">{{ icon('grid', 'dt-col-icon') }}{{ _('Rack') }}<span class="dt-sort-indicator"></span></span>
+                    </th>
+                    <th class="dt-sortable" data-sort-key="position" style="width: 60px;" data-dt-label="{{ _('Position') }}" title="{{ _("Position in the rack, named by the rack's scheme (e.g. D7)") }}">
+                      <span class="dt-col-head">{{ icon('position', 'dt-col-icon') }}{{ _('Pos') }}<span class="dt-sort-indicator"></span></span>
+                    </th>
+                    <th class="dt-sortable" data-sort-key="purpose" style="width: 104px;" title="{{ _('What the cage is for. Breeder: the lab’s breeding stock, shared with the lab unless its owner makes it personal. Breeding: mating now; only it has Litter born, Genotyping and Wean. Experiment: in an experiment.') }}">
+                      <span class="dt-col-head">{{ icon('tag', 'dt-col-icon') }}{{ _('Purpose') }}<span class="dt-sort-indicator"></span></span>
+                    </th>
+                    <th class="dt-sortable" data-sort-key="mice" style="width: 60px;" data-num title="{{ _('Living mice, by sex') }}">
+                      <span class="dt-col-head">{{ icon('mouse', 'dt-col-icon') }}{{ _('Mice') }}<span class="dt-sort-indicator"></span></span>
+                    </th>
+                    <th class="dt-sortable" data-sort-key="date_give_birth" style="width: 116px;" title="{{ _("When the cage's litter was born; its pups' litter, if any") }}">
+                      <span class="dt-col-head">{{ icon('born', 'dt-col-icon') }}{{ _('Litter born') }}<span class="dt-sort-indicator"></span></span>
+                    </th>
+                    <th class="dt-sortable" data-sort-key="wean_due" style="width: 100px;" title="{{ _('Litter born + %(days)s days (P%(days)s)', days=wean_offset_days) }}">
+                      <span class="dt-col-head">{{ icon('calendar-clock', 'dt-col-icon') }}{{ _('Wean due') }}<span class="dt-sort-indicator"></span></span>
+                    </th>
+                    <th class="dt-sortable" data-sort-key="genotype_summary" style="width: 136px;"
+                        title="{{ _("The cage's genotype summary; when empty, what its living mice carry is shown in grey") }}">
+                      <span class="dt-col-head">{{ icon('dna', 'dt-col-icon') }}{{ _('Strain / genotype') }}<span class="dt-sort-indicator"></span></span>
+                    </th>
+                    <th class="dt-sortable" data-sort-key="owner" style="width: 60px;">
+                      <span class="dt-col-head">{{ icon('user', 'dt-col-icon') }}{{ _('Owner') }}<span class="dt-sort-indicator"></span></span>
+                    </th>
+                    <th class="dt-sortable" data-sort-key="is_shared" style="width: 96px;" title="{{ _('A shared cage is editable by the whole lab, or by one project group') }}">
+                      <span class="dt-col-head">{{ icon('users', 'dt-col-icon') }}{{ _('Shared') }}<span class="dt-sort-indicator"></span></span>
+                    </th>
+                    <th class="dt-sortable" data-sort-key="cage_location" style="width: 112px;" title="{{ _('Free-text location note (room, shelf…)') }}"
+                        {% if not cs.location_notes_used %}data-default-hidden="1"{% endif %}>
+                      <span class="dt-col-head">{{ icon('location', 'dt-col-icon') }}{{ _('Location note') }}<span class="dt-sort-indicator"></span></span>
+                    </th>
+                    <th class="dt-sortable" data-sort-key="notes" style="width: 120px; min-width: 80px;" data-default-hidden="1">
+                      <span class="dt-col-head">{{ icon('note', 'dt-col-icon') }}{{ _('Note') }}<span class="dt-sort-indicator"></span></span>
+                    </th>
+                    <th class="sheet-pin sheet-pin-end" style="width: 64px; min-width: 64px;"><span class="sr-only">{{ _('Actions') }}</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% with sheet_rows=cage_sheet_rows, fragment=False %}{% include "_cage_rows.html" %}{% endwith %}
+                </tbody>
+              </table>
+              {# A sheet the server pages: the cages not drawn, as data-table.js reads a row (app.py, cage_stub). #}
+              {% if cage_stubs %}<script type="application/json" data-dt-stubs>{{ cage_stubs | stubs_json }}</script>{% endif %}
+            </div>
+
+            {# One form per cage and per mouse, outside the table; cells join
+               them through form="…". The _was copies are what the row showed:
+               rack, position, location note and owner also change from the
+               mouse sheet, the rack grid and the dialog (and the birth date,
+               the oldest litter, with Litter born and Wean), and a stale row must
+               not write its old value back over them (app/formutil.py). A
+               mouse form carries only the fields its sub-row shows, so it
+               never moves the mouse or touches its dates. #}
+            <template data-row-forms>
+            {% with sheet_rows=cage_sheet_rows %}{% include "_cage_row_forms.html" %}{% endwith %}
+            </template>
+
+            <div class="dt-bottom-bar">
+              {{ sheet_ui.quick_add(url_for('create_cage'), _('New cage'), {'count': 1}) }}
+              <span class="dt-bottom-count dt-count">{{ ngettext('%(num)s cage', '%(num)s cages', cage_rows|length) }}</span>
+              <div class="dt-bottom-spacer"></div>
+              <div class="dt-pagination">
+                <span class="dt-page-label">{{ _('Page %(n)s', n=1) }}</span>
+                <button type="button" class="dt-prev" aria-label="{{ _('Previous page') }}">{{ icon('chevron-left') }}</button>
+                <button type="button" class="dt-next" aria-label="{{ _('Next page') }}">{{ icon('chevron-right') }}</button>
+                <select class="dt-page-size" aria-label="{{ _('Rows per page') }}">
+                  <option value="50">50</option>
+                  <option value="100" selected>100</option>
+                  <option value="250">250</option>
+                  <option value="100000">{{ _('All') }}</option>
+                </select>
+                <span>{{ _('per page') }}</span>
+              </div>
+            </div>
+
+            {# Batch actions on the ticked cages (static/selection-bar.js). #}
+            <div class="selbar" data-selection-bar hidden>
+              <span class="selbar-count" data-selection-count></span>
+              <form method="post" action="{{ url_for('bulk_cages') }}" class="selbar-group" data-selection-form>
+                <input type="hidden" name="action" value="purpose">
+                <input type="hidden" name="scope" value="{{ scope }}">
+                <select name="value" aria-label="{{ _('Purpose') }}">
+                  {% for p_value in cs.purpose_choices %}<option value="{{ p_value }}">{{ p_value|tr('cage purpose') }}</option>{% endfor %}
+                </select>
+                <button type="submit" class="btn btn-sm">{{ _('Set purpose') }}</button>
+              </form>
+              <form method="post" action="{{ url_for('bulk_cages') }}" class="selbar-group" data-selection-form>
+                <input type="hidden" name="action" value="owner">
+                <input type="hidden" name="scope" value="{{ scope }}">
+                <input name="value" placeholder="{{ _('owner') }}" list="sheet-owners" aria-label="{{ _('Owner') }}" required>
+                <button type="submit" class="btn btn-sm">{{ _('Set owner') }}</button>
+              </form>
+              <form method="post" action="{{ url_for('bulk_cages') }}" class="selbar-group" data-selection-form>
+                <input type="hidden" name="action" value="rack">
+                <input type="hidden" name="scope" value="{{ scope }}">
+                <select name="value" aria-label="{{ _('Rack') }}">
+                  <option value="">{{ _('No rack (unplace)') }}</option>
+                  {% for rack in cage_racks.racks %}<option value="{{ rack.id }}">{{ rack.name }}</option>{% endfor %}
+                </select>
+                <button type="submit" class="btn btn-sm" title="{{ _('Into the rack without a position; drag on the rack grid to place') }}">{{ _('Move') }}</button>
+              </form>
+              <form method="post" action="{{ url_for('bulk_cages') }}" class="selbar-group" data-selection-form>
+                <input type="hidden" name="action" value="shared">
+                <input type="hidden" name="scope" value="{{ scope }}">
+                <select name="value" aria-label="{{ _('Sharing') }}">
+                  <option value="1">{{ _('Mark shared') }}</option>
+                  {% for gid, name in groups_api.choices() %}<option value="g{{ gid }}">{{ _('Share with %(group)s', group=name) }}</option>{% endfor %}
+                  <option value="0">{{ _('Mark not shared') }}</option>
+                </select>
+                <button type="submit" class="btn btn-sm">{{ _('Set') }}</button>
+              </form>
+              <form method="post" action="{{ url_for('bulk_cages') }}" class="selbar-group" data-selection-form
+                    data-confirm="{{ _('Retire {n} cage(s)? Each is taken out of its rack and loses its purpose and sharing. Cages that still hold living mice are kept. Undo from Batch history.') }}">
+                <input type="hidden" name="action" value="retire">
+                <input type="hidden" name="scope" value="{{ scope }}">
+                <button type="submit" class="btn btn-sm btn-danger">{{ icon('archive') }} {{ _('Retire') }}</button>
+              </form>
+              <div class="selbar-spacer"></div>
+              <button type="button" class="btn btn-sm btn-ghost" data-selection-clear>{{ _('Clear') }}</button>
+            </div>
+          </section>
+        </div>
+      </div>
+
+{% call rack_dialog('mouse-rack-dialog', url_for('save_mouse_rack'), url_for('save_mouse_rack'),
+                          url_for('delete_mouse_rack', rack_id=0), layout_kind='mouse_rack') %}
+        <label class="col-span-full">{{ _('Room') }} <input name="room" placeholder="{{ _('Optional') }}"></label>
+      {% endcall %}
+
+      <dialog id="cage-dialog" class="record-dialog" aria-labelledby="cage-dialog-title">
+        <form method="post" data-record-form
+              data-create-action="{{ url_for('create_cage') }}"
+              data-update-action="{{ url_for('update_cage', cage_row_id=0) }}"
+              data-new-title="{{ _('New cage') }}" data-edit-title="{{ _('Cage {label}') }}"
+              data-new-submit="{{ _('Create cage') }}" data-edit-submit="{{ _('Save') }}">
+          <header class="record-dialog-head">
+            <div>
+              <h3 id="cage-dialog-title" data-record-title>{{ _('New cage') }}</h3>
+              <p class="record-dialog-sub" data-new-only>{{ _('A new cage gets the next free ID (%(id)s); several get consecutive IDs.', id=next_cage_id_value) }}</p>
+            </div>
+            <button type="button" class="modal-close" data-on-click="close-dialog" aria-label="{{ _('Close') }}">{{ icon('close') }}</button>
+          </header>
+          <div class="record-dialog-body">
+            <fieldset class="record-group">
+              <legend>{{ _('Where') }}</legend>
+              <label>{{ _('Rack') }}
+                <select name="rack_id"><option value="">{{ _('Not in a rack') }}</option>{% for rack in cage_racks.racks %}<option value="{{ rack.id }}">{{ rack.name }}</option>{% endfor %}</select>
+              </label>
+              <label>{{ _('Position') }} <input name="position" class="font-mono" placeholder="{{ _('e.g. D7') }}"></label>
+              <div class="place-picker" data-place-picker data-rack-field="rack_id" data-position-field="position"
+                   data-grid-url="{{ url_for('colony_cage_grid', scope='all') }}" hidden></div>
+              <label>{{ _('Location note') }} <input name="cage_location" list="options-cage_location" placeholder="{{ _('room, shelf…') }}"></label>
+              <label>{{ _('Room') }} <input name="room"></label>
+              <label class="col-span-full">{{ _('Location detail') }} <input name="location_detail"></label>
+            </fieldset>
+            <fieldset class="record-group">
+              <legend>{{ _('Cage') }}</legend>
+              <label data-new-only>{{ _('How many') }}
+                <input type="number" name="count" min="1" max="20" value="1"
+                       title="{{ _('Several new cages get consecutive IDs, and consecutive free positions from the one given') }}">
+              </label>
+              <label title="{{ _('Breeder: the lab’s breeding stock. Breeding: a mating cage. Experiment: in an experiment.') }}">{{ _('Purpose') }} <input name="purpose" list="options-purpose"></label>
+              <label title="{{ _("The number on the facility's own cage card, if it has one") }}">{{ _('Card ID') }} <input name="card_id"></label>
+              <label title="{{ _("A short genotype for the cage card, when the mice's own genotypes are too long") }}">{{ _('Genotype summary') }} <input name="genotype_summary"></label>
+              <label>{{ _('Litter born') }} <input type="date" name="date_give_birth"></label>
+            </fieldset>
+            <label class="record-wide">{{ _('Notes') }} <textarea name="notes" rows="2"></textarea></label>
+          </div>
+          <footer class="record-dialog-foot">
+            <button type="button" class="btn" data-on-click="close-dialog">{{ _('Cancel') }}</button>
+            <button type="submit" class="btn btn-primary" data-record-submit>{{ _('Create cage') }}</button>
+          </footer>
+        </form>
+      </dialog>
+    {% elif active_view == "litters" %}
+      {# Litters as a sheet: one row per litter. Its date of birth is the
+         age of every mouse in it, so changing it asks first (as on the
+         mouse sheet), and only someone who may edit all its mice can. #}
+      <section class="data-table-card sheet dt-held" data-table-id="litters-v3" data-dt-views="colony-litters"
+               data-noun="litter" data-noun-plural="litters" data-export-name="litters"
+               data-selection-scope="litters" data-selection-noun="litter" data-selection-noun-plural="litters"
+               {% if litter_rows_url %}data-dt-rows-url="{{ litter_rows_url }}"{% endif %}>
+        <div class="dt-toolbar">
+          <div class="dt-toolbar-search">
+            {{ icon('search', 'search-icon') }}
+            <input type="text" class="dt-search" placeholder="{{ _('Search litter, cohort, parents, mouse…') }}"
+                   autocomplete="off" aria-label="{{ _('Search litters') }}">
+          </div>
+          <div class="dt-toolbar-spacer"></div>
+          {{ sheet_ui.tools() }}
+          <button type="button" class="btn btn-primary h-8 gap-1.5 px-2.5 text-[12px]"
+                  data-record-edit="litter-dialog" data-record-payload="{}">
+            {{ icon('plus') }} {{ _('New litter') }}
+          </button>
+        </div>
+        <div class="dt-scroll">
+          <table class="dt sheet-table" data-resizable="1">
+            <thead>
+              <tr>
+                <th class="sheet-pin sheet-pin-0" style="width: 40px; min-width: 40px;">
+                  <input type="checkbox" data-select-all aria-label="{{ _('Select all visible litters') }}">
+                </th>
+                <th class="dt-sortable sheet-pin sheet-pin-1" data-sort-key="litter_id" data-sort-type="text" style="width: 96px; min-width: 96px;">
+                  <span class="dt-col-head">{{ icon('litter', 'dt-col-icon') }}{{ _('Litter') }}<span class="dt-sort-indicator"></span></span>
+                </th>
+                <th class="dt-sortable" data-sort-key="date_of_birth" style="width: 112px;" title="{{ _('The date of birth of every mouse in the litter') }}">
+                  <span class="dt-col-head">{{ icon('born', 'dt-col-icon') }}{{ _('Born') }}<span class="dt-sort-indicator"></span></span>
+                </th>
+                <th class="dt-sortable" data-sort-key="cohort_name" style="width: 128px;">
+                  <span class="dt-col-head">{{ icon('tag', 'dt-col-icon') }}{{ _('Cohort') }}<span class="dt-sort-indicator"></span></span>
+                </th>
+                <th class="dt-sortable" data-sort-key="father_info" style="width: 92px;">
+                  <span class="dt-col-head">{{ icon('male', 'dt-col-icon') }}{{ _('Father') }}<span class="dt-sort-indicator"></span></span>
+                </th>
+                <th class="dt-sortable" data-sort-key="mother_info" style="width: 92px;">
+                  <span class="dt-col-head">{{ icon('female', 'dt-col-icon') }}{{ _('Mother') }}<span class="dt-sort-indicator"></span></span>
+                </th>
+                <th class="dt-sortable" data-sort-key="total_pups" style="width: 60px;" data-num>
+                  <span class="dt-col-head">{{ icon('count', 'dt-col-icon') }}{{ _('Pups') }}<span class="dt-sort-indicator"></span></span>
+                </th>
+                <th class="dt-sortable" data-sort-key="mice" style="min-width: 152px;" title="{{ _('Mice linked to the litter; the dot is blue under 8 weeks, green from 8 to 30 weeks, red past 30 weeks, grey once not alive') }}">
+                  <span class="dt-col-head">{{ icon('mouse', 'dt-col-icon') }}{{ _('Mice') }}<span class="dt-sort-indicator"></span></span>
+                </th>
+                <th class="dt-sortable" data-sort-key="notes" style="min-width: 168px;">
+                  <span class="dt-col-head">{{ icon('note', 'dt-col-icon') }}{{ _('Notes') }}<span class="dt-sort-indicator"></span></span>
+                </th>
+                <th class="sheet-pin sheet-pin-end" style="width: 72px; min-width: 72px;"><span class="sr-only">{{ _('Actions') }}</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% with sheet_rows=litter_sheet_rows, fragment=False %}{% include "_litter_rows.html" %}{% endwith %}
+            </tbody>
+          </table>
+          {% if litter_stubs %}<script type="application/json" data-dt-stubs>{{ litter_stubs | stubs_json }}</script>{% endif %}
+        </div>
+        <template data-row-forms>
+        {% with sheet_rows=litter_sheet_rows %}{% include "_litter_row_forms.html" %}{% endwith %}
+        </template>
+        <div class="dt-bottom-bar">
+          {{ sheet_ui.quick_add(url_for('create_litter'), _('New litter'), {'scope': scope}) }}
+          <span class="dt-bottom-count dt-count">{{ ngettext('%(num)s litter', '%(num)s litters', litter_rows|length) }}</span>
+          <div class="dt-bottom-spacer"></div>
+          <div class="dt-pagination">
+            <span class="dt-page-label">{{ _('Page %(n)s', n=1) }}</span>
+            <button type="button" class="dt-prev" aria-label="{{ _('Previous page') }}">{{ icon('chevron-left') }}</button>
+            <button type="button" class="dt-next" aria-label="{{ _('Next page') }}">{{ icon('chevron-right') }}</button>
+            <select class="dt-page-size" aria-label="{{ _('Rows per page') }}">
+              <option value="50">50</option>
+              <option value="100" selected>100</option>
+              <option value="100000">{{ _('All') }}</option>
+            </select>
+            <span>{{ _('per page') }}</span>
+          </div>
+        </div>
+
+        {# Batch actions on the ticked litters (static/selection-bar.js). #}
+        <div class="selbar" data-selection-bar hidden>
+          <span class="selbar-count" data-selection-count></span>
+          <form method="post" action="{{ url_for('bulk_litters') }}" class="selbar-group" data-selection-form
+                data-confirm="{{ _('Delete {n} litter(s)? A litter that still has mice is kept. Undo from Batch history.') }}">
+            <input type="hidden" name="action" value="delete">
+            <input type="hidden" name="scope" value="{{ scope }}">
+            <button type="submit" class="btn btn-sm btn-danger">{{ icon('trash') }} {{ _('Delete') }}</button>
+          </form>
+          <div class="selbar-spacer"></div>
+          <button type="button" class="btn btn-sm btn-ghost" data-selection-clear>{{ _('Clear') }}</button>
+        </div>
+      </section>
+
+      <dialog id="litter-dialog" class="record-dialog" aria-labelledby="litter-dialog-title">
+        <form method="post" data-record-form
+              data-create-action="{{ url_for('create_litter') }}"
+              data-update-action="{{ url_for('update_litter', litter_row_id=0) }}"
+              data-new-title="{{ _('New litter') }}" data-edit-title="{{ _('Litter {label}') }}"
+              data-new-submit="{{ _('Create litter') }}" data-edit-submit="{{ _('Save') }}">
+          <input type="hidden" name="scope" value="{{ scope }}">
+          <header class="record-dialog-head">
+            <div>
+              <h3 id="litter-dialog-title" data-record-title>{{ _('New litter') }}</h3>
+              <p class="record-dialog-sub">{{ _('Leave the ID blank for the next free number (%(id)s).', id=next_litter_id_value) }}</p>
+            </div>
+            <button type="button" class="modal-close" data-on-click="close-dialog" aria-label="{{ _('Close') }}">{{ icon('close') }}</button>
+          </header>
+          <div class="record-dialog-body">
+            <fieldset class="record-group">
+              <legend>{{ _('Litter') }}</legend>
+              <label>{{ _('Litter ID') }} <input name="litter_id" class="font-mono" placeholder="{{ next_litter_id_value }}"></label>
+              <label>{{ _('Born') }} <input type="date" name="date_of_birth"></label>
+              <label class="col-span-full">{{ _('Cohort') }} <input name="cohort_name"></label>
+            </fieldset>
+            <label class="record-wide">{{ _('Notes') }} <textarea name="notes" rows="2"></textarea></label>
+          </div>
+          <footer class="record-dialog-foot">
+            <button type="button" class="btn" data-on-click="close-dialog">{{ _('Cancel') }}</button>
+            <button type="submit" class="btn btn-primary" data-record-submit>{{ _('Create litter') }}</button>
+          </footer>
+        </form>
+      </dialog>
+    {% elif active_view == "breeders" %}
+      {% if breeder_summary %}
+        <section class="panel breeder-summary-panel">
+          <div class="section-head compact-head">
+            <div>
+              <h2>{{ _('Breeder summary') }}</h2>
+              <p>{{ _('Living breeders by genotype. Young = 8–20 weeks, old = 20–30 weeks. Row colour: green ≤ 20 w, amber 20–30 w, red &gt; 30 w.') }}</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="dense-table fit-table breeder-summary-table">
+              <thead>
+                <tr>
+                  <th>{{ _('Genotype') }}</th>
+                  <th>{{ _('F (8–20 w)') }}</th>
+                  <th>{{ _('F (20–30 w)') }}</th>
+                  <th>{{ _('M (8–20 w)') }}</th>
+                  <th>{{ _('M (20–30 w)') }}</th>
+                  <th>{{ _('Total') }}</th>
+                  <th>{{ _('Oldest (w)') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in breeder_summary %}
+                  <tr class="breeder-summary-{{ row.urgency }}">
+                    <td><strong>{{ row.genotype|tr }}</strong></td>
+                    <td>{{ row.f_young }}</td>
+                    <td>{{ row.f_old }}</td>
+                    <td>{{ row.m_young }}</td>
+                    <td>{{ row.m_old }}</td>
+                    <td>{{ row.total }}</td>
+                    <td>{{ row.oldest_age_weeks }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      {% endif %}
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <h2>{{ _('Lab breeders') }}</h2>
+            <p>{{ _('Every Breeder cage: the lab’s breeding stock, which each person keeps part of. Search by cage, location, owner, genotype or any mouse field; Pick takes ownership of a breeder to set up a mating.') }}</p>
+          </div>
+        </div>
+        <div class="breeder-search-bar">
+          <input id="breeder-search" placeholder="{{ _('Search by cage, location, owner, genotype, mouse ID, note...') }}" data-on-input="filterBreeders">
+          <label class="inline-check"><input type="checkbox" id="breeder-active-only" data-on-change="filterBreeders"> {{ _('Alive only') }}</label>
+          <button type="button" data-on-click="resetBreederSearch">{{ _('Reset') }}</button>
+          <span id="breeder-count" class="muted-inline"></span>
+        </div>
+        <form id="breeder-pick" method="post" hidden></form>
+        <div class="cage-stack" id="breeder-stack"{% if breeder_drawn is not none %} data-breeder-cards-url="{{ url_for('colony_breeder_cards', **breeder_cards_args) }}"{% endif %}>
+          {% if breeder_rows %}
+            {% with groups=breeder_rows, drawn=breeder_drawn %}{% include "_breeder_cards.html" %}{% endwith %}
+          {% else %}
+            <p>{{ _("No Breeder cages yet. Set a cage's purpose to Breeder to see it here.") }}</p>
+          {% endif %}
+        </div>
+        <button type="button" class="mt-3" id="breeder-more" hidden data-on-click="moreBreeders"></button>
+      </section>
+    {% elif active_view == "experiments" %}
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <h2>{{ _('Experiments') }}</h2>
+            <p>{{ _('Group mice into cohorts under a shared treatment plan. Each experiment tracks its mice, what is done to them day by day, and their body weights; only its creator (or an admin) can change it.') }}</p>
+          </div>
+        </div>
+
+        <form method="post" action="{{ url_for('create_experiment') }}" class="inline-create-grid experiment-create-form" id="new-experiment">
+          <input name="name" placeholder="{{ _('Experiment name (e.g. 6-OHDA cohort 1)') }}" aria-label="{{ _('Experiment name') }}" required>
+          <input name="from_cage_id" placeholder="{{ _('Start with a cage’s mice (optional)') }}" aria-label="{{ _('Start with the mice of cage') }}" list="cage-id-list">
+          <input type="date" name="start_date" title="{{ _('Start date') }}" aria-label="{{ _('Start date') }}">
+          {% from "_readout_choice.html" import readout_choice %}{{ readout_choice('mouse') }}
+          <input name="treatment_plan" placeholder="{{ _('Treatment (e.g. drug X 10 mg/kg, qd × 14d)') }}" aria-label="{{ _('Treatment') }}">
+          {% from "_folder_choice.html" import folder_choice %}{{ folder_choice(request.args.get('folder', '')) }}
+          <button type="submit">{{ icon('plus') }} {{ _('New experiment') }}</button>
+        </form>
+        <datalist id="cage-id-list">
+          {% for cage_id in cage_ids %}<option value="{{ cage_id }}"></option>{% endfor %}
+        </datalist>
+
+        {% if experiments_list %}
+          <div class="dt-chips mb-3" role="group" aria-label="{{ _('Show experiments') }}" data-experiment-chips>
+            <button type="button" class="dt-chip" data-experiment-filter="" aria-pressed="true">
+              {{ _('All') }} <span class="dt-chip-count">{{ experiments_list|length }}</span>
+            </button>
+            {% for status in ['planned', 'active', 'paused', 'done', 'cancelled'] %}
+              {% set n = experiments_list|selectattr('status', 'equalto', status)|list|length %}
+              <button type="button" class="dt-chip" data-experiment-filter="{{ status }}" aria-pressed="false">
+                {% set status_label = status|tr("experiment") %}{{ status_label|capitalize if status_label == status else status_label }} <span class="dt-chip-count">{{ n }}</span>
+              </button>
+            {% endfor %}
+          </div>
+          <div class="experiment-grid">
+            {% for exp in experiments_list %}
+              <a class="experiment-card experiment-status-{{ exp.status }}" data-status="{{ exp.status }}"
+                 href="{{ url_for('experiment_detail', experiment_id=exp.id) }}">
+                <div class="experiment-card-head">
+                  <span class="experiment-status-pill" data-status="{{ exp.status }}">{{ exp.status|tr("experiment") }}</span>
+                  <span class="experiment-card-owner">
+                    {% if not exp.editable %}<span class="sheet-lock" title="{{ _('%(owner)s’s experiment: read only', owner=exp.owner) }}">{{ icon('lock') }}</span>{% endif %}
+                    {{ exp.owner | owner_badge if exp.owner else '' }}
+                  </span>
+                </div>
+                <h3>{{ exp.name }}</h3>
+                {% if exp.description %}<p>{{ exp.description }}</p>{% endif %}
+                <div class="experiment-card-meta">
+                  <span>{{ icon('users') }} {{ _('%(n)s mice', n=exp.member_count) }}</span>
+                  {% if exp.start_date %}<span>{{ icon('calendar') }} {{ exp.start_date }}</span>{% endif %}
+                  {% if exp.folder %}<span class="experiment-card-folder" title="{{ exp.folder }}">{{ icon('folder') }} {{ exp.folder }}</span>{% endif %}
+                </div>
+              </a>
+            {% endfor %}
+          </div>
+          <p class="muted-inline" data-experiment-nomatch hidden>{{ _('No experiments with that status.') }}</p>
+        {% else %}
+          <p class="muted-inline">{{ _('No experiments yet. Start one above — name a cage to pull its living mice in.') }}</p>
+        {% endif %}
+      </section>
+    {% elif active_view == "strains" %}
+      {# The strain reference list, as a sheet. Transgene cells on the
+         mouse sheet suggest these names. #}
+      {% if current_user.role != 'admin' %}
+        <p class="mb-3 text-[12px] text-muted">
+          {{ icon('info') }} {{ _('Anyone can add a strain. Renaming or removing one is for whoever added it, or an admin; the others are read only here but can still be picked on every mouse.') }}
+        </p>
+      {% endif %}
+      <section class="data-table-card sheet dt-held" data-table-id="strains-v2"
+               data-noun="strain" data-noun-plural="strains" data-export-name="strains">
+        <div class="dt-toolbar">
+          <div class="dt-toolbar-search">
+            {{ icon('search', 'search-icon') }}
+            <input type="text" class="dt-search" placeholder="{{ _('Search name, number, background, supplier…') }}"
+                   autocomplete="off" aria-label="{{ _('Search strains') }}">
+          </div>
+          <div class="dt-toolbar-spacer"></div>
+          {{ sheet_ui.tools() }}
+          <button type="button" class="btn btn-primary h-8 gap-1.5 px-2.5 text-[12px]"
+                  data-record-edit="strain-dialog" data-record-payload="{}">
+            {{ icon('plus') }} {{ _('New strain') }}
+          </button>
+        </div>
+        <div class="dt-scroll">
+          <table class="dt sheet-table" data-resizable="1">
+            <thead>
+              <tr>
+                <th class="dt-sortable sheet-pin sheet-pin-0" data-sort-key="strain_name" style="width: 190px; min-width: 190px;">
+                  <span class="dt-col-head">{{ icon('dna', 'dt-col-icon') }}{{ _('Strain') }}<span class="dt-sort-indicator"></span></span>
+                </th>
+                <th class="dt-sortable" data-sort-key="strain_number" style="width: 92px;" title="{{ _('Stock number, e.g. JAX 007914') }}">
+                  <span class="dt-col-head">{{ icon('barcode', 'dt-col-icon') }}{{ _('Number') }}<span class="dt-sort-indicator"></span></span>
+                </th>
+                <th class="dt-sortable" data-sort-key="strain_background" style="width: 128px;">
+                  <span class="dt-col-head">{{ icon('sitemap', 'dt-col-icon') }}{{ _('Background') }}<span class="dt-sort-indicator"></span></span>
+                </th>
+                <th class="dt-sortable" data-sort-key="supplier" style="width: 112px;">
+                  <span class="dt-col-head">{{ icon('vendor', 'dt-col-icon') }}{{ _('Supplier') }}<span class="dt-sort-indicator"></span></span>
+                </th>
+                <th class="dt-sortable" data-sort-key="description" style="min-width: 220px;">
+                  <span class="dt-col-head">{{ icon('note', 'dt-col-icon') }}{{ _('Description') }}<span class="dt-sort-indicator"></span></span>
+                </th>
+                <th class="sheet-pin sheet-pin-end" style="width: 56px; min-width: 56px;"><span class="sr-only">{{ _('Actions') }}</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              {# In Chromium, its cells drawn as text until used (app.py, as_text_cells; static/text-cells.js). #}
+              {% filter as_text_cells(text_cells_on()) %}
+              {% for strain in strain_rows %}
+                {% set f = 'strain-update-' ~ strain.id %}
+                {% set locked = not strain.editable %}
+                {% set lock_title = _('Added by %(who)s: only they or an admin can change it', who=strain.created_by) if strain.created_by else _('Added before creators were recorded: only they or an admin can change it') %}
+                <tr data-id="{{ strain.id }}" data-created_by="{{ strain.created_by }}" class="{% if locked %}is-locked{% endif %}">
+                  <td class="sheet-pin sheet-pin-0">
+                    <div class="strain-name-cell">
+                      <input name="strain_name" form="{{ f }}" value="{{ strain.strain_name }}" data-autosave="1" aria-label="{{ _('Strain name') }}" required {% if locked %}disabled{% endif %}>
+                      {% if locked %}<span class="sheet-lock" title="{{ lock_title }}">{{ icon('lock') }}</span>{% endif %}
+                    </div>
+                  </td>
+                  <td><input class="ident" name="strain_number" form="{{ f }}" value="{{ strain.strain_number }}" data-autosave="1" aria-label="{{ _('Number') }}" {% if locked %}disabled{% endif %}></td>
+                  <td><input name="strain_background" form="{{ f }}" value="{{ strain.strain_background }}" data-autosave="1" aria-label="{{ _('Background') }}" {% if locked %}disabled{% endif %}></td>
+                  <td><input name="supplier" form="{{ f }}" value="{{ strain.supplier }}" data-autosave="1" aria-label="{{ _('Supplier') }}" {% if locked %}disabled{% endif %}></td>
+                  <td><input class="note-cell" name="description" form="{{ f }}" value="{{ strain.description }}" title="{{ strain.description }}" data-autosave="1" aria-label="{{ _('Description') }}" {% if locked %}disabled{% endif %}></td>
+                  <td class="sheet-pin sheet-pin-end">
+                    <div class="sheet-actions">
+                      {% if not locked %}
+                        <form method="post" action="{{ url_for('delete_strain', strain_row_id=strain.id) }}"
+                              data-confirm="{{ _('Remove strain %(name)s from the list? Mice that carry it keep their transgene text.', name=strain.strain_name) }}">
+                          <button type="submit" class="row-icon-btn danger-button" title="{{ _('Remove strain %(name)s', name=strain.strain_name) }}">{{ icon('trash') }}</button>
+                        </form>
+                      {% endif %}
+                    </div>
+                  </td>
+                </tr>
+              {% else %}
+                <tr><td class="dt-empty" colspan="6">{{ _('No strains yet. Use <strong>New strain</strong> to start the list.') }}</td></tr>
+              {% endfor %}
+              {% endfilter %}
+            </tbody>
+          </table>
+        </div>
+        <template data-row-forms>
+        {% for strain in strain_rows %}
+          <form id="strain-update-{{ strain.id }}" method="post" action="{{ url_for('update_strain', strain_row_id=strain.id) }}"
+                data-record-label="{{ _('strain %(name)s', name=strain.strain_name) }}"></form>
+        {% endfor %}
+        </template>
+        <div class="dt-bottom-bar">
+          {# A strain needs its name first, so this opens its form. #}
+          <button type="button" class="dt-bottom-action is-primary" data-record-edit="strain-dialog" data-record-payload="{}">
+            {{ icon('plus') }} {{ _('New strain') }}
+          </button>
+          <span class="dt-bottom-count dt-count">{{ ngettext('%(num)s strain', '%(num)s strains', strain_rows|length) }}</span>
+          <div class="dt-bottom-spacer"></div>
+          <div class="dt-pagination">
+            <span class="dt-page-label">{{ _('Page %(n)s', n=1) }}</span>
+            <button type="button" class="dt-prev" aria-label="{{ _('Previous page') }}">{{ icon('chevron-left') }}</button>
+            <button type="button" class="dt-next" aria-label="{{ _('Next page') }}">{{ icon('chevron-right') }}</button>
+            <select class="dt-page-size" aria-label="{{ _('Rows per page') }}">
+              <option value="50">50</option>
+              <option value="100" selected>100</option>
+              <option value="100000">{{ _('All') }}</option>
+            </select>
+            <span>{{ _('per page') }}</span>
+          </div>
+        </div>
+      </section>
+
+      <dialog id="strain-dialog" class="record-dialog" aria-labelledby="strain-dialog-title">
+        <form method="post" data-record-form
+              data-create-action="{{ url_for('create_strain') }}"
+              data-update-action="{{ url_for('update_strain', strain_row_id=0) }}"
+              data-new-title="{{ _('New strain') }}" data-edit-title="{{ _('Strain {label}') }}"
+              data-new-submit="{{ _('Add strain') }}" data-edit-submit="{{ _('Save') }}">
+          <header class="record-dialog-head">
+            <div><h3 id="strain-dialog-title" data-record-title>{{ _('New strain') }}</h3></div>
+            <button type="button" class="modal-close" data-on-click="close-dialog" aria-label="{{ _('Close') }}">{{ icon('close') }}</button>
+          </header>
+          <div class="record-dialog-body">
+            <fieldset class="record-group">
+              <legend>{{ _('Strain') }}</legend>
+              <label>{{ _('Name') }} <input name="strain_name" required></label>
+              <label>{{ _('Number') }} <input name="strain_number" class="font-mono" placeholder="{{ _('e.g. %(example)s', example='007914') }}"></label>
+              <label>{{ _('Background') }} <input name="strain_background" placeholder="{{ _('e.g. %(example)s', example='C57BL/6J') }}"></label>
+              <label>{{ _('Supplier') }} <input name="supplier" placeholder="{{ _('e.g. %(example)s', example='JAX') }}"></label>
+            </fieldset>
+            <label class="record-wide">{{ _('Description') }} <textarea name="description" rows="2"></textarea></label>
+          </div>
+          <footer class="record-dialog-foot">
+            <button type="button" class="btn" data-on-click="close-dialog">{{ _('Cancel') }}</button>
+            <button type="submit" class="btn btn-primary" data-record-submit>{{ _('Add strain') }}</button>
+          </footer>
+        </form>
+      </dialog>
+{% else %}
+      {# The Dropdowns tab: each column with choices, and its choices in the
+         order its dropdown shows them, each with how many records hold it
+         (app/choices.py, static/choices.js). #}
+      {% set picked = request.args.get('field') if request.args.get('field') in choice_columns|map(attribute='key')|list else (choice_columns[0].key if choice_columns else '') %}
+      <section class="choices" id="choices" data-choices{% if can_edit_presets %} data-can-edit{% endif %}
+               data-create-url="{{ url_for('create_option') }}" data-order-url="{{ url_for('order_options') }}"
+               data-update-url="{{ url_for('update_option', option_id=0) }}" data-delete-url="{{ url_for('delete_option', option_id=0) }}">
+        <nav class="choices-nav" aria-label="{{ _('Columns with choices') }}">
+          <header class="choices-nav-head">
+            <h2>{{ _('Dropdowns') }}</h2>
+            <p>{{ _('The choices a column offers when you pick its value.') }}</p>
+          </header>
+          {% for col in choice_columns %}
+            <a class="choices-col{% if col.key == picked %} is-active{% endif %}" data-col="{{ col.key }}"
+               href="{{ url_for('colony', view='settings', scope=scope, field=col.key) }}"{% if col.key == picked %} aria-current="true"{% endif %}>
+              <b>{{ col.label }}</b>
+              <small>{{ ngettext('%(num)s choice', '%(num)s choices', col.choices|length) }}{% if col.choices %} · {{ col.choices[:3]|map(attribute='value')|join(', ') }}{% endif %}</small>
+            </a>
+          {% endfor %}
+          {% if not can_edit_presets %}
+            <p class="choices-lock">{{ icon('lock') }} {{ _('Only an admin can add, rename or remove choices. You can still pick them everywhere.') }}</p>
+          {% endif %}
+        </nav>
+
+        {% for col in choice_columns %}
+          <div class="choices-pane" data-pane="{{ col.key }}"{% if col.key != picked %} hidden{% endif %}>
+            <header class="choices-head">
+              <h3>{{ col.label }} <span>{{ ngettext('%(num)s choice', '%(num)s choices', col.choices|length) }}</span></h3>
+              <p>{{ col.where }}{% if can_edit_presets and col.choices|length > 1 %} {{ _('Drag a choice to move it in the dropdown.') }}{% endif %}</p>
+            </header>
+            {% if col.choices %}
+              <ol class="choices-list" data-field="{{ col.key }}">
+                {% for c in col.choices %}
+                  {% set movable = can_edit_presets and not c.built_in %}
+                  <li class="choice{% if c.built_in %} is-built-in{% endif %}" data-id="{{ c.id or '' }}" data-value="{{ c.value }}" data-uses="{{ c.uses }}" data-uses-text="{{ c.uses_text }}"
+                      {% if movable %}draggable="true"{% endif %}>
+                    {% if can_edit_presets %}<span class="choice-grip" aria-hidden="true"{% if movable %} title="{{ _('Drag to move') }}"{% endif %}>{% if movable %}{{ icon('grip') }}{% endif %}</span>{% endif %}
+                    {% if c.built_in %}
+                      <span class="choice-name is-fixed" title="{{ _('Built in: every lab has it, first in the dropdown.') }}">{{ c.value }} <small>{{ _('built in') }}</small></span>
+                    {% elif can_edit_presets and not c.locked %}
+                      <input class="choice-name" value="{{ c.value }}" autocomplete="off" spellcheck="false"
+                             aria-label="{{ _('Rename “%(value)s”', value=c.value) }}">
+                    {% else %}
+                      <span class="choice-name is-fixed"{% if c.locked %} title="{{ _('Breeding and Breeder keep their names: the colony’s litters and its Breeders tab go by them.') }}"{% endif %}>
+                        {{ c.value }}{% if c.locked %} {{ icon('lock') }}{% endif %}</span>
+                    {% endif %}
+                    <span class="choice-uses{% if not c.uses %} is-none{% endif %}">{{ c.uses_text }}</span>
+                    {% if can_edit_presets and not c.built_in %}
+                      <button type="button" class="choice-remove" data-remove aria-label="{{ _('Remove “%(value)s”', value=c.value) }}"
+                              title="{{ _('Remove') }}">{{ icon('close') }}</button>
+                    {% endif %}
+                  </li>
+                {% endfor %}
+              </ol>
+            {% else %}
+              <p class="choices-empty">{{ _('No choices yet.') }}</p>
+            {% endif %}
+            {% if can_edit_presets %}
+              <form class="choice-add" data-add="{{ col.key }}">
+                {{ icon('plus') }}
+                <textarea name="option_value" rows="1" placeholder="{{ _('Add a choice…') }}" aria-label="{{ _('Add a choice to %(column)s', column=col.label) }}"></textarea>
+                <button type="submit" class="btn btn-sm btn-primary">{{ _('Add') }}</button>
+              </form>
+              <p class="choices-hint">{{ _('Enter adds it. Paste several lines to add them all at once.') }}</p>
+            {% endif %}
+            {% if col.loose %}
+              <section class="choices-loose">
+                <h4>{{ _('In the records, but not a choice') }}</h4>
+                <ul>
+                  {% for l in col.loose %}
+                    <li><b>{{ l.value }}</b><small>{{ l.uses_text }}</small>
+                      {% if can_edit_presets %}<button type="button" class="btn btn-sm btn-ghost" data-adopt="{{ l.value }}" data-field="{{ col.key }}">{{ icon('plus') }} {{ _('Make it a choice') }}</button>{% endif %}
+                    </li>
+                  {% endfor %}
+                </ul>
+              </section>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </section>
+
+      {# Removing a choice the records hold: leave them as they are, or put
+         another choice in its place there. #}
+      <dialog class="record-dialog record-dialog-narrow" id="choice-remove-dialog" aria-labelledby="choice-remove-title">
+        <form method="dialog">
+          <header class="record-dialog-head"><div><h3 id="choice-remove-title"></h3></div></header>
+          <div class="record-dialog-body">
+            <p class="record-wide" data-remove-text></p>
+            <label class="record-wide">{{ _('On those records') }}
+              <select name="replace_with" data-remove-with></select>
+            </label>
+          </div>
+          <footer class="record-dialog-foot">
+            <button type="button" class="btn" data-remove-cancel>{{ _('Cancel') }}</button>
+            <button type="submit" class="btn btn-danger" value="remove">{{ _('Remove') }}</button>
+          </footer>
+        </form>
+      </dialog>
+      <script src="{{ url_for('static', filename='choices.js') }}?v={{ asset_version('choices.js') }}" defer></script>
+    {% endif %}
+    {% if active_view in ("mice", "cages") %}
+      {# New / open mouse. The same dialog shows every field at full width,
+         which is where a long note or a four-transgene genotype is easiest
+         to read and edit. #}
+      <dialog id="mouse-edit-dialog" class="record-dialog" aria-labelledby="mouse-edit-title">
+        <form method="post" data-mouse-form
+              data-create-action="{{ url_for('create_mouse') }}"
+              data-update-action="{{ url_for('update_mouse', mouse_row_id=0) }}">
+          <header class="record-dialog-head">
+            <div>
+              <h3 id="mouse-edit-title" data-mouse-title>{{ _('New mouse') }}</h3>
+              <p class="record-dialog-sub" data-mouse-sub>{{ _('The next free ID (%(id)s) is assigned when you save.', id=next_mouse_id_value) }}</p>
+            </div>
+            <button type="button" class="modal-close" data-on-click="close-dialog" aria-label="{{ _('Close') }}">{{ icon('close') }}</button>
+          </header>
+          <div class="record-dialog-body">
+            <input type="hidden" name="confirm_cohort_dob_change" value="0">
+            <input type="hidden" name="cage_rack_was">
+            <input type="hidden" name="cage_position_was">
+            <input type="hidden" name="cage_location_was">
+            <fieldset class="record-group">
+              <legend>{{ _('Identity') }}</legend>
+              <label>{{ _('Custom tag') }} <input name="ear_tag" maxlength="40" autocomplete="off"
+                     placeholder="{{ _('e.g. 142, or RF') }}"
+                     title="{{ _('How the mouse itself is marked: an ear tag, an ear punch, a tail tattoo. The Mouse number stays its identity.') }}"></label>
+              <label>{{ _('Strain') }} <input name="strain" maxlength="120" autocomplete="off" list="options-strain"
+                     placeholder="{{ _('e.g. C57BL/6J') }}"></label>
+              <label>{{ _('Sex') }}
+                <select name="gender" data-segmented>
+                  <option value="">{{ _('Not set') }}</option>
+                  {% for g_value in mouse_sheet.gender_choices %}<option value="{{ g_value }}">{{ g_value|tr }}</option>{% endfor %}
+                </select>
+              </label>
+              <label>{{ _('Status') }}
+                <select name="status">
+                  <option value="">{{ _('No status') }}</option>
+                  {% for s_value in mouse_sheet.status_choices %}<option value="{{ s_value }}">{{ s_value|tr }}</option>{% endfor %}
+                </select>
+              </label>
+              <label>{{ _('Owner') }} <input name="owner" list="owner-name-options"></label>
+            </fieldset>
+            {% if custom_columns_all %}
+              <fieldset class="record-group">
+                <legend>{{ _('Your own columns') }}</legend>
+                {% for fd in custom_columns_all %}
+                  {% set name = 'attr_' ~ fd.key %}
+                  {% if fd.type == 'select' %}
+                    <label><span>{{ fd.label|tr }}</span> <select name="{{ name }}"><option value="">{{ _('Not set') }}</option>
+                      {% for o in fd.options %}<option value="{{ o }}">{{ o|tr }}</option>{% endfor %}</select></label>
+                  {% elif fd.type == 'textarea' %}
+                    <label class="record-wide"><span>{{ fd.label|tr }}</span> <textarea name="{{ name }}" rows="2"></textarea></label>
+                  {% elif fd.type == 'date' %}
+                    <label><span>{{ fd.label|tr }}</span> <input type="date" name="{{ name }}"></label>
+                  {% elif fd.type == 'user' %}
+                    <label><span>{{ fd.label|tr }}</span> <input name="{{ name }}" list="owner-name-options"></label>
+                  {% else %}
+                    <label><span>{{ fd.label|tr }}</span> <input name="{{ name }}" autocomplete="off"></label>
+                  {% endif %}
+                {% endfor %}
+              </fieldset>
+            {% endif %}
+            <fieldset class="record-group" data-reveal data-reveal-label="{{ _('Add a transgene') }}">
+              <legend>{{ _('Genotype') }}</legend>
+              {% for n in range(1, 5) %}
+                <label>{{ _('Transgene %(n)s', n=n) }} <input name="transgene_{{ n }}" list="strain-name-options"></label>
+              {% endfor %}
+            </fieldset>
+            <fieldset class="record-group">
+              <legend>{{ _('Housing and dates') }}</legend>
+              <label>{{ _('Cage') }} <input name="cage_id" placeholder="{{ _('number, or “new”') }}"></label>
+              <label>{{ _('Rack') }}
+                <select name="cage_rack"><option value="">{{ _('Not in a rack') }}</option>{% for rack in mouse_sheet.racks %}<option value="{{ rack.id }}">{{ rack.name }}</option>{% endfor %}</select>
+              </label>
+              <label>{{ _('Position') }} <input name="cage_position" class="font-mono" placeholder="{{ _('e.g. D7') }}"></label>
+              <div class="place-picker" data-place-picker data-rack-field="cage_rack" data-position-field="cage_position"
+                   data-cage-field="cage_id" data-grid-url="{{ url_for('colony_cage_grid', scope='all') }}" hidden></div>
+              <label>{{ _('Location note') }} <input name="cage_location" list="options-cage_location" placeholder="{{ _('room, shelf…') }}"></label>
+              <label>{{ _('Litter') }} <input name="litter_id"></label>
+              <label>{{ _('Born') }} <input type="date" name="date_of_birth"></label>
+              <label>{{ _('Died') }} <input type="date" name="date_of_death"></label>
+            </fieldset>
+            <label class="record-wide">{{ _('Note') }} <textarea name="note" rows="3"></textarea></label>
+          </div>
+          <footer class="record-dialog-foot">
+            {# Ticked, Create mouse saves this one and leaves the form open for
+               the next, with what mice of a batch share kept (static/colony-page.js). #}
+            <label class="record-dialog-another" data-mouse-another-row>
+              <input type="checkbox" data-mouse-another> {{ _('Add another after this') }}
+            </label>
+            <span class="record-dialog-hint" data-mouse-hint></span>
+            <button type="button" class="btn" data-on-click="close-dialog">{{ _('Cancel') }}</button>
+            <button type="submit" class="btn btn-primary" data-mouse-submit>{{ _('Create mouse') }}</button>
+          </footer>
+        </form>
+      </dialog>
+    {% endif %}
+  </div>
+
+<dialog id="existing-mouse-modal" class="record-dialog record-dialog-narrow" aria-labelledby="existing-mouse-title">
+  <form method="post" id="existing-mouse-form">
+    <header class="record-dialog-head">
+      <div><h3 id="existing-mouse-title" data-existing-title>{{ _('Add existing mouse') }}</h3></div>
+      <button type="button" class="modal-close" data-on-click="close-dialog" aria-label="{{ _('Close') }}">{{ icon('close') }}</button>
+    </header>
+    <div class="record-dialog-body">
+      <div class="record-group">
+        <label>{{ _('Mouse') }} <input name="mouse_id" inputmode="numeric" required></label>
+        <label><span data-existing-target-label>{{ _('Cage') }}</span> <input id="existing-mouse-target" readonly></label>
+      </div>
+    </div>
+    <footer class="record-dialog-foot">
+      <button type="button" class="btn" data-on-click="close-dialog">{{ _('Cancel') }}</button>
+      <button type="submit" class="btn btn-primary" data-existing-submit>{{ _('Add') }}</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog id="export-modal" class="record-dialog record-dialog-narrow" aria-labelledby="export-title">
+  <div class="flex max-h-[86vh] flex-col">
+    <header class="record-dialog-head">
+      <div><h3 id="export-title">{{ _('Export mice') }}</h3>
+        <p class="record-dialog-sub">{{ _('The mice you are looking at, as a file.') }}</p></div>
+      <button type="button" class="modal-close" data-on-click="close-dialog" aria-label="{{ _('Close') }}">{{ icon('close') }}</button>
+    </header>
+    <div class="record-dialog-body">
+      {# The file holds the scope you are looking at. #}
+      <nav class="choice-list">
+        <a class="choice-row" href="{{ url_for('export_mice', format='csv', scope=scope) }}" download>{{ icon('file') }}
+          <span><b>CSV</b><small>{{ _('For a spreadsheet or another program.') }}</small></span>{{ icon('download') }}</a>
+        <a class="choice-row" href="{{ url_for('export_mice', format='excel', scope=scope) }}" download>{{ icon('table') }}
+          <span><b>Excel</b><small>{{ _('A workbook, ready to open.') }}</small></span>{{ icon('download') }}</a>
+        <a class="choice-row" href="{{ url_for('export_mice', format='pdf', scope=scope) }}" target="_blank">{{ icon('print') }}
+          <span><b>{{ _('PDF / Print') }}</b><small>{{ _('A page to print or save as PDF.') }}</small></span>{{ icon('external') }}</a>
+      </nav>
+    </div>
+    <footer class="record-dialog-foot">
+      <button type="button" class="btn" data-on-click="close-dialog">{{ _('Done') }}</button>
+    </footer>
+  </div>
+</dialog>
+
+{# Litter born: the date is confirmed (today unless changed), never assumed.
+   Nothing is required: a blank date is today, and the father and mother
+   recorded here are what Genotyping fills in. #}
+<dialog id="litter-born-modal" class="record-dialog" aria-labelledby="litter-born-title">
+  <form method="post" id="litter-born-form">
+    <header class="record-dialog-head">
+      <div><h3 id="litter-born-title">{{ _('Litter born') }} <small id="litter-born-cage" class="muted-inline"></small></h3>
+        <p class="record-dialog-sub">{{ _('Record the day the pups were born: weaning and genotyping are then due from it. Every field can be left empty and filled in later.') }}</p></div>
+      <button type="button" class="modal-close" data-on-click="close-dialog" aria-label="{{ _('Close') }}">{{ icon('close') }}</button>
+    </header>
+    <div class="record-dialog-body">
+      <div class="record-group items-start">
+        <label>{{ _('Date of birth') }} <input type="date" id="litter-born-date" name="date_give_birth">
+          <span class="field-hint normal-case tracking-normal">{{ _('Today unless you change it.') }}</span></label>
+        <label>{{ _('Pups') }} <input type="number" min="1" max="40" name="pups">
+          <span class="field-hint normal-case tracking-normal">{{ _('How many were born, if you have counted them.') }}</span></label>
+        <label>{{ _('Father') }} <input name="sire">
+          <span class="field-hint normal-case tracking-normal">{{ _('The father’s mouse number, or a note. Genotyping fills it in.') }}</span></label>
+        <label>{{ _('Mother') }} <input name="dam">
+          <span class="field-hint normal-case tracking-normal">{{ _('The mother’s mouse number, or a note. Genotyping fills it in.') }}</span></label>
+      </div>
+      {# A cage with a litter not yet weaned: a second female's litter, or a
+         wrong date? Asked, never guessed (app/litters.py record_birth). #}
+      <fieldset class="choice-cards" id="litter-born-choice" hidden>
+        <legend id="litter-born-earlier"></legend>
+        <label class="choice-card"><input type="radio" name="litter_choice" value="another">
+          <span><b>{{ _('Another litter') }}</b> <small>{{ _('A second female: both litters are kept, each with its own weaning and genotyping.') }}</small></span></label>
+        <label class="choice-card"><input type="radio" name="litter_choice" value="correct">
+          <span><b>{{ _('Correct the date') }}</b> <small>{{ _('The earlier date was wrong: this one replaces it.') }}</small></span></label>
+        <label id="litter-born-which" hidden>{{ _('Which litter') }} <select name="litter" disabled></select></label>
+      </fieldset>
+    </div>
+    <footer class="record-dialog-foot">
+      <button type="button" class="btn" data-on-click="close-dialog">{{ _('Cancel') }}</button>
+      <button type="submit" class="btn btn-primary">{{ _('Record the litter') }}</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog id="genotyping-modal" class="record-dialog" aria-labelledby="genotyping-title">
+  <form method="post" id="genotyping-form">
+    <header class="record-dialog-head">
+      <div><h3 id="genotyping-title">{{ _('Genotyping') }}</h3>
+        <p class="record-dialog-sub">{{ _('Type the mouse numbers of the father and the mother, and how many pups were born. Create litter makes a mouse for each pup, ready to genotype.') }}
+          {{ _('The father and mother recorded at Litter born are filled in. Nothing here is required.') }}</p></div>
+      <button type="button" class="modal-close" data-on-click="close-dialog" aria-label="{{ _('Close') }}">{{ icon('close') }}</button>
+    </header>
+    <div class="record-dialog-body">
+      <div class="record-group items-start">
+        <label>{{ _('Father') }} <input id="genotyping-father" name="father_info">
+          <span class="field-hint normal-case tracking-normal">{{ _('The father’s mouse number, or a note.') }}</span></label>
+        <label>{{ _('Mother') }} <input id="genotyping-mother" name="mother_info">
+          <span class="field-hint normal-case tracking-normal">{{ _('The mother’s mouse number, or a note.') }}</span></label>
+        <label>{{ _('Pups') }} <input type="number" min="1" max="40" name="total_pups">
+          <span class="field-hint normal-case tracking-normal">{{ _('How many pups: one mouse is made for each. Empty makes the litter now, and its pups can be added later.') }}</span></label>
+        {# A cage with two litters waiting: which one's pups (the oldest not yet genotyped first). #}
+        <label id="genotyping-which" hidden>{{ _('Litter') }} <select name="litter" disabled></select></label>
+      </div>
+    </div>
+    <footer class="record-dialog-foot">
+      <button type="button" class="btn" data-on-click="close-dialog">{{ _('Cancel') }}</button>
+      <button type="submit" class="btn btn-primary">{{ _('Create litter') }}</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog id="wean-modal" class="record-dialog record-dialog-wide" aria-labelledby="wean-title">
+  <form method="post" id="wean-form">
+    <header class="record-dialog-head">
+      <div><h3 id="wean-title">{{ _('Wean and distribute pups') }} <small id="wean-cage-label" class="muted-inline"></small></h3>
+        <p class="record-dialog-sub">{{ _("Move the pups to new or existing cages, one destination per row: the rows start with this cage's pups, females and males apart. A filled <strong>Existing cage</strong> wins over <strong>Card</strong>; leave both empty for a new cage of yours. Mice not listed in any row stay in the current cage.") }}</p></div>
+      <button type="button" class="modal-close" data-on-click="close-dialog" aria-label="{{ _('Close') }}">{{ icon('close') }}</button>
+    </header>
+    <div class="record-dialog-body">
+      {# Set once the person has confirmed weaning pups younger than P{{ min_wean_age_days }}. #}
+      <input type="hidden" name="early" value="">
+      {# A cage with two litters waiting: which one is weaned (the oldest first). #}
+      <label id="wean-which" hidden>{{ _('Litter') }} <select name="litter" disabled></select></label>
+      <div class="table-wrap">
+        <table class="dense-table fit-table" id="wean-rows-table">
+          <thead>
+            <tr>
+              <th style="min-width:136px">{{ _('Mice (comma-separated)') }}</th>
+              <th>{{ _('Sex') }}</th>
+              <th>{{ _('Card (new cage)') }}</th>
+              <th>{{ _('Existing cage') }}</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="wean-rows-body"></tbody>
+        </table>
+      </div>
+      <button type="button" class="btn btn-ghost self-start" data-on-click="addWeanRow">{{ icon('plus') }} {{ _('Add row') }}</button>
+    </div>
+    <footer class="record-dialog-foot">
+      <button type="submit" id="wean-submit-self" class="btn mr-auto" formmethod="post" title="{{ _('Marks the litter weaned and moves no one: you move the pups yourself') }}">{{ _('Mark weaned, move pups later') }}</button>
+      <button type="button" class="btn" data-on-click="close-dialog">{{ _('Cancel') }}</button>
+      <button type="submit" id="wean-submit-distribute" class="btn btn-primary" formmethod="post" title="{{ _('Moves the pups as the rows above say, and marks the litter weaned') }}">{{ _('Wean and move') }}</button>
+    </footer>
+  </form>
+</dialog>
+
+<script type="application/json" id="colony-page-data">{{ {"minWeanAgeDays": min_wean_age_days|int, "weanOffsetDays": wean_offset_days|int, "exportPdfUrl": url_for("export_mice", format="pdf", scope=scope), "endStatuses": end_statuses, "hiddenColumnsKey": "dt:" ~ mouse_table_id ~ ":hidden", "firstTransgeneColumn": mouse_tg1_column}|tojson }}</script>
+<script src="{{ url_for('static', filename='colony-page.js') }}?v={{ asset_version('colony-page.js') }}"></script>
+{% endblock %}

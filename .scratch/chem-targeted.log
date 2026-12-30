@@ -1,0 +1,52 @@
+[2026-12-29 13:12:29,267] WARNING in security: No accounts yet. Create the first admin at /register with setup code 300a-2161-b33c (also saved in C:\Users\steven\AppData\Local\Temp\biomanager-tests-12_5a8rd\setup-code).
+23 test classes in 4 processes
+[2026-12-29 13:12:57,925] WARNING in security: No accounts yet. Create the first admin at /register with setup code 82de-5733-1d3a (also saved in C:\Users\steven\AppData\Local\Temp\biomanager-tests-oyfgytc2\setup-code).
+[2026-12-29 13:12:58,155] WARNING in security: No accounts yet. Create the first admin at /register with setup code aeff-ed10-5788 (also saved in C:\Users\steven\AppData\Local\Temp\biomanager-tests-k3gywj6a\setup-code).
+[2026-12-29 13:12:58,168] WARNING in security: No accounts yet. Create the first admin at /register with setup code 0d8b-7e90-eb19 (also saved in C:\Users\steven\AppData\Local\Temp\biomanager-tests-9pzjwwbt\setup-code).
+[2026-12-29 13:12:58,437] WARNING in security: No accounts yet. Create the first admin at /register with setup code 4112-2ca4-c624 (also saved in C:\Users\steven\AppData\Local\Temp\biomanager-tests-rf1xyw4d\setup-code).
+  [1/23] tests.test_chem_cache.Reading: 8 tests, ok (1.2 s)
+  [2/23] tests.test_controlled.Matching: 7 tests, ok (0.0 s)
+  [3/23] tests.test_chem_cache.Writing: 6 tests, ok (0.8 s)
+  [4/23] tests.test_reaction_block.Substances: 6 tests, ok (0.4 s)
+  [5/23] tests.test_controlled.TheApprovalABorrowOrderNeeds: 5 tests, ok (0.0 s)
+  [6/23] tests.test_chemicals.ChemicalTests: 15 tests, ok (3.7 s)
+  [7/23] tests.test_chemical_experiments.Pages: 5 tests, ok (1.3 s)
+  [8/23] tests.test_reaction_block.Balance: 5 tests, ok (0.6 s)
+  [9/23] tests.test_reagent_workflow.TheFlow: 8 tests, ok (3.7 s)
+  [10/23] tests.test_chemical_experiments.TheArithmetic: 5 tests, ok (1.0 s)
+  [11/23] tests.test_controlled.TheSeed: 3 tests, ok (0.0 s)
+  [12/23] tests.test_chemical_courses.Pages: 4 tests, ok (0.7 s)
+  [13/23] tests.test_chemical_experiments.TheChain: 2 tests, FAILED 2 (0.5 s)
+  [14/23] tests.test_chemical_courses.TheUsage: 3 tests, ok (0.9 s)
+  [15/23] tests.test_chemical_courses.TheCourse: 4 tests, ok (1.3 s)
+  [16/23] tests.test_chem_cache.Offline: 2 tests, ok (0.2 s)
+  [17/23] tests.test_chemical_experiments.TheProduct: 2 tests, ok (0.7 s)
+  [18/23] tests.test_chemical_courses.TheReport: 2 tests, ok (0.8 s)
+  [19/23] tests.test_reagent_workflow.Pages: 2 tests, ok (0.5 s)
+  [20/23] tests.test_chemicals.ExperimentPages: 1 tests, ok (0.1 s)
+  [21/23] tests.test_reaction_block.AsATemplate: 1 tests, ok (0.3 s)
+  [22/23] tests.test_chemical_experiments.Copies: 1 tests, ok (0.3 s)
+  [23/23] tests.test_notebook_blocks.Blocks: 13 tests, ok (7.8 s)
+======================================================================
+FAIL: tests.test_chemical_experiments.TheChain.test_a_demand_is_made_for_what_the_lab_has_none_of
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_chemical_experiments.py", line 137, in test_a_demand_is_made_for_what_the_lab_has_none_of
+    self.assertFlash(r, "已生成 1 条采购需求")
+  File "E:\steven\Documents\zotlab\biomanager\tests\base.py", line 312, in assertFlash
+    self.assertTrue(any(fragment in text and (kind is None or k == kind) for k, text in found),
+AssertionError: False is not true : no  flash containing '已生成 1 条采购需求'; got [('success', 'Created Chemicals 324x41.'), ('success', 'Saved 醋酸酐 500 mL.'), ('info', '所需试剂都有库存，无需生成需求')]
+
+======================================================================
+FAIL: tests.test_chemical_experiments.TheChain.test_stock_check_finds_the_bottle_and_the_controlled_class
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_chemical_experiments.py", line 127, in test_stock_check_finds_the_bottle_and_the_controlled_class
+    self.assertFalse(acid["in_stock"])                 # the lab has no salicylic acid
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 110 tests in 38.770s
+
+FAILED (failures=2, skipped=1)

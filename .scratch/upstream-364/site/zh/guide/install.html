@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Language" content="zh-CN">
+  <title>安装与设置 — BioManager 用户指南</title>
+  <meta name="description" content="安装桌面版，第一次打开，设置你的实验室。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfdfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1413" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://biomanager.org/zh/guide/install">
+  <link rel="alternate" hreflang="en" href="https://biomanager.org/guide/install">
+  <link rel="alternate" hreflang="zh-CN" href="https://biomanager.org/zh/guide/install">
+  <link rel="alternate" hreflang="x-default" href="https://biomanager.org/guide/install">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BioManager">
+  <meta property="og:url" content="https://biomanager.org/zh/guide/install">
+  <meta property="og:title" content="安装与设置 — BioManager 用户指南">
+  <meta property="og:description" content="安装桌面版，第一次打开，设置你的实验室。">
+  <meta property="og:image" content="https://biomanager.org/assets/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="preload" href="../../assets/fonts/Geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../style.css?v=71f7ef363d">
+</head>
+<body class="docs-page">
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../"><img src="../../assets/icon.svg" alt="" width="28" height="28">BioManager</a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="../features.html">功能</a>
+      <a href="../server.html">为实验室部署</a>
+      <a href="../guide.html" aria-current="page">用户指南</a>
+      <a href="../bioanalyst.html">BioAnalyst</a>
+    </nav>
+    <a class="nav-gh" href="https://github.com/gaspolymerase/biomanager" aria-label="BioManager 的 GitHub 仓库"><svg aria-hidden="true"><use href="../../assets/icons.svg?v=0b14603361#github"/></svg><span>GitHub</span></a>
+    <a class="lang-link" href="../../guide/install.html" hreflang="en" lang="en" data-lang="en">English</a>
+    <a class="btn btn-small btn-primary" href="../download.html">下载</a>
+  </div>
+</header>
+
+<div class="wrap docs">
+  <aside class="docs-nav" aria-label="目录">
+    <button type="button" class="docs-search" data-search data-pagefind="../../pagefind/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>搜索用户指南</span><kbd>/</kbd>
+    </button>
+    <details class="docs-toc" open>
+      <summary>目录</summary>
+      <ol>
+        <li class="docs-group"><span>入门</span>
+          <ol>
+            <li><a href="../guide.html">指南首页</a></li>
+            <li><a href="what-it-is.html">BioManager 是什么</a></li>
+            <li><a href="coming-from-excel.html">从 Excel 过来</a></li>
+            <li><a href="install.html" aria-current="page">安装与设置</a></li>
+            <li><a href="try-it-first.html">先试一遍</a></li>
+            <li><a href="bring-your-lab-in.html">把实验室搬进来</a></li>
+            <li><a href="import-from-excel.html">从 Excel 导入</a></li>
+            <li><a href="home-page.html">首页</a></li>
+          </ol></li>
+        <li class="docs-group"><span>日常操作</span>
+          <ol>
+            <li><a href="sheets.html">在表格里工作</a></li>
+            <li><a href="many-at-once.html">批量操作</a></li>
+            <li><a href="finding-things.html">查找</a></li>
+            <li><a href="undo-and-history.html">撤销与历史</a></li>
+            <li><a href="notifications.html">通知</a></li>
+            <li><a href="keyboard-shortcuts.html">快捷键</a></li>
+          </ol></li>
+        <li class="docs-group"><span>小鼠鼠群</span>
+          <ol>
+            <li><a href="mouse-colony.html">小鼠鼠群</a></li>
+            <li><a href="record-a-litter.html">记录产仔</a></li>
+            <li><a href="genotype-a-litter.html">鉴定一窝的基因型</a></li>
+            <li><a href="wean-a-litter.html">断奶分笼</a></li>
+            <li><a href="print-cage-cards.html">打印笼卡</a></li>
+            <li><a href="phones-and-cage-cards.html">在实验台：手机与笼卡</a></li>
+          </ol></li>
+        <li class="docs-group"><span>鱼、果蝇、植物及其他</span>
+          <ol>
+            <li><a href="zebrafish.html">斑马鱼</a></li>
+            <li><a href="flies-and-worms.html">果蝇和线虫</a></li>
+            <li><a href="plants.html">植物与大田作物</a></li>
+            <li><a href="any-organism.html">其他任意物种</a></li>
+          </ol></li>
+        <li class="docs-group"><span>分子生物学</span>
+          <ol>
+            <li><a href="plasmids.html">质粒、引物与菌种</a></li>
+          </ol></li>
+        <li class="docs-group"><span>样本与采购</span>
+          <ol>
+            <li><a href="samples-and-orders.html">样本、试剂、抗体、病毒</a></li>
+            <li><a href="receive-an-order.html">订单到货入库</a></li>
+          </ol></li>
+        <li class="docs-group"><span>实验与记录本</span>
+          <ol>
+            <li><a href="experiments.html">实验</a></li>
+            <li><a href="notebook.html">实验记录本与工具</a></li>
+            <li><a href="sign-a-notebook-page.html">签名实验记录</a></li>
+          </ol></li>
+        <li class="docs-group"><span>日程安排</span>
+          <ol>
+            <li><a href="calendar.html">日历</a></li>
+            <li><a href="book-equipment.html">预约仪器</a></li>
+          </ol></li>
+        <li class="docs-group"><span>实验室协作</span>
+          <ol>
+            <li><a href="who-can-do-what.html">谁能做什么</a></li>
+            <li><a href="project-groups.html">项目组</a></li>
+            <li><a href="people-and-guests.html">成员与访客</a></li>
+            <li><a href="invite-someone.html">邀请成员</a></li>
+            <li><a href="lab-setup.html">实验室设置</a></li>
+          </ol></li>
+        <li class="docs-group"><span>你的数据</span>
+          <ol>
+            <li><a href="your-data.html">数据与备份</a></li>
+            <li><a href="restore-a-backup.html">从备份恢复</a></li>
+            <li><a href="scripts-and-api.html">脚本与 API</a></li>
+          </ol></li>
+        <li class="docs-group"><span>AI 助手</span>
+          <ol>
+            <li><a href="ai-assistants.html">AI 助手</a></li>
+            <li><a href="ai-panel.html">AI 面板</a></li>
+            <li><a href="connect-an-ai-assistant.html">连接 AI 助手</a></li>
+          </ol></li>
+        <li class="docs-group"><span>帮助</span>
+          <ol>
+            <li><a href="troubleshooting.html">疑难解答</a></li>
+            <li><a href="feedback.html">反馈</a></li>
+          </ol></li>
+      </ol>
+    </details>
+  </aside>
+  <main class="docs-main" data-pagefind-body>
+    <!-- page -->
+    <p class="eyebrow">入门</p>
+    <h1>安装与设置</h1>
+    <p class="summary">安装桌面版，第一次打开，设置你的实验室。</p>
+
+      <h3 id="install-1">获取</h3>
+      <table class="gtable">
+        <tr><th>macOS</th><td><a href="../download.html">下载</a>，解压，把 <b>BioManager</b> 拖进“应用程序”。第一次打开时 macOS
+          不让打开：选 <b>完成</b>，再到 <b>系统设置 → 隐私与安全性</b>，往下滚动，选 <b>仍要打开</b>。macOS 15
+          之前，<b>右键点它 → 打开</b> 即可。</td></tr>
+        <tr><th>Windows</th><td>解压 zip，打开 <b>BioManager</b> 文件夹，运行 <b>BioManager.exe</b>。出现警告时选
+ <b>更多信息 → 仍要运行</b> （More info → Run anyway）。它的窗口使用 Microsoft Edge WebView2，Windows 11 自带；如果 Windows 10 电脑上
+          没有，BioManager 会提出从微软下载，并先在你的浏览器里打开。装好后
+          再打开一次 BioManager，就会用它自己的窗口了。</td></tr>
+        <tr><th>Linux</th><td>给 <code>BioManager-Linux.AppImage</code> 加上可执行权限（右键 → 属性，或 <code>chmod +x</code>），然后打开。电脑缺少窗口需要的图形库时，
+          BioManager 会改在浏览器里打开；使用期间请不要关掉它的提示窗口。</td></tr>
+        <tr><th>更新</th><td>桌面版每天检查一次新版本，有新版本时会提示，并附上新功能说明；<b>BioManager →
+          检查更新…</b> （Check for Updates…；Windows 和 Linux 在 <b>帮助</b> （Help）菜单里）可以立即检查。<b>安装并重启</b> （Install and Restart）会下载新版本、校验，
+          并在应用退出时替换；无法自动替换时（Linux 的 <code>.tar.gz</code>，或没有写入权限的文件夹），它会打开下载
+          页面，按上面的方法安装。你的数据原地不动，新版本改动数据库之前会先留一份副本
+          （见<a href="your-data.html">你的数据</a>）。取消勾选 <b>自动检查更新</b> （Check for Updates Automatically）可以关掉每天的检查。</td></tr>
+        <tr><th>新功能</th><td>更新之后，无论是桌面版还是实验室服务器，打开的第一个页面会显示一段简短的
+ <b>新功能</b> （What's new）：新增了什么、什么变了、修复了什么，并附完整说明的链接。<b>知道了</b> （Got it）会永久关闭
+          它；<b>帮助 → 新功能</b> （Help → What's new）可以再次打开。</td></tr>
+        <tr><th>实验室服务器</th><td>不用安装：打开管理员给你的地址即可。打开的就是你实验室的登录页，上面有实验室的名字和它管理的内容；
+          刚来实验室的话，选择 <b>申请加入</b> （Ask to join）。如何搭建服务器见
+          <a href="../server.html">为实验室部署</a>。</td></tr>
+        <tr><th>更新实验室服务器</th><td>服务器每天查看一次有没有新版本，有就通知管理员。管理员在 <b>设置 → 版本</b> （Settings → Version）里能看到新功能说明和版本说明的链接。<b>立即更新</b>
+          （Update now）会先备份，再安装新版本并重启服务器；BioManager 会有一两分钟打不开，之后页面会自动回到新版本。手机应用打开的就是服务器，
+          所以会跟着一起更新。取消 <b>每天检查新版本</b> （Check for new versions every day）可以关掉每天的检查。</td></tr>
+        <tr><th>手机</th><td>用 Android 应用（HarmonyOS 4 及更早的版本也能用），或把实验室服务器添加到 iPhone 或 HarmonyOS 5 手机的主屏幕：见
+          <a href="phones-and-cage-cards.html">手机与笼卡</a>。</td></tr>
+      </table>
+      <div class="note"><b>电脑上为什么会出现警告？</b> 这些应用没有经过 Apple 或微软签名，所以每个版本系统都会请你
+        确认一次。</div>
+
+      <h3 id="first-run">新建实验室</h3>
+      <p>桌面版第一次打开时会问 <b>你的实验室已经在用 BioManager 了吗？</b> （Does your lab already use BioManager?）选 <b>是，打开我的实验室</b>
+        （Yes, open my lab），输入实验室的地址，再用你在实验室的方式登录（或在已登录的设备上批准一个代码），这台电脑就作为你的一台设备加入实验室：
+        以后这个窗口就使用实验室，并保留一份副本，服务器连不上时也能用（<a href="your-data.html#your-devices">你的设备</a>）。不会在这台电脑上新建任何东西。选 <b>否，新建一个实验室</b>
+        （No, start a new lab）会新建一个空的实验室，并明确告诉你：先给它命名，再选择放在这台电脑上还是实验室服务器上，然后创建第一个账号，
+        也就是实验室的 <b>管理员</b>。还没人搭建过的服务器会说明它上面还没有实验室，按同样的步骤开始，需要服务器启动时打印出来的一次性设置码。
+        管理员接着回答一份简短的问卷，BioManager 就只建好你会用到的部分：</p>
+      <ol class="steps-list">
+        <li><b>你的实验室</b>——名称、时区、日期写法、断奶日和基因型鉴定日
+          （<a href="lab-setup.html">这些设置有什么用</a>）。</li>
+        <li><b>实验室要管哪些东西？</b> 勾选动物和品系保种（小鼠、斑马鱼、果蝇、线虫、其他物种）以及分子
+          和耗材（质粒、样本、订购、试剂、化学品、抗体、病毒）。每一项还会多问几句：名称（例如 <i>Mouse room B</i>）；
+          鼠群要几个笼架、多大、位置怎么编号；果蝇和线虫要用哪些培养箱
+          温度。留空就用常规设置。</li>
+        <li><b>要哪些实验室功能？</b> 日历和实验记录本。</li>
+        <li><b>成员可以做什么？</b> 成员能否创建自己的数据库，能否为
+          全实验室添加数据库，能否在自己电脑上保留一份实验室副本，能否创建
+          <a href="scripts-and-api.html">API 令牌</a>。</li>
+      </ol>
+      <p>问题下方有一段说明：BioManager 每天向开发者发送几项匿名统计，这能帮它保持免费、继续做下去
+        （<a href="your-data.html#counts">会发送什么</a>）。不想发送，可以在当时或以后任何时候，到 <b>设置 → 一般</b> （Settings → General）
+        关闭 <b>与 BioManager 开发者分享匿名统计</b> （Share anonymous counts with BioManager's makers）。</p>
+      <p>然后 BioManager 会建好这些数据库，连同笼架和培养箱，并显示实验室已准备好，以及大家加入用的地址。之后加入的每个人第一次登录时，都会看到
+        一页实验室数据库的欢迎导览（<b>帮助 → 欢迎导览</b> （Help → Welcome tour）可以重新打开）。</p>
+      <p><b>中文或 English。</b>BioManager 会按照你的电脑或浏览器首选的语言显示：简体中文或英文；桌面版跟随电脑的语言。你可以在 <b>设置 → 外观与语言</b>
+        里自己选择，选好立即生效；也可以用登录页上的 <b>中文 / English</b> 切换，登录后就是你的选择。实验室里每个人各自选择；名称、备注等大家输入的内容保持原样。</p>
+      <p><b>更易阅读。</b> 英文和数字用 Inter 字体，能分清编号和基因型里的 I、l 和 1；中文用你电脑自带的中文字体。在 <b>设置 → 外观与语言 → 字体</b>
+        （Font）可以改用电脑的系统字体（Mac 上是 SF Pro，Windows 上是 Segoe UI）。那里的 <b>文字大小</b> （Text size）在 Mac 应用里可以把整个界面调小或调大；
+        在浏览器里用缩放即可（<kbd>⌘</kbd> <kbd>+</kbd> 和 <kbd>⌘</kbd> <kbd>−</kbd>，Windows 上用 <kbd>Ctrl</kbd>）。</p>
+      <p><b>你自己的外观。</b> <b>设置 → 外观与语言</b> 里的其他选项也只对你自己生效。<b>主题</b> （Theme）一次设好全部：<b>玻璃</b>
+        （默认）、<b>纸面</b>、<b>夜间</b> 或 <b>黑白</b>。之后每一项都能再改：<b>模式</b> （Mode）让 BioManager 不管电脑怎么设都保持浅色或深色；
+        用 <b>外观样式</b> （Look）选液态玻璃、实色或黑白；<b>行高</b> （Row height）和 <b>行样式</b> （Between rows）决定表格每行多高、用分隔线还是斑马纹区分。
+        你的应用图标（一个图案、八种颜色或墨色之一，彩色、白底或黑底）显示在浏览器标签、侧边栏顶部，Mac 应用里也显示在 Dock 上。</p>
+    <section class="trouble">
+      <h2 id="troubleshooting">故障排除</h2>
+      <h3>应用在 Mac 上打不开</h3>
+      <p>打开 <b>系统设置 → 隐私与安全性</b>，往下滚动到 <b>已阻止“BioManager”</b>，选 <b>仍要打开</b>
+          （macOS 14 及更早版本，右键点它选 <b>打开</b> 也一样）。如果 macOS 提示已损坏，先把它移到“应用程序”文件夹，
+          再试一次。</p>
+      <h3>Linux：AppImage 没反应</h3>
+      <p>给它加上可执行权限。如果还是启动不了，安装 <code>libfuse2</code>，或者改用
+          <code>.tar.gz</code>，运行 <code>BioManager/BioManager</code>。</p>
+    </section>
+    <!-- /page -->
+      <nav class="pager" aria-label="上一页 / 下一页"><a class="prev" href="coming-from-excel.html"><small>上一页</small>从 Excel 过来</a><a class="next" href="try-it-first.html"><small>下一页</small>先试一遍</a></nav>
+      <div class="helpful" data-pagefind-ignore>
+        <span>这一页对你有帮助吗？</span>
+        <button type="button" data-helpful="yes" aria-pressed="false">有</button>
+        <a class="btn btn-small" data-helpful="no" href="https://github.com/gaspolymerase/biomanager/issues/new?title=用户指南：安装与设置&amp;body=页面：https://biomanager.org/zh/guide/install%0A%0A哪里不清楚或缺了什么：" target="_blank" rel="noopener">没有</a>
+      </div>
+  </main>
+  <nav class="docs-rail" aria-label="本页内容">
+      <p>本页内容 · 阅读约 5 分钟</p>
+      <ol>
+        <li class="lvl3"><a href="#install-1">获取</a></li>
+        <li class="lvl3"><a href="#first-run">新建实验室</a></li>
+        <li class="lvl2"><a href="#troubleshooting">故障排除</a></li>
+      </ol>
+    </nav>
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-about">
+        <div class="brand"><img src="../../assets/icon.svg" alt="" width="22" height="22">BioManager</div>
+        <p>BioManager 免费开源。如果它帮到了你的实验室，欢迎在 GitHub 上点个星标，让更多实验室找到它；遇到问题或有想法，也欢迎在 GitHub 上提给我们。</p>
+        <div class="footer-btns">
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager"><svg class="star" width="16" height="16" aria-hidden="true"><use href="../../assets/icons.svg?v=0b14603361#star"/></svg>在 GitHub 上标星</a>
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager/issues/new/choose"><svg width="16" height="16" aria-hidden="true"><use href="../../assets/icons.svg?v=0b14603361#github"/></svg>提交反馈</a>
+        </div>
+      </div>
+      <nav class="footer-cols" aria-label="网站地图">
+        <div>
+          <p class="footer-h">产品</p>
+          <ul>
+            <li><a href="../features.html">功能</a></li>
+            <li><a href="../download.html">下载</a></li>
+            <li><a href="../server.html">为实验室部署</a></li>
+            <li><a href="../bioanalyst.html">BioAnalyst</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/releases">所有版本</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">上手</p>
+          <ul>
+            <li><a href="../guide.html">用户指南</a></li>
+            <li><a href="../guide/try-it-first.html">先试一遍</a></li>
+            <li><a href="../guide/coming-from-excel.html">从 Excel 过来</a></li>
+            <li><a href="../guide/troubleshooting.html">常见问题排查</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">项目</p>
+          <ul>
+            <li><a href="https://github.com/gaspolymerase/biomanager">GitHub 源代码</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 许可证</a></li>
+            <li><a href="../privacy.html">隐私</a></li>
+            <li><a href="../terms.html">使用条款</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <p class="footer-legal">以 <a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 许可证</a>发布。图标来自 <a href="https://lucide.dev">Lucide</a>（ISC 许可证），实验室用的图标为 BioManager 自绘。文字字体为 <a href="https://vercel.com/font">Geist</a>（SIL 开源字体许可证）。截图和视频中的人员和记录均为虚构。</p>
+  </div>
+</footer>
+<script src="../../site.js?v=e2f2c57af9"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+{# Copies of the lab's database (app/lab_copy.py): on the server, the keys
+   that let computers keep one; in the desktop app, this computer's copy. #}
+{% set server_card = lab_copy_card() %}
+{% set desktop = lab_copy_desktop() %}
+
+{% if server_card and (server_card.allowed or server_card.rows) %}
+  <div class="set-title" id="lab-copies">{{ _('Copies of the lab on your computers') }}</div>
+  <div class="set-group set-group-pad">
+      <p class="set-note">
+        {% trans %}The BioManager desktop app can keep a copy of this whole database, refreshed every day while it's open,
+        so the lab's records survive even if this server doesn't. Make a key for each computer, then enter it in the
+        desktop app under <b>Settings → Devices &amp; copies</b>.{% endtrans %}
+      </p>
+      {% if server_card.allowed %}
+        <form method="post" action="{{ url_for('lab_copy.make_key') }}" class="flex flex-wrap items-end gap-2">
+          <label class="field-label min-w-[220px] flex-1">{{ _('Which computer') }}
+            <input name="label" required maxlength="80" placeholder="{{ _("e.g. Lab iMac, Alex's laptop") }}" autocomplete="off">
+          </label>
+          <button type="submit" class="btn btn-primary">{{ icon('plus') }} {{ _('Make a key') }}</button>
+        </form>
+      {% endif %}
+      {% if server_card.rows %}
+        <div class="overflow-x-auto">
+          <table class="dt">
+            <thead><tr>
+              <th>{{ _('Computer') }}</th>{% if server_card.is_admin %}<th>{{ _('Whose') }}</th>{% endif %}
+              <th>{{ 'Made'|tr('key') }}</th><th>{{ _('Last copy') }}</th><th>{{ _('Size') }}</th><th></th>
+            </tr></thead>
+            <tbody>
+              {% for r in server_card.rows %}
+                {% set k = r.key %}
+                <tr class="{% if not r.active %}opacity-55{% endif %}">
+                  <td><span class="font-medium text-ink">{{ k.label }}</span></td>
+                  {% if server_card.is_admin %}<td>{{ r.owner | owner_badge }}</td>{% endif %}
+                  <td class="text-muted">{{ (k.created_at | local).strftime('%Y-%m-%d') }}</td>
+                  <td>
+                    {% if not r.active %}<span class="badge badge-quiet">{{ _('revoked') }}</span>
+                    {% elif k.last_used_at %}
+                      <span class="{{ 'text-ink' if r.fresh else 'text-danger-600' }}">{{ (k.last_used_at | local).strftime('%Y-%m-%d %H:%M') }}</span>
+                      {% if not r.fresh %}<span class="text-[12px] text-danger-600">· {{ _('over a day ago') }}</span>{% endif %}
+                    {% else %}<span class="text-muted">{{ 'not yet'|tr('last') }}</span>{% endif %}
+                  </td>
+                  <td class="text-muted">{{ k.last_bytes | filesizeformat if k.last_bytes else '—' }}</td>
+                  <td>
+                    {% if r.active %}
+                      <form method="post" action="{{ url_for('lab_copy.revoke_key', key_id=k.id) }}"
+                            data-confirm="{{ _('Stop %(name)s taking copies? The copies already on it stay there.', name=k.label) }}">
+                        <button type="submit" class="btn btn-sm">{{ _('Revoke') }}</button>
+                      </form>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endif %}
+      {% if server_card.is_admin %}
+        <p class="set-note">{% trans link=url_for('settings', _anchor='member-rights') %}You see every computer in the lab that keeps a copy. Members may keep
+          one only if <a href="{{ link }}">What members may do</a> allows it.{% endtrans %}</p>
+      {% endif %}
+  </div>
+{% endif %}
+
+{% if desktop %}
+  {% set st = desktop.status %}
+  <div class="set-title set-title-row" id="lab-copy">
+    <span>{{ _('Keep a copy of your lab server') }}</span>
+    {% if st.last_ok and not st.error %}<span class="badge badge-brand">{{ _('on') }}</span>{% endif %}
+  </div>
+  <div class="set-group set-group-pad">
+      <p class="set-note">
+        {% trans keep=desktop.keep %}If your lab uses a BioManager server, this computer can keep a copy of its whole database as a backup:
+        a fresh one every day while this app is open, the last {{ keep }} kept. Ask your lab's admin for a key,
+        or make one on the server under <b>Settings → Devices &amp; copies</b>. This computer's own data isn't touched.{% endtrans %}
+      </p>
+      <form method="post" action="{{ url_for('lab_copy.configure') }}" class="grid grid-cols-1 gap-3 sm:grid-cols-[2fr_2fr_1fr]">
+        <label class="field-label">{{ _('Server address') }}
+          <input name="server" value="{{ desktop.server }}" placeholder="https://biomanager.tail1234.ts.net" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="field-label">{{ _('Key') }}
+          <input type="password" name="key" autocomplete="off" spellcheck="false"
+                 placeholder="{{ _('saved — paste a new one to change it') if desktop.has_key else 'bmk_…' }}">
+        </label>
+        <label class="field-label">{{ _('Copies kept') }}
+          <input type="number" name="keep" min="1" max="365" value="{{ desktop.keep }}">
+        </label>
+        <div class="flex flex-wrap gap-2 sm:col-span-3">
+          <button type="submit" name="copy_now" value="1" class="btn btn-primary">{{ icon('download') }} {{ _('Save and copy now') }}</button>
+          {% if desktop.server %}
+            <button type="submit" formaction="{{ url_for('lab_copy.copy_now') }}" class="btn">{{ _('Copy now') }}</button>
+          {% endif %}
+        </div>
+      </form>
+
+      <div class="rounded-lg border border-hairline bg-sand-50 px-3 py-2.5 text-[13px] leading-snug" data-lab-copy-status
+           data-url="{{ url_for('lab_copy.status_json') }}" data-running="{{ '1' if desktop.running else '0' }}">
+        {% if desktop.running %}
+          {% trans %}<b>Copying now…</b> This page updates when it's done.{% endtrans %}
+        {% elif st.error %}
+          <b class="text-danger-600">{{ _('The last copy failed:') }}</b> {{ st.error }}
+          {% if st.last_ok %}<span class="text-muted">{{ _('The last good copy is from %(time)s UTC.', time=st.last_ok | replace('T', ' ')) }}</span>{% endif %}
+        {% elif st.last_ok %}
+          <b>{{ _('Last copy:') }}</b> {{ st.last_ok | replace('T', ' ') }} UTC — {{ st.last_size | filesizeformat }},
+          {{ _('%(records)s records', records='{:,}'.format(st.records or 0)) }},
+          {% trans count=st.files or 0 %}{{ count }} uploaded file{% pluralize %}{{ count }} uploaded files{% endtrans %}
+          {%- if st.files_fetched %} {{ _('(%(count)s new)', count=st.files_fetched) }}{% endif %}.
+        {% elif desktop.server %}
+          {{ _('No copy yet.') }}
+        {% else %}
+          {{ _('Not set up: this computer keeps no copy of a lab server.') }}
+        {% endif %}
+      </div>
+
+      {% if desktop.copies %}
+        <div class="overflow-x-auto">
+          <table class="dt">
+            <thead><tr><th>{{ _('Copy') }}</th><th>{{ _('Records') }}</th><th>{{ _('Size') }}</th></tr></thead>
+            <tbody>
+              {% for c in desktop.copies[:5] %}
+                <tr>
+                  <td class="font-mono text-[12px]">{{ c.name }}</td>
+                  <td class="text-muted">{{ '{:,}'.format((c.rows or {}).values() | select('number') | sum) }}</td>
+                  <td class="text-muted">{{ c.size | filesizeformat }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <p class="set-note">
+          {% trans count=desktop.copies | length, folder=desktop.folder %}{{ count }} copy in
+          <code class="ident">{{ folder }}</code> (the <code class="ident">db</code> folder), with every uploaded file
+          in <code class="ident">uploads</code>. To rebuild the lab server from one, see "Moving from the app to a server" in
+          the Run it for your lab guide.{% pluralize %}{{ count }} copies in
+          <code class="ident">{{ folder }}</code> (the <code class="ident">db</code> folder), with every uploaded file
+          in <code class="ident">uploads</code>. To rebuild the lab server from one, see "Moving from the app to a server" in
+          the Run it for your lab guide.{% endtrans %}
+        </p>
+      {% endif %}
+  </div>
+{% endif %}
+
+{% if desktop %}
+<script nonce="{{ csp_nonce() }}">
+  /* While a copy is being made, check every few seconds and show the result when it's done. */
+  (function () {
+    const box = document.querySelector('[data-lab-copy-status]');
+    if (!box) return;
+    let running = box.dataset.running === '1';
+    const check = () => fetch(box.dataset.url, { headers: { 'Accept': 'application/json' } })
+      .then((r) => r.json()).then((st) => {
+        if (st.running) { running = true; setTimeout(check, 2500); }
+        else if (running) { window.location.reload(); }
+      }).catch(() => {});
+    // A copy started by "Save and copy now" may begin just after this page loads.
+    setTimeout(check, running ? 2500 : 1200);
+  })();
+</script>
+{% endif %}

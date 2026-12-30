@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mouse colony — BioManager user guide</title>
+  <meta name="description" content="Mice, cages, litters and breeders, from birth to weaning: racks laid out like yours, and genotyping and weaning dates worked out for you.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfdfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1413" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://biomanager.org/guide/mouse-colony">
+  <link rel="alternate" hreflang="en" href="https://biomanager.org/guide/mouse-colony">
+  <link rel="alternate" hreflang="zh-CN" href="https://biomanager.org/zh/guide/mouse-colony">
+  <link rel="alternate" hreflang="x-default" href="https://biomanager.org/guide/mouse-colony">
+  <script>try{if(!localStorage.getItem('bm-lang')&&/^zh/i.test((navigator.languages&&navigator.languages[0])||navigator.language||''))location.replace('../zh/guide/mouse-colony.html'+location.hash)}catch(e){}</script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BioManager">
+  <meta property="og:url" content="https://biomanager.org/guide/mouse-colony">
+  <meta property="og:title" content="Mouse colony — BioManager user guide">
+  <meta property="og:description" content="Mice, cages, litters and breeders, from birth to weaning: racks laid out like yours, and genotyping and weaning dates worked out for you.">
+  <meta property="og:image" content="https://biomanager.org/assets/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/Geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=71f7ef363d">
+</head>
+<body class="docs-page">
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28">BioManager</a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="../features.html">Features</a>
+      <a href="../server.html">Run it for your lab</a>
+      <a href="../guide.html" aria-current="page">User guide</a>
+      <a href="../bioanalyst.html">BioAnalyst</a>
+    </nav>
+    <a class="nav-gh" href="https://github.com/gaspolymerase/biomanager" aria-label="BioManager on GitHub"><svg aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#github"/></svg><span>GitHub</span></a>
+    <a class="lang-link" href="../zh/guide/mouse-colony.html" hreflang="zh-CN" lang="zh-CN" data-lang="zh">中文</a>
+    <a class="btn btn-small btn-primary" href="../download.html">Download</a>
+  </div>
+</header>
+
+<div class="wrap docs">
+  <aside class="docs-nav" aria-label="Contents">
+    <button type="button" class="docs-search" data-search data-pagefind="../pagefind/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>Search the guide</span><kbd>/</kbd>
+    </button>
+    <details class="docs-toc" open>
+      <summary>Contents</summary>
+      <ol>
+        <li class="docs-group"><span>Get started</span>
+          <ol>
+            <li><a href="../guide.html">Guide home</a></li>
+            <li><a href="what-it-is.html">What BioManager is</a></li>
+            <li><a href="coming-from-excel.html">Coming from Excel</a></li>
+            <li><a href="install.html">Install and set up</a></li>
+            <li><a href="try-it-first.html">Try it first</a></li>
+            <li><a href="bring-your-lab-in.html">Bring your lab in</a></li>
+            <li><a href="import-from-excel.html">Import from Excel</a></li>
+            <li><a href="home-page.html">Home</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Everyday skills</span>
+          <ol>
+            <li><a href="sheets.html">Working in a sheet</a></li>
+            <li><a href="many-at-once.html">Many at once</a></li>
+            <li><a href="finding-things.html">Finding things</a></li>
+            <li><a href="undo-and-history.html">Undo and history</a></li>
+            <li><a href="notifications.html">Notifications</a></li>
+            <li><a href="keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Your mouse colony</span>
+          <ol>
+            <li><a href="mouse-colony.html" aria-current="page">Mouse colony</a></li>
+            <li><a href="record-a-litter.html">Record a litter</a></li>
+            <li><a href="genotype-a-litter.html">Genotype a litter</a></li>
+            <li><a href="wean-a-litter.html">Wean a litter</a></li>
+            <li><a href="print-cage-cards.html">Print cage cards</a></li>
+            <li><a href="phones-and-cage-cards.html">At the bench: phones and cage cards</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Fish, flies, plants and more</span>
+          <ol>
+            <li><a href="zebrafish.html">Zebrafish</a></li>
+            <li><a href="flies-and-worms.html">Flies and worms</a></li>
+            <li><a href="plants.html">Plants and field crops</a></li>
+            <li><a href="any-organism.html">Any other organism</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Molecular biology</span>
+          <ol>
+            <li><a href="plasmids.html">Plasmids, primers and stocks</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Samples and ordering</span>
+          <ol>
+            <li><a href="samples-and-orders.html">Samples, reagents, antibodies, viruses</a></li>
+            <li><a href="receive-an-order.html">Receive an order into stock</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Experiments and the notebook</span>
+          <ol>
+            <li><a href="experiments.html">Experiments</a></li>
+            <li><a href="notebook.html">Notebook and utilities</a></li>
+            <li><a href="sign-a-notebook-page.html">Sign a notebook page</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Planning the week</span>
+          <ol>
+            <li><a href="calendar.html">Calendar</a></li>
+            <li><a href="book-equipment.html">Book equipment</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Working as a lab</span>
+          <ol>
+            <li><a href="who-can-do-what.html">Who can do what</a></li>
+            <li><a href="project-groups.html">Project groups</a></li>
+            <li><a href="people-and-guests.html">People and guests</a></li>
+            <li><a href="invite-someone.html">Invite someone to the lab</a></li>
+            <li><a href="lab-setup.html">Lab setup</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Your data</span>
+          <ol>
+            <li><a href="your-data.html">Your data and backups</a></li>
+            <li><a href="restore-a-backup.html">Restore a backup</a></li>
+            <li><a href="scripts-and-api.html">Scripts and the API</a></li>
+          </ol></li>
+        <li class="docs-group"><span>AI assistants</span>
+          <ol>
+            <li><a href="ai-assistants.html">AI assistants</a></li>
+            <li><a href="ai-panel.html">The AI panel</a></li>
+            <li><a href="connect-an-ai-assistant.html">Connect an AI assistant</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Help</span>
+          <ol>
+            <li><a href="troubleshooting.html">Troubleshooting</a></li>
+            <li><a href="feedback.html">Feedback</a></li>
+          </ol></li>
+      </ol>
+    </details>
+  </aside>
+  <main class="docs-main" data-pagefind-body>
+    <!-- page -->
+    <p class="eyebrow">Your databases</p>
+    <h1>Mouse colony</h1>
+    <p class="summary">Mice, cages, litters and breeders, from birth to weaning: racks laid out like yours, and genotyping and weaning dates worked out for you.</p>
+    <figure class="doc-clip"><div class="window"><video muted loop playsinline preload="none" width="1280" height="786" poster="../assets/clips/census.webp" data-clip-src="../assets/clips/census"></video></div></figure>
+      <h2 id="a-week">What this does for your week</h2>
+      <p>A colony runs on dates that are easy to get wrong and tedious to keep: when a litter is old enough to genotype, when
+        it must be weaned, which cage is getting crowded, whose mice they are. BioManager's job is to work those out from one
+        thing you already know — the day the pups were born — and then put them in front of whoever is on duty.</p>
+      <table class="gtable">
+        <tr><th>Pups are born</th><td>You record the date once (<a href="record-a-litter.html">Record a litter</a>). Genotyping
+          and weaning dates are worked out from it and appear on <a href="home-page.html">Home</a> and the
+          <a href="calendar.html">calendar</a> — the same list in both, so nobody keeps a private one.</td></tr>
+        <tr><th>They are old enough to genotype</th><td>The litter becomes one record per pup in a few clicks
+          (<a href="genotype-a-litter.html">Genotype a litter</a>), each with its own ear tag and result, instead of a row you
+          retype.</td></tr>
+        <tr><th>Weaning day</th><td><a href="wean-a-litter.html">Wean a litter</a> moves the pups into new cages by sex, keeps
+          them attached to the litter they came from, and frees the breeding cage. The cage cards for the new cages print with
+          the genotypes already on them (<a href="print-cage-cards.html">Print cage cards</a>).</td></tr>
+        <tr><th>In the animal room</th><td>Scan the QR code on a cage card with a phone to open that cage, add a weight or a
+          note with gloves on, and have it in the record before you leave the room
+          (<a href="phones-and-cage-cards.html">At the bench</a>).</td></tr>
+      </table>
+      <p>What you stop doing: keeping the wean dates in your head or a wall calendar, retyping a litter into a sheet, rewriting
+        cage cards by hand after a wean, and asking whose mouse a cage holds — every record carries its owner, and
+        <a href="who-can-do-what.html">who may change it</a>.</p>
+
+      <p>Tabs across the top: <b>Mice</b>, <b>Cages</b>, <b>Litters</b>, <b>Breeders</b>, <b>Experiments</b>, <b>Strains</b> and
+        <b>Dropdowns</b>. The <b>My colony / My groups / Shared / Everyone</b> switch changes what you <i>see</i>, never what you may
+        edit: <i>My colony</i> is yours plus the shared cages you work in, <i>My groups</i> your <a href="project-groups.html">project groups'</a>,
+        <i>Shared</i> just the shared cages, <i>Everyone</i> every cage. Above the cages, <b>All</b>, <b>Active</b> (cages with
+        living mice) and a button for each purpose show only those cages. A purpose's button shows its cages that still
+        hold living mice, so past cages stay out of the way; <b>All</b> still lists them.</p>
+      <figure class="gshot"><a href="../assets/screenshots/mice.webp" target="_blank" rel="noopener" title="Open full size"><img src="../assets/screenshots/mice.webp" alt="The mouse sheet" loading="lazy" width="2000" height="1250"></a><figcaption>The mouse sheet</figcaption></figure>
+
+      <h2 id="racks-and-cages">Racks and cages</h2>
+      <p><b>Cages → Rack grid → New rack</b>: rows, columns and how positions are labelled — <code>D7</code>, <code>4-7</code>,
+        <code>7D</code> or 1 to 80, like the stickers on your real racks. Cages without a position wait in <i>Unplaced</i>; drag them
+        on. An empty cage, with no living mice, isn't listed there; the table still shows it. Each cage has a purpose, an owner, a room and its mice. The purposes:</p>
+      <ul>
+        <li><b>Breeding</b>: a mating cage, mating now. Only a Breeding cage has <b>Litter born</b>, <b>Genotyping</b> and
+          <b>Wean</b>.</li>
+        <li><b>Breeder</b>: the lab's breeding stock, the mice kept to be bred. Each person keeps part of the lab's stock, so a
+          Breeder cage is shared with the lab unless its owner makes it personal, and the <b>Breeders</b> tab lists these cages.</li>
+        <li><b>Experiment</b>: mice in an experiment.</li>
+      </ul>
+      <p>An admin changes the list under <b>Configure → Cage purposes</b> (or the <b>Dropdowns</b> tab, the same list), and each
+        purpose added there gets its button above the cages and a colour of its own (Breeding teal, Breeder green, Experiment blue). A cage counts as <b>Active</b> while it holds living mice. Select
+        cages to set purpose or owner, move them, or <b>Retire</b> the empty ones: each leaves its rack and loses its purpose.</p>
+      <p>The cages show three ways. <b>Table</b>: one row per cage, each with its mice beneath it (edit them in place) and its actions;
+        <i>Litter born</i> and <i>Wean due</i> come right after the mice, so when to wean is in view. Type over a cage's number to
+        renumber it (its mice go with it; a number another cage has is refused). <i>Card ID</i> (the number on the facility's
+        own cage card) and the cage's <i>Note</i> start hidden so the sheet fits a laptop: tick them under <b>Columns</b> (search
+        finds them either way). A cage's mice show the transgene columns the <b>Mice</b> tab shows:
+        show or hide <i>Transgene 3</i> or <i>4</i> there under <b>Columns</b>, and the cages follow.
+        <b>Close all</b> folds every cage to its row (the page remembers), and <b>Open all</b> opens them again; the arrow at the
+        start of a row or its mice count opens or closes one. <b>Cards</b>: a card for each cage — where it is, its purpose, owner, strain and when to wean, its mice and the same
+        actions — with its own search and the same buttons, starting on <i>Active</i>. <b>Rack grid</b>: the racks from the front. The page
+        remembers the one you used last.</p>
+      <figure class="gshot"><a href="../assets/screenshots/rack-grid.webp" target="_blank" rel="noopener" title="Open full size"><img src="../assets/screenshots/rack-grid.webp" alt="A rack grid" loading="lazy" width="2000" height="1250"></a><figcaption>A rack grid</figcaption></figure>
+      <p><b>Two cages in one position.</b> A new cage is often set up in a position before the cage there is ended, so a
+        position can hold more than one cage. The cage's form, the sheet, an import or an assistant's proposal puts it there and
+        says which cage with living mice is there already. The rack grid shows the cage put there last (one with living mice
+        before an empty one) and marks the position with <b>!</b> while two or more there have living mice. Hover over or tap
+        the <b>!</b> to list every cage in that position, and click one to open it, move it or end it. Empty and ended cages
+        don't count. Dragging a cage onto a position still swaps it with the cage shown there.</p>
+      <p><b>Changing a rack's layout.</b> A cage's place is kept as a row and a column, and the rack's layout gives it its name.
+        So when you change the rows, the columns or how positions are named (<b>Edit</b> on the rack grid), cages with living
+        mice or not may get another position name though nobody moved them: swap letters and numbers, and the cage at
+        <code>F7</code> would read <code>G6</code>. Before saving such a change, BioManager lists every cage it touches, with
+        its position now and after each choice, and asks:</p>
+      <ul>
+        <li><b>Keep each position name</b> (chosen first when the naming changed): <code>F7</code> stays F7 and moves to the cell
+          that is called F7 now.</li>
+        <li><b>Keep each in the same cell</b>: the cage stays in its row and column, and its position name changes.</li>
+      </ul>
+      <p>A cage whose name or cell the new layout doesn't have (a smaller rack) stays in the rack with no position, under
+        <i>Unplaced</i>, and the dialog counts them, and any position that would hold more than one cage with living mice.
+        <b>Cancel</b> saves nothing. Renaming a rack, or making it bigger, asks nothing. The change and the moves are one batch,
+        so <b>Batch history</b> can undo them together. Fish racks, fly and worm racks, inventory boxes and plasmid boxes ask
+        the same.</p>
+
+      <h2 id="mice">Mice</h2>
+      <ul>
+        <li><b>New mouse</b> for one, <b>Add many</b> for a new group (or a CSV made from its <b>Download a template</b>), and
+          <b>Import from Excel</b> for the sheet you already keep (<a href="bring-your-lab-in.html">how</a>). In Add many, type <code>new</code> as the
+          cage to put a group in one new cage; with females and males, each sex gets its own new cage unless you tick <i>Keep both sexes
+          in one new cage</i>. In the preview, <code>new-2</code>, <code>new-3</code>… are further new cages, and a new cage that would
+          hold both sexes is pointed out.</li>
+        <li>A mouse's form, and a cage's, slide in at the right of the window with the sheet still beside them. Sex is a row of
+          buttons; <b>Transgene 1</b> shows, and <b>Add a transgene</b> the next. Pick a rack and it is drawn under
+          <b>Position</b>: click a free place to fill in the position, or, for a mouse, a cage to put the mouse in it.
+          <kbd>⌘</kbd>/<kbd>Ctrl</kbd> <kbd>↵</kbd> saves.</li>
+        <li>Adding several mice by hand? Tick <b>Add another after this</b> beside <b>Create mouse</b>. Each save keeps the form
+          open for the next mouse, with its strain, cage, sex and the rest still filled in; the tag and note are cleared, and the
+          form shows the next free ID. The sheet shows the new mice when you close the form, and the box stays ticked until you
+          untick it.</li>
+        <li>Each mouse has a <b>Custom tag</b>, strain, sex, date of birth (age shown in weeks), status — <i>breeder, experiment, geno, transfer, sac</i> — up to four
+          transgenes, a genotype, cage, litter, owner and notes. A date of birth or of death can't be in the future, and a mouse's
+          owner is someone in the lab. The same holds when an <a href="ai-assistants.html">AI assistant</a> or a script changes it.</li>
+        <li>The number BioManager gives a mouse is its identity: handed out in order, never reused, and what its samples, cage card and
+          experiments all link by. <b>Custom tag</b>, beside it, is however the animal itself is marked — an ear tag number, an ear
+          punch such as <i>RF</i> or <i>LB</i>, a tail tattoo, or your lab's own way. Two mice may carry the same mark, search finds a
+          mouse by it, and a spreadsheet column called <i>custom tag</i>, <i>ear tag</i>, <i>notch</i>, <i>tattoo</i> or <i>tail
+          tattoo</i> comes into it when you import. Point at a mouse's number and its tag shows there too. If your lab doesn't mark
+          its mice, untick <b>Custom tag</b> under <b>Columns</b> to hide it.</li>
+        <li><b>Strain</b>, after the custom tag, is the mouse's background: <i>C57BL/6J</i>, <i>BALB/cJ</i>, <i>129S1/SvImJ</i>,
+          <i>FVB/NJ</i> and the other strains most labs keep are offered as you type, and you can type one of your own. Change the
+          list on the colony's <b>Dropdowns</b> tab, under <b>Strain</b>. <b>Add many</b> sets one strain for the whole batch,
+          search finds a mouse by it, and a spreadsheet column called <i>strain</i> or <i>background</i> comes into it when you
+          import.</li>
+        <li>Select mice to set a field (owner, status, strain, sex, transgenes, cage, litter, date of birth, date of death, note, or one of your own columns), <b>Add to experiment</b>, or <b>Sac</b>.
+          A date of birth belongs to the litter: when you select every mouse of a litter, the litter itself takes the new date; mice picked from part of a litter move together into a new litter of that date.
+          Setting sac or a date of death ends the record; it stays in the history.</li>
+      </ul>
+
+      <h2 id="breeding-from-litter-to-weaning">Breeding: from litter to weaning</h2>
+      <p>Set up a mating by putting the breeders in a cage whose purpose is <b>Breeding</b>. On the <b>Cages</b> tab, open it (its
+        arrow or mice count) or find its card under <b>Cards</b>: <b>Litter born</b>, <b>Genotyping</b> and <b>Wean</b> are there,
+        and only on Breeding cages. <b>Create litter</b> numbers each litter
+        L-1, L-2, L-3… (type your own ID instead if you like). A litter made by mistake is deleted on the <b>Litters</b> tab:
+        its row's bin, or tick several and choose <b>Delete</b> under <b>···</b>. A litter is the date of birth of its mice, so one
+        that still has mice is kept and names them: delete those mice, or move them to another litter, first. <b>Batch history</b>
+        undoes a delete.</p>
+      <ol class="steps-list">
+        <li><b>Litter born</b> asks for the date of birth (today unless you change it; a date in the future is refused) and, if you
+          know them, the pups, the father and the mother, and records the birth; none of it is required. BioManager works out weaning (P21) and genotyping (P28), or the days set in <a href="lab-setup.html">Settings → General</a>, which appear on Home and the calendar when due — the same list in both. A cage can have two
+          litters at once (a trio's second female): when it has one not yet weaned, <b>Litter born</b> asks whether this is
+          <b>Another litter</b>, kept beside the first with its own dates, or <b>Correct the date</b> of the first. The cage then
+          lists each litter with its age, and Home and the calendar show each one, with the day it was born.</li>
+        <li><b>Genotyping</b> asks for the mouse numbers of the father and mother, and how many pups were born, filled in from
+          <b>Litter born</b> when you gave them there; <b>Create litter</b> makes the litter and a mouse for each
+          pup, set to <i>geno</i>. They wait in the genotyping queue on Home until you change their <b>Status</b> from <i>geno</i>; entering a genotype alone doesn't take them off it. With two litters, it asks whose pups, the oldest not yet genotyped first.</li>
+        <li><b>Wean</b> opens <i>Wean and distribute pups</i>, already filled with the cage's pups, females and males on separate rows:
+          <b>Wean and move</b> sends each row to a new or existing cage, or <b>Mark weaned, move pups later</b>. Either way the litter
+          is marked weaned and leaves Home and the calendar. Pups younger than P18 are weaned only after you confirm. With two
+          litters, it asks which, the oldest first; the other stays, with its own weaning date.</li>
+      </ol>
+      <p><b>Breeders</b> lists the Breeder cages, the lab's breeding stock: rack and position, and how many of each sex. Above them,
+        the breeders in Breeder and Breeding cages are counted by genotype, and breeders past 30 weeks are flagged. <b>Pick</b>
+        takes a breeder as yours to set up a mating; its owner is notified. A Breeder cage left empty for over 90 days, and a
+        mouse in one that ended that long ago, aren't listed; <b>Show them</b> at the top lists them too.
+        In a lab with hundreds of Breeder cages the first 100 are shown, with <b>Show 100 more</b> under them; the search
+        and <b>Alive only</b> still look through every cage.</p>
+
+      <h2 id="experiments-strains-dropdowns">Experiments, strains, dropdowns</h2>
+      <ul>
+        <li><b>Experiments</b> group mice into a cohort with treatment groups, what is done to them day by day and their body weights:
+          see <a href="experiments.html">Experiments, for every animal</a>. (The notebook's experiments are the write-ups; these are the
+          animals.)</li>
+        <li><b>Strains</b> is the lab's reference list of lines and alleles.</li>
+        <li><b>Dropdowns</b> keeps the choices each column offers, so the lab uses the same words. Pick a column on the left (Status,
+          Cage purpose, Strain, Genotype, Sex, Owner) and its choices are listed in the order its dropdown shows them, each with how many
+          mice or cages have it. An admin renames one where it stands (and is asked whether to change it on those records too), drags it
+          (or presses <kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd>) to move it in the dropdown, removes it with × (the records that have it
+          keep it, or get another choice in its place), and adds one, or many pasted a line each. <i>In the records, but not a
+          choice</i> lists words typed in the sheet that aren't one yet, with <b>Make it a choice</b>. The built-in statuses and sexes
+          are always there; <i>Breeding</i> and <i>Breeder</i> keep their names. Everyone sees the choices; only admins change them.</li>
+      </ul>
+    <!-- /page -->
+      <nav class="pager" aria-label="Previous / Next"><a class="prev" href="keyboard-shortcuts.html"><small>Previous</small>Keyboard shortcuts</a><a class="next" href="record-a-litter.html"><small>Next</small>Record a litter</a></nav>
+      <div class="helpful" data-pagefind-ignore>
+        <span>Was this page helpful?</span>
+        <button type="button" data-helpful="yes" aria-pressed="false">Yes</button>
+        <a class="btn btn-small" data-helpful="no" href="https://github.com/gaspolymerase/biomanager/issues/new?title=Guide: Mouse%20colony&amp;body=Page: https://biomanager.org/guide/mouse-colony%0A%0AWhat%20was%20unclear%20or%20missing:" target="_blank" rel="noopener">No</a>
+      </div>
+  </main>
+  <nav class="docs-rail" aria-label="On this page">
+      <p>On this page · 13 min read</p>
+      <ol>
+        <li class="lvl2"><a href="#a-week">What this does for your week</a></li>
+        <li class="lvl2"><a href="#racks-and-cages">Racks and cages</a></li>
+        <li class="lvl2"><a href="#mice">Mice</a></li>
+        <li class="lvl2"><a href="#breeding-from-litter-to-weaning">Breeding: from litter to weaning</a></li>
+        <li class="lvl2"><a href="#experiments-strains-dropdowns">Experiments, strains, dropdowns</a></li>
+      </ol>
+    </nav>
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-about">
+        <div class="brand"><img src="../assets/icon.svg" alt="" width="22" height="22">BioManager</div>
+        <p>BioManager is free and open source. If it helps your lab, a star on GitHub helps other labs find it; an issue there tells us what to fix or build next.</p>
+        <div class="footer-btns">
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager"><svg class="star" width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#star"/></svg>Star on GitHub</a>
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager/issues/new/choose"><svg width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#github"/></svg>Send feedback</a>
+        </div>
+      </div>
+      <nav class="footer-cols" aria-label="Site map">
+        <div>
+          <p class="footer-h">Product</p>
+          <ul>
+            <li><a href="../features.html">Features</a></li>
+            <li><a href="../download.html">Download</a></li>
+            <li><a href="../server.html">Run it for your lab</a></li>
+            <li><a href="../bioanalyst.html">BioAnalyst</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/releases">All releases</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">Learn</p>
+          <ul>
+            <li><a href="../guide.html">User guide</a></li>
+            <li><a href="../guide/try-it-first.html">Try it first</a></li>
+            <li><a href="../guide/coming-from-excel.html">Coming from Excel</a></li>
+            <li><a href="../guide/troubleshooting.html">Troubleshooting</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">Project</p>
+          <ul>
+            <li><a href="https://github.com/gaspolymerase/biomanager">Source on GitHub</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 licence</a></li>
+            <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="../terms.html">Terms</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <p class="footer-legal">Released under the <a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 licence</a>. Icons from <a href="https://lucide.dev">Lucide</a> (ISC licence), with the lab's own drawn for BioManager. Text in <a href="https://vercel.com/font">Geist</a> (SIL Open Font Licence). The people and records in the screenshots and clips are made up.</p>
+  </div>
+</footer>
+<script src="../site.js?v=e2f2c57af9"></script>
+</body>
+</html>

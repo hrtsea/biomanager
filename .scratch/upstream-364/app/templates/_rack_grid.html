@@ -1,0 +1,189 @@
+{# Rack grid shell and rack dialog, shared by every animal database.
+   Behaviour lives in static/rack-grid.js; see the payload format there.
+
+   {% from "_rack_grid.html" import rack_grid, rack_dialog, view_switch with context %}
+   (`with context` so the macros can call icon()). #}
+
+{% macro view_switch(key, table_label='Table', grid_label='Grid', cards_label=None) %}
+  <div class="dt-chips view-switch" data-view-switch="{{ key }}" role="group" aria-label="{{ _('Layout') }}">
+    <button type="button" class="dt-chip" data-layout="table">{{ icon('table') }}{{ table_label|tr }}</button>
+    {% if cards_label %}<button type="button" class="dt-chip" data-layout="cards">{{ icon('layers') }}{{ cards_label|tr }}</button>{% endif %}
+    <button type="button" class="dt-chip" data-layout="grid">{{ icon('grid') }}{{ grid_label|tr }}</button>
+  </div>
+{% endmacro %}
+
+{% macro rack_grid(key, payload, move_url, rack_noun='rack', rack_dialog_id=None, new_rack_payload=None,
+                   index_base=1, rack_field='rack_id', row_field='row', col_field='col',
+                   empty_text='Add a rack to start placing.', hint='', group_label=None, no_group=None, src=None) %}
+  {# no_group: what the first picker calls the racks in no group ("Not in one").
+     src: where its payload comes from when it is first shown, instead of
+     being in the page (rack-grid.js). #}
+  <div class="rack-view" data-rack-view="{{ key }}" data-move-url="{{ move_url }}"
+       {% if src %}data-rack-src="{{ src }}"{% endif %}
+       {% if no_group %}data-no-group-text="{{ no_group }}"{% endif %}
+       data-index-base="{{ index_base }}" data-rack-field="{{ rack_field }}"
+       data-row-field="{{ row_field }}" data-col-field="{{ col_field }}" data-empty-text="{{ empty_text|tr }}">
+    <div class="rack-bar">
+      {% if group_label %}
+        <label class="rack-picker">{{ (group_label|capitalize)|tr }}
+          <select data-rack-group aria-label="{{ (group_label|capitalize)|tr }}"></select>
+        </label>
+      {% endif %}
+      <label class="rack-picker">{{ (rack_noun|capitalize)|tr }}
+        <select data-rack-select aria-label="{{ (rack_noun|capitalize)|tr }}"></select>
+      </label>
+      <span class="rack-meta" data-rack-meta></span>
+      {% if rack_dialog_id %}
+        <button type="button" class="btn btn-sm" data-rack-edit data-record-edit="{{ rack_dialog_id }}" hidden>{{ icon('edit') }} {{ _('Edit') }}</button>
+        {# A rack's own action (a fly rack's "Flipped today"), filled in by rack-grid.js. #}
+        <form method="post" class="contents" data-rack-action hidden></form>
+        <button type="button" class="btn btn-sm" data-record-edit="{{ rack_dialog_id }}"
+                data-record-payload='{{ dict({"rows": 8, "cols": 10, "naming_mode": "grid", "naming_rows": "letters", "naming_cols": "numbers", "naming_order": "row_col", "naming_separator": "", "naming_start": "1"}, **(new_rack_payload or {})) | tojson }}'>{{ icon('plus') }} {{ _('New %(noun)s', noun=rack_noun|tr) }}</button>
+      {% endif %}
+      {# Tap a tile, then where it goes: for touch screens, where dragging
+         scrolls the page instead, and for the keyboard. #}
+      <button type="button" class="btn btn-sm" data-rack-move aria-pressed="false"
+              title="{{ _('Tap a tile, then the position it goes to (another tile swaps with it, Unplaced takes it out)') }}">{{ icon('position') }} {{ _('Move') }}</button>
+      <span class="rack-status" data-rack-status aria-live="polite"></span>
+      <div class="dt-toolbar-search rack-search">
+        {{ icon('search', 'search-icon') }}
+        <input type="text" data-rack-search placeholder="{{ _('Highlight…') }}" autocomplete="off" aria-label="{{ _('Highlight in the grid') }}">
+      </div>
+    </div>
+    <div class="rack-body">
+      <div class="rack-grid" data-rack-grid></div>
+      <aside class="rack-tray" data-rack-tray>
+        <h4>{{ _('Unplaced') }}</h4>
+        <p>{{ hint|tr if hint else _('Drag onto a cell to place, or back here to take out (on a phone: Move, then tap the tile and its new place). Click a tile to edit it; click an empty cell to add one there.') }}</p>
+        <div class="rack-tray-items" data-rack-tray-items></div>
+      </aside>
+    </div>
+    {% if not src %}<script type="application/json" data-rack-data>{{ payload | tojson }}</script>{% endif %}
+  </div>
+{% endmacro %}
+
+{# The fields every rack has; pages add their own (kind, room, system…)
+   through the caller block. The delete form sits outside the main form,
+   because forms cannot nest, and shows only when editing.
+   layout_kind (app/rack_layout.py: mouse_rack, fish_rack, inventory_box,
+   stock_rack, plasmid_box): before saving a layout that renames or leaves
+   out the places of what is in the rack, ask whether each keeps its
+   position name or its cell (the second dialog; rack-grid.js). #}
+{% macro rack_dialog(id, save_action, update_action, delete_action, noun='rack', layout_kind=None) %}
+  <dialog id="{{ id }}" class="record-dialog" aria-labelledby="{{ id }}-title">
+    <form method="post" data-record-form
+          {% if layout_kind %}data-layout-preview="{{ url_for('rack_layout.preview', key=layout_kind, rack_id=0) }}"
+          data-layout-dialog="{{ id }}-layout"{% endif %}
+          data-create-action="{{ save_action }}" data-update-action="{{ update_action }}"
+          data-new-title="{{ _('New %(noun)s', noun=noun|tr) }}" data-edit-title="{{ _('%(noun)s {label}', noun=(noun|capitalize)|tr) }}"
+          data-new-submit="{{ _('Create %(noun)s', noun=noun|tr) }}" data-edit-submit="{{ _('Save') }}">
+      <header class="record-dialog-head">
+        <div>
+          <h3 id="{{ id }}-title" data-record-title>{{ _('New %(noun)s', noun=noun|tr) }}</h3>
+          <p class="record-dialog-sub">{{ _('Set its size and how its positions are named, to match the labels on the physical rack.') }}</p>
+        </div>
+        <button type="button" class="modal-close" data-on-click="close-dialog" aria-label="{{ _('Close') }}">{{ icon('close') }}</button>
+      </header>
+      <div class="record-dialog-body">
+        <input type="hidden" name="id">
+        <input type="hidden" name="return_to" value="grid">
+        {% if layout_kind %}<input type="hidden" name="cages">{% endif %}
+        <label class="record-wide">{{ _('Name') }} <input name="name" required autocomplete="off"></label>
+        <fieldset class="record-group">
+          <legend>{{ _('Size') }}</legend>
+          <label>{{ _('Rows') }} <input type="number" name="rows" min="1" max="26" required></label>
+          <label>{{ _('Columns') }} <input type="number" name="cols" min="1" max="40" required></label>
+          {{ caller() if caller else '' }}
+        </fieldset>
+        <fieldset class="record-group rack-naming" data-rack-naming>
+          <legend>{{ _('Position names') }}</legend>
+          <label>{{ _('Numbering') }}
+            <select name="naming_mode">
+              <option value="grid">{{ _('Row and column (e.g. D7)') }}</option>
+              <option value="sequential">{{ _('One number per position (1, 2, 3…)') }}</option>
+            </select>
+          </label>
+          <label>{{ _('Start at') }}
+            <select name="naming_start">
+              <option value="1">1</option>
+              <option value="0">0</option>
+            </select>
+          </label>
+          <label data-naming-grid>{{ _('Rows are') }}
+            <select name="naming_rows">
+              <option value="letters">{{ _('Letters (A, B, C…)') }}</option>
+              <option value="numbers">{{ _('Numbers (1, 2, 3…)') }}</option>
+            </select>
+          </label>
+          <label data-naming-grid>{{ _('Columns are') }}
+            <select name="naming_cols">
+              <option value="numbers">{{ _('Numbers (1, 2, 3…)') }}</option>
+              <option value="letters">{{ _('Letters (A, B, C…)') }}</option>
+            </select>
+          </label>
+          <label data-naming-grid>{{ _('Written as') }}
+            <select name="naming_order">
+              <option value="row_col">{{ _('Row, then column (D7)') }}</option>
+              <option value="col_row">{{ _('Column, then row (7D)') }}</option>
+            </select>
+          </label>
+          <label data-naming-grid>{{ _('Between them') }}
+            <select name="naming_separator">
+              <option value="">{{ _('Nothing (D7)') }}</option>
+              <option value="-">{{ _('Hyphen (D-7)') }}</option>
+              <option value=".">{{ _('Dot (D.7)') }}</option>
+              <option value=":">{{ _('Colon (D:7)') }}</option>
+              <option value="/">{{ _('Slash (D/7)') }}</option>
+            </select>
+          </label>
+          <p class="rack-naming-example col-span-full">{{ _('Positions will read') }} <span class="ident" data-naming-example>A1 · D7 · H10</span></p>
+        </fieldset>
+      </div>
+      <footer class="record-dialog-foot">
+        <button type="button" class="btn" data-on-click="close-dialog">{{ _('Cancel') }}</button>
+        <button type="submit" class="btn btn-primary" data-record-submit>{{ _('Create %(noun)s', noun=noun|tr) }}</button>
+      </footer>
+    </form>
+    <form method="post" class="rack-delete" data-rack-delete="{{ delete_action }}" hidden
+          data-confirm="{{ _('Delete this %(noun)s? Everything in it moves to Unplaced; nothing is deleted.', noun=noun|tr) }}">
+      <button type="submit" class="btn btn-danger btn-sm">{{ icon('trash') }} {{ _('Delete %(noun)s', noun=noun|tr) }}</button>
+      <span>{{ _('Nothing inside is deleted. It moves to Unplaced.') }}</span>
+    </form>
+  </dialog>
+  {% if layout_kind %}
+  <dialog id="{{ id }}-layout" class="record-dialog rack-layout-dialog" aria-labelledby="{{ id }}-layout-title">
+    <header class="record-dialog-head">
+      <div>
+        <h3 id="{{ id }}-layout-title">{{ _('The new layout renames positions in use') }}</h3>
+        <p class="record-dialog-sub" data-layout-summary></p>
+      </div>
+      <button type="button" class="modal-close" data-layout-cancel aria-label="{{ _('Cancel') }}">{{ icon('close') }}</button>
+    </header>
+    <div class="record-dialog-body rack-layout-body">
+      <p class="record-wide rack-layout-lead">{{ _('Nothing has moved in real life. Choose what each keeps:') }}</p>
+      <label class="record-wide rack-layout-choice">
+        <input type="radio" name="layout_choice" value="keep_names">
+        <span><strong>{{ _('Keep each position name') }}</strong>
+          <span class="rack-layout-hint">{{ _('G6 stays G6: it moves to the cell that has that name now.') }}</span>
+          <span class="rack-layout-note" data-layout-note="keep_names"></span></span>
+      </label>
+      <label class="record-wide rack-layout-choice">
+        <input type="radio" name="layout_choice" value="keep_cells">
+        <span><strong>{{ _('Keep each in the same cell') }}</strong>
+          <span class="rack-layout-hint">{{ _('Its row and column stay; the name of its position changes.') }}</span>
+          <span class="rack-layout-note" data-layout-note="keep_cells"></span></span>
+      </label>
+      <div class="record-wide rack-layout-table">
+        <table>
+          <thead><tr><th></th><th>{{ _('Now') }}</th><th>{{ _('Keeping names') }}</th><th>{{ _('Keeping cells') }}</th></tr></thead>
+          <tbody data-layout-rows data-none="{{ _('No position') }}"></tbody>
+        </table>
+      </div>
+    </div>
+    <footer class="record-dialog-foot">
+      <button type="button" class="btn" data-layout-cancel>{{ _('Cancel') }}</button>
+      <button type="button" class="btn btn-primary" data-layout-save>{{ _('Save') }}</button>
+    </footer>
+  </dialog>
+  {% endif %}
+{% endmacro %}

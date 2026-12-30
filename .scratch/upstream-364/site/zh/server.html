@@ -1,0 +1,1036 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Language" content="zh-CN">
+  <title>为实验室部署 — BioManager</title>
+  <meta name="description" content="为实验室运行 BioManager 的各种方式：单台电脑、实验室网络里的一台电脑、学校的虚拟机、配合 Tailscale 的免费云虚拟机，或用自己的域名。每种方式的费用和分步设置说明。">
+  <meta name="keywords" content="实验室服务器, 部署, 自建, 私有部署, Docker, Tailscale, 云服务器, 实验室管理软件, 小鼠管理, BioManager">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://biomanager.org/zh/server">
+  <link rel="alternate" hreflang="en" href="https://biomanager.org/server">
+  <link rel="alternate" hreflang="zh-CN" href="https://biomanager.org/zh/server">
+  <link rel="alternate" hreflang="x-default" href="https://biomanager.org/server">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BioManager">
+  <meta property="og:url" content="https://biomanager.org/zh/server">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="为你的实验室部署 BioManager">
+  <meta property="og:description" content="为实验室运行 BioManager 的各种方式，每种的费用和分步设置说明。">
+  <meta property="og:image" content="https://biomanager.org/assets/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css?v=71f7ef363d">
+</head>
+<body class="guide-page">
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="./"><img src="../assets/icon.svg" alt="" width="28" height="28">BioManager</a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="features.html">功能</a>
+      <a href="server.html" aria-current="page">为实验室部署</a>
+      <a href="guide.html">用户指南</a>
+      <a href="bioanalyst.html">BioAnalyst</a>
+    </nav>
+    <a class="nav-gh" href="https://github.com/gaspolymerase/biomanager" aria-label="BioManager 的 GitHub 仓库"><svg aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#github"/></svg><span>GitHub</span></a>
+    <a class="lang-link" href="../server.html" hreflang="en" lang="en" data-lang="en">English</a>
+    <a class="btn btn-small btn-primary" href="download.html">下载</a>
+  </div>
+</header>
+
+<div class="wrap guide">
+  <aside class="toc" aria-label="目录">
+   <details class="toc-box" open>
+    <summary class="toc-title">目录</summary>
+    <ol>
+      <li class="toc-part">从这里开始</li>
+      <li><a href="#choose">选择方案</a></li>
+      <li><a href="#ai">让 AI 助手来设置</a></li>
+      <li class="toc-part">部署方式</li>
+      <li><a href="#desktop">A · 单台电脑</a></li>
+      <li><a href="#lan">B · 实验室里的 Linux 电脑</a></li>
+      <li><a href="#campus">C · 学校的服务器</a></li>
+      <li><a href="#tailscale">D · 云服务器 + Tailscale</a></li>
+      <li><a href="#domain">E · 云服务器 + 自己的域名</a></li>
+      <li><a href="#move">把桌面版的记录带过来</a></li>
+      <li><a href="#other">其他方式</a></li>
+      <li class="toc-part">运行之后</li>
+      <li><a href="#after">运行之后</a></li>
+      <li><a href="#safe">保护数据安全</a></li>
+      <li><a href="#faq">常见问题</a></li>
+    </ol>
+   </details>
+  </aside>
+
+  <main class="guide-body">
+    <p class="eyebrow">为实验室部署</p>
+    <h1>一个实验室，一个数据库。</h1>
+    <p class="lede-left">BioManager 的部署步骤。选一种方式，按顺序做完每一步，看到<b>完成标志</b>就好了。
+      大多数实验室一分钱都不用花。</p>
+
+    <div class="part"><p class="part-label">第一部分</p><h2>从这里开始</h2></div>
+
+    <!-- ======================================================= choose -->
+    <section id="choose">
+      <h2>选择方案</h2>
+      <ol class="steps-list">
+        <li><b>有几个人用？</b>只有你自己：<a href="#desktop">A</a>。不止一个人：看第 2 题。</li>
+        <li><b>需要在实验室网络以外使用吗？</b>（在家里、用手机流量、在别的院区。连学校 VPN 算在网络以内。）
+          需要：<a href="#tailscale">D</a>；如果有人装不了 Tailscale 应用，选 <a href="#domain">E</a>。已经在用 B 的实验室也可以给它加上
+          Tailscale（<a href="#lan-tailscale">B，在家访问</a>）。不需要：看第 3 题。</li>
+        <li><b>学校 IT 部门能给你一台服务器吗？</b>能：<a href="#campus">C</a>。不能：<a href="#lan">B</a>。</li>
+      </ol>
+      <div class="table-scroll">
+      <table class="gtable compare">
+        <thead>
+          <tr><th>方式</th><th>谁能访问</th><th>每月费用</th><th>设置时间</th></tr>
+        </thead>
+        <tbody>
+          <tr><th><a href="#desktop">A · 单台电脑</a></th><td>只有这台电脑</td><td>$0</td><td>2 分钟</td></tr>
+          <tr><th><a href="#lan">B · 实验室里的 Linux 电脑</a></th><td>实验室或校园网络，以及它的 VPN（<a href="#lan-tailscale">加上 Tailscale</a> 后在任何地方）</td><td>有闲置电脑就是 $0（新买一台小主机，一次性 $300–600）</td><td>1 小时</td></tr>
+          <tr><th><a href="#campus">C · 学校的服务器</a></th><td>校园网络和 VPN</td><td>通常 $0；有些 IT 部门收费</td><td>取决于 IT 部门，之后 30 分钟</td></tr>
+          <tr class="rec"><th><a href="#tailscale">D · 云服务器 + Tailscale</a> <span class="pill">推荐</span></th><td>你的实验室，在哪里都能访问；其他人都不能</td><td>$0（Oracle Cloud Always Free + Tailscale 免费套餐），付费服务器大约 $5–7</td><td>1 小时</td></tr>
+          <tr><th><a href="#domain">E · 云服务器 + 自己的域名</a></th><td>任何知道网址的人（仍需账号才能登录）</td><td>同 D，另加域名大约 $1（每年 $10–15）</td><td>1–2 小时</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="fine-left">价格是这些服务在 2026 年 9 月的收费，注册前请再核实。所有服务器方式（B–E）都包含每晚备份、
+        每周恢复测试和 HTTPS。</p>
+      <div class="callout note"><b>也可以让桌面版来做</b>在桌面版里，<b>设置 → 设备与副本 → 搭建实验室服务器</b>可以替你完成 B、C、D 或 E；
+        在 Mac 上，它还能把这台 Mac 设成全实验室用的服务器。每一步执行前都会先给你看，也可以把你的记录一起带过去。</div>
+    </section>
+
+    <!-- ======================================================= ai -->
+    <section id="ai">
+      <h2>让 AI 助手来设置</h2>
+      <p>能使用终端的 AI 助手（Claude Code、Cursor、Codex 等）可以按
+        <a href="../deploy-with-ai.md"><code>deploy-with-ai.md</code></a>（本页专门写给它的版本）替你完成 B、C、D 或 E。
+        把下面这段话粘贴给你的助手：</p>
+      <div class="prompt" id="ai-prompt">请阅读 https://biomanager.org/deploy-with-ai.md 并按照它为我的实验室搭建一台 BioManager 服务器。先问我其中列出的问题，推荐一种方案，在创建任何需要花钱或把服务器开放到互联网的东西之前，先等我同意。不要让我把密码或密钥粘贴到这个对话里：告诉我该在哪里自己输入。</div>
+      <button type="button" class="btn btn-small copy-btn" data-copy="ai-prompt">复制提示词</button>
+      <p>注册账号、批准登录、输入每一个密码，仍然由你自己来做；指南会让助手在这些地方停下来问你。</p>
+    </section>
+
+    <div class="part"><p class="part-label">第二部分</p><h2>部署方式</h2></div>
+
+    <!-- ======================================================= A -->
+    <section id="desktop">
+      <h2>A · 单台电脑：桌面版</h2>
+      <div class="badges"><span class="badge who">一个人用</span><span class="badge">$0</span><span class="badge">2 分钟</span></div>
+      <h3>你需要</h3>
+      <ul class="need">
+        <li>一台 Mac（Apple 芯片或 Intel）、Windows 电脑或 Linux 电脑（x86-64）。</li>
+        <li>费用：每月 $0。</li>
+        <li>时间：2 分钟。</li>
+      </ul>
+      <ol class="recipe">
+        <li>
+          <p>在<a href="download.html">下载</a>页面下载适合你电脑的文件。</p>
+          <p class="see"><b>你应该看到：</b>“下载”文件夹里有 <code>BioManager-macOS-AppleSilicon.zip</code>、
+            <code>BioManager-macOS-Intel.zip</code>、<code>BioManager-Windows.zip</code> 或
+            <code>BioManager-Linux.AppImage</code>。</p>
+          <p class="ifnot"><b>如果不是：</b>Mac 上，<b>苹果菜单 → 关于本机</b>会显示你的芯片类型。</p>
+        </li>
+        <li>
+          <p>打开它。</p>
+          <p><b>Mac：</b>解压，把 <b>BioManager</b> 拖进“应用程序”，然后打开它；第一次在警告里选<b>完成</b>，再到
+            <b>系统设置 → 隐私与安全性 → 仍要打开</b>（macOS 15 之前，右键点按它 → <b>打开</b>）。
+            <b>Windows：</b>解压 zip，打开 <b>BioManager.exe</b>，出现警告时选<b>更多信息 → 仍要运行</b>。
+            <b>Linux：</b></p>
+          <div class="cmd"><pre id="a-linux">cd ~/Downloads &amp;&amp; chmod +x BioManager-Linux.AppImage &amp;&amp; ./BioManager-Linux.AppImage</pre><button type="button" class="copy-btn" data-copy="a-linux">复制</button></div>
+          <p class="see"><b>你应该看到：</b>BioManager 窗口打开，请你创建账号。</p>
+          <p class="ifnot"><b>如果不是：</b>Mac 只给出<b>移到废纸篓</b>：打开<b>系统设置 → 隐私与安全性 → 仍要打开</b>。
+            Linux 上 AppImage 打不开，是缺少 FUSE：安装 <code>libfuse2</code>。</p>
+        </li>
+        <li>
+          <p>创建你的账号，回答设置问题（<a href="guide/install.html#first-run">用户指南</a>）。</p>
+          <p class="see"><b>你应该看到：</b>BioManager 的首页，上面是你勾选的数据库。</p>
+        </li>
+      </ol>
+      <p class="done-when"><b>完成标志：</b>BioManager 打开在首页，并且你已登录。</p>
+      <div class="callout warn"><b>千万不要把数据文件夹放进 Dropbox、OneDrive、Google Drive 或 iCloud Drive</b>同步会损坏数据库。
+        数据在 <code>~/Library/Application Support/Biomanager/</code>（Mac）、<code>%APPDATA%\Biomanager\</code>（Windows）
+        或 <code>~/.local/share/Biomanager/</code>（Linux）：用 Time Machine 或“文件历史记录”备份这个文件夹。</div>
+      <p>同一个可信网络里的几个人，不用服务器也能共用这台电脑上的实验室：<b>设置 → 设备与副本 → 设备 → 在网络上共享这个实验室</b>。
+        它没有每晚备份，连接也不加密（<a href="guide/your-data.html#devices">设备</a>）。</p>
+    </section>
+
+    <!-- ======================================================= B -->
+    <section id="lan">
+      <h2>B · 实验室里的一台 Linux 电脑</h2>
+      <div class="badges"><span class="badge who">实验室局域网</span><span class="badge">有闲置电脑就是 $0</span><span class="badge">1 小时</span></div>
+      <h3>你需要</h3>
+      <ul class="need">
+        <li>一台一直开着的 Linux 电脑（Ubuntu 24.04，或其他带 systemd 的 Linux），x86-64 或 ARM，至少 2 个 CPU 核心、
+          2 GB 内存、20 GB 空闲硬盘。如果是 Mac，请用桌面版：<b>设置 → 设备与副本 → 搭建实验室服务器 → 这台电脑，供全实验室使用</b>。</li>
+        <li>装了 Docker 的 NAS（飞牛 fnOS 等）也可以：它自己的网页照旧占着 80 和 443 端口，BioManager
+          会另找空闲的端口（第 7 步）。桌面版的<b>设置 → 设备与副本 → 搭建实验室服务器 → 实验室里的 Linux 电脑</b>可以替你完成这一切：
+          选<b>不用密钥：用密码登录</b>，填上 NAS 账号的密码即可。</li>
+        <li>这台电脑上一个能用 <code>sudo</code> 的账号。</li>
+        <li>IT 部门给它的固定 IP 地址或 DNS 名称。</li>
+        <li>费用：每月 $0。</li>
+        <li>时间：大约一小时。</li>
+      </ul>
+      <ol class="recipe">
+        <li>
+          <p>向 IT 部门申请这台电脑的固定 IP 地址或 DNS 名称，并关闭睡眠（Ubuntu：<b>设置 → 电源 → 自动挂起 → 关闭</b>）。
+            然后查看它的地址：</p>
+          <div class="cmd"><pre id="b-address">hostname -I</pre><button type="button" class="copy-btn" data-copy="b-address">复制</button></div>
+          <p class="see"><b>你应该看到：</b>列出的地址里有 IT 部门给你的那个 IP。</p>
+          <p class="ifnot"><b>如果不是：</b>重启后地址会变：请 IT 部门为这台电脑做 DHCP 地址保留。</p>
+        </li>
+        <li>
+          <p>安装 Docker。（NAS 上已经有了：直接做第 3 步。）</p>
+          <div class="cmd"><pre id="b-docker">curl -fsSL https://get.docker.com | sudo sh
+sudo usermod -aG docker $USER</pre><button type="button" class="copy-btn" data-copy="b-docker">复制</button></div>
+          <p class="see"><b>你应该看到：</b>Docker 安装程序运行结束，没有报错。</p>
+          <p class="ifnot"><b>如果不是：</b>出现 <code>sudo: a password is required</code> 或 <code>not in the sudoers file</code>：
+            换一个能用 <code>sudo</code> 的账号，或者找 IT 部门。</p>
+        </li>
+        <li>
+          <p>退出登录，重新登录，然后检查 Docker。</p>
+          <div class="cmd"><pre id="b-compose">docker compose version</pre><button type="button" class="copy-btn" data-copy="b-compose">复制</button></div>
+          <p class="see"><b>你应该看到：</b><code>Docker Compose version v…</code></p>
+          <p class="ifnot"><b>如果不是：</b>出现 <code>permission denied while trying to connect to the Docker daemon socket</code>：
+            第 2 步之后你还没有重新登录。退出再登录（或重启）。</p>
+        </li>
+        <li>
+          <p>下载 BioManager。</p>
+          <div class="cmd"><pre id="b-bundle">sudo mkdir -p /opt/biomanager &amp;&amp; sudo chown "$USER" /opt/biomanager
+curl -fsSL -o /tmp/biomanager-server.tar.gz \
+  https://github.com/gaspolymerase/biomanager/releases/latest/download/biomanager-server.tar.gz
+tar -xzf /tmp/biomanager-server.tar.gz -C /opt/biomanager
+/opt/biomanager/Biomanager/deploy/host/load-image.sh</pre><button type="button" class="copy-btn" data-copy="b-bundle">复制</button></div>
+          <p class="see"><b>你应该看到：</b><code>Downloading BioManager &lt;version&gt; for amd64…</code>（或
+            <code>arm64</code>），然后是 <code>Loaded image: ghcr.io/gaspolymerase/biomanager:&lt;version&gt;</code> 和
+            <code>Loaded. Start or update with: …</code></p>
+          <p class="ifnot"><b>如果不是：</b><code>No BioManager image for …</code>：BioManager 只支持 x86-64 和 ARM64。
+            <code>Could not download</code>：这台电脑连不上 github.com；问问 IT 部门是否要设代理，然后重新运行最后一行。</p>
+        </li>
+        <li>
+          <p>写入不需要你选择的设置：数据库密码、证书类型和备份文件夹。</p>
+          <div class="cmd"><pre id="b-env">cd /opt/biomanager/Biomanager/deploy
+cp .env.example .env &amp;&amp; chmod 600 .env
+sed -i "s|^POSTGRES_PASSWORD=.*|POSTGRES_PASSWORD=$(openssl rand -hex 24)|" .env
+sed -i "s|^TLS=.*|TLS=internal|; s|^BACKUP_DIR=.*|BACKUP_DIR=/opt/biomanager/backups|" .env</pre><button type="button" class="copy-btn" data-copy="b-env">复制</button></div>
+          <p class="see"><b>你应该看到：</b>没有任何输出。</p>
+          <p class="ifnot"><b>如果不是：</b><code>cannot stat '.env.example'</code>：第 4 步没有解压成功。重做第 4 步。</p>
+        </li>
+        <li>
+          <p>填入你的地址和时区。打开设置文件：</p>
+          <div class="cmd"><pre id="b-nano">nano .env</pre><button type="button" class="copy-btn" data-copy="b-nano">复制</button></div>
+          <p>把这两行改成下面这样，按 <kbd>Ctrl</kbd>+<kbd>O</kbd>、<kbd>Enter</kbd> 保存，按 <kbd>Ctrl</kbd>+<kbd>X</kbd> 退出：</p>
+          <div class="cmd"><pre id="b-lines">DOMAIN=&lt;your-domain&gt;
+TZ=&lt;your-time-zone&gt;</pre><button type="button" class="copy-btn" data-copy="b-lines">复制</button></div>
+          <p class="fine-left"><code>&lt;your-domain&gt;</code>：第 1 步的固定 IP 地址或 DNS 名称，不带 <code>https://</code>。
+            <code>&lt;your-time-zone&gt;</code>：例如 <code>Asia/Shanghai</code> 或 <code>Europe/Berlin</code>；
+            <code>timedatectl</code> 会显示这台电脑的时区。如果有第二块硬盘，也把 <code>BACKUP_DIR</code> 改成那块硬盘上的文件夹。</p>
+          <p class="see"><b>你应该看到：</b><code>DOMAIN=</code> 在文件开头附近，<code>TZ=</code> 在中间。</p>
+          <p class="ifnot"><b>如果不是：</b><code>nano: command not found</code>：运行 <code>sudo apt-get install nano</code>。</p>
+        </li>
+        <li>
+          <p>检查设置，并选好 BioManager 的端口。</p>
+          <div class="cmd"><pre id="b-check">grep -E '^(DOMAIN|TLS|TZ|BACKUP_DIR)=' .env
+host/ports.sh
+docker compose config --quiet &amp;&amp; echo "settings ok"</pre><button type="button" class="copy-btn" data-copy="b-check">复制</button></div>
+          <p class="see"><b>你应该看到：</b>你的四行设置，其中 <code>TLS=internal</code>，然后是
+            <code>BioManager will be at https://&lt;your-domain&gt;</code> 和 <code>settings ok</code>。如果这台电脑已经占用了
+            443 端口（NAS 自己的网页就会占用），它会说明，并给出一个带端口的地址，例如
+            <code>https://&lt;your-domain&gt;:4443</code>：本页凡是写 <code>https://&lt;your-domain&gt;</code> 的地方，都改用这个带端口的地址。</p>
+          <p class="ifnot"><b>如果不是：</b><code>set POSTGRES_PASSWORD in .env</code>：重做第 5 步。仍是
+            <code>DOMAIN=biomanager.example.edu</code>：修改没有保存，重做第 6 步。</p>
+        </li>
+        <li>
+          <p>启动 BioManager。</p>
+          <div class="cmd"><pre id="b-up">docker compose up -d --build</pre><button type="button" class="copy-btn" data-copy="b-up">复制</button></div>
+          <p class="see"><b>你应该看到：</b>一两分钟后，<code>biomanager-db-1</code>、<code>biomanager-app-1</code>、
+            <code>biomanager-caddy-1</code> 和 <code>biomanager-backup-1</code> 都显示 <code>Started</code> 或 <code>Healthy</code>。</p>
+          <p class="ifnot"><b>如果不是：</b><code>pull access denied for ghcr.io/gaspolymerase/biomanager</code>：先运行
+            <code>host/load-image.sh</code>，再运行这一步。<code>container biomanager-app-1 is unhealthy</code>：
+            <code>docker compose logs --tail 100 app</code> 会说明原因。</p>
+        </li>
+        <li>
+          <p>检查所有服务都在运行。</p>
+          <div class="cmd"><pre id="b-ps">docker compose ps</pre><button type="button" class="copy-btn" data-copy="b-ps">复制</button></div>
+          <p class="see"><b>你应该看到：</b><code>db</code> 和 <code>app</code> 显示 <code>(healthy)</code>，<code>caddy</code> 显示
+            <code>Up</code>，<code>backup</code> 显示 <code>(healthy)</code>；它做第一次备份的几分钟里会显示 <code>(health: starting)</code>。</p>
+          <p class="ifnot"><b>如果不是：</b>少了某个服务，或显示 <code>Restarting</code>：运行 <code>docker compose logs --tail 100 &lt;service&gt;</code>。</p>
+        </li>
+        <li>
+          <p>取得创建第一个账号用的设置码。</p>
+          <div class="cmd"><pre id="b-code">docker compose logs app | grep "setup code"</pre><button type="button" class="copy-btn" data-copy="b-code">复制</button></div>
+          <p class="see"><b>你应该看到：</b><code>No accounts yet. Create the first admin at /register with setup code
+            1a2b-3c4d-5e6f (also saved in /data/setup-code).</code></p>
+          <p class="ifnot"><b>如果不是：</b>什么都没有：应用还在启动。等一分钟再试，或运行
+            <code>docker compose exec app cat /data/setup-code</code>。</p>
+        </li>
+        <li>
+          <p>导出 BioManager 的证书，给实验室的设备信任。</p>
+          <div class="cmd"><pre id="b-cert">docker compose exec caddy cat /data/caddy/pki/authorities/local/root.crt &gt; biomanager-root.crt
+head -1 biomanager-root.crt</pre><button type="button" class="copy-btn" data-copy="b-cert">复制</button></div>
+          <p class="see"><b>你应该看到：</b><code>-----BEGIN CERTIFICATE-----</code></p>
+          <p class="ifnot"><b>如果不是：</b><code>No such file or directory</code>：Caddy 还在启动。等十秒再试。</p>
+        </li>
+        <li>
+          <p>在每台要打开 BioManager 的电脑和手机上做一次：把 <code>biomanager-root.crt</code> 传过去（邮件、U 盘、隔空投送），
+            然后安装它。</p>
+          <ul>
+            <li><b>Mac：</b>双击它；在“钥匙串访问”里打开它，把<b>信任 → 使用此证书时 → 始终信任</b>选上。</li>
+            <li><b>Windows：</b>双击它 → <b>安装证书 → 本地计算机 → 将所有的证书都放入下列存储 → 受信任的根证书颁发机构</b>。</li>
+            <li><b>iPhone、iPad：</b>打开它，在<b>设置 → 通用 → VPN与设备管理</b>里安装描述文件，然后在
+              <b>设置 → 通用 → 关于本机 → 证书信任设置</b>里打开它。</li>
+            <li><b>Android：</b><b>设置 → 安全 → 加密与凭据 → 安装证书 → CA 证书</b>。</li>
+          </ul>
+          <p class="see"><b>你应该看到：</b>在这台设备上打开 <code>https://&lt;your-domain&gt;</code>，没有证书警告。</p>
+          <p class="ifnot"><b>如果不是：</b>iPhone 上<b>证书信任设置</b>里的开关还没打开。Firefox 用自己的证书列表：
+            <b>设置 → 隐私与安全 → 查看证书 → 证书颁发机构 → 导入</b>。</p>
+        </li>
+        <li>
+          <p>在其中一台设备上打开 <code>https://&lt;your-domain&gt;/register</code>，填写名称、用户名、密码和第 10 步的
+            <b>设置码</b>，然后点<b>创建账号</b>。第一个账号就是实验室的管理员。</p>
+          <p class="see"><b>你应该看到：</b>你已登录，实验室设置问卷打开了。</p>
+          <p class="ifnot"><b>如果不是：</b>提示设置码不对：从第 10 步重新复制，三组字符和中间的短横线都要。</p>
+        </li>
+        <li>
+          <p>打开告警、看门狗和每周自动更新。</p>
+          <div class="cmd"><pre id="b-install">sudo host/install.sh</pre><button type="button" class="copy-btn" data-copy="b-install">复制</button></div>
+          <p class="see"><b>你应该看到：</b><code>Installed. Alerts go to ntfy topic: biomanager-…</code>，以及两个定时器
+            <code>biomanager-watchdog.timer</code> 和 <code>biomanager-maintenance.timer</code>。在手机上的
+            <a href="https://ntfy.sh">ntfy</a> 应用里订阅这个主题。</p>
+          <p class="ifnot"><b>如果不是：</b><code>command not found</code>：你不在 deploy 文件夹里。先运行
+            <code>cd /opt/biomanager/Biomanager/deploy</code>。</p>
+        </li>
+      </ol>
+      <p class="done-when"><b>完成标志：</b>在实验室网络里的另一台电脑上，<code>https://&lt;your-domain&gt;/healthz</code>
+        显示 <code>ok</code>，没有证书警告；并且能以管理员身份登录 <code>https://&lt;your-domain&gt;</code>。</p>
+      <div class="callout warn"><b>实验室的数据和备份都在同一台电脑上</b>它的硬盘一坏，两样都没了。把 <code>BACKUP_DIR</code>
+        放到第二块硬盘上，并打开异地备份（见<a href="#after">运行之后</a>）。</div>
+
+      <h3 id="lan-tailscale">在家或出差时访问：加上 Tailscale</h3>
+      <p>让实验室这台电脑加入你的 Tailscale 网络，并在那里提供它自己在实验室的地址。成员打开 Tailscale 应用后，在任何地方都能用同一个
+        <code>https://&lt;your-domain&gt;</code> 打开它，证书也还是同一张：已经设置好的手机、桌面版和打印好的笼卡都照常可用。
+        在实验室里，一切照旧。</p>
+      <ul class="need">
+        <li>一个 <a href="https://login.tailscale.com/start">Tailscale</a> 账号（最多 6 个用户免费）。成员要加入这个账号的网络：
+          像 D 那样只把这台机器共享出去，不会把它在实验室的地址一起给出去。</li>
+        <li><code>&lt;your-domain&gt;</code> 是 B 第 1 步的 IP 地址，或者在校外也能解析的 DNS 名称。</li>
+      </ul>
+      <ol class="recipe">
+        <li>
+          <p>在实验室这台电脑上安装 Tailscale 并加入，同时提供这台电脑的地址。</p>
+          <div class="cmd"><pre id="b-tailscale">curl -fsSL https://tailscale.com/install.sh | sh
+sudo tailscale up --hostname=biomanager --advertise-routes=&lt;lab-ip&gt;/32</pre><button type="button" class="copy-btn" data-copy="b-tailscale">复制</button></div>
+          <p class="fine-left"><code>&lt;lab-ip&gt;</code>：B 第 1 步的固定 IP 地址。<code>/32</code> 表示只有这一台电脑，
+            不包括实验室网络里的其他设备。</p>
+          <p class="see"><b>你应该看到：</b><code>To authenticate, visit: https://login.tailscale.com/a/…</code>。打开这个链接并登录；
+            终端随后显示 <code>Success.</code></p>
+          <p class="ifnot"><b>如果不是：</b><code>tailscale: command not found</code>：安装没有完成。重新运行第一行。</p>
+        </li>
+        <li>
+          <p>在 <a href="https://login.tailscale.com/admin">Tailscale 管理控制台</a>里：<b>Machines → biomanager → ⋯ →
+            Disable key expiry</b>（关闭密钥过期），再 <b>⋯ → Edit route settings</b>，勾选 <code>&lt;lab-ip&gt;/32</code>，点 <b>Save</b>。</p>
+          <p class="see"><b>你应该看到：</b>biomanager 这一行显示 <b>Expiry disabled</b>，并且这条路由已勾选。</p>
+          <p class="ifnot"><b>如果不是：</b>没有路由可勾选：漏了 <code>--advertise-routes</code>。重新运行上一步的
+            <code>sudo tailscale up …</code> 那一行。</p>
+        </li>
+        <li>
+          <p>邀请成员：管理控制台 → <b>Users → Invite users</b>。每个人安装 <a href="https://tailscale.com/download">Tailscale 应用</a>，
+            用邀请登录。Linux 电脑还要运行 <code>sudo tailscale set --accept-routes</code>。</p>
+          <p class="see"><b>你应该看到：</b>在关掉 Wi-Fi、打开 Tailscale 的手机上，<code>https://&lt;your-domain&gt;/healthz</code>
+            显示 <code>ok</code>，没有证书警告。</p>
+          <p class="ifnot"><b>如果不是：</b>没有响应：Tailscale 没打开、登录的是别的账号，或者路由没勾选。找不到这个名称：
+            只有学校的 DNS 认识它。改用 Tailscale 名称（见下文）。</p>
+        </li>
+      </ol>
+      <p><b>或者改用它的 Tailscale 名称</b>，像 D 里的 <code>biomanager.tail1234.ts.net</code>：证书所有设备本来就信任，
+        还能让<a href="#guests">访客从互联网进来</a>。之后 BioManager 只在这个名称上响应，所以每个人都要打开 Tailscale，
+        在实验室里也一样。先让手机和桌面版里等待上传的修改都传上去。做上面前两个 Tailscale 步骤，但不加这条路由，
+        打开 MagicDNS 和 HTTPS（<a href="#tailscale">D</a> 第 8 步），然后在实验室这台电脑上运行：</p>
+      <div class="cmd"><pre id="b-ts-name">cd /opt/biomanager/Biomanager/deploy
+sed -i "s|^DOMAIN=.*|DOMAIN=biomanager.&lt;tailnet&gt;|; s|^TLS=.*|TLS=tailscale|; s|^#COMPOSE_FILE=|COMPOSE_FILE=|" .env
+sudo host/install.sh
+docker compose up -d</pre><button type="button" class="copy-btn" data-copy="b-ts-name">复制</button></div>
+      <p class="fine-left"><code>&lt;tailnet&gt;</code>：管理控制台 DNS 页面上的 <b>Tailnet name</b>，例如 <code>tail1234.ts.net</code>。</p>
+      <p>旧地址从此不再响应，凡是记着它的都要从新地址重新开始：
+        每个桌面版（<b>退出登录</b>，再 <b>打开你的实验室</b>）；每个手机应用（<b>Change server</b>；如果手机打开的是离线副本，
+        就删掉应用重新安装，Android 上改为清除它的存储）；以及用 Google 或 Microsoft 登录（<a href="#sign-in">登记新地址</a>）。
+        应用会拒绝为旧地址打印的笼卡：重新打印笼卡。</p>
+    </section>
+
+    <!-- ======================================================= C -->
+    <section id="campus">
+      <h2>C · 学校或院系的服务器</h2>
+      <div class="badges"><span class="badge who">校园网络和 VPN</span><span class="badge">通常 $0</span><span class="badge">等 IT，之后 30 分钟</span></div>
+      <h3>你需要</h3>
+      <ul class="need">
+        <li>IT 部门给的一台 Linux 虚拟机，以及上面一个能用 <code>sudo</code> 的账号（第 1 步一起申请）。</li>
+        <li>IT 部门为它的名称签发的证书：一个证书文件和它的私钥文件。</li>
+        <li>你自己的电脑，连着校园网络或 VPN，能打开终端。</li>
+        <li>费用：通常每月 $0；有些 IT 部门收费。</li>
+        <li>时间：等 IT 部门处理，之后 30 分钟。</li>
+      </ul>
+      <ol class="recipe">
+        <li>
+          <p>把这段申请发给 IT 部门（他们多半要英文的话可以直接用）。</p>
+          <div class="cmd"><pre id="c-request">We'd like a small Linux VM (Ubuntu 24.04, 2 vCPU, 4 GB RAM, 40 GB disk) with Docker and its compose plugin, a DNS name such as biomanager.ourdept.example.edu, a TLS certificate for that name, and port 443 open to the campus network and VPN. It runs BioManager, a lab database, in Docker containers. Please give me an account on it that can use sudo.</pre><button type="button" class="copy-btn" data-copy="c-request">复制</button></div>
+          <p class="see"><b>你应该看到：</b>IT 部门回复 DNS 名称、登录方式和证书：一个 <code>.crt</code> 或 <code>.pem</code>
+            文件和它的私钥。</p>
+          <p class="ifnot"><b>如果不是：</b>IT 部门签发不了证书：第 6 步里用 <code>TLS=internal</code> 代替 <code>files</code>，
+            跳过第 5 步，启动后再做 B 的第 11、12 步。</p>
+        </li>
+        <li>
+          <p>在你的电脑上，把 IT 部门给的两个证书文件复制到虚拟机。</p>
+          <div class="cmd"><pre id="c-scp">scp &lt;certificate-file&gt; &lt;key-file&gt; &lt;you&gt;@&lt;your-domain&gt;:</pre><button type="button" class="copy-btn" data-copy="c-scp">复制</button></div>
+          <p class="fine-left"><code>&lt;certificate-file&gt;</code>、<code>&lt;key-file&gt;</code>：IT 部门给的文件（第 5 步只写文件名）。
+            <code>&lt;you&gt;</code>：你在虚拟机上的账号。<code>&lt;your-domain&gt;</code>：虚拟机的 DNS 名称。</p>
+          <p class="see"><b>你应该看到：</b>两个文件都复制到 100%。</p>
+          <p class="ifnot"><b>如果不是：</b><code>Connection timed out</code>：你不在校园网络里。先连上 VPN。</p>
+        </li>
+        <li>
+          <p>登录虚拟机，检查 Docker。</p>
+          <div class="cmd"><pre id="c-ssh">ssh &lt;you&gt;@&lt;your-domain&gt;</pre><button type="button" class="copy-btn" data-copy="c-ssh">复制</button></div>
+          <div class="cmd"><pre id="c-compose">docker compose version</pre><button type="button" class="copy-btn" data-copy="c-compose">复制</button></div>
+          <p class="see"><b>你应该看到：</b><code>Docker Compose version v…</code></p>
+          <p class="ifnot"><b>如果不是：</b><code>permission denied while trying to connect to the Docker daemon socket</code>：
+            运行 <code>sudo usermod -aG docker $USER</code>，退出再登录。<code>docker: command not found</code>：请 IT 部门安装 Docker。</p>
+        </li>
+        <li>
+          <p>下载 BioManager。</p>
+          <div class="cmd"><pre id="c-bundle">sudo mkdir -p /opt/biomanager &amp;&amp; sudo chown "$USER" /opt/biomanager
+curl -fsSL -o /tmp/biomanager-server.tar.gz \
+  https://github.com/gaspolymerase/biomanager/releases/latest/download/biomanager-server.tar.gz
+tar -xzf /tmp/biomanager-server.tar.gz -C /opt/biomanager
+/opt/biomanager/Biomanager/deploy/host/load-image.sh</pre><button type="button" class="copy-btn" data-copy="c-bundle">复制</button></div>
+          <p class="see"><b>你应该看到：</b><code>Loaded image: ghcr.io/gaspolymerase/biomanager:&lt;version&gt;</code> 和
+            <code>Loaded. Start or update with: …</code></p>
+          <p class="ifnot"><b>如果不是：</b><code>Could not download</code>：虚拟机连不上 github.com。问问 IT 部门是否要设代理，
+            然后重新运行最后一行。</p>
+        </li>
+        <li>
+          <p>把证书放到 BioManager 读取的位置。</p>
+          <div class="cmd"><pre id="c-certs">cp ~/&lt;certificate-file&gt; /opt/biomanager/Biomanager/deploy/certs/server.crt
+cp ~/&lt;key-file&gt; /opt/biomanager/Biomanager/deploy/certs/server.key
+ls /opt/biomanager/Biomanager/deploy/certs</pre><button type="button" class="copy-btn" data-copy="c-certs">复制</button></div>
+          <p class="see"><b>你应该看到：</b><code>server.crt  server.key</code></p>
+          <p class="ifnot"><b>如果不是：</b><code>No such file</code>：用 <code>ls ~</code> 核对文件名。</p>
+        </li>
+        <li>
+          <p>写入不需要你选择的设置。</p>
+          <div class="cmd"><pre id="c-env">cd /opt/biomanager/Biomanager/deploy
+cp .env.example .env &amp;&amp; chmod 600 .env
+sed -i "s|^POSTGRES_PASSWORD=.*|POSTGRES_PASSWORD=$(openssl rand -hex 24)|" .env
+sed -i "s|^TLS=.*|TLS=files|; s|^BACKUP_DIR=.*|BACKUP_DIR=/opt/biomanager/backups|" .env</pre><button type="button" class="copy-btn" data-copy="c-env">复制</button></div>
+          <p class="see"><b>你应该看到：</b>没有任何输出。</p>
+        </li>
+        <li>
+          <p>填入你的地址和时区：打开文件，改这两行，按 <kbd>Ctrl</kbd>+<kbd>O</kbd>、<kbd>Enter</kbd> 保存，
+            按 <kbd>Ctrl</kbd>+<kbd>X</kbd> 退出。</p>
+          <div class="cmd"><pre id="c-nano">nano .env</pre><button type="button" class="copy-btn" data-copy="c-nano">复制</button></div>
+          <div class="cmd"><pre id="c-lines">DOMAIN=&lt;your-domain&gt;
+TZ=&lt;your-time-zone&gt;</pre><button type="button" class="copy-btn" data-copy="c-lines">复制</button></div>
+          <p class="fine-left"><code>&lt;your-domain&gt;</code>：IT 部门给的 DNS 名称，不带 <code>https://</code>。
+            <code>&lt;your-time-zone&gt;</code>：例如 <code>Asia/Shanghai</code> 或 <code>Europe/Berlin</code>。</p>
+          <p class="see"><b>你应该看到：</b><code>DOMAIN=</code> 在开头附近，<code>TZ=</code> 在中间。</p>
+        </li>
+        <li>
+          <p>检查设置。</p>
+          <div class="cmd"><pre id="c-check">grep -E '^(DOMAIN|TLS|TZ|BACKUP_DIR)=' .env
+docker compose config --quiet &amp;&amp; echo "settings ok"</pre><button type="button" class="copy-btn" data-copy="c-check">复制</button></div>
+          <p class="see"><b>你应该看到：</b>你的四行设置，其中 <code>TLS=files</code>，然后是 <code>settings ok</code>。</p>
+          <p class="ifnot"><b>如果不是：</b><code>set POSTGRES_PASSWORD in .env</code>：重做第 6 步。仍是
+            <code>DOMAIN=biomanager.example.edu</code>：修改没有保存，重做第 7 步。</p>
+        </li>
+        <li>
+          <p>启动 BioManager。</p>
+          <div class="cmd"><pre id="c-up">docker compose up -d --build</pre><button type="button" class="copy-btn" data-copy="c-up">复制</button></div>
+          <p class="see"><b>你应该看到：</b><code>biomanager-db-1</code>、<code>biomanager-app-1</code>、
+            <code>biomanager-caddy-1</code> 和 <code>biomanager-backup-1</code> 都显示 <code>Started</code> 或 <code>Healthy</code>。</p>
+          <p class="ifnot"><b>如果不是：</b><code>pull access denied</code>：先运行 <code>host/load-image.sh</code>，再运行这一步。</p>
+        </li>
+        <li>
+          <p>检查所有服务都在运行。</p>
+          <div class="cmd"><pre id="c-ps">docker compose ps</pre><button type="button" class="copy-btn" data-copy="c-ps">复制</button></div>
+          <p class="see"><b>你应该看到：</b><code>db</code> 和 <code>app</code> 显示 <code>(healthy)</code>，<code>caddy</code> 显示
+            <code>Up</code>，<code>backup</code> 显示 <code>(healthy)</code>，最初几分钟可能是 <code>(health: starting)</code>。</p>
+          <p class="ifnot"><b>如果不是：</b><code>caddy</code> 不断重启：运行 <code>docker compose logs caddy</code>；通常是私钥和证书
+            不配套，或两个文件放反了。</p>
+        </li>
+        <li>
+          <p>取得创建第一个账号用的设置码。</p>
+          <div class="cmd"><pre id="c-code">docker compose logs app | grep "setup code"</pre><button type="button" class="copy-btn" data-copy="c-code">复制</button></div>
+          <p class="see"><b>你应该看到：</b><code>No accounts yet. Create the first admin at /register with setup code
+            1a2b-3c4d-5e6f …</code></p>
+          <p class="ifnot"><b>如果不是：</b>什么都没有：等一分钟再试。</p>
+        </li>
+        <li>
+          <p>在你的电脑上打开 <code>https://&lt;your-domain&gt;/register</code>，填写名称、用户名、密码和<b>设置码</b>，
+            然后点<b>创建账号</b>。第一个账号就是实验室的管理员。</p>
+          <p class="see"><b>你应该看到：</b>你已登录，实验室设置问卷打开了。</p>
+          <p class="ifnot"><b>如果不是：</b>部分设备提示证书警告：向 IT 部门要包含完整证书链的证书，重新放进
+            <code>server.crt</code>，然后运行 <code>docker compose restart caddy</code>。</p>
+        </li>
+        <li>
+          <p>打开告警、看门狗和每周自动更新。</p>
+          <div class="cmd"><pre id="c-install">sudo host/install.sh</pre><button type="button" class="copy-btn" data-copy="c-install">复制</button></div>
+          <p class="see"><b>你应该看到：</b><code>Installed. Alerts go to ntfy topic: biomanager-…</code>。在
+            <a href="https://ntfy.sh">ntfy</a> 应用里订阅它。</p>
+          <p class="ifnot"><b>如果不是：</b><code>command not found</code>：先运行 <code>cd /opt/biomanager/Biomanager/deploy</code>。</p>
+        </li>
+      </ol>
+      <p class="done-when"><b>完成标志：</b>在校园网络或 VPN 里的电脑上，<code>https://&lt;your-domain&gt;/healthz</code>
+        显示 <code>ok</code>，没有证书警告；并且能以管理员身份登录。</p>
+    </section>
+
+    <!-- ======================================================= D -->
+    <section id="tailscale">
+      <h2>D · 配合 Tailscale 的云服务器 <span class="pill">推荐</span></h2>
+      <div class="badges"><span class="badge who">实验室成员，在哪里都能用</span><span class="badge">$0</span><span class="badge">1 小时</span></div>
+      <p>服务器在互联网上没有任何开放端口。实验室成员打开 Tailscale 应用，就能在任何网络下用
+        <code>https://biomanager.tail1234.ts.net</code>（换成你自己的 tailnet 名称）打开它。</p>
+      <h3>你需要</h3>
+      <ul class="need">
+        <li>一个 <a href="https://www.oracle.com/cloud/free/">Oracle Cloud</a> 账号。注册时会要求绑定银行卡验证身份；
+          Always Free 资源永远不收费。主区域（home region）要选好：选定后不能更改。（也可以用任何服务商的、带 cloud-init
+          输入框的 Ubuntu 24.04 云服务器：Hetzner 大约每月 €4，DigitalOcean 或 AWS Lightsail 大约每月 $5–7。）</li>
+        <li>一个 <a href="https://login.tailscale.com/start">Tailscale</a> 账号（最多 6 个用户免费；其他人可以用自己的
+          免费账号，你把服务器共享给他们）。</li>
+        <li>你自己的电脑，能打开终端，并装好 <a href="https://tailscale.com/download">Tailscale 应用</a>。</li>
+        <li>费用：用 Oracle Always Free 每月 $0。</li>
+        <li>时间：大约一小时。</li>
+      </ul>
+      <ol class="recipe">
+        <li>
+          <p>在你的电脑上生成一个 SSH 密钥。每个问题都直接按 <kbd>Enter</kbd>。</p>
+          <div class="cmd"><pre id="d-key">ssh-keygen -t ed25519</pre><button type="button" class="copy-btn" data-copy="d-key">复制</button></div>
+          <p class="see"><b>你应该看到：</b><code>Your public key has been saved in …/.ssh/id_ed25519.pub</code></p>
+          <p class="ifnot"><b>如果不是：</b><code>… already exists. Overwrite (y/n)?</code>：输入 <kbd>n</kbd>，用你已有的密钥。</p>
+        </li>
+        <li>
+          <p>在你的电脑上下载服务器安装包，显示其中的首次启动脚本。</p>
+          <div class="cmd"><pre id="d-download">curl -fsSL -o biomanager-server.tar.gz https://github.com/gaspolymerase/biomanager/releases/latest/download/biomanager-server.tar.gz
+tar -xzf biomanager-server.tar.gz
+cat Biomanager/deploy/cloud-init.yaml</pre><button type="button" class="copy-btn" data-copy="d-download">复制</button></div>
+          <p class="see"><b>你应该看到：</b>一个以 <code>#cloud-config</code> 开头的文件。第 3 步要把它整个粘贴进去。</p>
+          <p class="ifnot"><b>如果不是：</b>Windows PowerShell 提示找不到参数：把 <code>curl</code> 换成 <code>curl.exe</code>。</p>
+        </li>
+        <li>
+          <p>创建服务器：Oracle Cloud 控制台 → <b>☰ → Compute → Instances → Create instance</b>，设置：</p>
+          <ul>
+            <li><b>Image：</b>Change image → Ubuntu → <b>Canonical Ubuntu 24.04</b>。</li>
+            <li><b>Shape：</b>Change shape → Ampere → <b>VM.Standard.A1.Flex</b>，2 OCPU、12 GB 内存。</li>
+            <li><b>Networking：</b>新建虚拟云网络和公共子网；分配公网 IPv4 地址。</li>
+            <li><b>Add SSH keys：</b>Upload public key files (.pub) → 第 1 步的 <code>id_ed25519.pub</code>。</li>
+            <li><b>Advanced options → Management → Initialization script → Paste cloud-init script：</b>第 2 步的
+              <code>cloud-init.yaml</code> 全部内容。</li>
+          </ul>
+          <p>然后点 <b>Create</b>。</p>
+          <p class="see"><b>你应该看到：</b>几分钟内实例变成 <b>Running</b>，页面上有 <b>Public IP address</b>。记下它：
+            下面的 <code>&lt;public-ip&gt;</code> 就是它。</p>
+          <p class="ifnot"><b>如果不是：</b><code>Out of capacity for shape VM.Standard.A1.Flex</code>：在 <b>Placement</b>
+            里换一个可用性域，或者稍后再试。</p>
+        </li>
+        <li>
+          <p>在你的电脑上登录服务器。问到指纹时输入 <code>yes</code>。</p>
+          <div class="cmd"><pre id="d-ssh">ssh ubuntu@&lt;public-ip&gt;</pre><button type="button" class="copy-btn" data-copy="d-ssh">复制</button></div>
+          <p class="see"><b>你应该看到：</b>以 <code>ubuntu@</code> 开头的命令提示符。</p>
+          <p class="ifnot"><b>如果不是：</b><code>Connection timed out</code>：服务器还在启动，两分钟后再试。
+            <code>Permission denied (publickey)</code>：运行 <code>ssh -i ~/.ssh/id_ed25519 ubuntu@&lt;public-ip&gt;</code>。</p>
+        </li>
+        <li>
+          <p>等首次启动脚本运行完（服务器启动后 5–10 分钟）。</p>
+          <div class="cmd"><pre id="d-ready">test -f /var/lib/biomanager-ready &amp;&amp; echo ready</pre><button type="button" class="copy-btn" data-copy="d-ready">复制</button></div>
+          <p class="see"><b>你应该看到：</b><code>ready</code></p>
+          <p class="ifnot"><b>如果不是：</b>什么都没有：还在运行。<code>sudo tail -f /var/log/cloud-init-output.log</code>
+            可以看进度（按 <kbd>Ctrl</kbd>+<kbd>C</kbd> 停止查看）。如果这个日志里始终没有 Docker，说明第 3 步没有粘贴脚本：
+            删除（terminate）这台服务器，重新创建。</p>
+        </li>
+        <li>
+          <p>把服务器加入你的 Tailscale 网络。</p>
+          <div class="cmd"><pre id="d-tailscale">sudo tailscale up --hostname=biomanager</pre><button type="button" class="copy-btn" data-copy="d-tailscale">复制</button></div>
+          <p class="see"><b>你应该看到：</b><code>To authenticate, visit: https://login.tailscale.com/a/…</code>。在你的电脑上
+            打开这个链接并登录；终端随后显示 <code>Success.</code></p>
+          <p class="ifnot"><b>如果不是：</b><code>tailscale: command not found</code>：第 5 步还没完成。</p>
+        </li>
+        <li>
+          <p>在 <a href="https://login.tailscale.com/admin">Tailscale 管理控制台</a>里：<b>Machines → biomanager → ⋯ →
+            Disable key expiry</b>（关闭密钥过期）。</p>
+          <p class="see"><b>你应该看到：</b>biomanager 这一行显示 <b>Expiry disabled</b>。</p>
+          <p class="ifnot"><b>如果不是：</b>它叫 <code>biomanager-1</code>：有一台旧机器占用了这个名字。删除旧的
+            （<b>⋯ → Remove</b>），把这台改名为 <code>biomanager</code>（<b>⋯ → Edit machine name</b>）。</p>
+        </li>
+        <li>
+          <p>在管理控制台的 <b>DNS</b> 页面：打开 <b>MagicDNS</b>，再在 <b>HTTPS Certificates</b> 下点 <b>Enable HTTPS</b>。
+            记下页面上的 <b>Tailnet name</b>，类似 <code>tail1234.ts.net</code>。</p>
+          <p class="see"><b>你应该看到：</b>两项都已打开。服务器的地址就是 <code>biomanager.</code> 加上你的 tailnet 名称：
+            下面的 <code>&lt;your-domain&gt;</code> 就是它。</p>
+          <p class="ifnot"><b>如果不是：</b>没有 HTTPS 选项：先打开 MagicDNS。</p>
+        </li>
+        <li>
+          <p>在你的电脑上打开 Tailscale 应用，用同一个账号登录。在服务器窗口里输入 <code>exit</code>，再通过 Tailscale 重新登录。</p>
+          <div class="cmd"><pre id="d-ssh-ts">ssh ubuntu@biomanager</pre><button type="button" class="copy-btn" data-copy="d-ssh-ts">复制</button></div>
+          <p class="see"><b>你应该看到：</b>又出现 <code>ubuntu@</code> 提示符。之后都用这个连接。</p>
+          <p class="ifnot"><b>如果不是：</b><code>Could not resolve hostname biomanager</code>：你电脑上的 Tailscale 没打开、
+            登录的是别的账号，或者 MagicDNS 没打开（第 8 步）。</p>
+        </li>
+        <li>
+          <p>下载 BioManager。</p>
+          <div class="cmd"><pre id="d-bundle">curl -fsSL -o /tmp/biomanager-server.tar.gz \
+  https://github.com/gaspolymerase/biomanager/releases/latest/download/biomanager-server.tar.gz
+tar -xzf /tmp/biomanager-server.tar.gz -C /opt/biomanager
+/opt/biomanager/Biomanager/deploy/host/load-image.sh</pre><button type="button" class="copy-btn" data-copy="d-bundle">复制</button></div>
+          <p class="see"><b>你应该看到：</b><code>Downloading BioManager &lt;version&gt; for arm64…</code>，然后是
+            <code>Loaded image: ghcr.io/gaspolymerase/biomanager:&lt;version&gt;</code> 和 <code>Loaded. Start or update with: …</code></p>
+          <p class="ifnot"><b>如果不是：</b><code>permission denied while trying to connect to the Docker daemon socket</code>：
+            输入 <code>exit</code>，再 <code>ssh ubuntu@biomanager</code>，重做这一步。<code>Cannot mkdir: Permission denied</code>：
+            运行 <code>sudo chown ubuntu /opt/biomanager</code>，重做这一步。</p>
+        </li>
+        <li>
+          <p>写入不需要你选择的设置：数据库密码、Tailscale 证书和备份文件夹。</p>
+          <div class="cmd"><pre id="d-env">cd /opt/biomanager/Biomanager/deploy
+cp .env.example .env &amp;&amp; chmod 600 .env
+sed -i "s|^POSTGRES_PASSWORD=.*|POSTGRES_PASSWORD=$(openssl rand -hex 24)|" .env
+sed -i "s|^TLS=.*|TLS=tailscale|; s|^#COMPOSE_FILE=|COMPOSE_FILE=|; s|^BACKUP_DIR=.*|BACKUP_DIR=/opt/biomanager/backups|" .env</pre><button type="button" class="copy-btn" data-copy="d-env">复制</button></div>
+          <p class="see"><b>你应该看到：</b>没有任何输出。</p>
+        </li>
+        <li>
+          <p>填入你的地址和时区：打开文件，改这两行，按 <kbd>Ctrl</kbd>+<kbd>O</kbd>、<kbd>Enter</kbd> 保存，
+            按 <kbd>Ctrl</kbd>+<kbd>X</kbd> 退出。</p>
+          <div class="cmd"><pre id="d-nano">nano .env</pre><button type="button" class="copy-btn" data-copy="d-nano">复制</button></div>
+          <div class="cmd"><pre id="d-lines">DOMAIN=&lt;your-domain&gt;
+TZ=&lt;your-time-zone&gt;</pre><button type="button" class="copy-btn" data-copy="d-lines">复制</button></div>
+          <p class="fine-left"><code>&lt;your-domain&gt;</code>：<code>biomanager.</code> 加上第 8 步的 tailnet 名称，例如
+            <code>biomanager.tail1234.ts.net</code>。<code>&lt;your-time-zone&gt;</code>：例如 <code>Asia/Shanghai</code> 或
+            <code>Europe/Berlin</code>。</p>
+          <p class="see"><b>你应该看到：</b><code>DOMAIN=</code> 在开头附近，<code>TZ=</code> 在中间。</p>
+        </li>
+        <li>
+          <p>检查设置。</p>
+          <div class="cmd"><pre id="d-check">grep -E '^(DOMAIN|TLS|COMPOSE_FILE|TZ|BACKUP_DIR)=' .env
+docker compose config --quiet &amp;&amp; echo "settings ok"</pre><button type="button" class="copy-btn" data-copy="d-check">复制</button></div>
+          <p class="see"><b>你应该看到：</b><code>DOMAIN=biomanager.tail1234.ts.net</code>（换成你的 tailnet）、
+            <code>TLS=tailscale</code>、<code>COMPOSE_FILE=compose.yaml:compose.tailscale.yaml</code>、你的 <code>TZ</code>、
+            <code>BACKUP_DIR=/opt/biomanager/backups</code>，然后是 <code>settings ok</code>。</p>
+          <p class="ifnot"><b>如果不是：</b><code>set POSTGRES_PASSWORD in .env</code> 或没有 <code>COMPOSE_FILE</code> 这一行：
+            重做第 11 步。仍是 <code>DOMAIN=biomanager.example.edu</code>：修改没有保存，重做第 12 步。</p>
+        </li>
+        <li>
+          <p>启动 BioManager。</p>
+          <div class="cmd"><pre id="d-up">docker compose up -d --build</pre><button type="button" class="copy-btn" data-copy="d-up">复制</button></div>
+          <p class="see"><b>你应该看到：</b>一两分钟后，<code>biomanager-db-1</code>、<code>biomanager-app-1</code>、
+            <code>biomanager-caddy-1</code> 和 <code>biomanager-backup-1</code> 都显示 <code>Started</code> 或 <code>Healthy</code>。</p>
+          <p class="ifnot"><b>如果不是：</b><code>pull access denied for ghcr.io/gaspolymerase/biomanager</code>：先运行
+            <code>host/load-image.sh</code>，再运行这一步。<code>container biomanager-app-1 is unhealthy</code>：
+            <code>docker compose logs --tail 100 app</code> 会说明原因。</p>
+        </li>
+        <li>
+          <p>检查所有服务都在运行。</p>
+          <div class="cmd"><pre id="d-ps">docker compose ps</pre><button type="button" class="copy-btn" data-copy="d-ps">复制</button></div>
+          <p class="see"><b>你应该看到：</b><code>db</code> 和 <code>app</code> 显示 <code>(healthy)</code>，<code>caddy</code> 显示
+            <code>Up</code>，<code>backup</code> 显示 <code>(healthy)</code>；它做第一次备份的几分钟里会显示 <code>(health: starting)</code>。</p>
+          <p class="ifnot"><b>如果不是：</b>少了某个服务，或显示 <code>Restarting</code>：运行 <code>docker compose logs --tail 100 &lt;service&gt;</code>。</p>
+        </li>
+        <li>
+          <p>取得创建第一个账号用的设置码。</p>
+          <div class="cmd"><pre id="d-code">docker compose logs app | grep "setup code"</pre><button type="button" class="copy-btn" data-copy="d-code">复制</button></div>
+          <p class="see"><b>你应该看到：</b><code>No accounts yet. Create the first admin at /register with setup code
+            1a2b-3c4d-5e6f (also saved in /data/setup-code).</code></p>
+          <p class="ifnot"><b>如果不是：</b>什么都没有：应用还在启动。等一分钟再试。</p>
+        </li>
+        <li>
+          <p>在打开了 Tailscale 的电脑上打开 <code>https://&lt;your-domain&gt;/register</code>，填写名称、用户名、密码和
+            <b>设置码</b>，然后点<b>创建账号</b>。第一个账号就是实验室的管理员。</p>
+          <p class="see"><b>你应该看到：</b>你已登录，实验室设置问卷打开了。</p>
+          <p class="ifnot"><b>如果不是：</b>打不开或提示证书错误：Tailscale 的 HTTPS 没打开（第 8 步），或者缺少
+            <code>COMPOSE_FILE</code> 这一行（第 11 步）。改好后运行 <code>docker compose up -d</code>；仍不行就看
+            <code>docker compose logs caddy</code>。</p>
+        </li>
+        <li>
+          <p>打开告警、看门狗和每周自动更新。</p>
+          <div class="cmd"><pre id="d-install">sudo host/install.sh</pre><button type="button" class="copy-btn" data-copy="d-install">复制</button></div>
+          <p class="see"><b>你应该看到：</b><code>Installed. Alerts go to ntfy topic: biomanager-…</code>，以及两个定时器
+            <code>biomanager-watchdog.timer</code> 和 <code>biomanager-maintenance.timer</code>。在手机上的
+            <a href="https://ntfy.sh">ntfy</a> 应用里订阅这个主题。</p>
+          <p class="ifnot"><b>如果不是：</b><code>command not found</code>：先运行 <code>cd /opt/biomanager/Biomanager/deploy</code>。</p>
+        </li>
+        <li>
+          <p>关闭互联网上的 SSH：Oracle Cloud 控制台 → 这台实例 → <b>Subnet</b>（在 Primary VNIC 下）→
+            <b>Security Lists → Default Security List → Ingress Rules</b>，勾选目标端口为 22 的规则 → <b>Remove</b>。
+            然后在你的电脑上：</p>
+          <div class="cmd"><pre id="d-closed">ssh -o ConnectTimeout=10 ubuntu@&lt;public-ip&gt;</pre><button type="button" class="copy-btn" data-copy="d-closed">复制</button></div>
+          <p class="see"><b>你应该看到：</b><code>Connection timed out</code>，而 <code>ssh ubuntu@biomanager</code> 仍然能用。</p>
+          <p class="ifnot"><b>如果不是：</b>仍然能连上：还有别的规则开放了 22 端口（看看实例上的网络安全组），也删掉它。</p>
+        </li>
+        <li>
+          <p>可选，建议做：防止 Oracle 停掉服务器。Oracle Cloud 控制台 → <b>Billing → Upgrade and Manage Payment →
+            Upgrade to Pay As You Go</b>（升级为按量付费）。Always Free 资源仍然免费。</p>
+          <p class="see"><b>你应该看到：</b>账号类型显示为 Pay As You Go。</p>
+          <p class="ifnot"><b>如果不做：</b>Always Free 服务器看起来闲置一周，Oracle 会把它停掉。在
+            <b>Compute → Instances</b> 里重新启动即可，数据不会丢。</p>
+        </li>
+      </ol>
+      <p class="done-when"><b>完成标志：</b>在打开了 Tailscale 的手机或电脑上，<code>https://&lt;your-domain&gt;/healthz</code>
+        显示 <code>ok</code>；能以管理员身份登录 <code>https://&lt;your-domain&gt;</code>；并且
+        <code>ssh ubuntu@&lt;public-ip&gt;</code> 连接超时。</p>
+    </section>
+
+    <!-- ======================================================= E -->
+    <section id="domain">
+      <h2>E · 用自己域名的云服务器</h2>
+      <div class="badges"><span class="badge who">任何知道网址的人</span><span class="badge">每月约 $1</span><span class="badge">1–2 小时</span></div>
+      <p>不用装任何应用：谁都能打开 <code>https://biomanager.yourlab.example</code>。登录页面在公开的互联网上，所以请使用强密码，
+        并考虑<a href="#sign-in">用 Google 或 Microsoft 登录</a>。</p>
+      <h3>你需要</h3>
+      <ul class="need">
+        <li>一个 <a href="https://www.oracle.com/cloud/free/">Oracle Cloud</a> 账号（免费；绑卡验证身份；主区域选定后不能更改），
+          或任何服务商带 cloud-init 输入框的 Ubuntu 24.04 云服务器。</li>
+        <li>一个域名（每年大约 $10–15），注册商要能添加 DNS 记录，例如 Cloudflare、Porkbun 或 Namecheap；或者院系给的子域名。</li>
+        <li>一个邮箱地址，给签发证书的 Let's Encrypt 用。</li>
+        <li>你自己的电脑，能打开终端。</li>
+        <li>费用：用 Oracle Always Free，每月大约 $1（域名）。</li>
+        <li>时间：1–2 小时；新的 DNS 记录最长可能要一小时才处处生效。</li>
+      </ul>
+      <ol class="recipe">
+        <li>
+          <p>在你的电脑上生成一个 SSH 密钥。每个问题都直接按 <kbd>Enter</kbd>。</p>
+          <div class="cmd"><pre id="e-key">ssh-keygen -t ed25519</pre><button type="button" class="copy-btn" data-copy="e-key">复制</button></div>
+          <p class="see"><b>你应该看到：</b><code>Your public key has been saved in …/.ssh/id_ed25519.pub</code></p>
+          <p class="ifnot"><b>如果不是：</b><code>… already exists. Overwrite (y/n)?</code>：输入 <kbd>n</kbd>，用你已有的密钥。</p>
+        </li>
+        <li>
+          <p>在你的电脑上下载服务器安装包，显示其中的首次启动脚本。</p>
+          <div class="cmd"><pre id="e-download">curl -fsSL -o biomanager-server.tar.gz https://github.com/gaspolymerase/biomanager/releases/latest/download/biomanager-server.tar.gz
+tar -xzf biomanager-server.tar.gz
+cat Biomanager/deploy/cloud-init.yaml</pre><button type="button" class="copy-btn" data-copy="e-download">复制</button></div>
+          <p class="see"><b>你应该看到：</b>一个以 <code>#cloud-config</code> 开头的文件。第 3 步要把它整个粘贴进去。</p>
+          <p class="ifnot"><b>如果不是：</b>Windows PowerShell 提示找不到参数：把 <code>curl</code> 换成 <code>curl.exe</code>。</p>
+        </li>
+        <li>
+          <p>创建服务器：Oracle Cloud 控制台 → <b>☰ → Compute → Instances → Create instance</b>，设置：</p>
+          <ul>
+            <li><b>Image：</b>Change image → Ubuntu → <b>Canonical Ubuntu 24.04</b>。</li>
+            <li><b>Shape：</b>Change shape → Ampere → <b>VM.Standard.A1.Flex</b>，2 OCPU、12 GB 内存。</li>
+            <li><b>Networking：</b>新建虚拟云网络和公共子网；分配公网 IPv4 地址。</li>
+            <li><b>Add SSH keys：</b>Upload public key files (.pub) → 第 1 步的 <code>id_ed25519.pub</code>。</li>
+            <li><b>Advanced options → Management → Initialization script → Paste cloud-init script：</b>第 2 步的
+              <code>cloud-init.yaml</code> 全部内容。</li>
+          </ul>
+          <p>然后点 <b>Create</b>。</p>
+          <p class="see"><b>你应该看到：</b>实例变成 <b>Running</b>，页面上有 <b>Public IP address</b>：下面的
+            <code>&lt;public-ip&gt;</code> 就是它。</p>
+          <p class="ifnot"><b>如果不是：</b><code>Out of capacity for shape VM.Standard.A1.Flex</code>：在 <b>Placement</b>
+            里换一个可用性域，或者稍后再试。</p>
+        </li>
+        <li>
+          <p>开放 80 和 443 端口：这台实例 → <b>Subnet</b>（在 Primary VNIC 下）→ <b>Security Lists → Default Security
+            List → Add Ingress Rules</b>：源 CIDR <code>0.0.0.0/0</code>，协议 TCP，目标端口 <code>80</code>；
+            点 <b>+ Another Ingress Rule</b>，同样填 <code>443</code>；再点 <b>Add Ingress Rules</b>。</p>
+          <p class="see"><b>你应该看到：</b>多了两行：TCP 80 和 TCP 443。Let's Encrypt 签发证书需要 80 端口。</p>
+        </li>
+        <li>
+          <p>在域名注册商那里添加一条 DNS <b>A 记录</b>：名称 <code>biomanager</code>，值 <code>&lt;public-ip&gt;</code>。
+            然后在你的电脑上：</p>
+          <div class="cmd"><pre id="e-dns">nslookup &lt;your-domain&gt;</pre><button type="button" class="copy-btn" data-copy="e-dns">复制</button></div>
+          <p class="fine-left"><code>&lt;your-domain&gt;</code>：<code>biomanager.</code> 加上你的域名，例如
+            <code>biomanager.yourlab.example</code>。</p>
+          <p class="see"><b>你应该看到：</b>名称下面有 <code>Address: &lt;public-ip&gt;</code>。</p>
+          <p class="ifnot"><b>如果不是：</b>还没有地址：等 10 分钟再试。用 Cloudflare 的话，这条记录要设成 <b>DNS only</b>
+            （灰色云朵），不要代理。</p>
+        </li>
+        <li>
+          <p>登录服务器。问到指纹时输入 <code>yes</code>。</p>
+          <div class="cmd"><pre id="e-ssh">ssh ubuntu@&lt;public-ip&gt;</pre><button type="button" class="copy-btn" data-copy="e-ssh">复制</button></div>
+          <p class="see"><b>你应该看到：</b>以 <code>ubuntu@</code> 开头的命令提示符。</p>
+          <p class="ifnot"><b>如果不是：</b><code>Connection timed out</code>：两分钟后再试。
+            <code>Permission denied (publickey)</code>：运行 <code>ssh -i ~/.ssh/id_ed25519 ubuntu@&lt;public-ip&gt;</code>。</p>
+        </li>
+        <li>
+          <p>等首次启动脚本运行完（服务器启动后 5–10 分钟）。</p>
+          <div class="cmd"><pre id="e-ready">test -f /var/lib/biomanager-ready &amp;&amp; echo ready</pre><button type="button" class="copy-btn" data-copy="e-ready">复制</button></div>
+          <p class="see"><b>你应该看到：</b><code>ready</code>。然后输入 <code>exit</code>，重新登录（第 6 步），这样你的账号才能用 Docker。</p>
+          <p class="ifnot"><b>如果不是：</b>什么都没有：<code>sudo tail -f /var/log/cloud-init-output.log</code> 可以看进度。
+            如果这个日志里始终没有 Docker，说明第 3 步没有粘贴脚本：删除这台服务器，重新创建。</p>
+        </li>
+        <li>
+          <p>下载 BioManager。</p>
+          <div class="cmd"><pre id="e-bundle">curl -fsSL -o /tmp/biomanager-server.tar.gz \
+  https://github.com/gaspolymerase/biomanager/releases/latest/download/biomanager-server.tar.gz
+tar -xzf /tmp/biomanager-server.tar.gz -C /opt/biomanager
+/opt/biomanager/Biomanager/deploy/host/load-image.sh</pre><button type="button" class="copy-btn" data-copy="e-bundle">复制</button></div>
+          <p class="see"><b>你应该看到：</b><code>Loaded image: ghcr.io/gaspolymerase/biomanager:&lt;version&gt;</code> 和
+            <code>Loaded. Start or update with: …</code></p>
+          <p class="ifnot"><b>如果不是：</b><code>permission denied while trying to connect to the Docker daemon socket</code>：
+            输入 <code>exit</code>，重新登录，重做这一步。</p>
+        </li>
+        <li>
+          <p>写入不需要你选择的设置。</p>
+          <div class="cmd"><pre id="e-env">cd /opt/biomanager/Biomanager/deploy
+cp .env.example .env &amp;&amp; chmod 600 .env
+sed -i "s|^POSTGRES_PASSWORD=.*|POSTGRES_PASSWORD=$(openssl rand -hex 24)|" .env
+sed -i "s|^TLS=.*|TLS=acme|; s|^BACKUP_DIR=.*|BACKUP_DIR=/opt/biomanager/backups|" .env</pre><button type="button" class="copy-btn" data-copy="e-env">复制</button></div>
+          <p class="see"><b>你应该看到：</b>没有任何输出。</p>
+        </li>
+        <li>
+          <p>填入你的地址、邮箱和时区：打开文件，改这三行，按 <kbd>Ctrl</kbd>+<kbd>O</kbd>、<kbd>Enter</kbd> 保存，
+            按 <kbd>Ctrl</kbd>+<kbd>X</kbd> 退出。</p>
+          <div class="cmd"><pre id="e-nano">nano .env</pre><button type="button" class="copy-btn" data-copy="e-nano">复制</button></div>
+          <div class="cmd"><pre id="e-lines">DOMAIN=&lt;your-domain&gt;
+ACME_EMAIL=&lt;your-email&gt;
+TZ=&lt;your-time-zone&gt;</pre><button type="button" class="copy-btn" data-copy="e-lines">复制</button></div>
+          <p class="fine-left"><code>&lt;your-domain&gt;</code>：第 5 步的名称。<code>&lt;your-email&gt;</code>：证书快到期时
+            Let's Encrypt 会发邮件到这里。<code>&lt;your-time-zone&gt;</code>：例如 <code>Asia/Shanghai</code> 或
+            <code>Europe/Berlin</code>。</p>
+          <p class="see"><b>你应该看到：</b><code>DOMAIN=</code> 和 <code>ACME_EMAIL=</code> 在开头附近，<code>TZ=</code> 在中间。</p>
+        </li>
+        <li>
+          <p>检查设置。</p>
+          <div class="cmd"><pre id="e-check">grep -E '^(DOMAIN|TLS|ACME_EMAIL|TZ|BACKUP_DIR)=' .env
+docker compose config --quiet &amp;&amp; echo "settings ok"</pre><button type="button" class="copy-btn" data-copy="e-check">复制</button></div>
+          <p class="see"><b>你应该看到：</b>你的五行设置，其中 <code>TLS=acme</code>，然后是 <code>settings ok</code>。</p>
+          <p class="ifnot"><b>如果不是：</b><code>set POSTGRES_PASSWORD in .env</code>：重做第 9 步。仍是
+            <code>DOMAIN=biomanager.example.edu</code>：修改没有保存，重做第 10 步。</p>
+        </li>
+        <li>
+          <p>启动 BioManager。</p>
+          <div class="cmd"><pre id="e-up">docker compose up -d --build</pre><button type="button" class="copy-btn" data-copy="e-up">复制</button></div>
+          <p class="see"><b>你应该看到：</b><code>biomanager-db-1</code>、<code>biomanager-app-1</code>、
+            <code>biomanager-caddy-1</code> 和 <code>biomanager-backup-1</code> 都显示 <code>Started</code> 或 <code>Healthy</code>。</p>
+          <p class="ifnot"><b>如果不是：</b><code>pull access denied</code>：先运行 <code>host/load-image.sh</code>，再运行这一步。</p>
+        </li>
+        <li>
+          <p>检查 Caddy 拿到了证书。</p>
+          <div class="cmd"><pre id="e-cert">docker compose logs caddy | grep "certificate obtained"</pre><button type="button" class="copy-btn" data-copy="e-cert">复制</button></div>
+          <p class="see"><b>你应该看到：</b>一行包含 <code>certificate obtained successfully</code> 和你的域名。</p>
+          <p class="ifnot"><b>如果不是：</b>还没有：等一分钟再试。出现 <code>challenge failed</code> 或 <code>timeout</code>：
+            DNS 记录（第 5 步）或 80 端口（第 4 步）还不对。改好后运行 <code>docker compose restart caddy</code>。</p>
+        </li>
+        <li>
+          <p>取得创建第一个账号用的设置码。</p>
+          <div class="cmd"><pre id="e-code">docker compose logs app | grep "setup code"</pre><button type="button" class="copy-btn" data-copy="e-code">复制</button></div>
+          <p class="see"><b>你应该看到：</b><code>No accounts yet. Create the first admin at /register with setup code
+            1a2b-3c4d-5e6f …</code></p>
+          <p class="ifnot"><b>如果不是：</b>什么都没有：等一分钟再试。</p>
+        </li>
+        <li>
+          <p>打开 <code>https://&lt;your-domain&gt;/register</code>，填写名称、用户名、密码和<b>设置码</b>，然后点
+            <b>创建账号</b>。第一个账号就是实验室的管理员。</p>
+          <p class="see"><b>你应该看到：</b>你已登录，实验室设置问卷打开了。</p>
+          <p class="ifnot"><b>如果不是：</b>提示设置码不对：重新复制，三组字符和中间的短横线都要。</p>
+        </li>
+        <li>
+          <p>打开告警、看门狗和每周自动更新。</p>
+          <div class="cmd"><pre id="e-install">sudo host/install.sh</pre><button type="button" class="copy-btn" data-copy="e-install">复制</button></div>
+          <p class="see"><b>你应该看到：</b><code>Installed. Alerts go to ntfy topic: biomanager-…</code>。在
+            <a href="https://ntfy.sh">ntfy</a> 应用里订阅它。</p>
+          <p class="ifnot"><b>如果不是：</b><code>command not found</code>：先运行 <code>cd /opt/biomanager/Biomanager/deploy</code>。</p>
+        </li>
+      </ol>
+      <p class="done-when"><b>完成标志：</b>在用手机流量的手机上，<code>https://&lt;your-domain&gt;/healthz</code> 显示
+        <code>ok</code>，带锁形图标；并且能以管理员身份登录 <code>https://&lt;your-domain&gt;</code>。</p>
+    </section>
+
+    <!-- ======================================================= move -->
+    <section id="move">
+      <h2>把桌面版的记录带过来</h2>
+      <p><b>简单的方法。</b> 照常走完搭建步骤。用浏览器打开新服务器时，它会显示 <b>这台服务器上还没有实验室</b>。然后在桌面版里选择
+        <b>设置 → 设备 → 把这个实验室迁移到服务器</b>，填入服务器地址和设置码：整个实验室，包括记录、账号和文件，都会搬过去，之后桌面版就打开它，并每天保留一份副本。
+        桌面版自己的实验室原样保留、只读；<b>重新使用这台电脑自己的实验室</b> 可以恢复。如果桌面版连不到服务器，就在桌面版里保存实验室
+        （<b>设置 → 你的数据 → 保存整个实验室</b>），再在服务器页面上选择 <b>从桌面版搬来实验室</b>。两边必须是同一版本；会先全部检查，只要有内容无法导入，就什么都不会改动。
+        Google 日历的连接需要在服务器上重新建立。</p>
+      <p><b>手动方法</b>，在终端里操作。记录、历史和编号都会一起带过来。要在新服务器<b>第一次启动之前</b>做：在 B、C、D 或 E 里做完<b>检查设置</b>那一步后，
+        用下面的步骤代替后面的步骤，一直到<b>打开告警</b>那一步。之后用你原来的账号登录，不需要设置码。</p>
+      <ol class="recipe">
+        <li>
+          <p>退出桌面版。然后在那台电脑上，把它的数据库和上传的文件复制到服务器。</p>
+          <div class="cmd"><pre id="m-copy">scp "$HOME/Library/Application Support/Biomanager/data/biomanager.db" &lt;you&gt;@&lt;server&gt;:/tmp/lab.db
+scp -r "$HOME/Library/Application Support/Biomanager/uploads" &lt;you&gt;@&lt;server&gt;:/tmp/lab-uploads</pre><button type="button" class="copy-btn" data-copy="m-copy">复制</button></div>
+          <p class="fine-left">这是 Mac 的路径。Windows 上文件夹是 <code>$env:APPDATA\Biomanager</code>（PowerShell），
+            Linux 上是 <code>~/.local/share/Biomanager</code>。<code>&lt;you&gt;@&lt;server&gt;</code>：你登录服务器的方式，
+            例如 <code>ubuntu@biomanager</code>。</p>
+          <p class="see"><b>你应该看到：</b>每个文件都复制到 100%。</p>
+          <p class="ifnot"><b>如果不是：</b><code>uploads: No such file or directory</code>：桌面版没有上传过文件。
+            跳过第二行，以及第 4 步的第二行。</p>
+        </li>
+        <li>
+          <p>在服务器上试运行一次导入。它什么都不会改。</p>
+          <div class="cmd"><pre id="m-dry">cd /opt/biomanager/Biomanager/deploy
+docker compose up -d db
+docker compose run --rm --no-deps -v /tmp/lab.db:/import/lab.db:ro app \
+  sh -c 'python scripts/migrate-to-postgres.py --dry-run /import/lab.db "$DATABASE_URL"'</pre><button type="button" class="copy-btn" data-copy="m-dry">复制</button></div>
+          <p class="see"><b>你应该看到：</b><code>copied   : … rows in … tables, row counts verified</code> 和
+            <code>dry run  : rolled back, nothing kept</code>。</p>
+          <p class="ifnot"><b>如果不是：</b>列出了 PostgreSQL 不接受的值：在桌面版里改好这些记录，然后重做第 1 步。</p>
+        </li>
+        <li>
+          <p>正式导入。</p>
+          <div class="cmd"><pre id="m-copy-db">docker compose run --rm --no-deps -v /tmp/lab.db:/import/lab.db:ro app \
+  sh -c 'python scripts/migrate-to-postgres.py /import/lab.db "$DATABASE_URL"'</pre><button type="button" class="copy-btn" data-copy="m-copy-db">复制</button></div>
+          <p class="see"><b>你应该看到：</b><code>copied   : … row counts verified</code>，没有 <code>dry run</code> 那一行。</p>
+          <p class="ifnot"><b>如果不是：</b><code>The copy failed and was rolled back</code>：服务器的数据库不是空的
+            （BioManager 之前启动过）。请到 <a href="https://github.com/gaspolymerase/biomanager/issues">GitHub</a> 提问。</p>
+        </li>
+        <li>
+          <p>启动 BioManager，把上传的文件复制进去。</p>
+          <div class="cmd"><pre id="m-up">docker compose up -d --build
+docker compose cp /tmp/lab-uploads/. app:/data/uploads/</pre><button type="button" class="copy-btn" data-copy="m-up">复制</button></div>
+          <p class="see"><b>你应该看到：</b>四个服务都显示 <code>Started</code>，然后是 <code>Successfully copied</code>。</p>
+        </li>
+      </ol>
+      <p class="done-when"><b>完成标志：</b>用桌面版的账号登录 <code>https://&lt;your-domain&gt;</code>，能看到你的记录。
+        然后做你那种方式里的<b>打开告警</b>一步。</p>
+      <p>同样的步骤也能用实验室电脑上的副本重建丢失的服务器：改用它 <code>lab-copies/…/db</code> 文件夹里最新的
+        <code>.db</code>，以及它的 <code>uploads</code> 文件夹。</p>
+    </section>
+
+    <!-- ======================================================= other -->
+    <section id="other">
+      <h2>其他方式</h2>
+      <dl class="gdl">
+        <dt>Cloudflare Tunnel</dt>
+        <dd>和 E 一样是普通网址，但不开放任何端口：服务器上的 <code>cloudflared</code> 主动连接 Cloudflare，
+          Cloudflare Access 还可以要求先用实验室邮箱登录。我们没有做成现成方案；<a href="../deploy-with-ai.md">AI 指南</a>里有说明。</dd>
+        <dt>不用 Docker</dt>
+        <dd>它是运行在 PostgreSQL 上的 Python 网页应用（gunicorn），前面接任何 HTTPS 代理即可：见 <a
+          href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/README.md#without-docker">deploy/README.md 的
+          Without Docker</a>。用 Docker 的话，备份、更新和恢复都只要一条命令。</dd>
+      </dl>
+    </section>
+
+    <div class="part"><p class="part-label">第三部分</p><h2>运行之后</h2></div>
+
+    <!-- ======================================================= after -->
+    <section id="after">
+      <h2>运行之后</h2>
+      <p>每一项都链接到运维手册（runbook）里对应的清单；安装包里也有这份手册：<code>deploy/RUNBOOK.md</code>。
+        系统安全补丁每晚自动安装，容器每周日刷新。</p>
+      <ul class="need">
+        <li><b>设置实验室：</b>管理员第一次登录时，会问实验室要管理哪些内容（<a href="guide/install.html#first-run">用户指南</a>）。</li>
+        <li><b>记下各项信息在哪里</b>，保存在服务器以外的地方：
+          <a href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/RUNBOOK.md#where-everything-is">Where everything is</a>。</li>
+        <li><b>打开异地备份</b>（Backblaze B2，这个用量免费）：先<a href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/README.md#off-site-copies-backblaze-b2">建好存储桶</a>，
+          再运行 <code>sudo /opt/biomanager/Biomanager/deploy/host/offsite-setup.sh</code>。</li>
+        <li><b>收到告警：</b>
+          <a href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/RUNBOOK.md#an-alert-arrived">每种告警的含义和处理</a>。</li>
+        <li><b>有人加入：</b>把服务器共享给他（Tailscale），在<b>设置 → 人员与权限</b>里批准。手机：用 Android 应用，
+          或在 iPhone 的 Safari 里点<b>分享 → 添加到主屏幕</b>。
+          <a href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/RUNBOOK.md#someone-joins">Someone joins</a>。</li>
+        <li><b>有人离开：</b>
+          <a href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/RUNBOOK.md#someone-leaves">Someone leaves</a>。</li>
+        <li><b>升级到新版本：</b>有新版本时服务器会通知管理员；在 <b>设置 → 版本</b> 点 <b>立即更新</b>，会先备份，再安装并重启。手动方式：
+          <a href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/RUNBOOK.md#updating-the-app">Updating the app</a>
+          （<a href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/RUNBOOK.md#updating-went-wrong">出问题时</a>）。</li>
+        <li><b>恢复一份备份：</b>
+          <a href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/RUNBOOK.md#restore-a-backup-the-server-is-fine">Restore a backup</a>。</li>
+        <li><b>网站打不开：</b>
+          <a href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/RUNBOOK.md#the-site-is-down">The site is down</a>。</li>
+        <li><b>服务器丢失，或要换一台服务器：</b>
+          <a href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/RUNBOOK.md#the-server-is-lost">The server is lost</a>、
+          <a href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/RUNBOOK.md#moving-to-another-server">Moving to another server</a>。</li>
+        <li><b>管理员登录不了：</b>
+          <a href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/RUNBOOK.md#an-admin-is-locked-out">An admin is locked out</a>。</li>
+        <li id="guests"><b>让访客从互联网进来</b>待几天，不用 Tailscale（方式 D）：在<b>访客</b>里生成通行码，然后运行
+          <code>sudo host/internet-access.sh on</code>；访客打开 <code>https://&lt;your-domain&gt;:8443/guest</code>。
+          <a href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/RUNBOOK.md#letting-a-guest-in-from-the-internet">Letting a guest in</a>、
+          <a href="guide/people-and-guests.html#guests">用户指南</a>。</li>
+        <li id="sign-in"><b>用 Google、Microsoft 或学校账号登录：</b>在服务商那里登记服务器，把客户端 ID 和密钥写进
+          <code>.env</code>（<code>BIOMANAGER_GOOGLE_*</code>、<code>BIOMANAGER_MICROSOFT_*</code>，OpenID Connect 用
+          <code>BIOMANAGER_OIDC_*</code>，只支持 SAML 的大学用 <code>BIOMANAGER_CILOGON_*</code>），然后运行
+          <code>docker compose up -d</code>。
+          <a href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/README.md#signing-in-with-google-or-microsoft">Signing in with Google or Microsoft</a>。</li>
+      </ul>
+    </section>
+
+    <!-- ======================================================= safe -->
+    <section id="safe">
+      <h2>保护数据安全</h2>
+      <p>多份相互独立的副本，所以任何单一故障（服务器被删、硬盘损坏、笔记本被偷、一次有问题的更新）都不会让实验室的记录丢失。</p>
+      <table class="gtable layers">
+        <tr><th>1 · 每晚</th><td>服务器备份数据库和上传的文件，检查每份备份都能读取，保留最近 30 份。<i>所有服务器都自动进行。</i></td></tr>
+        <tr><th>2 · 每周</th><td>把最新的备份恢复到一个临时数据库里并检查。<i>自动进行。</i></td></tr>
+        <tr><th>3 · 异地</th><td>加密副本存放在云存储里，按 30 天、12 周和 24 个月保留；打开存储桶的 Object Lock 后，
+          即使有人控制了服务器也删不掉。Backblaze B2 的前 10 GB 免费。
+          <code>sudo /opt/biomanager/Biomanager/deploy/host/offsite-setup.sh</code>。</td></tr>
+        <tr><th>4 · 实验室电脑上</th><td><b>桌面版</b>可以保留整个实验室的一份副本：在服务器上，<b>设置 → 实验室副本：保存在你们的电脑上
+          → 生成密钥</b>；在桌面版里，<b>设置 → 保留实验室服务器的副本</b>，填入地址和密钥。桌面版打开期间每天拉取一份新副本，
+          保留最近 14 份。管理员的 Mac 还可以拉取服务器每晚的备份：<code>deploy/mac/install.sh</code>
+          （<a href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/README.md#a-copy-on-a-mac">方法</a>）。</td></tr>
+        <tr><th>5 · 每个人</th><td>每个表格的<b>导出</b>可以导出 CSV；<b>设置 → 导出我的数据</b>下载你自己的记录和实验记录本页面。</td></tr>
+        <tr><th>6 · 撤销与历史</th><td>每次批量修改都可以在<b>批量操作</b>里撤销；<b>审计日志</b>显示每一次编辑、是谁改的，以及改之前是什么。</td></tr>
+      </table>
+      <p>恢复绝不会删掉被替换的数据：
+        <a href="https://github.com/gaspolymerase/biomanager/blob/master/deploy/RUNBOOK.md#restore-a-backup-the-server-is-fine">Restore a backup</a>。</p>
+    </section>
+
+    <!-- ======================================================= faq -->
+    <section id="faq">
+      <h2>常见问题</h2>
+      <dl class="gdl">
+        <dt>Oracle 的免费服务器真的免费吗？</dt>
+        <dd>Always Free 资源不收费；绑卡是为了验证身份。免费账号的服务器如果看起来闲置一周，Oracle 可能会把它停掉：
+          重新启动即可，数据不会丢；或者升级为按量付费（方式 D 第 20 步），就不会再被停掉。</dd>
+        <dt>Tailscale 用来传实验室数据安全吗？</dt>
+        <dd>Tailscale 用 WireGuard 加密直接连接各台设备，它自己看不到传输的内容。不在你 tailnet 里的人根本看不到这台服务器。</dd>
+        <dt>服务器需要多大？</dt>
+        <dd>2 个 CPU 核心、2 GB 内存、20 GB 硬盘。一个有几万只动物的实验室，数据库也远不到 1 GB。</dd>
+        <dt>几个实验室能共用一台服务器吗？</dt>
+        <dd>可以每个实验室运行一个 BioManager（各用自己的文件夹和域名），也可以整个动物平台共用一个，每个实验室保留自己的数据库。</dd>
+        <dt>有一步没成功，谁能帮忙？</dt>
+        <dd><a href="https://github.com/gaspolymerase/biomanager/issues/new?title=Lab%20server%20set-up">提交一个 issue</a>，
+          写明你用的方式、第几步，以及它输出了什么。</dd>
+      </dl>
+    </section>
+  </main>
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-about">
+        <div class="brand"><img src="../assets/icon.svg" alt="" width="22" height="22">BioManager</div>
+        <p>BioManager 免费开源。如果它帮到了你的实验室，欢迎在 GitHub 上点个星标，让更多实验室找到它；遇到问题或有想法，也欢迎在 GitHub 上提给我们。</p>
+        <div class="footer-btns">
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager"><svg class="star" width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#star"/></svg>在 GitHub 上标星</a>
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager/issues/new/choose"><svg width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#github"/></svg>提交反馈</a>
+        </div>
+      </div>
+      <nav class="footer-cols" aria-label="网站地图">
+        <div>
+          <p class="footer-h">产品</p>
+          <ul>
+            <li><a href="features.html">功能</a></li>
+            <li><a href="download.html">下载</a></li>
+            <li><a href="server.html">为实验室部署</a></li>
+            <li><a href="bioanalyst.html">BioAnalyst</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/releases">所有版本</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">上手</p>
+          <ul>
+            <li><a href="guide.html">用户指南</a></li>
+            <li><a href="guide/try-it-first.html">先试一遍</a></li>
+            <li><a href="guide/coming-from-excel.html">从 Excel 过来</a></li>
+            <li><a href="guide/troubleshooting.html">常见问题排查</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">项目</p>
+          <ul>
+            <li><a href="https://github.com/gaspolymerase/biomanager">GitHub 源代码</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 许可证</a></li>
+            <li><a href="privacy.html">隐私</a></li>
+            <li><a href="terms.html">使用条款</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <p class="footer-legal">以 <a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 许可证</a>发布。图标来自 <a href="https://lucide.dev">Lucide</a>（ISC 许可证），实验室用的图标为 BioManager 自绘。文字字体为 <a href="https://vercel.com/font">Geist</a>（SIL 开源字体许可证）。截图和视频中的人员和记录均为虚构。</p>
+  </div>
+</footer>
+
+<script src="../site.js?v=e2f2c57af9"></script>
+</body>
+</html>

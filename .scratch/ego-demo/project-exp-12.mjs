@@ -1,0 +1,10 @@
+const task = await useTaskSpace("project-new-experiment");
+const page = task.page("p1");
+await page.fill('#new-experiment input[name="name"]', '测试项目内实验 · epp');
+await page.fill('#new-experiment input[name="treatment_plan"]', 'demonstration run');
+console.log('folder:', await page.evaluate(() => document.querySelector('#new-experiment select[name="folder_id"]')?.value));
+await page.click('#new-experiment button[type="submit"]');
+await page.waitForLoadState();
+console.log("URL:", await page.url());
+const s = await page.snapshot();
+console.log(s.slice(0, 3500));

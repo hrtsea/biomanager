@@ -1,0 +1,457 @@
+{% extends "base.html" %}
+{# An experiment on any database's animals (app/experiments.py): its details, a sheet of its animals
+   that switches between the treatments each got and the readout, and the readout over the days with
+   the manipulation days marked. The sheet, chart and plan are drawn by static/experiment-page.js. #}
+
+{% block page_title %}{{ _('Experiment') }} · {{ experiment.name }}{% endblock %}
+{% block page_heading %}{{ experiment.name }}{% endblock %}
+{% block page_subtitle %}
+  <span class="dt-status" data-status="{{ experiment.status }}">{{ experiment.status|tr("experiment") }}</span>
+  · {{ place.label|tr }} · {{ data.subjects|length }} {{ (place.noun if data.subjects|length == 1 else place.nouns)|tr }}
+  {%- if experiment.owner %} · {{ experiment.owner | owner_with_badge }}{% endif %}
+  {%- if experiment.start_date %} · {{ _('day 1 is %(date)s', date=experiment.start_date) }}{% endif %}
+  {%- if experiment.folder %} · <a class="xp-folder-link" href="{{ url_for('projects.folder', folder_id=experiment.folder.id) }}">{{ icon('folder') }} {{ experiment.folder.path|join(' › ') }}</a>{% endif %}
+{% endblock %}
+{% block page_shell_class %}shell-page-wide workbench{% endblock %}
+{% block head_extra %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='experiment-page.css') }}?v={{ asset_version('experiment-page.css') }}">
+{% endblock %}
+
+{% block page_actions %}
+  <span class="sheet-save" data-save-status aria-live="polite"></span>
+  <a class="btn" href="{{ back_url }}" title="{{ _('All experiments') }}">{{ icon('back') }} <span class="xp-act-label">{{ _('All experiments') }}</span></a>
+  {% if notebook_on %}
+    {% if notebook_page %}
+      <a class="btn" href="{{ url_for('notebook', page=notebook_page) }}"
+         title="{{ _('Your notebook page for this experiment, with its manipulations and readout') }}">{{ icon('notebook') }} <span class="xp-act-label">{{ _('Notebook page') }}</span></a>
+    {% else %}
+      <form method="post" action="{{ url_for('expsteps.add_to_notebook', experiment_id=experiment.id) }}">
+        <button type="submit" class="btn" title="{{ _("A page in your notebook with this experiment's manipulations and readout, kept up to date") }}">{{ icon('notebook') }} <span class="xp-act-label">{{ _('Add to notebook') }}</span></button>
+      </form>
+    {% endif %}
+  {% endif %}
+  {% if notebook_on and ai_panel_shown() %}
+    <button type="button" class="btn" data-ai-ask="{{ _('Which papers in my Reading are about this experiment? Search them with its name, its model and strains, its procedures and its readout, and list each paper with the passage that matches and its page.') }}"
+            title="{{ _('The AI panel searches the papers in your Reading') }}">{{ icon('book-open') }} <span class="xp-act-label">{{ _('Papers about this') }}</span></button>
+  {% endif %}
+  {% if analyses %}
+    {% set latest = analyses[0] %}
+    {% if latest.bioanalyst %}
+      <a class="btn" href="{{ latest.bioanalyst }}" target="_blank" rel="noopener"
+         title="{{ _('Opens the analysis “%(title)s” in BioAnalyst on this computer. Its report is the notebook page beside it.', title=latest.title) }}">{{ icon('external-link') }} BioAnalyst</a>
+    {% endif %}
+    <a class="btn" href="{{ latest.url }}"
+       title="{{ ngettext('%(num)s analysis of this experiment, sent from BioAnalyst. This opens the newest, “%(title)s”.', '%(num)s analyses of this experiment, sent from BioAnalyst. This opens the newest, “%(title)s”.', analyses|length, title=latest.title) }}">{{ icon('book-open') }} {{ _('Analysis') }}{% if analyses|length > 1 %} <span class="badge">{{ analyses|length }}</span>{% endif %}</a>
+  {% elif analyse %}
+    {# No analysis yet: open the experiment in BioAnalyst, or get it (projects.analyse_link) #}
+    <details class="xp-analyse" data-popover>
+      <summary class="btn" title="{{ _("Analyse this experiment's raw data in BioAnalyst, on your computer") }}">{{ icon('external-link') }} BioAnalyst</summary>
+      <div class="menu xp-analyse-menu">
+        <a class="menu-item" href="{{ analyse.app }}" target="_blank" rel="noopener">{{ icon('external-link') }} {{ _('Analyse in BioAnalyst') }}</a>
+        <a class="menu-item" href="{{ analyse.site }}" target="_blank" rel="noopener">{{ icon('download') }} {{ _('Get BioAnalyst for Mac') }}</a>
+        <p class="xp-analyse-note">{{ _('BioAnalyst analyses the raw data on your computer and sends its report back here, as a notebook page for you to approve. Free, for macOS on Apple silicon.') }}</p>
+      </div>
+    </details>
+  {% endif %}
+  {% if experiment.editable and experiment.status == 'planned' %}
+    <form method="post" action="{{ url_for('experiments.start', experiment_id=experiment.id) }}"
+          data-confirm="{{ _('Start %(name)s? Day 1 is %(date)s. BioManager keeps a copy of the plan: afterwards, a change to its groups, main readout, readout day or test asks why, and is listed under Changes from the plan.', name=experiment.name, date=experiment.start_date or _('today')) }}">
+      <button type="submit" class="btn btn-primary">{{ icon('chevrons-right') }} {{ _('Start') }}</button>
+    </form>
+  {% endif %}
+  {% if experiment.editable %}
+    <form method="post"
+          action="{{ url_for('delete_experiment', experiment_id=experiment.id) if place.key == 'colony' else url_for('experiments.delete', experiment_id=experiment.id) }}"
+          data-confirm="{{ _('Delete the experiment %(name)s? Its %(nouns)s are not deleted, only their place in it.', name=experiment.name, nouns=place.nouns|tr) }}">
+      <button type="submit" class="btn btn-danger">{{ icon('trash') }} {{ _('Delete experiment') }}</button>
+    </form>
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+{% set locked = not experiment.editable %}
+{% if locked %}
+  <p class="inset mb-3 flex items-center gap-2 text-[13px] text-muted">
+    {{ icon('lock') }} {{ _('This is %(owner)s’s experiment, so it is read only. They, or an admin, can change it.', owner=experiment.owner or _('another member')) }}
+  </p>
+{% endif %}
+
+{# 1 · The experiment #}
+<section class="panel xp-info">
+  <form method="post" action="{{ url_for('experiments.update', experiment_id=experiment.id) }}" class="xp-info-form" data-xp-info>
+    <label class="xp-name">{{ _('Name') }} <input name="name" value="{{ experiment.name }}" data-autosave="1" {% if locked %}disabled{% endif %}></label>
+    <label>{{ _('Status') }}
+      <select name="status" data-autosave="1" {% if locked %}disabled{% endif %}>
+        {% for opt in statuses %}<option value="{{ opt }}" {% if experiment.status == opt %}selected{% endif %}>{{ opt|tr("experiment") }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>{{ _('Start (day 1)') }} <input type="date" name="start_date" value="{{ experiment.start_date }}" data-autosave="1" {% if locked %}disabled{% endif %}></label>
+    <label>{{ _('End') }} <input type="date" name="end_date" value="{{ experiment.end_date }}" data-autosave="1" {% if locked %}disabled{% endif %}></label>
+    <label>{{ _('Readout') }}
+      <select name="readout" data-autosave="1" data-xp-readout {% if locked %}disabled{% endif %}>
+        {% for r in readouts %}<option value="{{ r.key }}" {% if readout.key == r.key %}selected{% endif %}>{{ r.label|tr }}{% if r.unit %} ({{ r.unit|tr }}){% endif %}</option>{% endfor %}
+        <optgroup label="{{ _('Worked out by BioManager from what you measure') }}">
+          {% for r in derived_readouts %}<option value="{{ r.key }}" title="{{ r.description|tr }}" data-per-group="{{ 1 if r.per_group else '' }}" {% if readout.key == r.key %}selected{% endif %}>{{ r.label|tr }}{% if r.unit %} ({{ r.unit|tr }}){% endif %}</option>{% endfor %}
+        </optgroup>
+        <option value="custom" {% if readout.key == 'custom' %}selected{% endif %}>{{ _('Something else…') }}</option>
+      </select>
+    </label>
+    <label>{{ _('Main readout day') }} <input name="readout_day" value="{{ data.readout_day or '' }}" inputmode="numeric" placeholder="{{ _('e.g. 21') }}" data-autosave="1" {% if locked %}disabled{% endif %}></label>
+    <label>{{ _('Planned test') }}
+      <select name="planned_test" data-autosave="1" {% if locked %}disabled{% endif %}>
+        <option value="">{{ _('Not set') }}</option>
+        {% for test in data.tests %}<option value="{{ test.key }}" title="{{ test.hint }}" {% if data.planned_test == test.key %}selected{% endif %}>{{ test.label }}</option>{% endfor %}
+      </select>
+    </label>
+    {# The project or folder it is kept in (app/projects.py); not shown while the lab has no projects. #}
+    {% set folders = project_choices() %}
+    {% if folders %}
+      <label>{{ _('Folder') }}
+        <select name="folder_id" data-autosave="1" {% if locked %}disabled{% endif %}>
+          <option value="">{{ _('In no project') }}</option>
+          {% from "_folder_choice.html" import folder_options %}{{ folder_options(folders, experiment.folder_id or '') }}
+        </select>
+      </label>
+    {% endif %}
+    <div class="xp-custom" data-xp-custom {% if readout.key != 'custom' %}hidden{% endif %}>
+      <label>{{ _('Measured') }} <input name="readout_label" value="{{ readout.label if readout.key == 'custom' else '' }}" placeholder="{{ _('Tumour size, ear score…') }}" data-autosave="1" {% if locked %}disabled{% endif %}></label>
+      <label>{{ _('Unit') }} <input name="readout_unit" value="{{ readout.unit if readout.key == 'custom' else '' }}" placeholder="mm" data-autosave="1" {% if locked %}disabled{% endif %}></label>
+      <label>{{ _('As') }}
+        <select name="readout_kind" data-autosave="1" {% if locked %}disabled{% endif %}>
+          <option value="value" {% if readout.kind == 'value' %}selected{% endif %}>{{ _('a number for each') }}</option>
+          <option value="fraction" {% if readout.kind == 'fraction' %}selected{% endif %}>{{ _('how many of those at the start') }}</option>
+        </select>
+      </label>
+    </div>
+    {# A readout BioManager works out: what it takes, and for ΔΔCt or fold change, the control group #}
+    <div class="xp-derived" data-xp-derived {% if not readout.formula %}hidden{% endif %}>
+      <p class="xp-sub" data-xp-derived-note>{% if readout.formula %}{{ readout.description|tr }}{% endif %}</p>
+      <label data-xp-control {% if not readout.per_group %}hidden{% endif %}>{{ _('Control group') }}
+        <input name="readout_control" value="{{ readout.control or '' }}" list="xp-groups" placeholder="{{ _('e.g. Vehicle') }}" data-autosave="1" {% if locked %}disabled{% endif %}></label>
+    </div>
+    <label class="xp-wide">{{ _('Description') }} <textarea name="description" rows="2" data-autosave="1" {% if locked %}disabled{% endif %}>{{ experiment.description }}</textarea></label>
+    <details class="xp-wide xp-plan-text" {% if experiment.treatment_plan %}open{% endif %}>
+      <summary>{{ _('Treatment plan, in words') }}</summary>
+      <textarea name="treatment_plan" rows="4" data-autosave="1" {% if locked %}disabled{% endif %} placeholder="{{ _("Endpoints, vehicle, anything the manipulations below don't say") }}">{{ experiment.treatment_plan }}</textarea>
+    </details>
+  </form>
+</section>
+
+{# The plan: before Start, what Start does; after it, the changes from the plan (drawn by experiment-page.js) #}
+<section class="panel xp-plan-card" data-xp-plan-card {% if not data.planned and not data.plan %}hidden{% endif %}>
+  {% if data.planned %}
+    <p class="xp-plan-note">{{ icon('calendar') }} <span>{{ _('Planned: nothing of it is due yet, on Home, the calendar or in notifications. Check the groups, the regimen, the main readout and its day, and the test; then press Start. BioManager keeps a copy of the plan, and a change to it afterwards asks why.') }}</span></p>
+  {% else %}
+    <details class="xp-deviations" data-xp-deviations-box {% if data.deviations %}open{% endif %}>
+      <summary><h2>{{ _('Changes from the plan') }} <span class="xp-muted" data-xp-deviation-count></span></h2></summary>
+      <ol class="xp-deviation-list" data-xp-deviations></ol>
+      <h3 class="xp-h4">{{ _('Planned → done') }}</h3>
+      <div class="table-wrap"><table class="dense-table fit-table xp-compare" data-xp-compare></table></div>
+    </details>
+  {% endif %}
+</section>
+
+{# 2 · Its animals: the treatments each got, or the readout #}
+<section class="data-table-card sheet xp-sheet" data-xp-sheet>
+  <div class="dt-toolbar">
+    <div class="dt-chips view-switch" role="tablist" aria-label="{{ _('Show') }}">
+      <button type="button" class="dt-chip" role="tab" data-xp-view="treatment" aria-pressed="true">{{ icon('syringe') }} {{ _('Treatment') }}</button>
+      <button type="button" class="dt-chip" role="tab" data-xp-view="readout" aria-pressed="false">{{ icon('chart') }} <span data-xp-readout-label>{{ readout.label|tr }}</span></button>
+      <span class="xp-measure-chips" data-xp-measures></span>
+    </div>
+    <div class="dt-toolbar-spacer"></div>
+    <a class="dt-toolbar-btn" href="{{ url_for('experiments.export', experiment_id=experiment.id, fmt='xlsx') }}" download
+       title="{{ _("An Excel workbook: the readout (long, for Prism or R, and wide), each animal's manipulations, and the tests by day") }}">{{ icon('download') }} {{ _('Export') }}</a>
+    <button type="button" class="dt-toolbar-btn" data-xp-open="bench" title="{{ _('One animal at a time, on a phone at the bench') }}">{{ icon('qrcode') }} {{ _('Bench mode') }}</button>
+    {% if experiment.editable %}
+      <button type="button" class="dt-toolbar-btn" data-xp-open="add">{{ icon('plus') }} {{ _('Add %(nouns)s', nouns=place.nouns|tr) }}</button>
+      <button type="button" class="dt-toolbar-btn" data-xp-randomize title="{{ _('Share them out into groups at random, balanced by sex, %(housing)s and weight', housing=place.housing|tr) }}">{{ icon('shuffle') }} {{ _('Randomize') }}</button>
+      <button type="button" class="dt-toolbar-btn" data-xp-open="plan" title="{{ _('What is to be done, and on which days') }}">{{ icon('calendar') }} {{ _('Regimen') }}</button>
+      <button type="button" class="dt-toolbar-btn" data-plate-open title="{{ _("Which animal is in which well, and a plate reader's or qPCR machine's export read onto it") }}">{{ icon('well-plate') }} {{ _('Plate layout') }}</button>
+      {# The two things done most: the one the sheet shows is the primary button (experiment-page.js) #}
+      <button type="button" class="btn h-8 gap-1.5 px-2.5 text-[12px]" data-xp-open="reading" data-xp-main="readout"
+        title="{{ _('Every %(noun)s on one day: type each, Enter goes to the next', noun=place.noun|tr) }}">{{ icon('scale' if readout.key == 'body_weight' else 'chart') }} <span data-xp-reading-verb>{{ readout.verb|tr("readout") }}</span></button>
+      <button type="button" class="btn btn-primary h-8 gap-1.5 px-2.5 text-[12px]" data-xp-open="record" data-xp-main="treatment">{{ icon('syringe') }} {{ _('Record manipulation') }}</button>
+    {% endif %}
+  </div>
+  <div class="dt-scroll"><table class="dt xp-table" data-xp-table></table></div>
+  <p class="xp-sheet-hint" data-xp-sheet-hint hidden></p>
+  <p class="xp-empty" data-xp-empty hidden></p>
+</section>
+
+{# 3 · The readout over the days #}
+<section class="panel xp-chart-card">
+  <header class="xp-chart-head">
+    <h2 data-xp-chart-title>{{ readout.label|tr }}</h2>
+    <div class="dt-chips" role="group" aria-label="{{ _('Scale') }}">
+      <button type="button" class="dt-chip" data-xp-scale="raw" aria-pressed="true"></button>
+      <button type="button" class="dt-chip" data-xp-scale="pct" aria-pressed="false"></button>
+    </div>
+  </header>
+  <div class="xp-chart" data-xp-chart></div>
+  <details class="xp-stats" data-xp-stats hidden>
+    <summary>{{ _('Tests by day') }} <span class="xp-muted">{{ _('(each day on its own, not corrected for the number of days)') }}</span></summary>
+    <div class="table-wrap" data-xp-stats-table></div>
+  </details>
+</section>
+
+{# 4 · The plan, day by day (the calendar links here) #}
+<section class="panel xp-days-card">
+  <h2>{{ _('Regimen, day by day') }} <span class="xp-muted" data-xp-days-count></span></h2>
+  <ol class="xp-days" data-xp-days></ol>
+</section>
+
+{% if experiment.editable %}
+{# Add animals #}
+<dialog class="xp-dialog record-dialog" id="xp-add" aria-labelledby="xp-add-title">
+  <form method="dialog" class="xp-form" data-xp-form="add">
+    <header class="record-dialog-head"><h3 id="xp-add-title">{{ _('Add %(nouns)s', nouns=place.nouns|tr) }}</h3><button type="button" class="modal-close" data-xp-close aria-label="{{ _('Close') }}">{{ icon('close') }}</button></header>
+    <div class="xp-dialog-body xp-grid">
+      <label>{{ _('All in a %(housing)s', housing=place.housing|tr) }}
+        <select name="group_value" data-xp-add-groups>
+          <option value="">—</option>
+          {% for value, label, n in add.groups %}<option value="{{ value }}">{{ label }} ({{ n }})</option>{% endfor %}
+        </select>
+      </label>
+      <label>{{ _('Or one') }}
+        <select name="one_value" data-xp-add-single>
+          <option value="">—</option>
+          {% for value, label in add.single %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="xp-wide">{{ _('Into the group') }} <input name="group" placeholder="{{ _('HDM, vehicle, control… (optional)') }}" list="xp-groups" autocomplete="off"></label>
+      {% if place.subject_kind == 'unit' %}
+        <label class="xp-wide">{{ _('How many each started with') }} <input name="start_each" inputmode="numeric" placeholder="{{ _('e.g. 20, for survival or a count (optional)') }}" autocomplete="off"></label>
+      {% endif %}
+      <p class="xp-sub xp-wide">{% if place.subject_kind == 'mouse' %}{{ _('Living mice you may edit.') }}{% else %}{{ _('Only %(nouns)s still in use.', nouns=place.nouns|tr) }}{% endif %}</p>
+      <p class="xp-error xp-wide" data-xp-error hidden></p>
+    </div>
+    <footer class="record-dialog-foot"><span class="xp-spacer"></span>
+      <button type="button" class="btn" data-xp-close>{{ _('Cancel') }}</button>
+      <button type="submit" class="btn btn-primary">{{ _('Add') }}</button></footer>
+  </form>
+</dialog>
+
+{# The plan #}
+<dialog class="xp-dialog record-dialog record-dialog-wide" id="xp-plan" aria-labelledby="xp-plan-title">
+  <form method="dialog" class="xp-form" data-xp-form="plan">
+    <header class="record-dialog-head"><div><h3 id="xp-plan-title">{{ _('Regimen') }}</h3>
+      <p class="xp-sub">{{ _('What is to be done, and on which days (day 1 is the start date). The days show on the calendar and in your notifications; each is still recorded here as it is done.') }}</p></div>
+      <button type="button" class="modal-close" data-xp-close aria-label="{{ _('Close') }}">{{ icon('close') }}</button></header>
+    <div class="xp-dialog-body">
+      <div class="xp-regimens" data-xp-regimens></div>
+      <div class="table-wrap" data-xp-plan-list></div>
+      <h4 class="xp-h4" data-xp-plan-form-title>{{ _('Add to the regimen') }}</h4>
+      <div class="xp-grid" data-xp-step-fields>
+        <input type="hidden" name="id">
+        <label>{{ _('Kind') }} <select name="kind" data-xp-kinds></select></label>
+        <label>{{ _('What') }} <input name="agent" placeholder="{{ _('Tamoxifen, HDM, vehicle…') }}" autocomplete="off"></label>
+        <label>{{ _('Days') }} <input name="days" placeholder="{{ _('1, or 2-5, or 1, 8, 15') }}" autocomplete="off"></label>
+        <label>{{ _('Dose') }} <input name="dose" placeholder="20 mg/kg, 25 µg, 10 µM" autocomplete="off"></label>
+        <label>{{ _('Route') }} <input name="route" list="xp-routes" autocomplete="off"></label>
+        <label>{{ _('Solution') }} <input name="concentration" placeholder="{{ _('10 mg/mL: gives each volume') }}" autocomplete="off"></label>
+        <label data-xp-stim hidden>{{ _('Frequency') }} <input name="frequency" placeholder="20 Hz" autocomplete="off"></label>
+        <label data-xp-stim hidden>{{ _('Intensity') }} <input name="intensity" placeholder="5 mW, 1 mA" autocomplete="off"></label>
+        <label data-xp-stim hidden>{{ _('Pulse width') }} <input name="pulse_width" placeholder="5 ms" autocomplete="off"></label>
+        <label data-xp-stim hidden>{{ _('Duration') }} <input name="duration" placeholder="{{ _('30 min, or 10 s on / 20 s off') }}" autocomplete="off"></label>
+        <label>{{ _('Group') }} <select name="group" data-xp-group-select></select></label>
+        <label class="xp-wide">{{ _('Reagent') }} <select name="reagent_id" data-xp-reagents></select></label>
+        <label class="xp-wide">{{ _('Notes') }} <input name="notes" placeholder="{{ _('Vehicle, volume, what to watch for') }}" autocomplete="off"></label>
+      </div>
+      <p class="xp-error" data-xp-error hidden></p>
+    </div>
+    <footer class="record-dialog-foot"><button type="button" class="btn" data-xp-plan-new hidden>{{ pgettext('experiment', 'New line') }}</button>
+      <button type="button" class="btn" data-xp-regimen-save title="{{ _('Keep these lines to start the next experiment from') }}">{{ _('Save as a regimen…') }}</button><span class="xp-spacer"></span>
+      <button type="button" class="btn" data-xp-close>{{ _('Done') }}</button>
+      <button type="submit" class="btn btn-primary" data-xp-plan-save>{{ _('Add to the regimen') }}</button></footer>
+  </form>
+</dialog>
+
+{# Record a manipulation: a planned day, or one that isn't in the plan #}
+<dialog class="xp-dialog record-dialog record-dialog-wide" id="xp-record" aria-labelledby="xp-record-title">
+  <form method="dialog" class="xp-form" data-xp-form="record">
+    <header class="record-dialog-head"><div><h3 id="xp-record-title">{{ _('Record manipulation') }}</h3><p class="xp-sub" data-xp-record-sub></p></div>
+      <button type="button" class="modal-close" data-xp-close aria-label="{{ _('Close') }}">{{ icon('close') }}</button></header>
+    <div class="xp-dialog-body">
+      <div class="xp-grid">
+        <label class="xp-wide">{{ _('What was done') }} <select name="which" data-xp-which></select></label>
+      </div>
+      <div class="xp-grid" data-xp-adhoc hidden>
+        <label>{{ _('Kind') }} <select name="kind" data-xp-kinds></select></label>
+        <label>{{ _('What') }} <input name="agent" placeholder="Tamoxifen" autocomplete="off"></label>
+        <label>{{ _('Dose') }} <input name="dose" placeholder="20 mg/kg" autocomplete="off"></label>
+        <label>{{ _('Route') }} <input name="route" list="xp-routes" autocomplete="off"></label>
+        <label>{{ _('Solution') }} <input name="concentration" placeholder="10 mg/mL" autocomplete="off"></label>
+        <label data-xp-stim hidden>{{ _('Frequency') }} <input name="frequency" placeholder="20 Hz" autocomplete="off"></label>
+        <label data-xp-stim hidden>{{ _('Intensity') }} <input name="intensity" placeholder="5 mW, 1 mA" autocomplete="off"></label>
+        <label data-xp-stim hidden>{{ _('Pulse width') }} <input name="pulse_width" placeholder="5 ms" autocomplete="off"></label>
+        <label data-xp-stim hidden>{{ _('Duration') }} <input name="duration" placeholder="{{ _('30 min, or 10 s on / 20 s off') }}" autocomplete="off"></label>
+        <label>{{ _('Group') }} <select name="group" data-xp-group-select></select></label>
+      </div>
+      <div class="xp-record-top">
+        <label>{{ _('Done on') }} <input type="date" name="done_on" required></label>
+        <p class="xp-sub" data-xp-dose-note></p>
+      </div>
+      <div class="table-wrap"><table class="dense-table fit-table xp-animals"><thead data-xp-animals-head></thead><tbody data-xp-animals></tbody></table></div>
+      {# The item used and its lot, kept with the day (experiment_steps.reagent_used). #}
+      <div class="xp-grid">
+        <label class="xp-span2">{{ _('Reagent used') }} <select name="reagent_id" data-xp-reagents></select></label>
+        <label>{{ _('Lot') }} <input name="lot" autocomplete="off" data-xp-lot></label>
+        <p class="xp-sub xp-wide" data-xp-reagent-note hidden></p>
+        <label class="xp-check xp-wide" data-xp-take-off><input type="checkbox" name="take_off"> {{ _('Take what they got off the inventory') }}</label>
+      </div>
+      <div class="xp-samples" data-xp-samples hidden>
+        <label class="xp-check"><input type="checkbox" name="make_samples"> {{ _('Make a sample record for each one ticked') }}</label>
+        <div class="xp-grid" data-xp-sample-fields hidden>
+          <label>{{ _('In') }} <select name="sample_inventory" data-xp-sample-inventories></select></label>
+          <label class="xp-span2">{{ _('Named') }} <input name="sample_name" placeholder="{{ _('Serum, lung, BAL fluid… (then the animal and the day)') }}" autocomplete="off"></label>
+        </div>
+        <p class="xp-sub" data-xp-samples-made></p>
+      </div>
+      <label class="xp-wide">{{ _('Note') }} <textarea name="note" rows="2" placeholder="{{ _('Anything that differed: one missed, a leak, a reaction') }}"></textarea></label>
+      <p class="xp-error" data-xp-error hidden></p>
+    </div>
+    <footer class="record-dialog-foot">
+      <button type="button" class="btn btn-ghost xp-undo" data-xp-undo hidden>{{ _('Undo: not done') }}</button><span class="xp-spacer"></span>
+      <button type="button" class="btn" data-xp-close>{{ _('Cancel') }}</button>
+      <button type="submit" class="btn btn-primary" data-xp-record-save>{{ _('Record as done') }}</button></footer>
+  </form>
+</dialog>
+
+{# Plate layouts: which animal is in which well, and a plate's export read onto it (static/plate-layout.js, app/plates.py) #}
+<dialog class="xp-dialog record-dialog pl-dialog" id="xp-plate" aria-labelledby="xp-plate-title">
+  <form method="dialog" class="xp-form" data-plate-form>
+    <header class="record-dialog-head"><div><h3 id="xp-plate-title">{{ _('Plate layout') }}</h3>
+      <p class="xp-sub">{{ _("Which animal is in which well. Then read a plate reader's or qPCR machine's export onto it: each animal's wells are averaged, and nothing is saved until you press Save readings.") }}</p></div>
+      <button type="button" class="modal-close" data-xp-close aria-label="{{ _('Close') }}">{{ icon('close') }}</button></header>
+    <div class="xp-dialog-body">
+      <section class="pl-step" data-plate-step="layout">
+        <div class="pl-bar">
+          <label>{{ _('Layout') }} <select data-plate-layouts></select></label>
+          <label class="pl-grow">{{ _('Name') }} <input data-plate-name maxlength="120" placeholder="{{ _('e.g. ELISA, plate 1') }}" autocomplete="off"></label>
+          <label>{{ _('Wells') }}
+            <select data-plate-format>{% for n in (24, 48, 96, 384) %}<option value="{{ n }}" {% if n == 96 %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
+        </div>
+        <div class="pl-work">
+          <div class="pl-palette" data-plate-palette role="radiogroup" aria-label="{{ _('Put in the wells') }}"></div>
+          <div class="pl-plate-wrap"><table class="pl-plate" data-plate-grid></table></div>
+        </div>
+        <div class="pl-bar pl-fill">
+          <label>{{ _('Wells for each animal') }} <input type="number" class="xp-num" min="1" max="24" value="2" data-plate-reps></label>
+          <label>{{ _('Filled') }}
+            <select data-plate-dir><option value="rows">{{ _('across the rows') }}</option><option value="cols">{{ _('down the columns') }}</option></select></label>
+          <button type="button" class="btn" data-plate-fill title="{{ _('Each animal not yet on the plate, in the order of the sheet, from the first empty well') }}">{{ _('Fill in order') }}</button>
+          <button type="button" class="btn" data-plate-clear>{{ _('Clear the plate') }}</button>
+        </div>
+        <p class="xp-sub">{{ _('Pick an animal, Blank or Standard, then click a well or drag across several; a row letter or column number takes the whole row or column. Several wells for one animal are its replicates.') }}</p>
+        <div class="pl-reads" data-plate-reads hidden></div>
+      </section>
+      <section class="pl-step" data-plate-step="read" hidden>
+        <div class="pl-bar">
+          <label class="pl-grow">{{ _('Paste the export') }}
+            <textarea rows="3" data-plate-text placeholder="{{ _("From the instrument's file: the grid of A–H and 1–12, or the list of wells and values (Well, Target, Ct)") }}"></textarea></label>
+          <label>{{ _('Or its file') }} <input type="file" accept=".csv,.tsv,.txt,.xlsx,.xlsm" data-plate-file></label>
+          <label>{{ pgettext('experiment', 'Day') }} <input type="date" data-plate-on></label>
+        </div>
+        <div class="pl-bar">
+          <label title="{{ _('The experiment’s main readout, or another measure of the same animals saved beside it (an ELISA in a tumour experiment)') }}">{{ _('Readout') }}
+            <select data-plate-measure></select></label>
+          <label data-plate-new-measure hidden>{{ _('Measure') }} <input data-plate-measure-label maxlength="60" placeholder="{{ _('e.g. IL-6 ELISA') }}" autocomplete="off"></label>
+          <label data-plate-new-measure hidden title="{{ _('A number for each animal, or one BioManager works out from two genes’ Cts as the main readout can be') }}">{{ _('Kind') }}
+            <select data-plate-measure-kind>
+              <option value="">{{ _('A number') }}</option>
+              <option value="delta_ct">{{ _('ΔCt: target − reference') }}</option>
+              <option value="delta_delta_ct">{{ _('ΔΔCt, against a control group') }}</option>
+              <option value="fold_change">{{ _('Fold change (2^−ΔΔCt)') }}</option>
+            </select></label>
+          <label data-plate-new-measure data-plate-new-unit hidden>{{ _('Unit') }} <input data-plate-measure-unit maxlength="20" placeholder="pg/mL" autocomplete="off"></label>
+          <label data-plate-new-control hidden>{{ _('Control group') }} <input data-plate-measure-control list="xp-groups" placeholder="{{ _('e.g. Vehicle') }}" autocomplete="off"></label>
+        </div>
+        <div class="pl-bar" data-plate-options></div>
+        <div class="pl-preview" data-plate-preview><div class="pl-read-top" data-plate-top><figure class="pl-curve" data-plate-curve hidden></figure></div></div>
+      </section>
+      <p class="xp-error" data-xp-error hidden></p>
+    </div>
+    <footer class="record-dialog-foot">
+      <button type="button" class="btn btn-ghost xp-undo" data-plate-delete data-plate-for="layout" hidden>{{ _('Delete layout') }}</button>
+      <button type="button" class="btn" data-plate-back data-plate-for="read" hidden>{{ _('← Layout') }}</button>
+      <span class="xp-spacer"></span>
+      <button type="button" class="btn" data-xp-close>{{ _('Cancel') }}</button>
+      <button type="button" class="btn" data-plate-save-layout data-plate-for="layout">{{ _('Save layout') }}</button>
+      <button type="button" class="btn btn-primary" data-plate-next data-plate-for="layout">{{ _('Read a plate →') }}</button>
+      <button type="button" class="btn btn-primary" data-plate-save data-plate-for="read" hidden disabled>{{ _('Save readings') }}</button>
+    </footer>
+  </form>
+</dialog>
+
+{# A readout day for every animal #}
+<dialog class="xp-dialog record-dialog" id="xp-reading" aria-labelledby="xp-reading-title">
+  <form method="dialog" class="xp-form" data-xp-form="reading">
+    <header class="record-dialog-head"><div><h3 id="xp-reading-title"></h3><p class="xp-sub" data-xp-reading-sub></p></div>
+      <button type="button" class="modal-close" data-xp-close aria-label="{{ _('Close') }}">{{ icon('close') }}</button></header>
+    <div class="xp-dialog-body">
+      <label class="xp-date">{{ pgettext('experiment', 'Day') }} <input type="date" name="on" required></label>
+      <div class="table-wrap"><table class="dense-table fit-table xp-animals xp-entry-table"><tbody data-xp-reading-rows></tbody></table></div>
+      <p class="xp-error" data-xp-error hidden></p>
+    </div>
+    <footer class="record-dialog-foot"><span class="xp-entry-progress" data-xp-reading-progress aria-live="polite"></span>
+      <span class="xp-entry-keys"><kbd>Enter</kbd> {{ _('next') }} · <kbd>⇧ Enter</kbd> {{ _('back') }}</span><span class="xp-spacer"></span>
+      <button type="button" class="btn" data-xp-close>{{ _('Cancel') }}</button>
+      <button type="submit" class="btn btn-primary">{{ _('Save') }}</button></footer>
+  </form>
+</dialog>
+
+{# Another measure, from the ••• beside its button: renamed or another kind (its readings stay) or deleted with them #}
+<dialog class="xp-dialog record-dialog" id="xp-measure" aria-labelledby="xp-measure-title">
+  <form method="dialog" class="xp-form" data-xp-form="measure">
+    <header class="record-dialog-head"><div><h3 id="xp-measure-title">{{ _('Measure') }}</h3><p class="xp-sub" data-xp-measure-kind></p></div>
+      <button type="button" class="modal-close" data-xp-close aria-label="{{ _('Close') }}">{{ icon('close') }}</button></header>
+    <div class="xp-dialog-body">
+      <div class="xp-grid">
+        <label class="xp-span2">{{ _('Name') }} <input name="label" maxlength="60" required autocomplete="off"></label>
+        <label title="{{ _('A number for each animal, or one BioManager works out from two genes’ Cts as the main readout can be') }}">{{ _('Kind') }}
+          <select name="kind" data-xp-measure-kind-choice>
+            <option value="">{{ _('A number') }}</option>
+            <option value="delta_ct">{{ _('ΔCt: target − reference') }}</option>
+            <option value="delta_delta_ct">{{ _('ΔΔCt, against a control group') }}</option>
+            <option value="fold_change">{{ _('Fold change (2^−ΔΔCt)') }}</option>
+          </select></label>
+        <label data-xp-measure-unit>{{ _('Unit') }} <input name="unit" maxlength="20" autocomplete="off"></label>
+        <label data-xp-measure-control hidden>{{ _('Control group') }} <input name="control" list="xp-groups" placeholder="{{ _('e.g. Vehicle') }}" autocomplete="off"></label>
+      </div>
+      <p class="xp-sub" data-xp-measure-count></p>
+      <p class="xp-error" data-xp-error hidden></p>
+    </div>
+    <footer class="record-dialog-foot">
+      <button type="button" class="btn btn-ghost xp-undo" data-xp-measure-delete>{{ _('Delete measure') }}</button>
+      <span class="xp-spacer"></span>
+      <button type="button" class="btn" data-xp-close>{{ _('Cancel') }}</button>
+      <button type="submit" class="btn btn-primary">{{ _('Save') }}</button></footer>
+  </form>
+</dialog>
+{% endif %}
+
+{# Bench mode on a phone #}
+<dialog class="xp-dialog record-dialog" id="xp-bench" aria-labelledby="xp-bench-title">
+  <form method="dialog" class="xp-form">
+    <header class="record-dialog-head"><div><h3 id="xp-bench-title">{{ _('Bench mode') }}</h3>
+      <p class="xp-sub">{{ _("One %(noun)s at a time with big numbers: %(verb)s each, or give each today's manipulation and tick it. Scan this with a phone that can reach this BioManager, or open it here.", noun=place.noun|tr, verb=(readout.verb|tr("readout"))|lower) }}</p></div>
+      <button type="button" class="modal-close" data-xp-close aria-label="{{ _('Close') }}">{{ icon('close') }}</button></header>
+    <div class="xp-dialog-body xp-bench-qr">
+      <img src="{{ url_for('experiments.bench_qr', experiment_id=experiment.id) }}" alt="{{ _('A QR code that opens bench mode') }}" width="200" height="200" loading="lazy">
+    </div>
+    <footer class="record-dialog-foot"><span class="xp-spacer"></span>
+      <button type="button" class="btn" data-xp-close>{{ _('Close') }}</button>
+      <a class="btn btn-primary" href="{{ url_for('experiments.bench', experiment_id=experiment.id) }}">{{ _('Open here') }}</a></footer>
+  </form>
+</dialog>
+
+<datalist id="xp-routes">
+  {% for r in ['i.p.', 's.c.', 'i.v.', 'intranasal', 'oral gavage', 'in drinking water', 'in food', 'topical', 'i.m.', 'intratracheal', 'bath immersion', 'microinjection', 'on the plate', 'in the food'] %}<option value="{{ r }}">{% endfor %}
+</datalist>
+<datalist id="xp-groups">{% for grp in data.groups %}<option value="{{ grp }}">{% endfor %}</datalist>
+
+<script type="application/json" id="xp-data">{{ data | tojson }}</script>
+<script src="{{ url_for('static', filename='experiment-page.js') }}?v={{ asset_version('experiment-page.js') }}" defer></script>
+{% if experiment.editable %}<script src="{{ url_for('static', filename='plate-layout.js') }}?v={{ asset_version('plate-layout.js') }}" defer></script>{% endif %}
+{% endblock %}

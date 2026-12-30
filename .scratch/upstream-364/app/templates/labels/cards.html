@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+
+{% block page_title %}{{ heading|tr }}{% endblock %}
+{% block page_heading %}{{ heading|tr }}{% endblock %}
+{% block page_subtitle %}{% if layout %}{{ ngettext('%(num)s label', '%(num)s labels', cards|length) }}{% else %}{{ ngettext('%(num)s card', '%(num)s cards', cards|length) }}{% endif %} · {{ _('scan the code to open the record') }}{% endblock %}
+
+{% block page_actions %}
+  <a class="btn" href="{{ back_url }}"><svg class="icon" aria-hidden="true"><use href="/static/icons.svg#back"></use></svg> {{ _('Back') }}</a>
+  {% if printer and cards %}
+    <form method="post" action="{{ url_for('labels.send') }}" class="inline">
+      <input type="hidden" name="kind" value="{{ kind }}">
+      <input type="hidden" name="ids" value="{{ ids }}">
+      <input type="hidden" name="scope" value="{{ request.args.get('scope', '') }}">
+      <input type="hidden" name="stock" value="{{ stock }}">
+      <input type="hidden" name="back" value="{{ here }}">
+      <button type="submit" class="btn" title="{{ _('Straight to the Zebra at %(printer)s', printer=printer) }}">{{ icon('print') }} {{ _('Send to Zebra') }}</button>
+    </form>
+  {% endif %}
+  <button type="button" class="btn btn-primary" data-on-click="print">
+    <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#print"></use></svg> {{ _('Print') }}
+  </button>
+{% endblock %}
+
+{% block head_extra %}
+<style>
+  /* Cards are sized in millimetres so they come off the printer at the
+     dimensions the cage-card holder expects, regardless of screen zoom. */
+  .card-sheet {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, {{ size[0] }}mm);
+    gap: 4mm;
+  }
+  .label-card {
+    width: {{ size[0] }}mm;
+    height: {{ size[1] }}mm;
+    padding: 3mm 3.5mm;
+    border: 0.3mm solid #999;
+    border-radius: 1.5mm;
+    display: flex;
+    gap: 3mm;
+    background: #fff;
+    color: #15191d;
+    overflow: hidden;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .label-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .label-title {
+    flex: none;             /* overflow: hidden would otherwise let it shrink away */
+    line-height: 1.15;
+    font-size: 3.6mm;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 1mm;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .label-rows { display: grid; grid-template-columns: max-content 1fr; gap: 0.3mm 2mm; min-height: 0; overflow: hidden; line-height: 1.25; }
+  .label-key {
+    font-size: 2.1mm;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #6b757d;
+    white-space: nowrap;
+  }
+  .label-val {
+    font-size: 2.5mm;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .label-qr { flex: 0 0 auto; display: flex; align-items: flex-start; }
+  .label-qr svg { width: {{ (size[1] * 0.62) | round(1) }}mm; height: auto; display: block; }
+  .label-flag {
+    margin-top: auto;
+    flex: none;
+    line-height: 1.25;
+    font-size: 2.1mm;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #1c6445;
+  }
+
+  {% if layout %}
+  /* A label printer: one label a page, at the roll's size, typed to fit it. */
+  .label-card { padding: {{ layout.pad }}mm; gap: {{ layout.pad }}mm; }
+  .label-title { font-size: {{ layout.title }}mm; margin-bottom: 0.4mm; }
+  .label-key { font-size: {{ (layout.row * 0.82) | round(2) }}mm; }
+  .label-val { font-size: {{ layout.row }}mm; }
+  .label-qr svg { width: {{ layout.qr }}mm; height: {{ layout.qr }}mm; }
+  .label-flag { font-size: {{ (layout.row * 0.82) | round(2) }}mm; }
+  {% endif %}
+  .label-setup { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: end; margin-bottom: 14px; }
+  .label-setup label { display: grid; gap: 3px; font-size: 12px; color: var(--color-muted); }
+  .label-setup select, .label-setup input { min-width: 0; }
+  .label-fields { display: flex; flex-wrap: wrap; gap: 4px 12px; border: 0; padding: 0; margin: 0; }
+  .label-fields legend { font-size: 12px; color: var(--color-muted); margin-bottom: 3px; }
+  .label-setup .label-field { display: flex; align-items: center; gap: 4px; font-size: 13px; color: inherit; }
+  {% if wrap %}
+  /* Two lines for long text: a name or place wraps instead of being cut. */
+  .label-title, .label-val {
+    white-space: normal; overflow-wrap: anywhere;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+  }
+  {% endif %}
+
+  @media print {
+    {% if layout %}
+    @page { size: {{ size[0] }}mm {{ size[1] }}mm; margin: 0; }
+    .card-sheet { display: block !important; }
+    .label-card { border: none !important; border-radius: 0 !important; break-after: page; page-break-after: always; }
+    {% endif %}
+    /* Print only the cards: no rail, no tab strip, no page chrome. */
+    .rail, .topstrip, .page-head, .rail-scrim, .no-print { display: none !important; }
+    .shell { display: block !important; height: auto !important; }
+    .shell-main, .shell-scroll { overflow: visible !important; height: auto !important; }
+    .shell-page, .shell-page-wide { padding: 0 !important; max-width: none !important; }
+    body { background: #fff !important; }
+    {% if not layout %}
+    .card-sheet { gap: 3mm; }
+    @page { margin: 8mm; }
+    {% endif %}
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+{% if cards %}
+  <form method="get" class="no-print label-setup">
+    {% for k, v in base_args.items() %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}
+    <label>{{ _('Print on') }}
+      <select name="stock">
+        {% for key, (name, _size) in stocks.items() %}<option value="{{ key }}" {% if key == stock %}selected{% endif %}>{{ name|tr }}</option>{% endfor %}
+      </select>
+    </label>
+    {% if fields %}
+      <fieldset class="label-fields">
+        <legend>{{ _('On each label') }}</legend>
+        <input type="hidden" name="fields_set" value="1">
+        {% for key, label in fields %}
+          <label class="label-field"><input type="checkbox" name="f" value="{{ key }}" {% if key in chosen %}checked{% endif %}> {{ label|tr }}</label>
+        {% endfor %}
+      </fieldset>
+    {% endif %}
+    <label class="label-field"><input type="checkbox" name="wrap" value="1" {% if wrap %}checked{% endif %}> {{ _('Two lines for long text') }}</label>
+    <button type="submit" class="btn btn-sm">{{ _('Show') }}</button>
+    <a class="btn btn-sm btn-ghost" href="{{ request.path }}?{{ dict(base_args, stock=stock, format='zpl', dpi=dpi) | urlencode }}" download
+       title="{{ _("The labels in Zebra's own language, ZPL, for Zebra Setup Utilities or the printer's web page") }}">{{ icon('download') }} {{ _('Download for Zebra (.zpl)') }}</a>
+  </form>
+  <p class="no-print mb-4 text-[13px] text-muted">
+    {% trans trimmed printed_on=printed_on %}Printed {{ printed_on }}. Each code opens its record on this server — scan it with
+    any phone camera on the same network.{% endtrans %}
+    {% if layout %}
+      {% trans trimmed width=size[0], height=size[1] %}In the print dialog choose the label printer, paper size {{ width }} × {{ height }} mm
+      (the printer's own name for this label), margins <b>None</b> and scale 100%.{% endtrans %}
+    {% endif %}
+  </p>
+  {% if left_out %}
+    <p class="no-print mb-4 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[13px] text-amber-900">
+      {% trans trimmed fields=left_out | map('tr') | join(', ') %}Not on these labels, for lack of room: <b>{{ fields }}</b>. Tick fewer fields, turn off
+      <b>Two lines for long text</b>, or print on a bigger label.{% endtrans %}
+    </p>
+  {% endif %}
+  {% if can_set_printer %}
+    <details class="no-print mb-4 text-[13px]">
+      <summary class="cursor-pointer text-muted">{{ _('Zebra on the network: %(printer)s (%(dpi)s dpi)', printer=printer, dpi=dpi) if printer else _('Send labels straight to a Zebra on the network') }}</summary>
+      <form method="post" action="{{ url_for('labels.set_printer') }}" class="label-setup mt-2">
+        <input type="hidden" name="back" value="{{ here }}">
+        <label>{{ _("Its address on the lab's network") }}
+          <input name="address" value="{{ printer }}" placeholder="192.168.1.50" autocomplete="off">
+        </label>
+        <label>{{ _('Resolution') }}
+          <select name="dpi"><option value="203" {% if dpi != 300 %}selected{% endif %}>203 dpi</option><option value="300" {% if dpi == 300 %}selected{% endif %}>300 dpi</option></select>
+        </label>
+        <button type="submit" class="btn btn-sm">{{ _('Save') }}</button>
+        <span class="text-muted">{{ _('Printed on its own port 9100, from wherever BioManager runs. Leave it empty to remove it.') }}</span>
+      </form>
+    </details>
+  {% endif %}
+  <div class="card-sheet">
+    {% for card in cards %}
+      <div class="label-card">
+        <div class="label-body">
+          {% set title_parts = card.title.split(' ', 1) %}
+          <div class="label-title">{% if title_parts|length == 2 and title_parts[0]|tr != title_parts[0] %}{{ title_parts[0]|tr }} {{ title_parts[1] }}{% else %}{{ card.title }}{% endif %}</div>
+          {# A tube label is too small for the names: the values alone. #}
+          {% set bare = layout and size[1] < 20 %}
+          <div class="label-rows"{% if bare %} style="grid-template-columns: 1fr"{% endif %}>
+            {% for key, value in card.rows %}
+              {% if not bare %}<span class="label-key">{{ _('Set up on') if key == 'Set up' and current_language() != 'en' else key|tr }}</span>{% endif %}
+              <span class="label-val">{{ value }}</span>
+            {% endfor %}
+          </div>
+          {% if card.shared %}<div class="label-flag">{{ _('Shared') }}</div>{% endif %}
+        </div>
+        {% if card.qr %}
+          <div class="label-qr">{{ card.qr | safe }}</div>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="card empty-state">
+    <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#print"></use></svg>
+    <p>{{ _('Nothing to print here yet.') }}</p>
+  </div>
+{% endif %}
+{% endblock %}

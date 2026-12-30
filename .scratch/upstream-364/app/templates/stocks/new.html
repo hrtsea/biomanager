@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% set chosen = kind if kind in presets else 'fly' %}
+
+{% block page_title %}{{ _('New stock database') }}{% endblock %}
+{% block page_heading %}{{ _('New fly or worm database') }}{% endblock %}
+{% block page_subtitle %}{{ _('Vials or plates in racks inside incubators. You can keep several, e.g. one per project or per bay.') }}{% endblock %}
+{% block page_shell_class %}shell-page workbench{% endblock %}
+
+{% block page_actions %}
+  <a class="btn" href="{{ url_for('organisms.index') }}">{{ icon('back') }} {{ _('All databases') }}</a>
+{% endblock %}
+
+{% block content %}
+<form method="post" class="flex flex-col gap-4">
+  <div class="preset-grid">
+    {% for key, p in presets.items() %}
+      <label class="preset-card">
+        <input type="radio" name="kind" value="{{ key }}" {% if key == chosen %}checked{% endif %} data-default-label="{{ p.label }}">
+        <span class="preset-card-icon">{{ icon(p.icon) }}</span>
+        <span class="preset-card-title">{{ p.label|tr }}</span>
+        <span class="preset-card-blurb">{{ p.blurb|tr }}</span>
+        <span class="preset-card-tags">
+          <span class="badge badge-quiet">{{ p.settings.unit_noun_plural|tr('stocks') }}</span>
+          <span class="badge badge-quiet">{{ p.settings.rack_noun_plural|tr('stocks') }}</span>
+          <span class="badge badge-quiet">{{ p.settings.temperatures | map(attribute='temp') | join(' / ') }} °C</span>
+          {% if p.settings.frozen %}<span class="badge badge-quiet">{{ _('frozen stocks') }}</span>{% endif %}
+        </span>
+      </label>
+    {% endfor %}
+  </div>
+  <section class="card">
+    <div class="grid grid-cols-1 gap-3.5 p-4 sm:grid-cols-2">
+      <label class="field-label">{{ _('Name') }}
+        <input name="label" required autofocus data-label-input value="{{ presets[chosen].label }}">
+      </label>
+      {% include "lab/_audience_field.html" %}
+    </div>
+    <footer class="flex items-center justify-end gap-2 border-t border-sand-100 px-4 py-3">
+      <a class="btn" href="{{ url_for('organisms.index') }}">{{ _('Cancel') }}</a>
+      <button type="submit" class="btn btn-primary">{{ icon('plus') }} {{ _('Create') }}</button>
+    </footer>
+  </section>
+</form>
+{% endblock %}
+
+{% block body_end %}
+<script nonce="{{ csp_nonce() }}">
+  (function () {
+    const input = document.querySelector('[data-label-input]');
+    const defaults = Array.from(document.querySelectorAll('[data-default-label]')).map((r) => r.dataset.defaultLabel);
+    document.querySelectorAll('input[name="kind"]').forEach((radio) => radio.addEventListener('change', () => {
+      if (!input.value || defaults.includes(input.value)) input.value = radio.dataset.defaultLabel;
+    }));
+  })();
+</script>
+{% endblock %}

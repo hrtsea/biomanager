@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Language" content="zh-CN">
+  <title>成员与访客 — BioManager 用户指南</title>
+  <meta name="description" content="审批注册、管理账号和管理员、用 Google、Microsoft 或学校账号登录，以及让访客进来。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfdfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1413" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://biomanager.org/zh/guide/people-and-guests">
+  <link rel="alternate" hreflang="en" href="https://biomanager.org/guide/people-and-guests">
+  <link rel="alternate" hreflang="zh-CN" href="https://biomanager.org/zh/guide/people-and-guests">
+  <link rel="alternate" hreflang="x-default" href="https://biomanager.org/guide/people-and-guests">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BioManager">
+  <meta property="og:url" content="https://biomanager.org/zh/guide/people-and-guests">
+  <meta property="og:title" content="成员与访客 — BioManager 用户指南">
+  <meta property="og:description" content="审批注册、管理账号和管理员、用 Google、Microsoft 或学校账号登录，以及让访客进来。">
+  <meta property="og:image" content="https://biomanager.org/assets/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="preload" href="../../assets/fonts/Geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../style.css?v=71f7ef363d">
+</head>
+<body class="docs-page">
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../"><img src="../../assets/icon.svg" alt="" width="28" height="28">BioManager</a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="../features.html">功能</a>
+      <a href="../server.html">为实验室部署</a>
+      <a href="../guide.html" aria-current="page">用户指南</a>
+      <a href="../bioanalyst.html">BioAnalyst</a>
+    </nav>
+    <a class="nav-gh" href="https://github.com/gaspolymerase/biomanager" aria-label="BioManager 的 GitHub 仓库"><svg aria-hidden="true"><use href="../../assets/icons.svg?v=0b14603361#github"/></svg><span>GitHub</span></a>
+    <a class="lang-link" href="../../guide/people-and-guests.html" hreflang="en" lang="en" data-lang="en">English</a>
+    <a class="btn btn-small btn-primary" href="../download.html">下载</a>
+  </div>
+</header>
+
+<div class="wrap docs">
+  <aside class="docs-nav" aria-label="目录">
+    <button type="button" class="docs-search" data-search data-pagefind="../../pagefind/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>搜索用户指南</span><kbd>/</kbd>
+    </button>
+    <details class="docs-toc" open>
+      <summary>目录</summary>
+      <ol>
+        <li class="docs-group"><span>入门</span>
+          <ol>
+            <li><a href="../guide.html">指南首页</a></li>
+            <li><a href="what-it-is.html">BioManager 是什么</a></li>
+            <li><a href="coming-from-excel.html">从 Excel 过来</a></li>
+            <li><a href="install.html">安装与设置</a></li>
+            <li><a href="try-it-first.html">先试一遍</a></li>
+            <li><a href="bring-your-lab-in.html">把实验室搬进来</a></li>
+            <li><a href="import-from-excel.html">从 Excel 导入</a></li>
+            <li><a href="home-page.html">首页</a></li>
+          </ol></li>
+        <li class="docs-group"><span>日常操作</span>
+          <ol>
+            <li><a href="sheets.html">在表格里工作</a></li>
+            <li><a href="many-at-once.html">批量操作</a></li>
+            <li><a href="finding-things.html">查找</a></li>
+            <li><a href="undo-and-history.html">撤销与历史</a></li>
+            <li><a href="notifications.html">通知</a></li>
+            <li><a href="keyboard-shortcuts.html">快捷键</a></li>
+          </ol></li>
+        <li class="docs-group"><span>小鼠鼠群</span>
+          <ol>
+            <li><a href="mouse-colony.html">小鼠鼠群</a></li>
+            <li><a href="record-a-litter.html">记录产仔</a></li>
+            <li><a href="genotype-a-litter.html">鉴定一窝的基因型</a></li>
+            <li><a href="wean-a-litter.html">断奶分笼</a></li>
+            <li><a href="print-cage-cards.html">打印笼卡</a></li>
+            <li><a href="phones-and-cage-cards.html">在实验台：手机与笼卡</a></li>
+          </ol></li>
+        <li class="docs-group"><span>鱼、果蝇、植物及其他</span>
+          <ol>
+            <li><a href="zebrafish.html">斑马鱼</a></li>
+            <li><a href="flies-and-worms.html">果蝇和线虫</a></li>
+            <li><a href="plants.html">植物与大田作物</a></li>
+            <li><a href="any-organism.html">其他任意物种</a></li>
+          </ol></li>
+        <li class="docs-group"><span>分子生物学</span>
+          <ol>
+            <li><a href="plasmids.html">质粒、引物与菌种</a></li>
+          </ol></li>
+        <li class="docs-group"><span>样本与采购</span>
+          <ol>
+            <li><a href="samples-and-orders.html">样本、试剂、抗体、病毒</a></li>
+            <li><a href="receive-an-order.html">订单到货入库</a></li>
+          </ol></li>
+        <li class="docs-group"><span>实验与记录本</span>
+          <ol>
+            <li><a href="experiments.html">实验</a></li>
+            <li><a href="notebook.html">实验记录本与工具</a></li>
+            <li><a href="sign-a-notebook-page.html">签名实验记录</a></li>
+          </ol></li>
+        <li class="docs-group"><span>日程安排</span>
+          <ol>
+            <li><a href="calendar.html">日历</a></li>
+            <li><a href="book-equipment.html">预约仪器</a></li>
+          </ol></li>
+        <li class="docs-group"><span>实验室协作</span>
+          <ol>
+            <li><a href="who-can-do-what.html">谁能做什么</a></li>
+            <li><a href="project-groups.html">项目组</a></li>
+            <li><a href="people-and-guests.html" aria-current="page">成员与访客</a></li>
+            <li><a href="invite-someone.html">邀请成员</a></li>
+            <li><a href="lab-setup.html">实验室设置</a></li>
+          </ol></li>
+        <li class="docs-group"><span>你的数据</span>
+          <ol>
+            <li><a href="your-data.html">数据与备份</a></li>
+            <li><a href="restore-a-backup.html">从备份恢复</a></li>
+            <li><a href="scripts-and-api.html">脚本与 API</a></li>
+          </ol></li>
+        <li class="docs-group"><span>AI 助手</span>
+          <ol>
+            <li><a href="ai-assistants.html">AI 助手</a></li>
+            <li><a href="ai-panel.html">AI 面板</a></li>
+            <li><a href="connect-an-ai-assistant.html">连接 AI 助手</a></li>
+          </ol></li>
+        <li class="docs-group"><span>帮助</span>
+          <ol>
+            <li><a href="troubleshooting.html">疑难解答</a></li>
+            <li><a href="feedback.html">反馈</a></li>
+          </ol></li>
+      </ol>
+    </details>
+  </aside>
+  <main class="docs-main" data-pagefind-body>
+    <!-- page -->
+    <p class="eyebrow">实验室协作</p>
+    <h1>成员与访客</h1>
+    <p class="summary">审批注册、管理账号和管理员、用 Google、Microsoft 或学校账号登录，以及让访客进来。</p>
+    <div class="badges"><span class="badge who">管理员</span></div>
+
+      <dl class="gdl">
+        <dt>位置</dt><dd><b>设置 → 人员与权限</b> （Settings → People &amp; access）。所有人都能在这里看到实验室的人员；管理员通过每个人
+          旁边的 <b>···</b> 修改。</dd>
+        <dt>加入</dt><dd>新注册的账号在 <b>等待加入</b> （Waiting to join）下等待，直到管理员点 <b>批准</b> （Approve）。如果服务器支持，成员也可以用 Google 或
+          微软账号，或所在机构自己的账号登录，并在 <b>设置 → 个人资料</b> （Settings → Profile）里关联（<a href="../server.html#sign-in">如何设置</a>）。</dd>
+        <dt>管理员</dt><dd>某人旁边的 <b>···</b> 可以设置他的角色（管理员、成员、动物饲养、动物房主管）、重置密码或停用账号。重置密码或停用后，此人在各处的登录都会退出，
+          其应用、API 令牌和 AI 助手连接也一样。至少保留两位管理员。</dd>
+        <dt>离开</dt><dd><b>设置 → 统计</b> （Settings → Statistics）显示每个人养了多少动物；在那里移交他的笼架（谁可以修改每个笼架），
+          用 <b>批量设置 → 负责人</b> （Set field → Owner）把他的记录交给别人，然后停用账号。他的记录和历史都会保留。</dd>
+        <dt id="guests">访客</dt><dd>给实验室以外的人——合作者、来访者——用一天到一个月：在 <b>访客</b> （Guests，管理员）下点 <b>新建访客通行码</b> （New guest pass），
+          填写给谁、多长时间，点 <b>生成通行码</b> （Make a code）。对方打开链接、输入通行码，就能用自己的账号像成员一样
+          工作，直到期限结束或你点 <b>立即结束</b> （End now）；他们生成的手机日历链接也会同时失效。在 Tailscale 服务器上，管理员可以允许访客不装 Tailscale、直接从
+          互联网进入（<a href="../server.html#guests">方法</a>）。没有通行码的人可以在访客页上点 <b>向实验室管理员申请</b>
+          （Ask the lab's admins for one），每位管理员都会收到一条带联系方式的通知；登录页上的 <b>忘记密码？</b> （Forgot your password?）也是这样申请。</dd>
+      </dl>
+    <section class="trouble">
+      <h2 id="troubleshooting">故障排除</h2>
+      <h3>忘记密码</h3>
+      <p>找管理员：在 <b>设置 → 人员与权限</b> （Settings → People &amp; access）里点你旁边的 <b>···</b> 就能重置。</p>
+      <h3>新账号一直在等管理员批准</h3>
+      <p>一个实验室里第一个注册的账号会成为管理员，之后注册的账号都要管理员在 <b>设置 → 人员与权限</b> 里批准后才能登录。
+        在桌面版上，这说明这台电脑上之前已经有人建过账号，也可能是你第一次打开时自己建的：用那个账号登录，需要的话再批准新账号。</p>
+      <h3>这台电脑上的实验室没人能登录</h3>
+      <p>在桌面版的登录页底部点 <b>新建实验室</b> （Start a new lab），会把这台电脑上的实验室移开，开始一个空的实验室，
+        第一个注册的账号就是管理员。不会删除任何东西：原来的实验室连同账号、记录和文件都保存在数据文件夹的 <code>old-labs</code> 里，
+        用 <b>找回已搁置的实验室</b> （Bring back a lab set aside，在登录页、新实验室的首页或 <b>设置 → 实验室</b>）就能回到它。点 <b>移开这个实验室</b>，再点 <b>关闭 BioManager</b>，
+        然后重新打开。实验室服务器上没有这个按钮：由维护服务器的人在服务器上重置管理员密码，或让实验室重新开始（<a href="../server.html#after">见运维手册</a>）。</p>
+    </section>
+    <!-- /page -->
+      <nav class="pager" aria-label="上一页 / 下一页"><a class="prev" href="project-groups.html"><small>上一页</small>项目组</a><a class="next" href="invite-someone.html"><small>下一页</small>邀请成员</a></nav>
+      <div class="helpful" data-pagefind-ignore>
+        <span>这一页对你有帮助吗？</span>
+        <button type="button" data-helpful="yes" aria-pressed="false">有</button>
+        <a class="btn btn-small" data-helpful="no" href="https://github.com/gaspolymerase/biomanager/issues/new?title=用户指南：成员与访客&amp;body=页面：https://biomanager.org/zh/guide/people-and-guests%0A%0A哪里不清楚或缺了什么：" target="_blank" rel="noopener">没有</a>
+      </div>
+  </main>
+  
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-about">
+        <div class="brand"><img src="../../assets/icon.svg" alt="" width="22" height="22">BioManager</div>
+        <p>BioManager 免费开源。如果它帮到了你的实验室，欢迎在 GitHub 上点个星标，让更多实验室找到它；遇到问题或有想法，也欢迎在 GitHub 上提给我们。</p>
+        <div class="footer-btns">
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager"><svg class="star" width="16" height="16" aria-hidden="true"><use href="../../assets/icons.svg?v=0b14603361#star"/></svg>在 GitHub 上标星</a>
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager/issues/new/choose"><svg width="16" height="16" aria-hidden="true"><use href="../../assets/icons.svg?v=0b14603361#github"/></svg>提交反馈</a>
+        </div>
+      </div>
+      <nav class="footer-cols" aria-label="网站地图">
+        <div>
+          <p class="footer-h">产品</p>
+          <ul>
+            <li><a href="../features.html">功能</a></li>
+            <li><a href="../download.html">下载</a></li>
+            <li><a href="../server.html">为实验室部署</a></li>
+            <li><a href="../bioanalyst.html">BioAnalyst</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/releases">所有版本</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">上手</p>
+          <ul>
+            <li><a href="../guide.html">用户指南</a></li>
+            <li><a href="../guide/try-it-first.html">先试一遍</a></li>
+            <li><a href="../guide/coming-from-excel.html">从 Excel 过来</a></li>
+            <li><a href="../guide/troubleshooting.html">常见问题排查</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">项目</p>
+          <ul>
+            <li><a href="https://github.com/gaspolymerase/biomanager">GitHub 源代码</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 许可证</a></li>
+            <li><a href="../privacy.html">隐私</a></li>
+            <li><a href="../terms.html">使用条款</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <p class="footer-legal">以 <a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 许可证</a>发布。图标来自 <a href="https://lucide.dev">Lucide</a>（ISC 许可证），实验室用的图标为 BioManager 自绘。文字字体为 <a href="https://vercel.com/font">Geist</a>（SIL 开源字体许可证）。截图和视频中的人员和记录均为虚构。</p>
+  </div>
+</footer>
+<script src="../../site.js?v=e2f2c57af9"></script>
+</body>
+</html>

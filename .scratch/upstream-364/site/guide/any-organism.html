@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Any other organism — BioManager user guide</title>
+  <meta name="description" content="A database for any other organism, described in your own words.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfdfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1413" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://biomanager.org/guide/any-organism">
+  <link rel="alternate" hreflang="en" href="https://biomanager.org/guide/any-organism">
+  <link rel="alternate" hreflang="zh-CN" href="https://biomanager.org/zh/guide/any-organism">
+  <link rel="alternate" hreflang="x-default" href="https://biomanager.org/guide/any-organism">
+  <script>try{if(!localStorage.getItem('bm-lang')&&/^zh/i.test((navigator.languages&&navigator.languages[0])||navigator.language||''))location.replace('../zh/guide/any-organism.html'+location.hash)}catch(e){}</script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BioManager">
+  <meta property="og:url" content="https://biomanager.org/guide/any-organism">
+  <meta property="og:title" content="Any other organism — BioManager user guide">
+  <meta property="og:description" content="A database for any other organism, described in your own words.">
+  <meta property="og:image" content="https://biomanager.org/assets/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/Geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=71f7ef363d">
+</head>
+<body class="docs-page">
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28">BioManager</a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="../features.html">Features</a>
+      <a href="../server.html">Run it for your lab</a>
+      <a href="../guide.html" aria-current="page">User guide</a>
+      <a href="../bioanalyst.html">BioAnalyst</a>
+    </nav>
+    <a class="nav-gh" href="https://github.com/gaspolymerase/biomanager" aria-label="BioManager on GitHub"><svg aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#github"/></svg><span>GitHub</span></a>
+    <a class="lang-link" href="../zh/guide/any-organism.html" hreflang="zh-CN" lang="zh-CN" data-lang="zh">中文</a>
+    <a class="btn btn-small btn-primary" href="../download.html">Download</a>
+  </div>
+</header>
+
+<div class="wrap docs">
+  <aside class="docs-nav" aria-label="Contents">
+    <button type="button" class="docs-search" data-search data-pagefind="../pagefind/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>Search the guide</span><kbd>/</kbd>
+    </button>
+    <details class="docs-toc" open>
+      <summary>Contents</summary>
+      <ol>
+        <li class="docs-group"><span>Get started</span>
+          <ol>
+            <li><a href="../guide.html">Guide home</a></li>
+            <li><a href="what-it-is.html">What BioManager is</a></li>
+            <li><a href="coming-from-excel.html">Coming from Excel</a></li>
+            <li><a href="install.html">Install and set up</a></li>
+            <li><a href="try-it-first.html">Try it first</a></li>
+            <li><a href="bring-your-lab-in.html">Bring your lab in</a></li>
+            <li><a href="import-from-excel.html">Import from Excel</a></li>
+            <li><a href="home-page.html">Home</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Everyday skills</span>
+          <ol>
+            <li><a href="sheets.html">Working in a sheet</a></li>
+            <li><a href="many-at-once.html">Many at once</a></li>
+            <li><a href="finding-things.html">Finding things</a></li>
+            <li><a href="undo-and-history.html">Undo and history</a></li>
+            <li><a href="notifications.html">Notifications</a></li>
+            <li><a href="keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Your mouse colony</span>
+          <ol>
+            <li><a href="mouse-colony.html">Mouse colony</a></li>
+            <li><a href="record-a-litter.html">Record a litter</a></li>
+            <li><a href="genotype-a-litter.html">Genotype a litter</a></li>
+            <li><a href="wean-a-litter.html">Wean a litter</a></li>
+            <li><a href="print-cage-cards.html">Print cage cards</a></li>
+            <li><a href="phones-and-cage-cards.html">At the bench: phones and cage cards</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Fish, flies, plants and more</span>
+          <ol>
+            <li><a href="zebrafish.html">Zebrafish</a></li>
+            <li><a href="flies-and-worms.html">Flies and worms</a></li>
+            <li><a href="plants.html">Plants and field crops</a></li>
+            <li><a href="any-organism.html" aria-current="page">Any other organism</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Molecular biology</span>
+          <ol>
+            <li><a href="plasmids.html">Plasmids, primers and stocks</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Samples and ordering</span>
+          <ol>
+            <li><a href="samples-and-orders.html">Samples, reagents, antibodies, viruses</a></li>
+            <li><a href="receive-an-order.html">Receive an order into stock</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Experiments and the notebook</span>
+          <ol>
+            <li><a href="experiments.html">Experiments</a></li>
+            <li><a href="notebook.html">Notebook and utilities</a></li>
+            <li><a href="sign-a-notebook-page.html">Sign a notebook page</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Planning the week</span>
+          <ol>
+            <li><a href="calendar.html">Calendar</a></li>
+            <li><a href="book-equipment.html">Book equipment</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Working as a lab</span>
+          <ol>
+            <li><a href="who-can-do-what.html">Who can do what</a></li>
+            <li><a href="project-groups.html">Project groups</a></li>
+            <li><a href="people-and-guests.html">People and guests</a></li>
+            <li><a href="invite-someone.html">Invite someone to the lab</a></li>
+            <li><a href="lab-setup.html">Lab setup</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Your data</span>
+          <ol>
+            <li><a href="your-data.html">Your data and backups</a></li>
+            <li><a href="restore-a-backup.html">Restore a backup</a></li>
+            <li><a href="scripts-and-api.html">Scripts and the API</a></li>
+          </ol></li>
+        <li class="docs-group"><span>AI assistants</span>
+          <ol>
+            <li><a href="ai-assistants.html">AI assistants</a></li>
+            <li><a href="ai-panel.html">The AI panel</a></li>
+            <li><a href="connect-an-ai-assistant.html">Connect an AI assistant</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Help</span>
+          <ol>
+            <li><a href="troubleshooting.html">Troubleshooting</a></li>
+            <li><a href="feedback.html">Feedback</a></li>
+          </ol></li>
+      </ol>
+    </details>
+  </aside>
+  <main class="docs-main" data-pagefind-body>
+    <!-- page -->
+    <p class="eyebrow">Your databases</p>
+    <h1>Any other organism</h1>
+    <p class="summary">A database for any other organism, described in your own words.</p>
+    <figure class="doc-clip"><div class="window"><video muted loop playsinline preload="none" width="1280" height="786" poster="../assets/clips/new-database.webp" data-clip-src="../assets/clips/new-database"></video></div></figure>
+
+      <p><b>Add database</b> in the sidebar builds a database for anything else — Xenopus, axolotls, cell lines, yeast. Start from a
+        mouse-like, zebrafish-like or blank organism and describe it. Plants have starting points of their own, <b>Plants</b> and
+        <b>Field crops</b>, with seed lots: see <a href="plants.html">Plants and field crops</a>.</p>
+      <p>However many you end up with, the sidebar lists them in the order they were added, which is rarely the order you work in.
+        An admin drags them into place right in the sidebar, on any page: hold a database's name, move it up or down, and let go;
+        the new order is saved at once. <b>All databases → Order in the sidebar</b> does the same as a list, with a grip to drag
+        or arrows, then <b>Save the order</b>. Put the ones you open every day at the top; a database you add later joins the end rather than
+        pushing into the middle of your arrangement. An admin arranges it, and it is the lab's order, the same for everyone.</p>
+      <ul>
+        <li><b>A template</b> — <b>New database</b> shows the templates under <b>Animals</b>, <b>Plants</b> and <b>Lab inventory</b>.
+          Pick one and the right side shows what it is set up for, and what it calls things (<i>cage · strain · litter</i>).</li>
+        <li><b>What it does</b> — each feature is a switch: housing and rack positions, lines, crosses and cohorts, pedigree,
+          genotyping, schedules worked out from dates, environment readings, health, weights, a cull log, cryo stocks, seed lots and
+          more. The template's are on; press one to switch it on or off (hold the pointer on it for a one-line hint). Housing is in
+          every database, so it has a lock. On the <b>Schedule</b>, <b>Done</b> takes the day it was really done; each rule counts
+          from its own last Done, so feeding every two days doesn't restart a split due every four.</li>
+        <li><b>How does your lab do it?</b> — the template's reminders, asked as questions with its own days: for mice <i>At what age
+          do you wean and split cages?</i> (21, P21), <i>At what age do you genotype?</i> and <i>How old are breeders when you retire
+          them?</i> (210 days, about 7 months). Change a number with − and + or type it; your answers become the database's
+          schedule. A question shows only while the features it needs are on: switch off <b>Genotyping</b> and its question goes,
+          and the page says what switching it back on would ask.</li>
+        <li><b>Name and vocabulary</b> — the name, then <b>Create database</b>. Its words for an animal, its housing (tank, cage,
+          plate), a line, a birth cohort and a breeding event, how its animals are counted (individuals, groups with a headcount,
+          or both) and whether age is shown in days, weeks, days post-fertilisation, generations or passages (then Age shows the
+          record's own <i>Passage</i> or <i>Generation</i> column, <i>P12</i>) come from the template, and are changed in the
+          database's <b>Configure</b>. The whole interface then speaks your words.</li>
+        <li><b>Your own columns</b> — text, long text, a genotype code, number, date, a choice, yes/no, a lab member, a link to a line,
+          a plasmid from the Plasmids database, or a web link. They are edited in the sheet like the others, and <b>Set field</b>
+          sets one on every ticked row.</li>
+        <li><b>Its own words</b> — under <b>Configure</b>, what its two dates are called (<b>Start date is called</b>: Hatched,
+          Sown; <b>End date is called</b>), the <b>Stages</b> a cohort goes through, and the <b>Kinds of place</b> its racks and
+          rooms can be. Leave <b>Sexes</b> empty and the Sex column goes. <b>Young until</b> and <b>Old after</b> (days) colour the
+          dot before an ID: blue while young, green, then red.</li>
+        <li><b>Who it is for</b> — <i>Just me</i> (a personal database only you and admins see) or <i>The whole lab</i>.</li>
+      </ul>
+      <p><b>The mouse colony, zebrafish and plasmids take columns of your own too.</b> Open the database, press <b>Configure</b>, and
+        under <b>Your own columns</b> add what it doesn't keep yet — an organ weight as a number, a perfusion as a choice of
+        <i>yes</i> / <i>no</i>, a date, a lab member, a link. Each one appears in that database's sheet and in each record, edited in
+        place like any other cell, and comes along in <b>Export my data</b>. Untick <i>In table</i> for something you want on the
+        record but not as a column. The arrows beside each (<b>Move up</b>, <b>Move down</b>) set the order its columns take in the
+        sheet for the whole lab; anyone can still drag the columns of their own sheet into another order. Taking a column away hides it and keeps what your records hold in it, so putting it back shows
+        the values again. Only an admin changes them, because they are the lab's columns, the same for everyone.</p>
+      <p>A column of your own works like the ones that come with the database: tick rows and <b>Set field</b> sets it on all of them
+        at once, <b>Import from Excel</b> matches a spreadsheet column to it by name, and search finds a record by what it holds —
+        type the ear-punch code or the batch number into the search box and the records with it come up.</p>
+      <p>Change any of it later under the database's <b>Configure</b>, without losing records. The same page offers inventories
+        (samples, orders, reagents, chemicals, antibodies, viruses, primers &amp; oligos, glycerol stocks, cell lines, a custom list) and fly or worm stock databases. An icon is picked from a grid of the
+        icons themselves; hover over one for its name.</p>
+      <figure class="gshot"><a href="../assets/screenshots/new-database.webp" target="_blank" rel="noopener" title="Open full size"><img src="../assets/screenshots/new-database.webp" alt="The Add database page" loading="lazy" width="2000" height="1250"></a><figcaption>The Add database page</figcaption></figure>
+      <p>Its <b>Experiments</b> tab works as the mouse colony's does, for your animals, groups and cohorts, and can start with a
+        housing's animals: see <a href="experiments.html">Experiments</a>.</p>
+    <section class="trouble">
+      <h2 id="troubleshooting">Troubleshooting</h2>
+      <h3>A colleague's database isn't in my sidebar</h3>
+      <p>It may be their personal one (<i>Just you</i> on its tile), which only
+          they and admins see, or an admin may have switched it off.</p>
+    </section>
+    <!-- /page -->
+      <nav class="pager" aria-label="Previous / Next"><a class="prev" href="plants.html"><small>Previous</small>Plants and field crops</a><a class="next" href="plasmids.html"><small>Next</small>Plasmids, primers and stocks</a></nav>
+      <div class="helpful" data-pagefind-ignore>
+        <span>Was this page helpful?</span>
+        <button type="button" data-helpful="yes" aria-pressed="false">Yes</button>
+        <a class="btn btn-small" data-helpful="no" href="https://github.com/gaspolymerase/biomanager/issues/new?title=Guide: Any%20other%20organism&amp;body=Page: https://biomanager.org/guide/any-organism%0A%0AWhat%20was%20unclear%20or%20missing:" target="_blank" rel="noopener">No</a>
+      </div>
+  </main>
+  
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-about">
+        <div class="brand"><img src="../assets/icon.svg" alt="" width="22" height="22">BioManager</div>
+        <p>BioManager is free and open source. If it helps your lab, a star on GitHub helps other labs find it; an issue there tells us what to fix or build next.</p>
+        <div class="footer-btns">
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager"><svg class="star" width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#star"/></svg>Star on GitHub</a>
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager/issues/new/choose"><svg width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#github"/></svg>Send feedback</a>
+        </div>
+      </div>
+      <nav class="footer-cols" aria-label="Site map">
+        <div>
+          <p class="footer-h">Product</p>
+          <ul>
+            <li><a href="../features.html">Features</a></li>
+            <li><a href="../download.html">Download</a></li>
+            <li><a href="../server.html">Run it for your lab</a></li>
+            <li><a href="../bioanalyst.html">BioAnalyst</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/releases">All releases</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">Learn</p>
+          <ul>
+            <li><a href="../guide.html">User guide</a></li>
+            <li><a href="../guide/try-it-first.html">Try it first</a></li>
+            <li><a href="../guide/coming-from-excel.html">Coming from Excel</a></li>
+            <li><a href="../guide/troubleshooting.html">Troubleshooting</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">Project</p>
+          <ul>
+            <li><a href="https://github.com/gaspolymerase/biomanager">Source on GitHub</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 licence</a></li>
+            <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="../terms.html">Terms</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <p class="footer-legal">Released under the <a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 licence</a>. Icons from <a href="https://lucide.dev">Lucide</a> (ISC licence), with the lab's own drawn for BioManager. Text in <a href="https://vercel.com/font">Geist</a> (SIL Open Font Licence). The people and records in the screenshots and clips are made up.</p>
+  </div>
+</footer>
+<script src="../site.js?v=e2f2c57af9"></script>
+</body>
+</html>

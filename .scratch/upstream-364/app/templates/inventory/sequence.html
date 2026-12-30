@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% from "_seq_viewer.html" import seq_viewer with context %}
+
+{# The plasmid a record names, to read: the same map as the plasmid's own
+   page, read only. Editing stays on the plasmid's page. #}
+
+{% block page_title %}{{ item_label }}{% endblock %}
+{% block page_heading %}{{ item_label }}{% endblock %}
+{% block page_subtitle %}{% trans number=plasmid.number, name=plasmid.name, bp=plasmid.length_bp %}Plasmid #{{ number }} {{ name }} · {{ bp }} bp · read only{% endtrans %}{% endblock %}
+{% block page_shell_class %}shell-page-wide{% endblock %}
+
+{% block page_nav %}
+  <div class="mb-3 flex flex-wrap items-center gap-2 text-[12px]">
+    <a class="badge" href="{{ url_for('inventory.module', key=key, open=item.id) }}">{{ icon('back') }} {{ m.label|tr }}</a>
+    <a class="badge" href="{{ plasmid.url }}">{{ icon('plasmid') }} {{ _('Open the plasmid to edit it') }}</a>
+    <span class="text-muted">{{ _('Download') }}
+      <a href="{{ url_for('plasmid_download', row_id=plasmid.row_id, fmt='gb') }}" download>GenBank</a> ·
+      <a href="{{ url_for('plasmid_download', row_id=plasmid.row_id, fmt='fa') }}" download>FASTA</a></span>
+  </div>
+{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="{{ url_for('static', filename='plasmid.css') }}?v={{ asset_version('plasmid.css') }}">
+{% endblock %}
+
+{% block content %}
+{# The plasmid, drawn by the app: its map, and every base (static/plasmid-map.js, static/seq-viewer.js). #}
+<div class="pglass pov-map item-seq-map" data-item-map></div>
+<div class="mt-4">{{ seq_viewer(plasmid.row_id) }}</div>
+
+{# Find saved primers, as on the plasmid's page (app/static/primer-scan.js). #}
+{% if plasmid.can_scan %}
+  {% import "_primer_scan.html" as scan with context %}
+  <div class="card mt-4 overflow-hidden" data-primer-scan data-scan-url="{{ plasmid.scan_url }}">
+    <header class="card-head flex flex-wrap items-center gap-3">
+      <h3 class="card-title">{{ _('Primers') }}</h3>
+      <span class="ml-auto">{{ scan.scan_switch() }}</span>
+    </header>
+    {{ scan.scan_panel() }}
+  </div>
+  <script src="{{ url_for('static', filename='primer-scan.js') }}?v={{ asset_version('primer-scan.js') }}" defer></script>
+{% endif %}
+
+<script src="{{ url_for('static', filename='plasmid-map.js') }}?v={{ asset_version('plasmid-map.js') }}" defer></script>
+<script src="{{ url_for('static', filename='seq-viewer.js') }}?v={{ asset_version('seq-viewer.js') }}" defer></script>
+<script nonce="{{ csp_nonce() }}">
+  // The map, from what the viewer loads.
+  window.addEventListener('biomanager:plasmid-view', (e) => {
+    const view = e.detail || {};
+    const box = document.querySelector('[data-item-map]');
+    if (!box || !window.BioPlasmidMap || !view.length) return;
+    box.innerHTML = window.BioPlasmidMap.circular({ length: view.length, features: view.features || [], labels: true,
+      title: {{ (plasmid.name or ('#' ~ plasmid.number))|tojson }}, size: 460, subtitle: `${view.length.toLocaleString('en-US')} bp` });
+  });
+</script>
+{% endblock %}

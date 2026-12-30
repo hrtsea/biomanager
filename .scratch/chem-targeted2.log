@@ -1,0 +1,74 @@
+[2026-12-29 15:03:59,969] WARNING in security: No accounts yet. Create the first admin at /register with setup code 1d04-84f2-851a (also saved in C:\Users\steven\AppData\Local\Temp\biomanager-tests-224ybf_s\setup-code).
+22 test classes in 2 processes
+[2026-12-29 15:04:22,660] WARNING in security: No accounts yet. Create the first admin at /register with setup code 678e-5222-4a20 (also saved in C:\Users\steven\AppData\Local\Temp\biomanager-tests-h3lnptmg\setup-code).
+[2026-12-29 15:04:22,965] WARNING in security: No accounts yet. Create the first admin at /register with setup code f425-98c5-8ac0 (also saved in C:\Users\steven\AppData\Local\Temp\biomanager-tests-f3eox70r\setup-code).
+  [1/22] modules.chem.tests.test_chem_cache.Reading: 8 tests, ok (1.0 s)
+  [2/22] tests.test_chemicals.ChemicalTests: 15 tests, ok (2.7 s)
+  [3/22] modules.chem.tests.test_controlled.Matching: 7 tests, ok (0.0 s)
+  [4/22] modules.chem.tests.test_chem_cache.Writing: 6 tests, ok (0.7 s)
+  [5/22] modules.chem.tests.test_reaction_block.Substances: 6 tests, ok (0.4 s)
+  [6/22] modules.chem.tests.test_chemical_experiments.Pages: 5 tests, ok (0.7 s)
+  [7/22] modules.chem.tests.test_reagent_workflow.TheFlow: 8 tests, FAILED 2 (3.7 s)
+  [8/22] modules.chem.tests.test_chemical_experiments.TheArithmetic: 5 tests, ok (0.6 s)
+  [9/22] modules.chem.tests.test_controlled.TheApprovalABorrowOrderNeeds: 5 tests, ok (0.0 s)
+  [10/22] modules.chem.tests.test_reaction_block.Balance: 5 tests, ok (0.4 s)
+  [11/22] modules.chem.tests.test_chemical_courses.Pages: 4 tests, ok (0.6 s)
+  [12/22] modules.chem.tests.test_chemical_courses.TheUsage: 3 tests, FAILED 1 (0.7 s)
+  [13/22] modules.chem.tests.test_controlled.TheSeed: 3 tests, ok (0.0 s)
+  [14/22] modules.chem.tests.test_chemical_courses.TheCourse: 4 tests, ok (1.0 s)
+  [15/22] modules.chem.tests.test_chem_cache.Offline: 2 tests, ok (0.2 s)
+  [16/22] modules.chem.tests.test_chemical_courses.TheReport: 2 tests, ok (0.7 s)
+  [17/22] modules.chem.tests.test_chemical_experiments.TheChain: 2 tests, FAILED 2 (0.5 s)
+  [18/22] modules.chem.tests.test_chemical_experiments.TheProduct: 2 tests, ok (0.6 s)
+  [19/22] modules.chem.tests.test_reagent_workflow.Pages: 2 tests, ok (0.8 s)
+  [20/22] modules.chem.tests.test_chemical_experiments.Copies: 1 tests, ok (0.3 s)
+  [21/22] tests.test_chemicals.ExperimentPages: 1 tests, ok (0.1 s)
+  [22/22] modules.chem.tests.test_reaction_block.AsATemplate: 1 tests, ok (0.3 s)
+======================================================================
+FAIL: modules.chem.tests.test_reagent_workflow.TheFlow.test_a_plan_becomes_an_order_per_bottle
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\modules\chem\tests\test_reagent_workflow.py", line 122, in test_a_plan_becomes_an_order_per_bottle
+    self.assertEqual(one("select count(*) from chem_borrow_order"), before + bottles)
+AssertionError: 24 != 17
+
+======================================================================
+FAIL: modules.chem.tests.test_reagent_workflow.TheFlow.test_from_plan_reports_what_it_made_and_skipped
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\modules\chem\tests\test_reagent_workflow.py", line 110, in test_from_plan_reports_what_it_made_and_skipped
+    self.assertEqual(len(made["made"]), bottles)          # one order per bottle
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 8 != 1
+
+======================================================================
+FAIL: modules.chem.tests.test_chemical_courses.TheUsage.test_usage_adds_up_what_the_students_weighed
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\modules\chem\tests\test_chemical_courses.py", line 143, in test_usage_adds_up_what_the_students_weighed
+    self.assertFalse(rows[chem_tests.SALICYLIC]["in_stock"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: modules.chem.tests.test_chemical_experiments.TheChain.test_a_demand_is_made_for_what_the_lab_has_none_of
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\modules\chem\tests\test_chemical_experiments.py", line 137, in test_a_demand_is_made_for_what_the_lab_has_none_of
+    self.assertFlash(r, "已生成 1 条采购需求")
+  File "E:\steven\Documents\zotlab\biomanager\tests\base.py", line 312, in assertFlash
+    self.assertTrue(any(fragment in text and (kind is None or k == kind) for k, text in found),
+AssertionError: False is not true : no  flash containing '已生成 1 条采购需求'; got [('success', 'Created Chemicals 616x31.'), ('success', 'Saved 醋酸酐 500 mL.'), ('info', '所需试剂都有库存，无需生成需求')]
+
+======================================================================
+FAIL: modules.chem.tests.test_chemical_experiments.TheChain.test_stock_check_finds_the_bottle_and_the_controlled_class
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\modules\chem\tests\test_chemical_experiments.py", line 127, in test_stock_check_finds_the_bottle_and_the_controlled_class
+    self.assertFalse(acid["in_stock"])                 # the lab has no salicylic acid
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 97 tests in 31.513s
+
+FAILED (failures=5)

@@ -1,0 +1,182 @@
+=== js/views/trash.js
+  Automatically delete trashed items older than this (owner only) | 视图:反馈; 视图:回收站 | EXACT
+=== js/pro/index.js
+  , make | 弹窗:帮助与提示 | EXACT
+  , pull | 弹窗:帮助与提示 | EXACT
+  Connect to MCP | 弹窗:帮助与提示 | EXACT
+  Sync to cloud | 弹窗:帮助与提示 | EXACT
+  TTLab data | 菜单:DOE 矩阵 | EXACT
+  Wipe all data | 弹窗:帮助与提示 | EXACT
+  You, click to manage people | 弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置 | CAND
+  in action. | 弹窗:帮助与提示 | EXACT
+  name@example.com | 视图:反馈 | EXACT
+=== js/modals.js
+  (any library’s | 弹窗:帮助与提示 | EXACT
+  (the ✦ icon in the bottom-left menu) answers questions about your data in plain language. It runs on your own API key fr | 弹窗:帮助与提示 | EXACT
+  ) lets an AI model read your | 弹窗:帮助与提示 | EXACT
+  ) reloads it from the cloud. Otherwise every committed edit uploads on its own. | 弹窗:帮助与提示 | EXACT
+  ) to explore what | 弹窗:帮助与提示 | EXACT
+  , and record | 弹窗:帮助与提示 | EXACT
+  , craft | 弹窗:帮助与提示 | EXACT
+  , make | 弹窗:帮助与提示 | EXACT
+  , or a test parameter such as | 弹窗:帮助与提示 | EXACT
+  , pull | 弹窗:帮助与提示 | EXACT
+  . Press | 弹窗:帮助与提示 | EXACT
+  Backups save periodically as you work, and rolling one back is an option in Settings. | 弹窗:帮助与提示 | EXACT
+  Close the currently open dialog | 弹窗:帮助与提示 | EXACT
+  Connect to MCP | 弹窗:帮助与提示 | EXACT
+  Demos | 弹窗:帮助与提示 | EXACT
+  Everything you delete goes to | 弹窗:帮助与提示 | EXACT
+  Fast delete a row without confirmation | 弹窗:帮助与提示 | EXACT
+  If data looks out of sync, | 弹窗:帮助与提示 | EXACT
+  If your cloud or local storage is full, | 弹窗:帮助与提示 | EXACT
+  Invite members | 弹窗:帮助与提示 | EXACT
+  Jump to the search box | 弹窗:帮助与提示 | EXACT
+  Load a demo dataset | 弹窗:帮助与提示 | EXACT
+  Local storage data is reachable from the | 弹窗:帮助与提示 | EXACT
+  New entry in the current window | 弹窗:帮助与提示 | EXACT
+  One device at a time per account — another device on the same account times this one out. | 弹窗:帮助与提示 | EXACT
+  Open the hotkeys menu | 弹窗:帮助与提示 | EXACT
+  Print a barcode | 弹窗:帮助与提示 | EXACT
+  Questions or comments? | 弹窗:帮助与提示 | EXACT
+  Scan a barcode or enter an ID | 弹窗:帮助与提示 | EXACT
+  Send feedback to the developer | 弹窗:帮助与提示 | EXACT
+  Share as file | 弹窗:帮助与提示 | EXACT
+  Show it again | 弹窗:帮助与提示 | EXACT
+  Sync to cloud | 弹窗:帮助与提示 | EXACT
+  The Dashboard’s | 弹窗:帮助与提示 | EXACT
+  The search box on every list takes free text | 弹窗:帮助与提示 | EXACT
+  Use the resources above, | 弹窗:帮助与提示 | EXACT
+  Want the welcome screen back? | 弹窗:帮助与提示 | EXACT
+  Watch | 弹窗:帮助与提示 | EXACT
+  Wipe all data | 弹窗:帮助与提示 | EXACT
+  Workspaces. | 弹窗:帮助与提示 | EXACT
+  a query — | 弹窗:帮助与提示 | EXACT
+  at the top of the sidebar, or in Settings | 弹窗:帮助与提示 | EXACT
+  button runs the analysis straight from the data window you have open. | 弹窗:帮助与提示 | EXACT
+  does with real data. | 弹窗:帮助与提示 | EXACT
+  downloads a backup file of this workspace’s data to your local disk. | 弹窗:帮助与提示 | EXACT
+  erases your whole cloud storage and moves it to Trash, saving a backup in case it was accidental. | 弹窗:帮助与提示 | EXACT
+  fits together” | 弹窗:帮助与提示 | EXACT
+  guided first formula | 弹窗:帮助与提示 | EXACT
+  in Code128 or QR for any entry, to reach it with a scanner. Bring up the scan box with | 弹窗:帮助与提示 | EXACT
+  in action. | 弹窗:帮助与提示 | EXACT
+  in the search bar to learn more. | 弹窗:帮助与提示 | EXACT
+  is a map to every section of the process. | 弹窗:帮助与提示 | EXACT
+  menu) downloads the selected record(s) to your local disk. | 弹窗:帮助与提示 | EXACT
+  refuses further writes and edits ( | 弹窗:帮助与提示 | EXACT
+  replaces the data in place from a restore file, and downloads an automatic backup first. | 弹窗:帮助与提示 | EXACT
+  send feedback | 弹窗:帮助与提示 | EXACT
+  short demos | 弹窗:帮助与提示 | EXACT
+  status == ‘Approved’ AND cost < 5 | 弹窗:帮助与提示 | CAND
+  to collaborate in your workspace — as read-only, or read & write. | 弹窗:帮助与提示 | CAND
+  walk the whole loop. | 弹窗:帮助与提示 | EXACT
+  workspace button | 弹窗:帮助与提示 | EXACT
+  workspace. Treat the token like a password. | 弹窗:帮助与提示 | EXACT
+  — all in | 弹窗:帮助与提示 | EXACT
+  — in the sidebar nav. | 弹窗:帮助与提示 | EXACT
+  ⇧ + click | 弹窗:帮助与提示 | EXACT
+  ✦ AI assistant | 弹窗:帮助与提示 | EXACT
+  ✦ Ask AI | 弹窗:帮助与提示 | EXACT
+=== index.html
+  About | 视图:库存 | EXACT
+  Account | 弹窗:帮助与提示 | EXACT
+  Batch | 菜单:DOE 矩阵 | EXACT
+  Cards | 视图:步骤预设 | EXACT
+  Close | 弹窗:Team入口/Close; 弹窗:帮助与提示; 弹窗:扫描条形码; 菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报 | EXACT
+  DOE Matrix | 视图:DOE 矩阵 | EXACT
+  Export | 弹窗:帮助与提示; 视图:DOE 矩阵 | EXACT
+  External | 菜单:DOE 矩阵 | EXACT
+  Formula | 菜单:DOE 矩阵; 视图:DOE 矩阵 | EXACT
+  Formulas | 菜单:DOE 矩阵; 视图:DOE 矩阵 | EXACT
+  Import | 弹窗:帮助与提示 | EXACT
+  Never | 视图:反馈; 视图:回收站 | EXACT
+  Sample | 菜单:DOE 矩阵 | EXACT
+  Settings | 弹窗:帮助与提示 | EXACT
+  TTLab | 弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:帮助与提示; 弹窗:扫描条形码; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; | EXACT
+  TTLab Free | 视图:DOE 矩阵; 视图:仪表板（首页）; 视图:原料; 视图:反馈; 视图:回收站; 视图:对比结果; 视图:工作流; 视图:库存; 视图:批次; 视图:按 | EXACT
+  Table | 视图:步骤预设 | EXACT
+  Trash | 弹窗:帮助与提示 | EXACT
+  and the | 弹窗:帮助与提示 | EXACT
+  batches | 弹窗:帮助与提示 | EXACT
+  directly. | 弹窗:帮助与提示 | EXACT
+  formulas | 弹窗:帮助与提示 | EXACT
+  formvix.com | 弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:帮助与提示; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室 | EXACT
+  ingredients | 弹窗:帮助与提示 | EXACT
+  samples | 弹窗:帮助与提示 | EXACT
+  to see | 弹窗:帮助与提示 | EXACT
+  ✦ AI assistant | 弹窗:帮助与提示 | CAND
+  暂无符合条件的formulations | 视图:稳定性与趋势 | CAND
+=== js/gemini.js
+  , pull | 弹窗:帮助与提示 | EXACT
+  30 days | 视图:测试分析 | EXACT
+  90 days | 视图:测试分析 | EXACT
+  About | 视图:库存 | EXACT
+  Actions | 视图:库存; 视图:步骤预设 | EXACT
+  Cards | 视图:步骤预设 | EXACT
+  Clear all | 菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方; 菜单 | EXACT
+  Columns | 菜单:原料; 菜单:样品; 菜单:测试报告; 菜单:配方; 视图:配方 | EXACT
+  Context | 弹窗:AI 助手; 弹窗:AI 助手抽屉; 弹窗:扫描条形码 | EXACT
+  DOE Matrix | 视图:DOE 矩阵 | EXACT
+  Filter | 菜单:项目; 视图:步骤预设 | EXACT
+  Ingredients 全部 | 菜单:配方 | CAND
+  Search & filter | 视图:步骤预设 | EXACT
+  Selected | 菜单:项目 | EXACT
+  Share as file | 弹窗:帮助与提示 | EXACT
+  Sort by | 菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方; 菜单 | EXACT
+  Sync to cloud | 弹窗:帮助与提示 | EXACT
+  TTLab data | 菜单:DOE 矩阵 | EXACT
+  Watch | 弹窗:帮助与提示 | EXACT
+  fits together” | 弹窗:帮助与提示 | CAND
+  test reports | 弹窗:帮助与提示 | EXACT
+  ✦ AI assistant | 弹窗:帮助与提示 | CAND
+  ✦ Ask AI | 弹窗:帮助与提示 | EXACT
+  标签页附加 SDS / PDS / CoA / 其他 PDF，为检测结果或记录本条目附加文件，或使用任意记录的 | 视图:文档 | CAND
+=== js/list-shell.js
+  CSV (.csv) | 菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方 | EXACT
+  Cards | 视图:步骤预设 | EXACT
+  Close filters | 菜单:项目 | EXACT
+  Columns | 菜单:原料; 菜单:样品; 菜单:测试报告; 菜单:配方; 视图:配方 | EXACT
+  DOE Matrix | 视图:DOE 矩阵 | EXACT
+  Delete Now | 菜单:项目 | EXACT
+  Excel (.xlsx) | 菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方 | EXACT
+  Row actions | 菜单:项目; 视图:项目 | EXACT
+  Sort by | 菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方; 菜单 | EXACT
+  View mode | 视图:步骤预设 | EXACT
+  Watch | 弹窗:帮助与提示 | EXACT
+  ✦ Ask AI | 弹窗:帮助与提示 | EXACT
+  列顺序： Fewest items first | 视图:原料; 视图:样品; 视图:测试报告 | CAND
+  列顺序： Follow item sort | 视图:原料; 视图:样品; 视图:测试报告 | CAND
+  列顺序： Most items first | 视图:原料; 视图:样品; 视图:测试报告 | CAND
+  导出为 Excel (.xlsx)：Pro · 应用当前筛选、排序与可见列 | 菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方 | CAND
+=== js/columns.js
+  Batch | 菜单:DOE 矩阵 | EXACT
+  Cards | 视图:步骤预设 | EXACT
+  Columns | 菜单:原料; 菜单:样品; 菜单:测试报告; 菜单:配方; 视图:配方 | EXACT
+  Formulas | 菜单:DOE 矩阵; 视图:DOE 矩阵 | EXACT
+  Ingredients 全部 | 菜单:配方 | CAND
+  MW (g/mol) | 菜单:原料 | EXACT
+  Reset | 菜单:原料; 菜单:样品; 菜单:测试报告; 菜单:配方 | EXACT
+  SMILES | 菜单:原料 | EXACT
+  Sample | 菜单:DOE 矩阵 | EXACT
+  Selected | 菜单:项目 | EXACT
+  Table | 视图:步骤预设 | EXACT
+  Tg (°C) | 菜单:原料 | EXACT
+  directly. | 弹窗:帮助与提示 | EXACT
+  formulas | 弹窗:帮助与提示 | EXACT
+  test reports | 弹窗:帮助与提示 | EXACT
+=== js/utils.js
+  1 year | 视图:测试分析 | EXACT
+  90 days | 视图:测试分析 | EXACT
+  All dates | 视图:测试分析 | EXACT
+  Ana Ruiz | 视图:活动日志 | EXACT
+  Cards | 视图:步骤预设 | EXACT
+  Close filters | 菜单:项目 | EXACT
+  Delete Now | 菜单:项目 | EXACT
+  External | 菜单:DOE 矩阵 | EXACT
+  Last… | 视图:测试分析 | EXACT
+  Nova hand cream (client B) | 弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置 | EXACT
+  Quick range | 视图:测试分析 | EXACT
+  Select all | 菜单:项目; 视图:库存; 视图:批次; 视图:步骤预设; 视图:测试方法; 视图:测试面板; 视图:设备; 视图:项目 | EXACT
+  Selected | 菜单:项目 | EXACT
+  Show filters | 视图:步骤预设 | EXACT

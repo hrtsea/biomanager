@@ -1,0 +1,14 @@
+{#- The mouse sheet's table id and column numbers. data-table.js keeps a
+    person's Columns choice by column number under dt:<id>:hidden, and other
+    pages follow it: the cages' mice (transgenes, colony.html) and Samples'
+    Custom tag (inventory/module.html). Count from 0: tick box, Mouse, Custom
+    tag, Strain, Sex… A test (tests/test_mice.py) checks these against the sheet. -#}
+{% set mouse_table_id = 'mice-v5' %}
+{% set mouse_tag_column = 2 %}
+{% set mouse_tg1_column = 7 %}
+
+{# What the mouse dialog opens with: the Mice sheet's rows and the cage
+   sheet's sub-rows pass the same payload (app.mouse_payload_json). #}
+{% macro mouse_payload(row, locked) -%}
+{{ mouse_payload_json(row, locked, custom_columns_all) }}
+{%- endmacro %}

@@ -1,0 +1,14 @@
+{#- The cage sheet's rows, each with its detail row (its mice and breeding
+    buttons; it travels with its row: data-detail-for): drawn in its page
+    (colony.html) and, for a sheet the server pages, fetched by data-table.js
+    from /colony/cages/rows (app.py, colony_cage_rows, fragment=True).
+    `sheet_rows` are the cages to draw; app.cage_stub reads an undrawn cage
+    as data-table.js reads these rows. -#}
+{# The rows themselves are written by app/cage_rows.py (app.cage_rows_html). #}
+{# Each cage's cells and its detail row (its mice, Litter born, Genotyping, Wean), #}
+{# as the template wrote them, to the byte: data-table.js and the stubs read them. #}
+{% set cs = cage_sheet %}
+                  {# In Chromium, its cells (and its mice's) drawn as text until used (app.py, as_text_cells; #}
+                  {# static/text-cells.js), by the writer itself, which knows each field's attributes. #}
+                  {{ cage_rows_html(sheet_rows, fragment) }}
+                  {# (as the filter drew them, to the byte) #}

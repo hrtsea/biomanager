@@ -1,0 +1,221 @@
+{% extends "base.html" %}
+
+{% block page_title %}{{ _('Databases') }}{% endblock %}
+{% block page_heading %}{{ _('Databases') }}{% endblock %}
+{% block page_subtitle %}{{ _("The lab's databases and your own.") }}{% endblock %}
+
+{% block page_actions %}
+  {% if current_user.role == 'admin' %}
+    <a class="btn" href="{{ url_for('settings', _anchor='databases') }}">{{ icon('sliders') }} {{ _('Switch databases on or off') }}</a>
+  {% endif %}
+  <a class="btn btn-primary" href="{{ url_for('organisms.new_module') }}">
+    <svg class="icon" aria-hidden="true"><use href="/static/icons.svg#plus"></use></svg> {{ _('New database') }}
+  </a>
+{% endblock %}
+
+{# Who sees a personal database (app/lab.py): a badge on its card. #}
+{% macro audience_badge(row) %}
+  {% if row and not row.private_to and row.share_group_id %}
+    <span class="badge badge-quiet whitespace-nowrap" title="{{ _("A project group's database: only its members and lab admins see it") }}">
+      {{ icon('users') }} {{ groups_api.name_of(row.share_group_id) or _('A deleted group') }}
+    </span>
+  {% elif row and row.private_to %}
+    <span class="badge badge-brand whitespace-nowrap" title="{{ _('Only you and lab admins see it') if row.private_to == current_user.username else _('Only %(name)s and lab admins see it', name=row.private_to) }}">
+      {{ _('Just you') if row.private_to == current_user.username else _('Personal · %(name)s', name=row.private_to) }}
+    </span>
+  {% endif %}
+{% endmacro %}
+
+{# Sharing, in a card's ⋯ menu: to a project group, or to the whole lab. #}
+{% macro audience(kind, row, can_share) %}
+  {% set to_groups = groups_api.choices() if row.private_to and (row.private_to == current_user.username or current_user.role == 'admin') else [] %}
+  {% if to_groups %}
+    <div class="menu-rule"></div>
+    <form method="post" action="{{ url_for('lab.audience', kind=kind, key=row.key) }}" class="db-menu-row">
+      <select name="to" aria-label="{{ _('Give it to a project group') }}">
+        {% for gid, name in to_groups %}<option value="group:{{ gid }}">{{ name }}</option>{% endfor %}
+      </select>
+      <button type="submit" class="btn btn-sm">{{ _('Share with the group') }}</button>
+    </form>
+  {% endif %}
+  {% if (row.private_to or row.share_group_id) and can_share %}
+    <form method="post" action="{{ url_for('lab.audience', kind=kind, key=row.key) }}"
+          data-confirm="{{ _('Share %(name)s with the whole lab? Everyone will see it in their sidebar.', name=row.label|tr) }}">
+      <input type="hidden" name="to" value="lab">
+      <button type="submit" class="menu-item">{{ icon('users') }} {{ _('Share with the lab') }}</button>
+    </form>
+  {% endif %}
+{% endmacro %}
+
+{# One database: its mark, name, one line about it and the number that
+   matters, the whole card a link. What else it does (configure, share) is
+   in its ⋯ menu, so the card stays quiet. Tones: animal, plant, molecular,
+   supply (a tint behind the mark; grey in the Mono look). #}
+{% macro db_card(url, mark, label, blurb, count, noun, tone, configure_url=none, configure_label=none,
+                 row=none, kind=none, can_share=false, hidden=false, overdue=0) %}
+  <article class="db-card{% if hidden %} is-hidden{% endif %}">
+    <a class="db-card-link" href="{{ url }}">
+      <span class="db-card-mark" data-tone="{{ tone }}">{{ icon(mark or 'database') }}</span>
+      <span class="db-card-name">{{ label|tr }}</span>
+      <span class="db-card-blurb">{{ blurb|tr if blurb else '' }}</span>
+      <span class="db-card-count">
+        {% if hidden %}<small>{{ _('hidden') }}</small>
+        {% else %}<b>{{ count }}</b><small>{{ noun }}</small>{% endif %}
+      </span>
+    </a>
+    <div class="db-card-side">
+      {% if overdue and not hidden %}
+        <span class="db-card-due" title="{% trans count=overdue %}{{ count }} overdue item{% pluralize %}{{ count }} overdue items{% endtrans %}">{{ icon('alarm') }}{{ overdue }}</span>
+      {% endif %}
+      {{ audience_badge(row) }}
+      {% set share_menu = audience(kind, row, can_share) if row and kind else '' %}
+      {% if configure_url or share_menu|trim %}
+        <details class="db-card-more" data-popover>
+          <summary class="row-icon-btn" aria-label="{{ _('More for %(name)s', name=label|tr) }}">{{ icon('ellipsis') }}</summary>
+          <div class="menu">
+            <a class="menu-item" href="{{ url }}">{{ icon('chevron-right') }} {{ _('Open') }}</a>
+            {% if configure_url %}<a class="menu-item" href="{{ configure_url }}">{{ icon('settings') }} {{ configure_label or _('Rename / configure') }}</a>{% endif %}
+            {{ share_menu }}
+          </div>
+        </details>
+      {% endif %}
+    </div>
+  </article>
+{% endmacro %}
+
+{% macro add_card(url, label) %}
+  <a class="db-card db-card-add" href="{{ url }}">
+    <span class="db-card-add-mark">{{ icon('plus') }}</span>
+    <span>{{ label }}</span>
+  </a>
+{% endmacro %}
+
+{% block content %}
+{% set animal_builtins = builtins | selectattr('key', 'in', ['colony', 'zebrafish']) | list %}
+{% set supply_builtins = builtins | selectattr('key', 'equalto', 'plasmids') | list %}
+{% set plant_presets = ['plant', 'field_crop'] %}
+{% set supply_kinds = ['orders', 'reagents', 'chemicals'] %}
+
+{% if not builtins and not stock_cards and not inventory_cards and not cards %}
+  <div class="card empty-state mb-6">
+    {{ icon('database') }}
+    <p>{{ _('The lab has no databases yet. Add the first one: a mouse colony, fly stocks, an inventory, or your own.') }}</p>
+    <a class="btn btn-primary mt-2" href="{{ url_for('organisms.new_module') }}">{{ icon('plus') }} {{ _('New database') }}</a>
+  </div>
+{% endif %}
+
+{% set n_animals = animal_builtins|length + stock_cards|length + cards|length %}
+<section class="db-section">
+  <h2 class="db-section-title">{{ _('Animals and plants') }}<span>{{ n_animals }}</span></h2>
+  <div class="db-grid">
+    {% for b in animal_builtins %}
+      {{ db_card(b.url, b.icon, b.label, b.blurb, b.count, b.noun|tr, 'animal',
+                 configure_url=b.configure_url if is_admin else none) }}
+    {% endfor %}
+    {% for c in stock_cards %}
+      {% set m = c.module %}
+      {{ db_card(url_for('stocks.module', key=m.key), m.icon, m.label, m.blurb, c.count,
+                 (m.unit if c.count == 1 else m.units)|tr('noun'), 'animal',
+                 configure_url=url_for('stocks.module', key=m.key, view='settings'),
+                 row=c.row, kind='stocks', can_share=c.can_share, hidden=not m.enabled) }}
+    {% endfor %}
+    {% for card in cards %}
+      {% set m = card.module %}
+      {{ db_card(url_for('organisms.module', key=m.key), m.icon, m.label, m.blurb, card.census.animals,
+                 (m.organism_noun if card.census.animals == 1 else m.organism_noun_plural)|tr('noun'),
+                 'plant' if card.row.preset_key in plant_presets else 'animal',
+                 configure_url=url_for('organisms.module', key=m.key, view='settings'),
+                 configure_label=_('Rename / configure') if card.can_configure else _('Setup'),
+                 row=card.row, kind='organisms', can_share=card.can_share,
+                 hidden=not card.row.enabled, overdue=card.census.overdue) }}
+    {% endfor %}
+    {{ add_card(url_for('organisms.new_module', tab='animals'), _('Add an animal or plant')) }}
+  </div>
+</section>
+
+{% set n_supplies = supply_builtins|length + inventory_cards|length %}
+<section class="db-section">
+  <h2 class="db-section-title">{{ _('Molecular &amp; supplies') }}<span>{{ n_supplies }}</span></h2>
+  <div class="db-grid">
+    {% for b in supply_builtins %}
+      {{ db_card(b.url, b.icon, b.label, b.blurb, b.count, b.noun|tr, 'molecular',
+                 configure_url=b.configure_url if is_admin else none) }}
+    {% endfor %}
+    {% for c in inventory_cards %}
+      {% set m = c.module %}
+      {{ db_card(url_for('inventory.module', key=m.key), m.icon, m.label, m.blurb, c.count,
+                 (m.item_noun if c.count == 1 else m.item_noun_plural)|tr('noun'),
+                 'supply' if c.row.kind in supply_kinds else 'molecular',
+                 configure_url=url_for('inventory.configure', key=m.key) if current_user.role == 'admin' or m.created_by == current_user.username else none,
+                 row=c.row, kind='inventory', can_share=c.can_share, hidden=not m.enabled) }}
+    {% endfor %}
+    {{ add_card(url_for('organisms.new_module', tab='inventory'), _('Add an inventory')) }}
+  </div>
+</section>
+
+{# The order of the sidebar, as the lab wants to read it rather than as it
+   added them (app/lab.py: in_database_order). Drag a row, or use the arrows;
+   the form posts the whole order, so it never depends on what moved. #}
+{% if order|length > 1 and is_admin %}
+  <section class="card mt-6 overflow-hidden" id="database-order">
+    <header class="card-head">
+      <h2 class="card-title">{{ icon('list') }} {{ _('Order in the sidebar') }}</h2>
+      <span class="text-[12px] text-muted">{{ _('Drag a database, or use the arrows. A new one joins the end.') }}</span>
+    </header>
+    <form method="post" action="{{ url_for('organisms.reorder') }}">
+      <ol class="home-cust-list" data-db-order-list>
+        {% for entry in order %}
+          <li class="home-cust-row" draggable="true">
+            <input type="hidden" name="keys" value="{{ entry.key }}">
+            <span class="home-cust-grip" aria-hidden="true">⋮⋮</span>
+            <span class="home-cust-show">{{ icon(entry.icon) }} {{ entry.label|tr }}</span>
+            <span class="home-cust-move">
+              <button type="button" class="row-icon-btn" data-move="top" title="{{ _('To the top') }}"
+                      aria-label="{{ _('Move %(name)s to the top', name=entry.label|tr) }}">{{ icon('arrow-up') }}{{ icon('arrow-up') }}</button>
+              <button type="button" class="row-icon-btn" data-move="-1"
+                      aria-label="{{ _('Move %(name)s up', name=entry.label|tr) }}">{{ icon('arrow-up') }}</button>
+              <button type="button" class="row-icon-btn" data-move="1"
+                      aria-label="{{ _('Move %(name)s down', name=entry.label|tr) }}">{{ icon('arrow-down') }}</button>
+            </span>
+          </li>
+        {% endfor %}
+      </ol>
+      <footer class="flex items-center gap-2 border-t border-hairline px-4 py-3">
+        <span class="text-[12px] text-muted" data-db-order-note hidden>{{ _('Not saved yet.') }}</span>
+        <span class="ml-auto"></span>
+        <button type="submit" class="btn btn-primary btn-sm">{{ _('Save the order') }}</button>
+      </footer>
+    </form>
+  </section>
+  <script nonce="{{ csp_nonce() }}">
+    /* The same handling as Home's Customise: the arrows, or drag a row. The
+       hidden inputs move with their row, so the form posts the order shown. */
+    (function () {
+      const list = document.querySelector('[data-db-order-list]');
+      if (!list) return;
+      const note = document.querySelector('[data-db-order-note]');
+      const moved = () => { if (note) note.hidden = false; };
+      list.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-move]');
+        if (!b) return;
+        const row = b.closest('li');
+        if (b.dataset.move === 'top') list.insertBefore(row, list.firstElementChild);
+        if (b.dataset.move === '-1' && row.previousElementSibling) list.insertBefore(row, row.previousElementSibling);
+        if (b.dataset.move === '1' && row.nextElementSibling) list.insertBefore(row.nextElementSibling, row);
+        b.focus();
+        moved();
+      });
+      let dragged = null;
+      list.addEventListener('dragstart', (e) => { dragged = e.target.closest('li'); if (dragged) dragged.classList.add('is-dragging'); });
+      list.addEventListener('dragend', () => { if (dragged) dragged.classList.remove('is-dragging'); dragged = null; moved(); });
+      list.addEventListener('dragover', (e) => {
+        const over = e.target.closest('li');
+        if (!dragged || !over || over === dragged) return;
+        e.preventDefault();
+        const r = over.getBoundingClientRect();
+        list.insertBefore(dragged, e.clientY > r.top + r.height / 2 ? over.nextSibling : over);
+      });
+    })();
+  </script>
+{% endif %}
+{% endblock %}

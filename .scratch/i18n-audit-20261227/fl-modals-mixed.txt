@@ -1,0 +1,3 @@
+升级 Pro || words=['Pro'] | modal/text | 弹窗/帮助与提示
+扫描条形码或输入 UID 以查找记录。 || words=['UID'] | modal/text | 弹窗/扫描条形码
+placeholder=例如：SAMP-001 || words=['placeholder', 'SAMP-001'] | modal/attr | 弹窗/扫描条形码

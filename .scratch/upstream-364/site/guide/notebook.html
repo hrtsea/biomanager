@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notebook and utilities — BioManager user guide</title>
+  <meta name="description" content="Notebook pages, paper notes, protocols, data sheets, signing, and the bench calculators.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfdfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1413" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://biomanager.org/guide/notebook">
+  <link rel="alternate" hreflang="en" href="https://biomanager.org/guide/notebook">
+  <link rel="alternate" hreflang="zh-CN" href="https://biomanager.org/zh/guide/notebook">
+  <link rel="alternate" hreflang="x-default" href="https://biomanager.org/guide/notebook">
+  <script>try{if(!localStorage.getItem('bm-lang')&&/^zh/i.test((navigator.languages&&navigator.languages[0])||navigator.language||''))location.replace('../zh/guide/notebook.html'+location.hash)}catch(e){}</script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BioManager">
+  <meta property="og:url" content="https://biomanager.org/guide/notebook">
+  <meta property="og:title" content="Notebook and utilities — BioManager user guide">
+  <meta property="og:description" content="Notebook pages, paper notes, protocols, data sheets, signing, and the bench calculators.">
+  <meta property="og:image" content="https://biomanager.org/assets/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/Geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=71f7ef363d">
+</head>
+<body class="docs-page">
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28">BioManager</a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="../features.html">Features</a>
+      <a href="../server.html">Run it for your lab</a>
+      <a href="../guide.html" aria-current="page">User guide</a>
+      <a href="../bioanalyst.html">BioAnalyst</a>
+    </nav>
+    <a class="nav-gh" href="https://github.com/gaspolymerase/biomanager" aria-label="BioManager on GitHub"><svg aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#github"/></svg><span>GitHub</span></a>
+    <a class="lang-link" href="../zh/guide/notebook.html" hreflang="zh-CN" lang="zh-CN" data-lang="zh">中文</a>
+    <a class="btn btn-small btn-primary" href="../download.html">Download</a>
+  </div>
+</header>
+
+<div class="wrap docs">
+  <aside class="docs-nav" aria-label="Contents">
+    <button type="button" class="docs-search" data-search data-pagefind="../pagefind/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>Search the guide</span><kbd>/</kbd>
+    </button>
+    <details class="docs-toc" open>
+      <summary>Contents</summary>
+      <ol>
+        <li class="docs-group"><span>Get started</span>
+          <ol>
+            <li><a href="../guide.html">Guide home</a></li>
+            <li><a href="what-it-is.html">What BioManager is</a></li>
+            <li><a href="coming-from-excel.html">Coming from Excel</a></li>
+            <li><a href="install.html">Install and set up</a></li>
+            <li><a href="try-it-first.html">Try it first</a></li>
+            <li><a href="bring-your-lab-in.html">Bring your lab in</a></li>
+            <li><a href="import-from-excel.html">Import from Excel</a></li>
+            <li><a href="home-page.html">Home</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Everyday skills</span>
+          <ol>
+            <li><a href="sheets.html">Working in a sheet</a></li>
+            <li><a href="many-at-once.html">Many at once</a></li>
+            <li><a href="finding-things.html">Finding things</a></li>
+            <li><a href="undo-and-history.html">Undo and history</a></li>
+            <li><a href="notifications.html">Notifications</a></li>
+            <li><a href="keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Your mouse colony</span>
+          <ol>
+            <li><a href="mouse-colony.html">Mouse colony</a></li>
+            <li><a href="record-a-litter.html">Record a litter</a></li>
+            <li><a href="genotype-a-litter.html">Genotype a litter</a></li>
+            <li><a href="wean-a-litter.html">Wean a litter</a></li>
+            <li><a href="print-cage-cards.html">Print cage cards</a></li>
+            <li><a href="phones-and-cage-cards.html">At the bench: phones and cage cards</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Fish, flies, plants and more</span>
+          <ol>
+            <li><a href="zebrafish.html">Zebrafish</a></li>
+            <li><a href="flies-and-worms.html">Flies and worms</a></li>
+            <li><a href="plants.html">Plants and field crops</a></li>
+            <li><a href="any-organism.html">Any other organism</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Molecular biology</span>
+          <ol>
+            <li><a href="plasmids.html">Plasmids, primers and stocks</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Samples and ordering</span>
+          <ol>
+            <li><a href="samples-and-orders.html">Samples, reagents, antibodies, viruses</a></li>
+            <li><a href="receive-an-order.html">Receive an order into stock</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Experiments and the notebook</span>
+          <ol>
+            <li><a href="experiments.html">Experiments</a></li>
+            <li><a href="notebook.html" aria-current="page">Notebook and utilities</a></li>
+            <li><a href="sign-a-notebook-page.html">Sign a notebook page</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Planning the week</span>
+          <ol>
+            <li><a href="calendar.html">Calendar</a></li>
+            <li><a href="book-equipment.html">Book equipment</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Working as a lab</span>
+          <ol>
+            <li><a href="who-can-do-what.html">Who can do what</a></li>
+            <li><a href="project-groups.html">Project groups</a></li>
+            <li><a href="people-and-guests.html">People and guests</a></li>
+            <li><a href="invite-someone.html">Invite someone to the lab</a></li>
+            <li><a href="lab-setup.html">Lab setup</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Your data</span>
+          <ol>
+            <li><a href="your-data.html">Your data and backups</a></li>
+            <li><a href="restore-a-backup.html">Restore a backup</a></li>
+            <li><a href="scripts-and-api.html">Scripts and the API</a></li>
+          </ol></li>
+        <li class="docs-group"><span>AI assistants</span>
+          <ol>
+            <li><a href="ai-assistants.html">AI assistants</a></li>
+            <li><a href="ai-panel.html">The AI panel</a></li>
+            <li><a href="connect-an-ai-assistant.html">Connect an AI assistant</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Help</span>
+          <ol>
+            <li><a href="troubleshooting.html">Troubleshooting</a></li>
+            <li><a href="feedback.html">Feedback</a></li>
+          </ol></li>
+      </ol>
+    </details>
+  </aside>
+  <main class="docs-main" data-pagefind-body>
+    <!-- page -->
+    <p class="eyebrow">Your databases</p>
+    <h1>Notebook and utilities</h1>
+    <p class="summary">Notebook pages, paper notes, protocols, data sheets, signing, and the bench calculators.</p>
+    <figure class="doc-clip"><div class="window"><video muted loop playsinline preload="none" width="1280" height="786" poster="../assets/clips/protocol.webp" data-clip-src="../assets/clips/protocol"></video></div></figure>
+
+      <h2 id="pages">Pages</h2>
+      <ul>
+        <li>The notebook has a sidebar of its own, beside BioManager's, which stays as you keep it: folded to its icons
+          (the <b>»</b> at its top opens it) or open. At the top of the notebook's sidebar, your notebook's name opens its
+          <b>Home</b>, <b>+</b> beside it makes a <b>New page</b> (in the topic you are in), and <b>Find a page…</b> under it
+          narrows the pages listed as you type; <b>Enter</b> searches inside every page, with its tags. <b>Today</b>,
+          <b>Protocols</b>, <b>Recipes</b>, <b>Meetings</b> (which opens the calendar, where meetings are kept) and <b>Reading</b> stay
+          at its foot.</li>
+        <li>Pages in <b>Topics</b>, written like a document and kept as Markdown. Topics are folders, listed in the notebook's
+          sidebar, and a topic can hold topics of its own, as deep as you like (<i>Projects</i>, in it <i>Lung neurons</i>, in that
+          <i>Flow</i>). <b>+</b> beside <i>Topics</i> names a new one. A topic's own <b>+</b> starts a page in it, and its <b>•••</b>
+          makes a <b>New topic inside</b> it, changes its <b>Name and icon</b>, moves it into another topic (<b>Move to…</b>), or
+          deletes it with its pages (the topics inside it stay, one level up). The arrow beside a topic opens or folds it, and the
+          notebook remembers which you left open. The sidebar's button at the top (or
+          <kbd>Ctrl</kbd>+<kbd>\</kbd>, <kbd>⌘</kbd>+<kbd>\</kbd> on a Mac) hides it, so the page has the window; a small capsule
+          at the start of the row above the page then holds the button that brings it back and <b>+</b> for a new page. <b>Fit the
+          window</b>, among a page's tools, lets the page run the window's width rather than a sheet of paper's; <b>Page width</b>
+          puts it back. That browser remembers both.</li>
+        <li>A topic's icon is yours to choose, in <b>Name and icon</b> (or click the icon on the topic's page): <b>Icons</b> are
+          BioManager's own; <b>Emoji</b> offers the lab's usual ones, and <b>Any emoji</b> takes whatever you type there, so your
+          computer's emoji panel gives you all of them (<kbd>Control</kbd>+<kbd>⌘</kbd>+<kbd>Space</kbd> on a Mac, Windows key +
+          <kbd>.</kbd> on Windows); <b>SVG</b> lets you <b>Upload an SVG…</b> of your own, up to 100 KB, such as your lab's logo or
+          a drawing of your model organism. Scripts and links in an SVG are taken out, and it is kept with the lab's other files, in
+          its backups.</li>
+        <li>Tidy up by dragging, in the sidebar: a page onto a topic moves it there, and a page between two others puts it there,
+          beside them (under the page they sit in). A topic onto another goes inside it; near the top or bottom of one, it goes
+          above or below. The pages inside a page move with it.</li>
+        <li>Click a topic's name for its own page: the topics inside it as tiles, then its pages as cards, each with its first
+          line, when it last changed and its status. Sort them by <b>Last edited</b>, <b>Name</b> or <b>Your order</b> (the
+          sidebar's; drag a card to change it), show them as cards or as a list, and move one to another topic with the folder
+          button on its card. Drag a card onto a tile to move it into that topic.</li>
+        <li><b>Favorites</b>, at the top of the sidebar once you have one: the star at the top of a page, or on its card, keeps it there. Any page
+          you can open may be a favourite, a lab mate's shared page too. Drag a page into Favorites to star it, and drag the
+          favourites into your own order; the star again takes one out.</li>
+        <li><b>Home</b> (your notebook's name, at the top of the sidebar) is where the notebook opens. Its top right starts a page:
+          <b>New page</b>, <b>Today's log</b>, or straight away a <b>Protocol</b>, a <b>Paper</b> or a <b>Meeting</b> note. Then your favourites, the pages
+          edited most recently (yours and those shared with you) as <b>Pages</b> or a <b>List</b>, and your topics. Each page is a
+          card with a sketch of it (its cover, or its title over a table's rows or a list's steps as the page has them), its kind,
+          its topic's icon and when it changed; point at it for its first words.</li>
+        <li><b>Inbox</b> holds the pages that are in no topic yet. Protocols, papers and talks, and the notes of a meeting series
+          have places of their own (<b>Protocols</b> and <b>Reading</b> below, and each meeting in the calendar), so Inbox leaves them
+          out.</li>
+        <li><b>New page</b> asks four things, each labelled: the <b>Title</b>, the <b>Topic</b> it goes in, its <b>Kind</b>, and what
+          to <b>Start from</b>. Each kind says what it adds:
+          <ul>
+            <li><b>Note</b>: just the page.</li>
+            <li><b>Experiment</b>: a status, the times it started and finished, and the protocol it follows.</li>
+            <li><b>Protocol</b>: numbered versions, <b>Run</b> step by step, and experiments started from it.</li>
+            <li><b>Reading</b>: a paper, with its authors, DOI, Zotero link, a cover and its PDF, listed in <b>Reading</b> (below).</li>
+            <li><b>Meeting</b>: a presenter rotation, and tasks naming <code>@someone</code> sent to their calendar.</li>
+            <li><b>Seminar</b>: the speaker and their affiliation, listed in <b>Reading</b> beside the papers.</li>
+            <li><b>Daily log</b> is <i>Today</i>, one page a day, in Inbox. Picked here it needs nothing else:
+              <b>Create page</b> opens today's log, made the first time it is opened.</li>
+          </ul>
+          <b>Start from</b> lists the built-in starters of that kind (an Experiment can start as <i>Cloning</i>, <i>Western blot</i> or
+          <i>qPCR</i>), an empty page, and your templates of that kind. <b>Import .md</b> at the bottom brings in a Markdown file instead.
+          Type <b>/</b> at the start of a line for a menu of blocks: tables, plots, protocols, calculators and the rest below.</li>
+        <li><b>Templates</b>: ⋯ → <b>Save as template</b> asks for a name and <b>Who can use it</b> (just you, everyone in the lab,
+          or a project group); a name you already use asks before replacing that template. It keeps the page's kind (an Experiment
+          template makes Experiments) and is listed under <b>Start from</b> for that kind. <b>Structure only</b> keeps the headings,
+          steps and table headers and leaves out the results, ticks, readings, pictures and what was written under Results,
+          Observations or Conclusion. An <a href="ai-assistants.html">AI assistant</a> can make one too, once you approve it.</li>
+        <li>In the row at the top of the window, the page's place reads like a file path: the topics its topic sits in, its topic,
+          then the pages it sits in. Click the star there to make it a favourite. Click the topic to move
+          the page: search your topics, or type a new name to make one. The pages inside it move with it. Above the title is the
+          page's kind: click it to change it, which never moves the page. Hover there for <b>Add cover</b>, a picture across the top of
+          the page (uploaded, or one of the page's own pictures); <b>Change cover</b> and <b>Remove</b> are on the cover. The title
+          wraps onto as many lines as it needs. Under it are its date, status and tags; once other pages link to it, <b>Linked from</b>
+          lists them.</li>
+        <li>Write as in Notion: type <b>/</b> and a few letters of what you want (<code>/h2</code>, <code>/toggle</code>; Chinese words
+          work too, <code>/分栏</code>).
+          <ul>
+            <li><b>Heading 1–3</b>, <b>Bulleted list</b>, <b>Numbered list</b>, <b>Checklist</b>, <b>Quote</b> and <b>Divider</b>.</li>
+            <li><b>Callout</b>: a coloured box for what nobody should miss. Its icon picks the kind: note, tip, important, warning or
+              caution. <b>Warning</b> starts as one.</li>
+            <li><b>Toggle</b>: a line that opens to show what it hides, such as raw counts or the long version of a method. Click the
+              arrow to open or close it. That choice is yours alone and doesn't open it for anyone else.</li>
+            <li><b>2 columns</b> or <b>3 columns</b>: a gel picture beside its notes. Inside them, the bar above the toolbar adds a
+              column, removes one, or puts them back one under the other. On a phone they stack.</li>
+            <li><b>Colour and highlight</b> (also the <b>A</b> on the toolbar): colours the selected text, or the whole line when
+              nothing is selected. Typing <code>==text==</code> highlights it in yellow.</li>
+            <li><b>Page</b>: a new page inside this one, in the same topic, opened in a BioManager tab to write in. In the sidebar
+              it sits under this page; the arrow beside a page shows or hides the pages in it. <b>Link to page</b>, or typing
+              <code>[[</code>, finds a page that exists, or makes a new one named as you typed. <b>Turn into page</b> makes the line a
+              new page with its words as the title. A link to a page shows that page's title as it is now. Clicking it, or any link
+              to a page of the app, opens it in a BioManager tab; links to the web open in your browser. An attached file opens
+              in a browser tab of its own (pictures and PDFs show there, other files download); in the desktop app it is
+              saved, and you choose where.</li>
+            <li><b>Table of contents</b>: the page's headings, kept up to date, each one a link.</li>
+            <li><b>Date…</b> inserts a day you pick. <b>Reminder</b> adds a to-do to your calendar on the day and time you choose,
+              and writes a link to it in the page (⏰ and the date).</li>
+          </ul>
+          The formatting bar floats at the bottom of the window, in one row:
+          <ul>
+            <li>the text's style (text, headings, quote, code block) and lists;</li>
+            <li>bold, italic, strikethrough, colour and link;</li>
+            <li><b>Picture or file</b>, the timer, <b>Insert</b>, undo, redo and <b>Run</b>.</li>
+          </ul>
+          On a narrow screen it scrolls sideways.
+          All of it stays readable Markdown: a callout is GitHub's <code>&gt; [!WARNING]</code>, a toggle is
+          <code>&lt;details&gt;</code>, and columns are Pandoc's <code>::: column</code>, so an exported page reads anywhere.</li>
+        <li>Type <code>@</code> to link a mouse, plasmid, order or any inventory record — an antibody, a sample, a primer
+          (<code>@antibodies 5</code>), found by its name, catalogue number or lot (a lot or catalogue number typed in full, like
+          <code>@0012</code>, comes first; names such as <i>anti-β-actin</i> or <i>Waf1/Cip1</i> are found as written), a database by its
+          name (<code>@antib</code> offers <i>Antibodies</i>, and picking it lists its records), or a colleague (<code>@jordan</code>).
+          <code>@</code> alone lists first the records you made or changed in the last 30 days, so today's samples and reagents
+          are a key away. A colleague is shown in their colour, and hovering the name shows who they are: name, what they do, admin, member or guest,
+          email, project groups, and how long they've been in the lab. They're told they were mentioned, and an action item names
+          them. The page and a record then point at each other,
+          and the record lists the page under <b>Used in notebook pages</b>; a page an
+          <a href="ai-assistants.html">AI assistant</a> writes links its records the same way. A plasmid named what you typed comes
+          before the plasmids built on it, and when one database has many matches they fill the menu. The chip shows the
+          record's name only (<i>anti-p53</i>; a mouse shows its number), and in a table it wraps inside its cell; put the
+          cursor on it to see what you typed (<i>@antibodies 5 · anti-p53</i>) and change it. Hover over one for
+          its details; clicking it opens the record, and <b>↗</b> (or <kbd>⌘</kbd>/<kbd>Ctrl</kbd>-click) opens it in a new BioManager tab.</li>
+        <li><b>Daily log</b> (<i>Today</i>): made the first time you open it each day. Its <b>Plan</b> starts with what's on
+          your calendar that day (your events and to-dos, experiment and protocol steps, equipment you booked; a step links to its
+          experiment), then the lines your last log left unticked. Tick <b>Open the notebook on each day’s log</b> under the
+          box at its top that logs a line, and the first time you open the notebook each day it makes that day's log and opens it; after that the
+          notebook opens on its home as before.</li>
+        <li>Meeting notes: a meeting series is kept in the <a href="calendar.html">calendar</a>
+          (<b>New event → Meeting</b>), with its presenter rotation; <b>Notes for the next meeting</b> there makes the meeting's page here,
+          shared with everyone in it. Action items in any page (<code>- [ ] @name …, due …</code>) go to that person's to-dos, with ⋯ →
+          <b>Send @name tasks as to-dos</b>.</li>
+        <li>An AI assistant you connected can add lines to the <b>Log</b> of today's daily log, once you approve them
+          (<a href="ai-assistants.html">AI assistants</a>). If the page is open, the line
+          appears in it within a few seconds.</li>
+      </ul>
+      <h2 id="reading">Paper notes and Reading</h2>
+      <ul>
+        <li>A <b>Reading</b> page (start one with <b>Paper notes</b>) keeps the paper's <b>Authors</b>, <b>Journal</b>, <b>Year</b>,
+          <b>DOI</b>, <b>Link</b> and <b>Zotero</b> link as rows under its title; click a row to type in it. The ↗ beside the DOI,
+          the link or the Zotero link opens it; the Zotero one opens the item in Zotero on your computer.</li>
+        <li><b>Fill in</b>: paste a DOI, a doi.org link, or the item copied from Zotero and press <kbd>Enter</kbd>, and the rows and an
+          empty title are filled in. In Zotero, set <b>Settings → Export → Item Format</b> (Quick Copy) to BibTeX, RIS or CSL JSON, select
+          the paper and press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> (<kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> on a Mac).
+          CSL JSON also brings the Zotero link. A DOI on its own is looked up at Crossref, which needs the internet; pasting from
+          Zotero doesn't. <b>Paper</b> in New page does the same before the page is made, and names the page after the paper.
+          When the DOI is already in your Reading (your paper notes and those shared with you), a line names that paper, with a
+          link, and <b>Create page</b> waits once so you can read it; press it again to make another. <b>Fill in</b> says so
+          too.</li>
+        <li>Give a paper notes a <b>cover</b>: its key figure, uploaded or picked from the pictures in the page.</li>
+        <li>Keep the paper itself with its notes: on the <b>PDF</b> row, click <b>Add PDF</b>, or drop the PDF on the row. Its name then
+          opens it in a tab of its own (in the desktop app, it is saved where you choose); <b>Replace</b> and <b>Remove</b> are beside it.
+          Whoever may open the note may open its PDF, and no one else. Only a PDF goes there, up to the server's upload limit.</li>
+        <li><b>Reading</b> in the notebook's sidebar lists every paper and talk you can open, yours and those shared with you, as
+          cards with their covers, how many beside the title and the first hundred or so at a time (<b>Show more</b> below them for the
+          rest). A paper whose PDF is kept has a <b>PDF</b> mark on its card. <b>Papers</b> and <b>Talks</b> narrow it, as do
+          <b>With a PDF</b> and <b>Without a PDF</b>, and the picture button shows every picture in them
+          instead, so you can find a paper by a figure you remember; click one to open its page. Papers with no pictures yet (as
+          those just brought in from Zotero) stay listed as cards under it. The search reads titles,
+          authors, journals, DOIs, tags and the captions of pictures, and the words inside the papers' PDFs: a paper found in its
+          PDF shows the sentence and its page under its card; click that to open the PDF at that page. Each word you type finds the
+          words it begins (<i>perfus</i> finds perfused and perfusion), and all of them must be on one page. The notebook's own search
+          finds a paper by its authors, its DOI and its PDF too. A PDF is read as it is added, from Zotero too; a scanned one
+          (pictures of pages) has no words to search, and its note says so. Text in scanned pages isn't recognised.</li>
+        <li><b>Ask this paper</b>, beside the PDF's name, opens the AI panel to ask about it (<i>how did they perfuse, and at
+          what rate?</i>): it reads the paper's Methods or the pages it needs, and gives each number with its quote and page.
+          <b>Draft a protocol</b>, beside it, has the AI turn the paper's Methods into a protocol for you to approve, each step
+          over the sentence it came from. The AI can search all your papers too, from any page:
+          <a href="ai-assistants.html#papers">Your papers</a>.</li>
+        <li><b>Paper notes from Zotero</b>: each paper you add to Zotero can become a paper note by itself. On zotero.org, open
+          <b>Settings → Security → Create new private key</b>, tick <b>Allow library access</b> (and read access to groups, for a lab
+          group library), and save. In BioManager, <b>Zotero</b> on the Reading page: paste the key, <b>Connect</b>, then pick the
+          <b>Library</b>, a <b>Collection</b> (a collection called <i>BioManager</i>, say, so only the papers you put there get
+          notes) and the <b>Topic</b> the notes go in. From then on, a paper added there becomes a note the next time you open
+          the notebook, with its details, abstract and tags filled in; <b>Check now</b> looks at once. <b>Also the papers already
+          there</b> makes notes for those too. A paper gets one note, ever, even if you change it in Zotero or delete its note.
+          The paper's PDF comes too, into the note's <b>Paper</b> slot, and comes again only when Zotero has a new file for it;
+          a PDF you put there, or took off, yourself stays as you left it. Only PDFs Zotero stores on zotero.org come (not files
+          synced through WebDAV, or linked files): untick <b>Bring PDFs</b> to keep them off the lab's server. What you highlight,
+          underline or comment in Zotero's PDF reader is added under <b>Highlights</b> in the note: the text quoted with its page,
+          your comment under it. New ones are added as you make them; what you write in that section stays, and a highlight you
+          change in Zotero afterwards isn't brought again. Highlights saved inside the PDF file by other readers don't come.
+          Zotero has to sync to zotero.org, and the computer or server running BioManager has to reach it.
+          <b>Disconnect</b> forgets the key and keeps the notes.</li>
+        <li><b>Cite a paper</b> in any page: type <code>[@</code>, or <code>/cite</code>, then a few letters of the title, an author,
+          the year or the DOI, and pick the paper. It goes in as <i>(Schultz et al., 1997)</i>, worked out from the paper note's
+          <b>Authors</b> and <b>Year</b> (one author: <i>Smith, 2024</i>; two: <i>Smith &amp; Lee, 2024</i>; a Chinese name whole: <i>王小明 等, 2024</i>;
+          no year: <i>n.d.</i>), so correcting the note
+          corrects every citation of it. Point at a citation to see the whole reference; click it to open the paper's note, which lists
+          the pages citing it under <b>Linked from</b>. <code>/references</code> adds a <b>References</b> block that lists every paper
+          the page cites, in the order first cited, kept up to date as you write.</li>
+      </ul>
+      <h2 id="experiments-and-protocols">Experiments and protocols</h2>
+      <ul>
+        <li><b>Experiments</b>: aim, setup, samples and lot numbers, steps, results and a summary. <b>Start experiment</b>, beside the status,
+          and <b>Finished</b> stamp the times; running experiments are listed at the top of the sidebar. (The colony's <b>Experiments</b> tab groups the animals.)</li>
+        <li><b>Colony experiment</b> (<code>/experiment</code>) shows an experiment on any of your animals in the page: each day's manipulation, the
+          reagent and lot it used (<i>(expired)</i> when the lot was past its expiry that day), when it was done and by whom, the amount each mouse got, and the body weights as a table and a chart (grams or % of the first
+          weight, with the manipulation days marked). When the experiment has other measures beside its main readout (an ELISA a plate
+          filled), a button for each switches the table and chart to it, and the page keeps the one you picked. It stays up to date; <b>Freeze a copy</b> keeps what it shows now in the page,
+          so later changes to the experiment don't alter your record. On the experiment itself, <b>Add to notebook</b> makes your
+          page for it with this block already in.</li>
+        <li><b>Protocols</b> with numbered versions. <b>Start experiment</b>, in the protocol's bar, copies the steps as a checklist and records the
+          version; <b>Run mode</b> takes you through it at the bench, one step at a time. <b>Compare with a paper</b> has the AI
+          set the steps beside the Methods of the paper the protocol cites, with the paper's words for each difference. What is written for a step is shown with it,
+          as it reads in the page: its sub-bullets and notes, and a table, picture, callout or calculator under it, such as the
+          master mix for that step. Put it after the step and before the next one; a heading (or a line, <code>---</code>) ends it, so
+          the Results table and the Notes stay out. Change it in the page. An
+          <a href="ai-assistants.html#captures">AI assistant</a> can write up a run the same way, from your notes or captures.</li>
+        <li><b>Protocols</b> in the sidebar opens the lab's protocols as a page, laid out as the notebook's home: each protocol a card
+          with a sketch of its steps, its version (or <i>Draft</i>), who keeps it and when it last changed. Search them, open one to
+          read or change it, or make one with <b>New protocol</b>. A protocol is kept here wherever you start it: <b>New page →
+          Protocol</b> in a topic, or <b>P</b> on the notebook's home, puts it in Protocols too. Protocol pages kept in a topic
+          from before, and any page tagged <i>#protocol</i>, are listed under <b>In your topics</b>, each saying which topic, with
+          <b>Move to Protocols</b> to keep it here with the rest. <b>Timelines on the calendar</b> lists the calendar's protocols,
+          steps counted in days from a day 0: <b>Start</b> one, open one to edit it, or make a <b>New timeline</b>. Sort them into folders: <b>New folder</b>, then drag a protocol onto it, or pick its
+          folder with the folder button on its card or in the protocol's own bar. Pick a folder's icon when you make it, and change
+          its name or icon with <b>Edit folder</b> inside it. Folders are shared with the whole lab; you file
+          the protocols you can edit. Below are a dozen common protocols built in: open one to read it, and <b>Copy</b> it to make
+          your own. In a page, <code>/protocol</code> lists the same protocols beside it, folder by folder, to insert one. Your
+          protocols live here rather than in <i>Inbox</i>.</li>
+      </ul>
+      <h2 id="data-and-calculators">Data and calculators</h2>
+      <ul>
+        <li><b>Data sheets</b>: paste from Excel or a CSV, add formula columns, and get a plot (bar, dot, box, scatter, line) with error
+          bars, a fitted line and a t-test, Mann–Whitney or ANOVA. Paste a log with its headers (time down the first column, readings
+          such as temperature and pressure beside it) and it is drawn as a line over time; <b>Y</b> picks the reading. <b>Plate reader</b> and <b>qPCR</b> blocks read concentrations off a
+          standard curve and ΔΔCt fold changes.
+          A column's kind (<i>Aa</i> text, <i>123</i> number, <i>ƒx</i> formula) is the small mark at the end of its name, and a
+          number's unit sits beside the name (<i>dF/F %</i>); both show in full when you point at the column.</li>
+        <li><b>Formulation</b> (<code>/formulation</code>): what goes into a reaction or a batch, by mass. In <b>Component</b>, type a
+          chemical's name, abbreviation or CAS number and pick it from the lab's <a href="samples-and-orders.html">Chemicals</a>
+          database: its molecular weight, purity, density and lot come with it, and the chemical's <b>Used in notebook pages</b> lists
+          the page. Type the <b>Mass</b> you weigh and <b>Moles</b> gives the moles. Mark one row as the basis (the round button
+          beside <b>Equiv.</b>) and give the others in equivalents: the mass to weigh follows, and changes when the basis does.
+          Each row shows its <b>wt %</b>, a liquid its volume, and the total is underneath. A by-product given off, such as the
+          water of a condensation, is a negative mass: its moles still show, and the total is then the net, what the batch
+          weighs, with what went in and what came off beside it. <b>Make</b> at the top scales every row to a new total (type
+          <i>1 kg</i>), as <b>½×</b>, <b>2×</b> and <b>10×</b> do; rows in equivalents follow. <b>Load from library</b> brings in
+          one of the lab's formulations from <b>Recipes</b>, or type its name at the top and pick it: it is a copy, so change the
+          amounts or add and remove materials here and the library's stays as it was. The block then says <i>Based on PET</i>,
+          and <i>(changed)</i> once you have changed it; making more or less of it doesn't count. <b>Save to library</b> keeps
+          this one there.</li>
+        <li><b>Samples</b> (<code>/samples</code>): what the experiment made, stored in one of the lab's
+          <a href="samples-and-orders.html">Samples</a> databases. Pick the database in <b>Store in</b>, and in <b>Name goes in</b>
+          which of its columns a sample's name goes in (Notes, unless it has a column for it). Each row is a Sample ID, a name
+          and a type; leave the ID empty and the sample is named after its type, as <i>T3</i>. <b>Store</b> adds the samples,
+          with this page as their source and today as the day collected: each row then links to its record, and the sample
+          lists the page under <b>Used in notebook pages</b>. A row the database refuses says why, and the others are stored.
+          A page made into a template keeps the database and each row's name and type, not the samples stored.</li>
+        <li><b>Buffer recipes</b> scale with the volume; common buffers are built in and the lab's own are shared. <b>Recipes</b> in
+          the sidebar opens them, each a card with its volume, pH and what goes in it: open one to change it, make one with <b>New recipe</b>, sort them into folders as protocols are,
+          or <b>Save a copy</b> of a built-in one. <b>New recipe</b> asks how it is made: <b>By volume</b>, a buffer or medium, or
+          <b>By mass</b>, a formulation of chemicals, which opens as a Formulation does and whose card shows the mass it makes.
+          <b>Load from library</b> in a recipe block lists the buffer recipes by folder. <b>Calculators</b>
+          for dilution, molarity, master mix, serial dilution, ligation, cells, gels, DNA/RNA and <b>Protein (A₂₈₀)</b>: paste the
+          sequence (or give ε and MW) and the reading, and it gives µM and mg/mL. Durations in a step get a
+          <b>⏱</b> timer, named from the step's own words; time points (<i>6, 24, 48 h</i>, <i>at 24 h</i>, <i>the 48 h samples</i>) don't. Times on a page (<i>started
+          16:00</i>) are on the lab's clock, whatever your computer's time zone.</li>
+      </ul>
+      <h2 id="signing">Signing a page</h2>
+      <p>When a page should be the record of your work, <b>Sign</b> it — your choice, page by page; nothing asks you to. You confirm who
+        you are (your password, or your user name if you sign in with Google or Microsoft) and what signing means. Its exact text is
+        fingerprinted and kept as a version, any live experiment in it is frozen as it is then, and the page is locked: nobody can change
+        or delete it. A lab mate can <b>Witness</b> it. To change it, its owner <b>Amends</b> it with a reason; the reason and every
+        signature stay with the page, each showing whether the page still reads as it did when signed.</p>
+      <h2 id="working-together">Working together</h2>
+      <p>Share a page to read or edit, with people, everyone in the lab or a <a href="project-groups.html">project group</a>; editors type in it
+        at the same time. A page's pictures and files go with it: only the people who can open the page can open them. Comments on a passage, with <code>@name</code> telling that
+        person (switch these notices off under <b>Settings → Notifications</b>). <b>Version history</b> keeps every editing session to
+        compare or restore. <b>Share</b>, <b>Comments</b>, <b>Sign</b> and <b>History</b> are in the row at the top of the page; each
+        opens on the right, and the list of pages folds away while it is open. <b>Tags and search</b> work across every page you can open.</p>
+      <p><b>Share a whole topic</b> the same way: <b>Share</b> on the topic's page, or <b>Share with lab mates…</b> in its <b>•••</b>.
+        Everyone it is shared with can open its pages and the topics inside it, including pages you add later; with <i>can edit</i>
+        they can write in them and add pages, which stay yours. They find it under <b>Shared with me</b> at the top of their
+        sidebar, with your name beside it, and are told when you share it. Only you rename, move or delete it.</p>
+      <h2 id="utilities">Utilities</h2>
+      <p><b>Utilities</b>, under Notebook in the sidebar, holds the bench calculators and reference tables. Type in the search at
+        the top what you are doing, in the bench's words: <i>c1v1</i>, <i>nanodrop</i>, <i>× g</i>, <i>MOI</i>, <i>稀释</i>; a typo or a
+        plural still finds it, and a chemical's name (<i>MgCl2</i>) opens <b>Make a solution</b> with it filled in. Or type the sum
+        itself: <i>10 mM to 50 µM in 1 mL</i> or <i>1:1000 in 5 mL</i> shows the answer under the search before you open anything, and
+        <i>4000 rpm</i> or <i>12000 x g</i> opens <b>rpm ↔ × g</b> with it filled in. Under the search every tool is a tile saying what it
+        works out; the buttons above them (<b>Solutions</b>, <b>DNA &amp; cloning</b>, <b>PCR &amp; qPCR</b>…) show one kind at a time.
+        <b>Pin</b> a tool to keep it at the top with its last answer; the ones you opened last are under <b>Recent</b>.</p>
+      <p>A tool opens on a worked example, with the answer beside what you type, and changes as you type. Where a tool can work out
+        more than one thing, <b>Work out</b> says which (the stock volume, or the final concentration); tools that do related jobs
+        have modes along the top. Each remembers what you last typed on this computer, and the last few sums under
+        <b>Recent sums</b>, to have one back with a click; <b>Reset</b> goes back to the example, and
+        <b>Copy</b> takes the answer, tables too, to paste into a notebook page or a sheet.</p>
+      <dl class="gdl">
+        <dt>Solutions</dt><dd><b>Make a solution</b>: what to weigh for a molarity, a percent, from a concentrated liquid (37 % HCl,
+          glacial acetic acid, 50 % NaOH) or in another hydrate or salt; <b>Dilute (C₁V₁)</b>, which also goes between mg/mL and µM
+          when you give the MW, and takes × stocks; <b>Serial dilution</b>, by a round transfer (10 µL into 90 µL) or a fold per
+          step; <b>Buffer at a pH</b>: what to weigh and how much concentrated acid or base to titrate with, or the two phosphate
+          salts, at the temperature you use it. Type a chemical's name or formula to fill its molecular weight (<i>MgCl2·6H2O</i>
+          and <i>magnesium chloride hexahydrate</i> are the same one). The lab's own come first: its
+          <a href="samples-and-orders.html">Chemicals</a> database, by name or abbreviation. One it doesn't know leaves the weight for you to type.</dd>
+        <dt>DNA &amp; cloning</dt><dd>DNA / RNA concentration and purity from A₂₆₀; ng ↔ pmol ↔ copies (and ng/µL to nM); primer Tm,
+          the annealing temperature and extension time for Taq or Q5/Phusion, and the water to resuspend; a restriction digest;
+          ligation, with the whole reaction; HiFi/Gibson assembly; agarose gels.</dd>
+        <dt>PCR &amp; qPCR</dt><dd>Master mixes; ΔΔCt from a pasted table of Ct values (sample, gene, Ct; replicates averaged, fold
+          change ± SD) or from four numbers; qPCR efficiency from a standard curve; equal RNA or DNA input for an RT.</dd>
+        <dt>Protein</dt><dd>Concentration from A₂₈₀, with ε and MW from the sequence (cysteines paired or reduced); a BCA, Bradford or
+          ELISA curve read off for your samples, replicates averaged; equal loading for a gel; SDS-PAGE recipes, from the usual stocks or, under
+          <b>Your own recipe</b>, your lab's (40 % acrylamide, another Tris, a 4 % stack), which it keeps for next time; concentrating
+          and dialysis.</dd>
+        <dt>Cell culture</dt><dd>Counting cells; seeding plates; splitting so a flask is ready on the day, and doubling time; drug
+          and vehicle, one dose or a dose series that keeps the DMSO the same in every well; transfection, scaled or for lentivirus
+          packaging; virus for an MOI, and the titer from a dilution series; freezing down; antibiotics for selection.</dd>
+        <dt>Bacteria &amp; yeast</dt><dd>OD₆₀₀ to cells, diluting back, and the time to an OD; antibiotics for media, and LB, agar and
+          antibiotic to pour plates.</dd>
+        <dt>Bench &amp; animals</dt><dd>rpm ↔ × g, from one of <b>the lab's rotors</b> (anyone in the lab adds them once, with the radius
+          and top speed); a <b>dosing sheet</b> that turns a list of animals and weights into µL each and the solution to make; sample
+          size per group.</dd>
+      </dl>
+      <p><b>The lab's own</b>: a calculation your lab does that isn't here becomes a tool of its own. <b>Make a tool</b> on that card,
+        give it a name, its inputs (a short name to use in formulas, a label, a unit and an example value) and its answers, each a
+        formula over those names: <i>culture * want / (stock - want)</i>. A formula takes numbers, + − * / ^, brackets, <i>pi</i> and
+        sqrt, ln, log10, log2, exp, abs, round, min, max and pow; an answer given a name can be used by the answers after it. The
+        preview works it out as you type and marks a formula it can't read. Everyone in the lab finds it in the search and the card;
+        the person who made it, or an admin, can <b>Edit</b> or delete it. Units are labels, so keep the numbers in the units you name.</p>
+      <p><b>Reference</b> tables: plates and flasks, buffer pKa, stocks and antibiotics (what each is dissolved in and how it keeps),
+        agarose % by size, DNA ladders, concentrated reagents and molecular weights. A link to a tool (<code>…/utilities#dilute</code>)
+        opens it.</p>
+      <figure class="gshot"><a href="../assets/screenshots/utilities.webp" target="_blank" rel="noopener" title="Open full size"><img src="../assets/screenshots/utilities.webp" alt="Utilities: the search, pinned tools with their last answers, and every calculator as a tile by kind" loading="lazy" width="2000" height="1250"></a><figcaption>Utilities</figcaption></figure>
+    <!-- /page -->
+      <nav class="pager" aria-label="Previous / Next"><a class="prev" href="experiments.html"><small>Previous</small>Experiments</a><a class="next" href="sign-a-notebook-page.html"><small>Next</small>Sign a notebook page</a></nav>
+      <div class="helpful" data-pagefind-ignore>
+        <span>Was this page helpful?</span>
+        <button type="button" data-helpful="yes" aria-pressed="false">Yes</button>
+        <a class="btn btn-small" data-helpful="no" href="https://github.com/gaspolymerase/biomanager/issues/new?title=Guide: Notebook%20and%20utilities&amp;body=Page: https://biomanager.org/guide/notebook%0A%0AWhat%20was%20unclear%20or%20missing:" target="_blank" rel="noopener">No</a>
+      </div>
+  </main>
+  <nav class="docs-rail" aria-label="On this page">
+      <p>On this page · 28 min read</p>
+      <ol>
+        <li class="lvl2"><a href="#pages">Pages</a></li>
+        <li class="lvl2"><a href="#reading">Paper notes and Reading</a></li>
+        <li class="lvl2"><a href="#experiments-and-protocols">Experiments and protocols</a></li>
+        <li class="lvl2"><a href="#data-and-calculators">Data and calculators</a></li>
+        <li class="lvl2"><a href="#signing">Signing a page</a></li>
+        <li class="lvl2"><a href="#working-together">Working together</a></li>
+        <li class="lvl2"><a href="#utilities">Utilities</a></li>
+      </ol>
+    </nav>
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-about">
+        <div class="brand"><img src="../assets/icon.svg" alt="" width="22" height="22">BioManager</div>
+        <p>BioManager is free and open source. If it helps your lab, a star on GitHub helps other labs find it; an issue there tells us what to fix or build next.</p>
+        <div class="footer-btns">
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager"><svg class="star" width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#star"/></svg>Star on GitHub</a>
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager/issues/new/choose"><svg width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#github"/></svg>Send feedback</a>
+        </div>
+      </div>
+      <nav class="footer-cols" aria-label="Site map">
+        <div>
+          <p class="footer-h">Product</p>
+          <ul>
+            <li><a href="../features.html">Features</a></li>
+            <li><a href="../download.html">Download</a></li>
+            <li><a href="../server.html">Run it for your lab</a></li>
+            <li><a href="../bioanalyst.html">BioAnalyst</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/releases">All releases</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">Learn</p>
+          <ul>
+            <li><a href="../guide.html">User guide</a></li>
+            <li><a href="../guide/try-it-first.html">Try it first</a></li>
+            <li><a href="../guide/coming-from-excel.html">Coming from Excel</a></li>
+            <li><a href="../guide/troubleshooting.html">Troubleshooting</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">Project</p>
+          <ul>
+            <li><a href="https://github.com/gaspolymerase/biomanager">Source on GitHub</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 licence</a></li>
+            <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="../terms.html">Terms</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <p class="footer-legal">Released under the <a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 licence</a>. Icons from <a href="https://lucide.dev">Lucide</a> (ISC licence), with the lab's own drawn for BioManager. Text in <a href="https://vercel.com/font">Geist</a> (SIL Open Font Licence). The people and records in the screenshots and clips are made up.</p>
+  </div>
+</footer>
+<script src="../site.js?v=e2f2c57af9"></script>
+</body>
+</html>

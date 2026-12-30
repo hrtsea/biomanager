@@ -1,0 +1,27 @@
+[
+  {
+    "view": "文档",
+    "triggers": 3,
+    "menus": [
+      {
+        "trigger": "dropdown:Export ▾",
+        "texts": [
+          "CSV (.csv)",
+          "Print / PDF…",
+          "title=Export the current list to CSV",
+          "title=Print / Save as PDF"
+        ]
+      },
+      {
+        "trigger": "sort:",
+        "texts": [
+          "Sort by",
+          "No sort applied. Click",
+          "+ Add sort column",
+          "below.",
+          "title=Close"
+        ]
+      }
+    ]
+  }
+]

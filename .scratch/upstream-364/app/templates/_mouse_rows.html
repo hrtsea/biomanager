@@ -1,0 +1,10 @@
+{#- The mouse sheet's rows: drawn in its page (colony.html) and, for a
+    sheet the server pages, fetched by data-table.js from /colony/mice/rows
+    (app.py, colony_mouse_rows, fragment=True). The same context either way:
+    `sheet_rows` are the rows to draw, `sheet` the sheet's choices. -#}
+{% import "_sheet.html" as sheet_ui with context %}
+{# The rows themselves are written by app/mouse_rows.py (app.mouse_rows_html). #}
+              {# In Chromium, its cells drawn as text until used (app.py, as_text_cells; static/text-cells.js), #}
+              {# by the writer itself, which knows each field's attributes. #}
+              {{ mouse_rows_html(sheet_rows, sheet, custom_columns, custom_columns_all, fragment, text_cells_on(), sheet_ui.custom_cell, icon) }}
+              {# (as the filter drew them, to the byte) #}

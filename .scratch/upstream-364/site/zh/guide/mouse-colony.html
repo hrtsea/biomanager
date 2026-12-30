@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Language" content="zh-CN">
+  <title>小鼠鼠群 — BioManager 用户指南</title>
+  <meta name="description" content="小鼠、笼、产仔和繁殖，从出生到断奶分笼。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfdfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1413" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://biomanager.org/zh/guide/mouse-colony">
+  <link rel="alternate" hreflang="en" href="https://biomanager.org/guide/mouse-colony">
+  <link rel="alternate" hreflang="zh-CN" href="https://biomanager.org/zh/guide/mouse-colony">
+  <link rel="alternate" hreflang="x-default" href="https://biomanager.org/guide/mouse-colony">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BioManager">
+  <meta property="og:url" content="https://biomanager.org/zh/guide/mouse-colony">
+  <meta property="og:title" content="小鼠鼠群 — BioManager 用户指南">
+  <meta property="og:description" content="小鼠、笼、产仔和繁殖，从出生到断奶分笼。">
+  <meta property="og:image" content="https://biomanager.org/assets/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="preload" href="../../assets/fonts/Geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../style.css?v=71f7ef363d">
+</head>
+<body class="docs-page">
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../"><img src="../../assets/icon.svg" alt="" width="28" height="28">BioManager</a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="../features.html">功能</a>
+      <a href="../server.html">为实验室部署</a>
+      <a href="../guide.html" aria-current="page">用户指南</a>
+      <a href="../bioanalyst.html">BioAnalyst</a>
+    </nav>
+    <a class="nav-gh" href="https://github.com/gaspolymerase/biomanager" aria-label="BioManager 的 GitHub 仓库"><svg aria-hidden="true"><use href="../../assets/icons.svg?v=0b14603361#github"/></svg><span>GitHub</span></a>
+    <a class="lang-link" href="../../guide/mouse-colony.html" hreflang="en" lang="en" data-lang="en">English</a>
+    <a class="btn btn-small btn-primary" href="../download.html">下载</a>
+  </div>
+</header>
+
+<div class="wrap docs">
+  <aside class="docs-nav" aria-label="目录">
+    <button type="button" class="docs-search" data-search data-pagefind="../../pagefind/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>搜索用户指南</span><kbd>/</kbd>
+    </button>
+    <details class="docs-toc" open>
+      <summary>目录</summary>
+      <ol>
+        <li class="docs-group"><span>入门</span>
+          <ol>
+            <li><a href="../guide.html">指南首页</a></li>
+            <li><a href="what-it-is.html">BioManager 是什么</a></li>
+            <li><a href="coming-from-excel.html">从 Excel 过来</a></li>
+            <li><a href="install.html">安装与设置</a></li>
+            <li><a href="try-it-first.html">先试一遍</a></li>
+            <li><a href="bring-your-lab-in.html">把实验室搬进来</a></li>
+            <li><a href="import-from-excel.html">从 Excel 导入</a></li>
+            <li><a href="home-page.html">首页</a></li>
+          </ol></li>
+        <li class="docs-group"><span>日常操作</span>
+          <ol>
+            <li><a href="sheets.html">在表格里工作</a></li>
+            <li><a href="many-at-once.html">批量操作</a></li>
+            <li><a href="finding-things.html">查找</a></li>
+            <li><a href="undo-and-history.html">撤销与历史</a></li>
+            <li><a href="notifications.html">通知</a></li>
+            <li><a href="keyboard-shortcuts.html">快捷键</a></li>
+          </ol></li>
+        <li class="docs-group"><span>小鼠鼠群</span>
+          <ol>
+            <li><a href="mouse-colony.html" aria-current="page">小鼠鼠群</a></li>
+            <li><a href="record-a-litter.html">记录产仔</a></li>
+            <li><a href="genotype-a-litter.html">鉴定一窝的基因型</a></li>
+            <li><a href="wean-a-litter.html">断奶分笼</a></li>
+            <li><a href="print-cage-cards.html">打印笼卡</a></li>
+            <li><a href="phones-and-cage-cards.html">在实验台：手机与笼卡</a></li>
+          </ol></li>
+        <li class="docs-group"><span>鱼、果蝇、植物及其他</span>
+          <ol>
+            <li><a href="zebrafish.html">斑马鱼</a></li>
+            <li><a href="flies-and-worms.html">果蝇和线虫</a></li>
+            <li><a href="plants.html">植物与大田作物</a></li>
+            <li><a href="any-organism.html">其他任意物种</a></li>
+          </ol></li>
+        <li class="docs-group"><span>分子生物学</span>
+          <ol>
+            <li><a href="plasmids.html">质粒、引物与菌种</a></li>
+          </ol></li>
+        <li class="docs-group"><span>样本与采购</span>
+          <ol>
+            <li><a href="samples-and-orders.html">样本、试剂、抗体、病毒</a></li>
+            <li><a href="receive-an-order.html">订单到货入库</a></li>
+          </ol></li>
+        <li class="docs-group"><span>实验与记录本</span>
+          <ol>
+            <li><a href="experiments.html">实验</a></li>
+            <li><a href="notebook.html">实验记录本与工具</a></li>
+            <li><a href="sign-a-notebook-page.html">签名实验记录</a></li>
+          </ol></li>
+        <li class="docs-group"><span>日程安排</span>
+          <ol>
+            <li><a href="calendar.html">日历</a></li>
+            <li><a href="book-equipment.html">预约仪器</a></li>
+          </ol></li>
+        <li class="docs-group"><span>实验室协作</span>
+          <ol>
+            <li><a href="who-can-do-what.html">谁能做什么</a></li>
+            <li><a href="project-groups.html">项目组</a></li>
+            <li><a href="people-and-guests.html">成员与访客</a></li>
+            <li><a href="invite-someone.html">邀请成员</a></li>
+            <li><a href="lab-setup.html">实验室设置</a></li>
+          </ol></li>
+        <li class="docs-group"><span>你的数据</span>
+          <ol>
+            <li><a href="your-data.html">数据与备份</a></li>
+            <li><a href="restore-a-backup.html">从备份恢复</a></li>
+            <li><a href="scripts-and-api.html">脚本与 API</a></li>
+          </ol></li>
+        <li class="docs-group"><span>AI 助手</span>
+          <ol>
+            <li><a href="ai-assistants.html">AI 助手</a></li>
+            <li><a href="ai-panel.html">AI 面板</a></li>
+            <li><a href="connect-an-ai-assistant.html">连接 AI 助手</a></li>
+          </ol></li>
+        <li class="docs-group"><span>帮助</span>
+          <ol>
+            <li><a href="troubleshooting.html">疑难解答</a></li>
+            <li><a href="feedback.html">反馈</a></li>
+          </ol></li>
+      </ol>
+    </details>
+  </aside>
+  <main class="docs-main" data-pagefind-body>
+    <!-- page -->
+    <p class="eyebrow">数据库</p>
+    <h1>小鼠鼠群</h1>
+    <p class="summary">小鼠、笼、产仔和繁殖，从出生到断奶分笼。</p>
+    <figure class="doc-clip"><div class="window"><video muted loop playsinline preload="none" width="1280" height="786" poster="../../assets/clips/census.webp" data-clip-src="../../assets/clips/census"></video></div></figure>
+      <h2 id="a-week">它对你每周的工作意味着什么</h2>
+      <p>鼠群运转靠的是一堆容易记错、又很烦人的日期：一窝什么时候够大可以鉴定基因型、什么时候必须断奶、哪个笼快挤了、
+        这些小鼠是谁的。BioManager 要做的，就是从你本来就知道的那一件事——出生那天——把这些日期都算出来，
+        并摆到当班的人面前。</p>
+      <table class="gtable">
+        <tr><th>产仔</th><td>日期只记一次（<a href="record-a-litter.html">记录产仔</a>）。基因型鉴定和断奶日期据此算出，
+          出现在<a href="home-page.html">首页</a>和<a href="calendar.html">日历</a>上——两处是同一份列表，谁也不用再自己记一本。</td></tr>
+        <tr><th>够大可以做基因型鉴定了</th><td>几下点击就把一窝变成每只一条记录
+          （<a href="genotype-a-litter.html">鉴定一窝的基因型</a>），各自带耳标和结果，而不是让你重新敲一遍表格。</td></tr>
+        <tr><th>断奶那天</th><td><a href="wean-a-litter.html">断奶分笼</a>按性别把幼鼠分进新笼，仍然关联着它们来自的那一窝，
+          并腾空配种笼。新笼的笼卡打印出来时，基因型已经印在上面
+          （<a href="print-cage-cards.html">打印笼卡</a>）。</td></tr>
+        <tr><th>在动物房里</th><td>用手机扫笼卡上的二维码就能打开那个笼，戴着手套也能记体重或写一句备注，
+          走出房间前就已经进了记录（<a href="phones-and-cage-cards.html">在实验台</a>）。</td></tr>
+      </table>
+      <p>你不用再做的事：把断奶日期记在脑子里或墙上的挂历、把一窝重新敲进表格、断奶后手写笼卡，
+        以及追问某个笼里的小鼠是谁的——每条记录都写着负责人，也写着<a href="who-can-do-what.html">谁可以改它</a>。</p>
+
+      <p>顶部的标签页：<b>小鼠</b> （Mice）、<b>笼</b> （Cages）、<b>窝</b> （Litters）、<b>种鼠</b> （Breeders）、<b>实验</b> （Experiments）、<b>品系</b> （Strains）和
+ <b>下拉选项</b> （Dropdowns）。<b>我的鼠群 / 我的项目组 / 共享 / 全实验室</b> （My colony / My groups / Shared / Everyone）开关改变的是你<i>看到</i>什么，而不是你能
+        编辑什么：<i>我的鼠群</i>是你自己的加上你参与的共享笼，<i>我的项目组</i>是你所在<a href="project-groups.html">项目组</a>的，
+        <i>共享</i>只显示共享笼，<i>全实验室</i>显示所有笼。笼列表上方的 <b>全部</b> （All）、<b>在用</b> （Active，有活鼠的笼）和每种用途各一个的按钮，
+        只显示那类笼。用途按钮只列出还有活鼠的笼，过去的笼不会挤在里面；要看它们，点 <b>全部</b>。</p>
+      <figure class="gshot"><a href="../../assets/screenshots/mice.webp" target="_blank" rel="noopener" title="查看原图"><img src="../../assets/screenshots/mice.webp" alt="小鼠表格" loading="lazy" width="2000" height="1250"></a><figcaption>小鼠表格</figcaption></figure>
+
+      <h2 id="racks-and-cages">笼架和笼</h2>
+      <p><b>笼 → 笼架视图 → 新建笼架</b> （Cages → Rack grid → New rack）：设置行数、列数和位置编号方式——<code>D7</code>、<code>4-7</code>、
+        <code>7D</code> 或 1 到 80，和实物笼架上的贴纸一样。没有位置的笼会留在<i>未放置</i>（Unplaced）里；把它们拖
+        上去。没有活鼠的空笼不列在那里，表格里仍能看到。每个笼都有用途、负责人、房间和笼里的小鼠。用途有：</p>
+      <ul>
+        <li><b>配种笼</b> （Breeding）：正在交配的笼。只有配种笼有 <b>产仔</b> （Litter born）、<b>基因型鉴定</b> （Genotyping）
+          和 <b>断奶</b> （Wean）。</li>
+        <li><b>种鼠笼</b> （Breeder）：实验室的种鼠，留着用来繁殖的小鼠。每个人负责维护其中一部分，所以种鼠笼默认与实验室共享，
+          除非负责人改为个人；<b>种鼠</b> （Breeders）标签页列出这些笼。</li>
+        <li><b>实验笼</b> （Experiment）：用于实验的小鼠。</li>
+      </ul>
+      <p>管理员可以在 <b>配置 → 笼的用途</b> （Configure → Cage purposes）里修改这份列表（也可以在 <b>下拉选项</b> （Dropdowns）标签页改，是同一份），
+        在那里加的每个用途都会在笼列表上方多一个按钮，并有自己的颜色（配种笼 青绿，种鼠笼 绿色，实验笼 蓝色）。笼里有活鼠时才算 <b>在用</b> （Active）。选中笼可以设置用途或负责人、移动，
+        或把空笼 <b>退役</b> （Retire）：退役的笼会移出鼠架，并清除用途。</p>
+      <p>笼有三种显示方式。<b>表格</b> （Table）：每笼一行，小鼠列在下面（可直接编辑），还有操作按钮；
+        <i>产仔</i>（Litter born）和<i>断奶到期</i>（Wean due）紧跟在小鼠后面，什么时候该断奶一目了然。直接改写笼号就能
+        重新编号（小鼠跟着走；与其他笼重号会被拒绝）。<i>笼卡编号</i>（Card ID，动物房自己笼卡上的编号）和笼的<i>备注</i>（Note）默认隐藏，好让表格在笔记本屏幕上放得下：在 <b>列</b> （Columns）里勾选即可显示（不论是否显示，搜索都能找到它们）。
+        笼里小鼠显示的转基因列与 <b>小鼠</b> （Mice）标签页一致：在那里的 <b>列</b> （Columns）里显示或隐藏<i>转基因 3</i>、<i>4</i>，
+        笼这边也跟着变。<b>全部收起</b> （Close all）把每个笼折叠成一行（页面会记住），<b>全部展开</b> （Open all）再展开；行首的箭头
+        或小鼠数量可以单独展开或收起一个笼。<b>卡片</b> （Cards）：每笼一张卡片——位置、用途、负责人、品系、断奶时间、笼里的小鼠和同样的
+        操作——有自己的搜索框和同样的筛选按钮，默认显示<i>在用</i>（Active）。<b>笼架视图</b> （Rack grid）：从正面看笼架。页面
+        会记住你上次用的方式。</p>
+      <figure class="gshot"><a href="../../assets/screenshots/rack-grid.webp" target="_blank" rel="noopener" title="查看原图"><img src="../../assets/screenshots/rack-grid.webp" alt="笼架视图" loading="lazy" width="2000" height="1250"></a><figcaption>笼架视图</figcaption></figure>
+      <p><b>一个位置上有两个笼。</b> 新笼常常在原来那个笼结束之前就放进了同一个位置，所以一个位置上可以有不止一个笼。
+        在笼的表单、表格、导入或助手的提议里把笼放到有笼的位置，都会照常放进去，并说明那里已经有哪个有活鼠的笼。
+        笼架视图显示最后放进去的那个笼（有活鼠的优先于空笼）；那里有两个或更多有活鼠的笼时，位置上标一个 <b>!</b>。
+        把鼠标移到 <b>!</b> 上或点一下，会列出这个位置上的所有笼，点其中一个就能打开它、移走或结束它。空笼和已结束的笼不算。
+        把笼拖到一个位置上，仍然是和那里显示的笼交换。</p>
+      <p><b>修改笼架的布局。</b> 笼的位置记的是第几行、第几列，位置的名称由笼架的布局决定。所以修改行数、列数或位置的编号方式
+        （在笼架视图上点 <b>编辑</b> （Edit））时，笼即使没有被移动，位置名称也可能变：把字母和数字对调，原来在 <code>F7</code>
+        的笼会显示成 <code>G6</code>。保存这样的修改之前，BioManager 会列出受影响的每个笼，以及它现在的位置和每种选择之后的位置，并问你：</p>
+      <ul>
+        <li><b>保留各自的位置名称</b> （Keep each position name，编号方式改变时默认选这个）：<code>F7</code> 仍是 F7，移到现在叫 F7 的格子。</li>
+        <li><b>各自留在原来的格子</b> （Keep each in the same cell）：笼留在原来的行和列，位置名称随之改变。</li>
+      </ul>
+      <p>新布局里没有它的名称或格子的笼（笼架变小时）会留在笼架上但没有位置，出现在<i>未放置</i>（Unplaced）里；对话框会数出这些笼，
+        以及会放有不止一个有活鼠的笼的位置。点 <b>取消</b> （Cancel）就什么都不保存。只改笼架的名称或把笼架变大，不会询问。
+        修改和移动是同一批操作，可以在 <b>批量操作记录</b> （Batch history）里一起撤销。鱼缸架、果蝇和线虫的架子、库存冻存盒和质粒盒也一样会询问。</p>
+
+      <h2 id="mice">小鼠</h2>
+      <ul>
+        <li><b>新建小鼠</b> （New mouse）添加一只，<b>批量添加</b> （Add many）添加一批新的（或载入用 <b>下载模板</b> （Download a template）做的 CSV），<b>从 Excel 导入</b> （Import from Excel）用于你已有的表格（<a href="bring-your-lab-in.html">方法</a>）。在批量添加里，笼号填 <code>new</code>
+          就把这一批放进一个新笼；同时有雌雄时，雌雄各进一个新笼，除非勾选<i>雌雄放在
+          同一个新笼</i>（Keep both sexes in one new cage）。在预览里，<code>new-2</code>、<code>new-3</code>……表示更多的新笼，如果某个新笼
+          会同时有雌雄，会特别指出。</li>
+        <li>小鼠和笼子的表单从窗口右侧滑出，表格仍在旁边。性别是一排按钮；先显示 <b>转基因 1</b> （Transgene 1），点 <b>添加转基因</b>
+          （Add a transgene）再加下一个。选了架子，<b>位置</b> （Position）下面就画出这个架子：点空位填入位置，小鼠的表单里也可以点一个笼子，把小鼠放进去。
+          <kbd>⌘</kbd>/<kbd>Ctrl</kbd> <kbd>↵</kbd> 保存。</li>
+        <li>要手动连着加好几只？勾上 <b>创建小鼠</b> （Create mouse）旁边的 <b>保存后再加一只</b> （Add another after this）。每次保存后表单不关，
+          品系、笼子、性别等都留着，自定义标识和备注清空，并显示下一个空闲编号。关上表单后，表格里就有新加的小鼠；这个勾一直保留，直到你取消。</li>
+        <li>每只小鼠有 <b>自定义标识</b> （Custom tag）、品系、性别、出生日期（年龄以周显示）、状态——<i>breeder、experiment、geno、transfer、sac</i>（繁殖、实验、待鉴定、转出、处死）——最多四个
+          转基因、基因型、笼、窝、负责人和备注。出生日期和死亡日期都不能是未来的日期，负责人必须是实验室里的人。
+          <a href="ai-assistants.html">AI 助手</a>或脚本修改小鼠时，规则也一样。</li>
+        <li>BioManager 给小鼠的编号就是它的身份：按顺序分配、从不重复使用，它的样本、笼卡和实验都按这个编号关联。
+          旁边的 <b>自定义标识</b> 则是动物身上的标记——耳标号、耳孔位置（如 <i>RF</i>、<i>LB</i>）、尾部文身，或你们实验室自己的标记方式。
+          两只小鼠可以有同样的标记，搜索也能按它找到小鼠；导入时，表格里名为 <i>custom tag</i>、<i>ear tag</i>、<i>notch</i>、
+          <i>tattoo</i> 或 <i>tail tattoo</i> 的列会进入这一列。把鼠标停在小鼠编号上也会显示它。如果你们不给小鼠做标记，
+          在 <b>列</b> （Columns）里取消勾选 <b>自定义标识</b> 就能隐藏这一列。</li>
+        <li>自定义标识后面的 <b>品系</b> （Strain）是小鼠的遗传背景：输入时会列出 <i>C57BL/6J</i>、<i>BALB/cJ</i>、<i>129S1/SvImJ</i>、
+          <i>FVB/NJ</i> 等多数实验室常用的品系，也可以输入你们自己的。在鼠群的 <b>下拉选项</b> （Dropdowns）标签页里修改这个列表
+          （选 <b>品系</b> （Strain））。<b>批量添加</b> （Add many）可以给整批小鼠设同一个品系，搜索也能按它找到小鼠；导入时，表格里名为
+          <i>strain</i>、<i>background</i> 或 <i>品系</i> 的列会进入这一列。</li>
+        <li>选中小鼠可以设置字段（负责人、状态、品系、性别、转基因、笼、窝、出生日期、死亡日期、备注，或你们自己加的列）、<b>加入实验</b> （Add to experiment）或 <b>处死</b> （Sac）。
+          出生日期属于窝：选中一窝的全部小鼠时，改的是这窝本身的日期；只选了一窝中的几只，它们会一起移到一个新窝，日期为所填的日期。
+          设为 sac 或填写死亡日期就结束这条记录；它会留在历史里。</li>
+      </ul>
+
+      <h2 id="breeding-from-litter-to-weaning">繁殖：从产仔到断奶</h2>
+      <p>配种时，把种鼠放进用途为 <b>配种笼</b> （Breeding）的笼。在 <b>笼</b> （Cages）标签页展开它（点箭头或小鼠数量），或在 <b>卡片</b> （Cards）里找到它：<b>产仔</b> （Litter born）、<b>基因型鉴定</b> （Genotyping）和 <b>断奶</b> （Wean）按钮都在那里，并且只出现在配种笼上。<b>创建窝</b> （Create litter）按 L-1、L-2、L-3……
+        给每一窝编号（也可以自己输入 ID）。建错的窝在 <b>窝</b> （Litters）标签页删除：点这一行的垃圾桶，或者勾选多窝后在 <b>···</b>
+        里选 <b>删除</b> （Delete）。窝记录的是其中小鼠的出生日期，所以还有小鼠的窝不会删除，并会列出是哪些小鼠：
+        先删除这些小鼠，或把它们移到别的窝。删除可以在 <b>批量操作记录</b> （Batch history）里撤销。</p>
+      <ol class="steps-list">
+        <li><b>产仔</b> 会询问出生日期（默认今天，可修改；未来的日期会被拒绝），知道的话还有幼崽数、父本和母本，并记录
+          这次生产；每一项都不是必填。BioManager 自动算出断奶日（P21）和基因型鉴定日（P28），或在 <a href="lab-setup.html">设置 → 一般</a> 里设定的天数，到期时会出现在首页和日历上——两处是同一份列表。一个笼可以同时有两窝
+          （三只一笼时的第二只母鼠）：笼里还有一窝没断奶时，<b>产仔</b> 会问这是 <b>另一窝</b> （Another litter），和第一窝一起保留、
+          各有各的日期，还是 <b>更正日期</b> （Correct the date）。之后笼上会列出每一窝和它的日龄，首页和日历也分别显示每一窝和它的出生日。</li>
+        <li><b>基因型鉴定</b> 会询问父本和母本的小鼠编号，以及生了几只仔鼠（在 <b>产仔</b> 时填过的会自动填上）；<b>创建窝</b> （Create litter）建立这一窝，并为每只仔鼠
+          建一条小鼠记录，状态设为 <i>geno</i>。它们会留在首页的基因型鉴定队列里，直到你把它们的 <b>状态</b> （Status）从 <i>geno</i> 改掉；只录入基因型并不会让它们离开队列。笼里有两窝时，它会问是哪一窝的仔鼠，默认还没鉴定的最早那一窝。</li>
+        <li><b>断奶</b> 会打开<i>断奶并分笼</i>（Wean and distribute pups），已经填好这个笼的仔鼠，雌雄分行：<b>断奶并移动</b> （Wean and move）把每一行送到新笼或已有的笼，或者 <b>标记已断奶，稍后再移动幼崽</b> （Mark weaned, move pups later）。无论哪种，这一窝
+          都会标为已断奶，并从首页和日历上消失。小于 P18 的仔鼠需要你确认后才能断奶。笼里有两窝时，它会问给哪一窝断奶，
+          默认最早的那窝；另一窝留着，有它自己的断奶日。</li>
+      </ol>
+      <p><b>种鼠</b> （Breeders）列出种鼠笼，也就是实验室的种鼠：笼架和位置、雌雄各几只。上方按基因型统计种鼠笼和配种笼里的种鼠，
+        并标出超过 30 周的种鼠。<b>领用</b> （Pick）把一只种鼠转到你名下，用来配种；原负责人会收到通知。空置超过 90 天的种鼠笼，
+        以及笼里 90 天前就已结束的小鼠，不会列出；顶部的 <b>显示它们</b> （Show them）会把它们也列出来。
+        种鼠笼有几百个的实验室，先显示前 100 个，下面有 <b>再显示 100 个</b> （Show 100 more）；搜索和 <b>只看存活</b> （Alive only）仍会查遍所有笼。</p>
+
+      <h2 id="experiments-strains-dropdowns">实验、品系、下拉选项</h2>
+      <ul>
+        <li><b>实验</b> （Experiments）把小鼠组成一个队列，分成处理组，记录每天对它们做了什么，以及体重：
+          见<a href="experiments.html">实验：适用于所有动物</a>。（实验记录本里的实验是实验记录；这里的是
+          动物。）</li>
+        <li><b>品系</b> （Strains）是实验室的品系和等位基因参考列表。</li>
+        <li><b>下拉选项</b> （Dropdowns）保存每列可选的选项，让全实验室用同样的词。在左边选一列（状态、笼子用途、品系、基因型、性别、负责人），
+          右边就按下拉菜单里的顺序列出它的选项，每个都写着有多少只小鼠或多少个笼子用着它。管理员可以直接在原处改名（会问要不要把用着它的记录也一起改），
+          拖动它（或按 <kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd>）调整在下拉菜单里的位置，点 × 移除（用着它的记录可以保留原值，也可以换成另一个选项），
+          也可以添加一个，或粘贴多行一次添加很多个。<i>记录里有、但还不是选项的值</i> 列出表格里输入过、还不是选项的词，点 <b>设为选项</b> （Make it a choice）即可。
+          内置的状态和性别一直都在；<i>Breeding</i> 和 <i>Breeder</i> 不能改名。所有人都能看到这些选项；只有管理员能修改。</li>
+      </ul>
+    <!-- /page -->
+      <nav class="pager" aria-label="上一页 / 下一页"><a class="prev" href="keyboard-shortcuts.html"><small>上一页</small>快捷键</a><a class="next" href="record-a-litter.html"><small>下一页</small>记录产仔</a></nav>
+      <div class="helpful" data-pagefind-ignore>
+        <span>这一页对你有帮助吗？</span>
+        <button type="button" data-helpful="yes" aria-pressed="false">有</button>
+        <a class="btn btn-small" data-helpful="no" href="https://github.com/gaspolymerase/biomanager/issues/new?title=用户指南：小鼠鼠群&amp;body=页面：https://biomanager.org/zh/guide/mouse-colony%0A%0A哪里不清楚或缺了什么：" target="_blank" rel="noopener">没有</a>
+      </div>
+  </main>
+  <nav class="docs-rail" aria-label="本页内容">
+      <p>本页内容 · 阅读约 9 分钟</p>
+      <ol>
+        <li class="lvl2"><a href="#a-week">它对你每周的工作意味着什么</a></li>
+        <li class="lvl2"><a href="#racks-and-cages">笼架和笼</a></li>
+        <li class="lvl2"><a href="#mice">小鼠</a></li>
+        <li class="lvl2"><a href="#breeding-from-litter-to-weaning">繁殖：从产仔到断奶</a></li>
+        <li class="lvl2"><a href="#experiments-strains-dropdowns">实验、品系、下拉选项</a></li>
+      </ol>
+    </nav>
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-about">
+        <div class="brand"><img src="../../assets/icon.svg" alt="" width="22" height="22">BioManager</div>
+        <p>BioManager 免费开源。如果它帮到了你的实验室，欢迎在 GitHub 上点个星标，让更多实验室找到它；遇到问题或有想法，也欢迎在 GitHub 上提给我们。</p>
+        <div class="footer-btns">
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager"><svg class="star" width="16" height="16" aria-hidden="true"><use href="../../assets/icons.svg?v=0b14603361#star"/></svg>在 GitHub 上标星</a>
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager/issues/new/choose"><svg width="16" height="16" aria-hidden="true"><use href="../../assets/icons.svg?v=0b14603361#github"/></svg>提交反馈</a>
+        </div>
+      </div>
+      <nav class="footer-cols" aria-label="网站地图">
+        <div>
+          <p class="footer-h">产品</p>
+          <ul>
+            <li><a href="../features.html">功能</a></li>
+            <li><a href="../download.html">下载</a></li>
+            <li><a href="../server.html">为实验室部署</a></li>
+            <li><a href="../bioanalyst.html">BioAnalyst</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/releases">所有版本</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">上手</p>
+          <ul>
+            <li><a href="../guide.html">用户指南</a></li>
+            <li><a href="../guide/try-it-first.html">先试一遍</a></li>
+            <li><a href="../guide/coming-from-excel.html">从 Excel 过来</a></li>
+            <li><a href="../guide/troubleshooting.html">常见问题排查</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">项目</p>
+          <ul>
+            <li><a href="https://github.com/gaspolymerase/biomanager">GitHub 源代码</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 许可证</a></li>
+            <li><a href="../privacy.html">隐私</a></li>
+            <li><a href="../terms.html">使用条款</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <p class="footer-legal">以 <a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 许可证</a>发布。图标来自 <a href="https://lucide.dev">Lucide</a>（ISC 许可证），实验室用的图标为 BioManager 自绘。文字字体为 <a href="https://vercel.com/font">Geist</a>（SIL 开源字体许可证）。截图和视频中的人员和记录均为虚构。</p>
+  </div>
+</footer>
+<script src="../../site.js?v=e2f2c57af9"></script>
+</body>
+</html>

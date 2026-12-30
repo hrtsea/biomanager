@@ -1,0 +1,318 @@
+(any library’s	弹窗:帮助与提示
+(or	弹窗:帮助与提示
+(the ✦ icon in the bottom-left menu) answers questions about your data in plain language. It runs on your own API key from a provider.	弹窗:帮助与提示
+) lets an AI model read your	弹窗:帮助与提示
+) reloads it from the cloud. Otherwise every committed edit uploads on its own.	弹窗:帮助与提示
+) to explore what	弹窗:帮助与提示
+), or mail	弹窗:帮助与提示
+, and record	弹窗:帮助与提示
+, craft	弹窗:帮助与提示
+, make	弹窗:帮助与提示
+, or a test parameter such as	弹窗:帮助与提示
+, pull	弹窗:帮助与提示
+. Press	弹窗:帮助与提示
+1 year	视图:测试分析
+14 天内耗尽 — click to filter	视图:库存
+30 days	视图:测试分析
+30 天内到期 — click to filter	视图:库存
+90 days	视图:测试分析
+About	视图:库存
+About Stability & Trends	视图:稳定性与趋势
+About 库存	视图:库存
+Account	弹窗:帮助与提示
+All dates	视图:测试分析
+Ana Ruiz	视图:活动日志
+Analyze 散点图 · 热力图 · 3D · 设计器	视图:DOE 矩阵
+Analyze 查看、筛选并分析已有运行	视图:DOE 矩阵
+Ava Novak	视图:活动日志
+Backups save periodically as you work, and rolling one back is an option in Settings.	弹窗:帮助与提示
+Batch	菜单:DOE 矩阵
+Bring a physical count in (Stocktake), or take the current view out (CSV, Excel, PDF)	视图:库存
+Build	弹窗:帮助与提示
+CAS 号	菜单:原料
+Cards	视图:步骤预设
+Close	视图:反馈
+Close the currently open dialog	弹窗:帮助与提示
+Common	菜单:DOE 矩阵
+Composition + ƒx	菜单:DOE 矩阵
+Connect to MCP	弹窗:帮助与提示
+Custom (manual edit)	菜单:DOE 矩阵
+DOE Matrix	视图:DOE 矩阵
+DOE 矩阵 组成 × 参数透视	视图:仪表板（首页）
+Data	弹窗:帮助与提示
+Delete	菜单:项目
+Delete Now	菜单:项目
+Demos	弹窗:帮助与提示
+ERP 价格同步…	菜单:原料
+Esc	弹窗:帮助与提示
+Everything you delete goes to	弹窗:帮助与提示
+External	菜单:DOE 矩阵
+Fast delete a row without confirmation	弹窗:帮助与提示
+Filter	视图:步骤预设
+FormLab (server)	视图:活动日志
+Free-text or smart query over name / industry / description / steps.	视图:步骤预设
+Generate 设计一批新的运行	视图:DOE 矩阵
+Guides & resources	弹窗:帮助与提示
+IDs only	菜单:DOE 矩阵
+IT 管理员已加入	视图:活动日志
+If data looks out of sync,	弹窗:帮助与提示
+If your cloud or local storage is full,	弹窗:帮助与提示
+Import	弹窗:帮助与提示
+Ingredients 全部	菜单:配方
+Invite members	弹窗:帮助与提示
+Ivy Tran	视图:活动日志
+JSON	视图:DOE 矩阵
+Jump to the search box	弹窗:帮助与提示
+Jun Liu	视图:活动日志
+Last…	视图:测试分析
+Leo Park	视图:活动日志
+Load a demo dataset	弹窗:帮助与提示
+Local storage data is reachable from the	弹窗:帮助与提示
+MW (g/mol)	菜单:原料
+Maria Chen	视图:活动日志
+New entry in the current window	弹窗:帮助与提示
+Olu Ade	视图:活动日志
+One device at a time per account — another device on the same account times this one out.	弹窗:帮助与提示
+Open the hotkeys menu	弹窗:帮助与提示
+Print a barcode	弹窗:帮助与提示
+QR	弹窗:扫描条形码
+Questions or comments?	弹窗:帮助与提示
+Quick range	视图:测试分析
+Raj Patel	视图:活动日志
+Row actions	视图:项目
+SBX-ATLAS	菜单:项目
+SBX-NOVA	菜单:项目
+SBX-SUNSCREEN	菜单:项目
+SMILES	菜单:原料
+Sample	菜单:DOE 矩阵
+Scan a barcode or enter an ID	弹窗:帮助与提示
+Search & filter	视图:步骤预设
+Selected	菜单:项目
+Send feedback to the developer	弹窗:帮助与提示
+Settings	弹窗:帮助与提示
+Share as file	弹窗:帮助与提示
+Show filters	视图:步骤预设
+Show it again	弹窗:帮助与提示
+Show only favorited step presets	视图:步骤预设
+Single focus	菜单:DOE 矩阵
+Sync to cloud	弹窗:帮助与提示
+TTLab data	菜单:DOE 矩阵
+Table	视图:步骤预设
+Tg (°C)	菜单:原料
+The	弹窗:帮助与提示
+The Dashboard’s	弹窗:帮助与提示
+The search box on every list takes free text	弹窗:帮助与提示
+Tour	弹窗:帮助与提示
+Trash	弹窗:帮助与提示
+Use the resources above,	弹窗:帮助与提示
+View mode	视图:步骤预设
+Want the welcome screen back?	弹窗:帮助与提示
+Watch	弹窗:帮助与提示
+Wipe all data	弹窗:帮助与提示
+Workspaces.	弹窗:帮助与提示
+Zoe Kim	视图:活动日志
+Zoom the table	视图:DOE 矩阵
+Zotlab.cn	弹窗:帮助与提示
+a query —	弹窗:帮助与提示
+and the	弹窗:帮助与提示
+aria-label=Close filters	菜单:项目
+aria-label=Filter	菜单:项目
+aria-label=Row actions	菜单:项目
+at the top of the sidebar, or in Settings	弹窗:帮助与提示
+bar	菜单:项目
+batches	弹窗:帮助与提示
+button runs the analysis straight from the data window you have open.	弹窗:帮助与提示
+directly.	弹窗:帮助与提示
+does with real data.	弹窗:帮助与提示
+donut	菜单:项目
+downloads a backup file of this workspace’s data to your local disk.	弹窗:帮助与提示
+erases your whole cloud storage and moves it to Trash, saving a backup in case it was accidental.	弹窗:帮助与提示
+fits together”	弹窗:帮助与提示
+formulas	弹窗:帮助与提示
+guided first formula	弹窗:帮助与提示
+hbar	菜单:项目
+in Code128 or QR for any entry, to reach it with a scanner. Bring up the scan box with	弹窗:帮助与提示
+in action.	弹窗:帮助与提示
+in the search bar to learn more.	弹窗:帮助与提示
+ingredients	弹窗:帮助与提示
+is a map to every section of the process.	弹窗:帮助与提示
+line	菜单:项目
+menu) downloads the selected record(s) to your local disk.	弹窗:帮助与提示
+name@example.com	视图:反馈
+or	弹窗:帮助与提示
+pH >= 3	弹窗:帮助与提示
+pie	菜单:项目
+placeholder=例如：SAMP-001	弹窗:扫描条形码
+refuses further writes and edits (	弹窗:帮助与提示
+replaces the data in place from a restore file, and downloads an automatic backup first.	弹窗:帮助与提示
+samples	弹窗:帮助与提示
+send feedback	弹窗:帮助与提示
+short demos	弹窗:帮助与提示
+status == ‘Approved’ AND cost < 5	弹窗:帮助与提示
+support@	弹窗:帮助与提示
+synctest-sandbox+team-ana@example.com	视图:活动日志
+synctest-sandbox+team-auditor@example.com	视图:活动日志
+synctest-sandbox+team-author@example.com	视图:活动日志
+synctest-sandbox+team-it@example.com	视图:活动日志
+synctest-sandbox+team-leo@example.com	视图:活动日志
+synctest-sandbox+team-maria@example.com	视图:活动日志
+synctest-sandbox+team-olu@example.com	视图:活动日志
+synctest-sandbox+team-owner@example.com	视图:活动日志
+synctest-sandbox+team-raj@example.com	视图:活动日志
+synctest-sandbox+team-technician@example.com	视图:活动日志
+synctest-sandbox+team-viewer@example.com	视图:活动日志
+synctest-sandbox+team-zoe@example.com	视图:活动日志
+test reports	弹窗:帮助与提示
+title=Row actions	菜单:项目
+title=Select all	菜单:项目
+title=从 CSV / TSV 表格批量导入原料，自动映射列并在提交前提供试运行预览。	菜单:原料
+title=从 CSV 文件批量更新原料价格：粘贴或上传，自动识别分隔符、欧式小数、前置说明行与列名。	菜单:原料
+title=从已配置的 ERP JSON 源拉取原料价格（在对话框中配置 URL）。	菜单:原料
+title=按实盘数量核对在库数量（粘贴或 CSV）	菜单:库存
+title=搜索，或输入查询式：status == Active AND priority == High。字段：name、status、phase、lead、client、dates、自定义字段。	菜单:项目
+to collaborate in your workspace — as read-only, or read & write.	弹窗:帮助与提示
+to see	弹窗:帮助与提示
+walk the whole loop.	弹窗:帮助与提示
+workspace button	弹窗:帮助与提示
+workspace. Treat the token like a password.	弹窗:帮助与提示
+ƒx (theoretical) only	菜单:DOE 矩阵
+— all in	弹窗:帮助与提示
+— in the sidebar nav.	弹窗:帮助与提示
+“How	弹窗:帮助与提示
+⇧ + click	弹窗:帮助与提示
+✦ AI assistant	弹窗:帮助与提示
+✦ Ask AI	弹窗:帮助与提示
+从精选清单导入常见原料。Pro：起始套装与 ✦ 建议会为你的产品挑选它们。	视图:原料
+低库存 — click to filter	视图:库存
+全部事项，包括在探索（DOE）运行中暂缓的提醒	视图:仪表板（首页）
+分组依据：Class	视图:原料
+分组依据：Function	视图:原料
+分组依据：Grade	视图:原料
+分组依据：Physical State	视图:原料
+分组依据：Supplier	视图:原料
+原料 8 大类 · SDS/CoA · 法规	视图:仪表板（首页）
+实验室: All	视图:测试分析
+导入价格（CSV）…	菜单:原料
+导入原料（CSV）…	菜单:原料
+导入数据（表格、价格、ERP 源）或导出当前视图（CSV、Excel、PDF）	视图:原料
+将筛选后的活动导出为 CSV（当前筛选条件）	视图:活动日志
+已冻结 — click to filter	视图:库存
+已跟踪 — click to filter	视图:库存
+已过期 — click to filter	视图:库存
+已邀请 IT 管理员	视图:活动日志
+执行人: All	视图:测试分析
+扫描条形码或输入 UID 以查找记录。	弹窗:扫描条形码
+按名称 / CAS / 供应商 / 危害 / 批号自由文本搜索，或使用智能查询。	视图:原料
+按类别浏览示例测试方法（黏度、光泽、pH、硬度、DSC Tg 等）。导入后可编辑。	视图:测试方法
+搜索与 AI 助手	弹窗:帮助与提示
+搜索或输入查询：status == Completed AND Viscosity > 100。检测结果为字段，并有 _mean / _min / _max / _n。	视图:批次
+搜索，或输入查询式：status == Active AND priority == High。字段：name、status、phase、lead、client、dates、自定义字段。	视图:项目
+搜索，或输入查询条件：status == Active AND cost < 5。字段：name、uid、status、type、cost、测试结果。	视图:配方
+搜索，或输入查询条件：status == Completed AND Viscosity > 100。检测结果为字段，另有 _mean / _min / _max / _n。	视图:样品
+搜索，或输入查询：Viscosity > 100 AND lab == QC。字段：reportName、performedBy、lab、sampleUid、batchUid。	视图:测试报告
+新建批次>+<span class=	视图:批次
+显示最近记录。点击 "Load older" 或导出 CSV 查看完整历史。	视图:活动日志
+暂无formulas。	视图:配方
+暂无ingredients。	视图:原料
+暂无samples。	视图:样品
+暂无符合条件的formulations	视图:稳定性与趋势
+未跟踪 — click to filter	视图:库存
+标签页附加 SDS / PDS / CoA / 其他 PDF，为检测结果或记录本条目附加文件，或使用任意记录的	视图:文档
+测试方法 共享参数 / SOP 定义	视图:仪表板（首页）
+测试面板: All	视图:测试分析
+涂料、化妆品、聚合物、制药、食品等示例测试面板。用于 QA 前请先核验。	视图:测试面板
+至少需要一份有 2 次以上检测的formulation才能建立稳定性视图。请先记录几次检测。	视图:稳定性与趋势
+还没有批次。点击 "+ Batch" 开始。	视图:批次
+还没有步骤预设。点击 "+ Preset" 创建，或点击 "Examples" 导入精选预设。	视图:步骤预设
+还没有测试方法。点击 "+ Method"——或点击 "Examples" 导入精选预设——或在测试面板上保存参数后它会自动出现在这里。	视图:测试方法
+还没有设备。点击 "+ Equipment"——或点击 "Examples" 导入精选预设——或在测试面板 / 步骤预设上添加仪器后它会自动出现在这里。	视图:设备
+还没有配方。请添加一个，或用上方的 Generate 设计运行。	视图:DOE 矩阵
+还没有面板。点击 "+ Panel" 创建一个。	视图:测试面板
+配方: All	视图:测试分析
+项目: All	视图:测试分析
+Actions	视图:库存; 视图:步骤预设
+After 30 days	视图:反馈; 视图:回收站
+After 365 days	视图:反馈; 视图:回收站
+After 90 days	视图:反馈; 视图:回收站
+Automatically delete trashed items older than this (owner only)	视图:反馈; 视图:回收站
+CSV	视图:DOE 矩阵; 视图:活动日志
+Export	弹窗:帮助与提示; 视图:DOE 矩阵
+Formula	菜单:DOE 矩阵; 视图:DOE 矩阵
+Formulas	菜单:DOE 矩阵; 视图:DOE 矩阵
+Never	视图:反馈; 视图:回收站
+Search and filter help	视图:批次; 视图:步骤预设
+询问 AI	视图:对比结果; 视图:按结果查找
+AI 助手在执行操作前会先确认。 密钥保存在此浏览器中直至退出登录，绝不会发送到 Zotlab.cn。	弹窗:AI 助手; 弹窗:AI 助手抽屉; 弹窗:扫描条形码
+aria-label=API 密钥	弹窗:AI 助手; 弹窗:AI 助手抽屉; 弹窗:扫描条形码
+aria-label=Close	弹窗:Team入口/Close; 弹窗:帮助与提示; 弹窗:扫描条形码
+aria-label=Context	弹窗:AI 助手; 弹窗:AI 助手抽屉; 弹窗:扫描条形码
+aria-label=key	弹窗:AI 助手; 弹窗:AI 助手抽屉; 弹窗:扫描条形码
+title=Drag to resize	弹窗:AI 助手; 弹窗:AI 助手抽屉; 弹窗:扫描条形码
+title=Pop out (float)	弹窗:AI 助手; 弹窗:AI 助手抽屉; 弹窗:扫描条形码
+title=每个问题携带多少工作区数据。Tools：助手只查找所需内容（提示词最小）。Focused 与 Full 正在弃用。	弹窗:AI 助手; 弹窗:AI 助手抽屉; 弹窗:扫描条形码
+title=设置 API 密钥	弹窗:AI 助手; 弹窗:AI 助手抽屉; 弹窗:扫描条形码
+列顺序： Fewest items first	视图:原料; 视图:样品; 视图:测试报告
+列顺序： Follow item sort	视图:原料; 视图:样品; 视图:测试报告
+列顺序： Most items first	视图:原料; 视图:样品; 视图:测试报告
+尚未设置 API 密钥。请点击	弹窗:AI 助手; 弹窗:AI 助手抽屉; 弹窗:扫描条形码
+我是 TTLab 新手——应该先设置什么？	弹窗:AI 助手; 弹窗:AI 助手抽屉; 弹窗:扫描条形码
+欢迎使用 TTLab! 我可以引导你完成初始设置、解释各项功能，并随着数据增长回答关于你的数据的问题。	弹窗:AI 助手; 弹窗:AI 助手抽屉; 弹窗:扫描条形码
+添加 Gemini 密钥。	弹窗:AI 助手; 弹窗:AI 助手抽屉; 弹窗:扫描条形码
+Don't show this again	视图:DOE 矩阵; 视图:对比结果; 视图:按结果查找; 视图:稳定性与趋势
+Reset	菜单:原料; 菜单:样品; 菜单:测试报告; 菜单:配方
+See it in the Tour	视图:DOE 矩阵; 视图:对比结果; 视图:按结果查找; 视图:稳定性与趋势
+Columns	菜单:原料; 菜单:样品; 菜单:测试报告; 菜单:配方; 视图:配方
+Discuss this view with the workspace: it is shared first, under a name, so everyone can open what you're talking about	视图:DOE 矩阵; 视图:对比结果; 视图:按结果查找; 视图:测试分析; 视图:稳定性与趋势
+Select all	视图:库存; 视图:批次; 视图:步骤预设; 视图:测试方法; 视图:测试面板; 视图:设备; 视图:项目
+title=登录 TTLab 账户（云同步）。你的本地实验室数据保留在此设备上。	弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单
+CSV (.csv)	菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方
+DOE	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）
+Excel (.xlsx)	菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方
+Lab	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）
+TT	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）
+Team	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）
+aria-label=AI 助手	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）
+aria-label=账户（TTLab Free）	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）
+title=AI 助手	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）
+title=TTLab v1.16.20 (build 47p)	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）
+title=You (you)	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）
+title=You, click to manage people	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）
+title=导出为 Excel (.xlsx)：Pro · 应用当前筛选、排序与可见列	菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方
+title=将当前可见数据导出为 CSV（应用当前筛选、排序与可见列）	菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方
+title=打印 / 另存为 PDF，按当前视图（表格、卡片或分组）输出	菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方
+打印 / PDF…	菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方
+(1 active)	菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方; 菜单:项目
++ Add sort column	菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方; 菜单:项目
+Added to the staff of Atlas barrier coating	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 菜单:仪表板
+Added to the staff of Nova hand cream (client B)	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 菜单:仪表板
+Added to the staff of Sunscreen SPF50 (client A)	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 菜单:仪表板
+Asc	菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方; 菜单:项目
+Clear all	菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方; 菜单:项目
+Created Sunscreen SPF50 (client A)	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 菜单:仪表板
+Desc	菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方; 菜单:项目
+Sort by	菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方; 菜单:项目
+formvix.com	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:帮助与提示; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）
+title=Move down	菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方; 菜单:项目
+title=Move up	菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方; 菜单:项目
+title=Remove this sort key	菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方; 菜单:项目
+title=全部事项，包括在探索（DOE）运行中暂缓的提醒	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 菜单:仪表板
+8 大类 · SDS/CoA · 法规	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 菜单:仪表板; 视图:仪表板（首页）
+Atlas barrier coating	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 菜单:仪表板; 菜单:项目
+Nova hand cream (client B)	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 菜单:仪表板; 菜单:项目
+Sunscreen SPF50 (client A)	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 菜单:仪表板; 菜单:项目
+共享参数 / SOP 定义	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 菜单:仪表板; 视图:仪表板（首页）
+打印 PDF	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:帮助与提示; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 视图:仪表板（首页）
+TTLab	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:帮助与提示; 弹窗:扫描条形码; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 菜单:仪表板
+title=Close	弹窗:帮助与提示; 弹窗:扫描条形码; 菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方; 菜单:项目
+JLJL	视图:DOE 矩阵; 视图:仪表板（首页）; 视图:原料; 视图:反馈; 视图:回收站; 视图:对比结果; 视图:工作流; 视图:库存; 视图:批次; 视图:按结果查找; 视图:文档; 视图:样品; 视图:步骤预设; 视图:活动日志; 视图:测试分析; 视图:测试报告; 视图:测试方法; 视图:测试面板; 视图:稳定性与趋势; 视图:设备; 视图:配方; 视图:项目
+TTLab Free	视图:DOE 矩阵; 视图:仪表板（首页）; 视图:原料; 视图:反馈; 视图:回收站; 视图:对比结果; 视图:工作流; 视图:库存; 视图:批次; 视图:按结果查找; 视图:文档; 视图:样品; 视图:步骤预设; 视图:活动日志; 视图:测试分析; 视图:测试报告; 视图:测试方法; 视图:测试面板; 视图:稳定性与趋势; 视图:设备; 视图:配方; 视图:项目
+TTLab v1.16.20 (build 47p)	视图:DOE 矩阵; 视图:仪表板（首页）; 视图:原料; 视图:反馈; 视图:回收站; 视图:对比结果; 视图:工作流; 视图:库存; 视图:批次; 视图:按结果查找; 视图:文档; 视图:样品; 视图:步骤预设; 视图:活动日志; 视图:测试分析; 视图:测试报告; 视图:测试方法; 视图:测试面板; 视图:稳定性与趋势; 视图:设备; 视图:配方; 视图:项目
+You (you)	视图:DOE 矩阵; 视图:仪表板（首页）; 视图:原料; 视图:反馈; 视图:回收站; 视图:对比结果; 视图:工作流; 视图:库存; 视图:批次; 视图:按结果查找; 视图:文档; 视图:样品; 视图:步骤预设; 视图:活动日志; 视图:测试分析; 视图:测试报告; 视图:测试方法; 视图:测试面板; 视图:稳定性与趋势; 视图:设备; 视图:配方; 视图:项目
+You, click to manage people	视图:DOE 矩阵; 视图:仪表板（首页）; 视图:原料; 视图:反馈; 视图:回收站; 视图:对比结果; 视图:工作流; 视图:库存; 视图:批次; 视图:按结果查找; 视图:文档; 视图:样品; 视图:步骤预设; 视图:活动日志; 视图:测试分析; 视图:测试报告; 视图:测试方法; 视图:测试面板; 视图:稳定性与趋势; 视图:设备; 视图:配方; 视图:项目
+账户（TTLab Free）	视图:DOE 矩阵; 视图:仪表板（首页）; 视图:原料; 视图:反馈; 视图:回收站; 视图:对比结果; 视图:工作流; 视图:库存; 视图:批次; 视图:按结果查找; 视图:文档; 视图:样品; 视图:步骤预设; 视图:活动日志; 视图:测试分析; 视图:测试报告; 视图:测试方法; 视图:测试面板; 视图:稳定性与趋势; 视图:设备; 视图:配方; 视图:项目
+AI 助手	弹窗:AI 助手; 弹窗:AI 助手抽屉; 弹窗:扫描条形码; 视图:DOE 矩阵; 视图:仪表板（首页）; 视图:原料; 视图:反馈; 视图:回收站; 视图:对比结果; 视图:工作流; 视图:库存; 视图:批次; 视图:按结果查找; 视图:文档; 视图:样品; 视图:步骤预设; 视图:活动日志; 视图:测试分析; 视图:测试报告; 视图:测试方法; 视图:测试面板; 视图:稳定性与趋势; 视图:设备; 视图:配方; 视图:项目
+ID	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 菜单:仪表板; 菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方; 菜单:项目; 视图:仪表板（首页）; 视图:库存; 视图:批次; 视图:测试方法; 视图:测试面板; 视图:设备; 视图:项目
+EN	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 视图:DOE 矩阵; 视图:仪表板（首页）; 视图:原料; 视图:反馈; 视图:回收站; 视图:对比结果; 视图:工作流; 视图:库存; 视图:批次; 视图:按结果查找; 视图:文档; 视图:样品; 视图:步骤预设; 视图:活动日志; 视图:测试分析; 视图:测试报告; 视图:测试方法; 视图:测试面板; 视图:稳定性与趋势; 视图:设备; 视图:配方; 视图:项目
+JL	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 视图:DOE 矩阵; 视图:仪表板（首页）; 视图:原料; 视图:反馈; 视图:回收站; 视图:对比结果; 视图:工作流; 视图:库存; 视图:批次; 视图:按结果查找; 视图:文档; 视图:样品; 视图:步骤预设; 视图:活动日志; 视图:测试分析; 视图:测试报告; 视图:测试方法; 视图:测试面板; 视图:稳定性与趋势; 视图:设备; 视图:配方; 视图:项目
+Team 工作区	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 视图:DOE 矩阵; 视图:仪表板（首页）; 视图:原料; 视图:反馈; 视图:回收站; 视图:对比结果; 视图:工作流; 视图:库存; 视图:批次; 视图:按结果查找; 视图:文档; 视图:样品; 视图:步骤预设; 视图:活动日志; 视图:测试分析; 视图:测试报告; 视图:测试方法; 视图:测试面板; 视图:稳定性与趋势; 视图:设备; 视图:配方; 视图:项目
+DOE 矩阵	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 菜单:仪表板; 视图:DOE 矩阵; 视图:仪表板（首页）; 视图:原料; 视图:反馈; 视图:回收站; 视图:对比结果; 视图:工作流; 视图:库存; 视图:批次; 视图:按结果查找; 视图:文档; 视图:样品; 视图:步骤预设; 视图:活动日志; 视图:测试分析; 视图:测试报告; 视图:测试方法; 视图:测试面板; 视图:稳定性与趋势; 视图:设备; 视图:配方; 视图:项目

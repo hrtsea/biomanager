@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Language" content="zh-CN">
+  <title>日历 — BioManager 用户指南</title>
+  <meta name="description" content="实验、待办和仪器预约；断奶、鉴定基因型、转管和试剂过期等日期自动排上。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfdfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1413" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://biomanager.org/zh/guide/calendar">
+  <link rel="alternate" hreflang="en" href="https://biomanager.org/guide/calendar">
+  <link rel="alternate" hreflang="zh-CN" href="https://biomanager.org/zh/guide/calendar">
+  <link rel="alternate" hreflang="x-default" href="https://biomanager.org/guide/calendar">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BioManager">
+  <meta property="og:url" content="https://biomanager.org/zh/guide/calendar">
+  <meta property="og:title" content="日历 — BioManager 用户指南">
+  <meta property="og:description" content="实验、待办和仪器预约；断奶、鉴定基因型、转管和试剂过期等日期自动排上。">
+  <meta property="og:image" content="https://biomanager.org/assets/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="preload" href="../../assets/fonts/Geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../style.css?v=71f7ef363d">
+</head>
+<body class="docs-page">
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../"><img src="../../assets/icon.svg" alt="" width="28" height="28">BioManager</a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="../features.html">功能</a>
+      <a href="../server.html">为实验室部署</a>
+      <a href="../guide.html" aria-current="page">用户指南</a>
+      <a href="../bioanalyst.html">BioAnalyst</a>
+    </nav>
+    <a class="nav-gh" href="https://github.com/gaspolymerase/biomanager" aria-label="BioManager 的 GitHub 仓库"><svg aria-hidden="true"><use href="../../assets/icons.svg?v=0b14603361#github"/></svg><span>GitHub</span></a>
+    <a class="lang-link" href="../../guide/calendar.html" hreflang="en" lang="en" data-lang="en">English</a>
+    <a class="btn btn-small btn-primary" href="../download.html">下载</a>
+  </div>
+</header>
+
+<div class="wrap docs">
+  <aside class="docs-nav" aria-label="目录">
+    <button type="button" class="docs-search" data-search data-pagefind="../../pagefind/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>搜索用户指南</span><kbd>/</kbd>
+    </button>
+    <details class="docs-toc" open>
+      <summary>目录</summary>
+      <ol>
+        <li class="docs-group"><span>入门</span>
+          <ol>
+            <li><a href="../guide.html">指南首页</a></li>
+            <li><a href="what-it-is.html">BioManager 是什么</a></li>
+            <li><a href="coming-from-excel.html">从 Excel 过来</a></li>
+            <li><a href="install.html">安装与设置</a></li>
+            <li><a href="try-it-first.html">先试一遍</a></li>
+            <li><a href="bring-your-lab-in.html">把实验室搬进来</a></li>
+            <li><a href="import-from-excel.html">从 Excel 导入</a></li>
+            <li><a href="home-page.html">首页</a></li>
+          </ol></li>
+        <li class="docs-group"><span>日常操作</span>
+          <ol>
+            <li><a href="sheets.html">在表格里工作</a></li>
+            <li><a href="many-at-once.html">批量操作</a></li>
+            <li><a href="finding-things.html">查找</a></li>
+            <li><a href="undo-and-history.html">撤销与历史</a></li>
+            <li><a href="notifications.html">通知</a></li>
+            <li><a href="keyboard-shortcuts.html">快捷键</a></li>
+          </ol></li>
+        <li class="docs-group"><span>小鼠鼠群</span>
+          <ol>
+            <li><a href="mouse-colony.html">小鼠鼠群</a></li>
+            <li><a href="record-a-litter.html">记录产仔</a></li>
+            <li><a href="genotype-a-litter.html">鉴定一窝的基因型</a></li>
+            <li><a href="wean-a-litter.html">断奶分笼</a></li>
+            <li><a href="print-cage-cards.html">打印笼卡</a></li>
+            <li><a href="phones-and-cage-cards.html">在实验台：手机与笼卡</a></li>
+          </ol></li>
+        <li class="docs-group"><span>鱼、果蝇、植物及其他</span>
+          <ol>
+            <li><a href="zebrafish.html">斑马鱼</a></li>
+            <li><a href="flies-and-worms.html">果蝇和线虫</a></li>
+            <li><a href="plants.html">植物与大田作物</a></li>
+            <li><a href="any-organism.html">其他任意物种</a></li>
+          </ol></li>
+        <li class="docs-group"><span>分子生物学</span>
+          <ol>
+            <li><a href="plasmids.html">质粒、引物与菌种</a></li>
+          </ol></li>
+        <li class="docs-group"><span>样本与采购</span>
+          <ol>
+            <li><a href="samples-and-orders.html">样本、试剂、抗体、病毒</a></li>
+            <li><a href="receive-an-order.html">订单到货入库</a></li>
+          </ol></li>
+        <li class="docs-group"><span>实验与记录本</span>
+          <ol>
+            <li><a href="experiments.html">实验</a></li>
+            <li><a href="notebook.html">实验记录本与工具</a></li>
+            <li><a href="sign-a-notebook-page.html">签名实验记录</a></li>
+          </ol></li>
+        <li class="docs-group"><span>日程安排</span>
+          <ol>
+            <li><a href="calendar.html" aria-current="page">日历</a></li>
+            <li><a href="book-equipment.html">预约仪器</a></li>
+          </ol></li>
+        <li class="docs-group"><span>实验室协作</span>
+          <ol>
+            <li><a href="who-can-do-what.html">谁能做什么</a></li>
+            <li><a href="project-groups.html">项目组</a></li>
+            <li><a href="people-and-guests.html">成员与访客</a></li>
+            <li><a href="invite-someone.html">邀请成员</a></li>
+            <li><a href="lab-setup.html">实验室设置</a></li>
+          </ol></li>
+        <li class="docs-group"><span>你的数据</span>
+          <ol>
+            <li><a href="your-data.html">数据与备份</a></li>
+            <li><a href="restore-a-backup.html">从备份恢复</a></li>
+            <li><a href="scripts-and-api.html">脚本与 API</a></li>
+          </ol></li>
+        <li class="docs-group"><span>AI 助手</span>
+          <ol>
+            <li><a href="ai-assistants.html">AI 助手</a></li>
+            <li><a href="ai-panel.html">AI 面板</a></li>
+            <li><a href="connect-an-ai-assistant.html">连接 AI 助手</a></li>
+          </ol></li>
+        <li class="docs-group"><span>帮助</span>
+          <ol>
+            <li><a href="troubleshooting.html">疑难解答</a></li>
+            <li><a href="feedback.html">反馈</a></li>
+          </ol></li>
+      </ol>
+    </details>
+  </aside>
+  <main class="docs-main" data-pagefind-body>
+    <!-- page -->
+    <p class="eyebrow">数据库</p>
+    <h1>日历</h1>
+    <p class="summary">实验、待办和仪器预约；断奶、鉴定基因型、转管和试剂过期等日期自动排上。</p>
+    <figure class="doc-clip"><div class="window"><video muted loop playsinline preload="none" width="1280" height="786" poster="../../assets/clips/calendar.webp" data-clip-src="../../assets/clips/calendar"></video></div></figure>
+
+      <ul>
+        <li><b>月、周、日</b> （Month, Week, Day）和 <b>列表</b> （List）视图。自动填入：断奶、基因型鉴定和处死提醒、果蝇和线虫的转管与
+          收卵、各物种的计划、斑马鱼鱼缸和试剂过期。点一下（每种视图都是单击），旁边会弹出一个小面板：日期和时间、
+          是哪一类、是谁的、提到的小鼠（每只都可以点开）、备注，待办有 <b>标记完成</b> （Mark done），日程或来源记录有 <b>打开</b> （Open）。链接可以直接打开指定的视图和日期：<code>/calendar?view=week&amp;date=2026-10-05</code>。</li>
+        <li><b>月</b> （Month）视图里，要显示的各类事项排成格子上方的一行标签，每个带颜色和这个月的数量；点一下可以隐藏或显示那一类。
+          格子旁边是你选中的那一天（一开始是今天；点任意一天就选中它）和那天的事，待办前面有圆圈可以直接勾掉，下面是 <b>会议</b>
+          （Meetings）、<b>仪器</b> （Equipment）和 <b>实验流程</b> （Protocols）。</li>
+        <li><b>周</b> （Week）视图里，每天显示星期几和日期，今天的日期在实心圆里、那一列从日期往下都有底色；日期下面的 <i>截止</i> （Due）一行
+          放没有具体时间、只落在某天的事，每项一个胶囊；时间按 24 小时制，从 08:00 开始（往上或往下滚动看更早或更晚），一条带圆点的红线标出现在。</li>
+        <li>页面标题就是当前的月份（或周、日），周视图后面还写着这一周的日期（<i>2026年10月 · 10月25日 – 31日</i>）。后退、<b>今天</b> （Today）、前进，<b>月</b> / <b>周</b> / <b>日</b> / <b>列表</b> / <b>看板</b>
+          切换和 <b>新建日程</b> （New event）都在顶部那一行。</li>
+        <li><b>看板</b> （Board）把你的待办做成卡片放在一列列清单里，像看板那样：<b>收件箱</b>（所有不在清单里的未完成待办）、
+          你用 <b>添加列表</b> 建的清单（<i>本周</i>、<i>等待中</i>……），以及 <b>完成</b>（最近两周勾掉的）。把卡片拖到另一个清单，
+          或在清单里上下拖动；拖进完成就算勾掉。<b>添加卡片</b> 会在那个清单里新建一张卡片；像平时说话那样把日子写进去（<i>明天订抗体</i>、
+          <i>周五交报告</i>、<i>11月8日开组会</i>、<i>Order primers Fri</i>），输入框下面就会显示那一天：卡片会出现在日历的那一天（点 × 就按原文保留）。
+          没有日期的卡片只留在看板上，不出现在日历的今天。收件箱的卡片下面，<b>来自日历</b> （From the calendar）列出这一周的断奶、
+          基因型鉴定、转管和快用完的耗材，以及已经过期的事；点一项就打开做这件事的地方。点一张卡片可以改标题、日期、清单或备注，也可以删除；有日期时它也会出现在日历的那一天。清单的 <b>•••</b> 可以重命名、
+          左右移动或删除它（里面的卡片回到收件箱）。清单是你自己的；实验室待办对每个人都在同一个清单里。</li>
+        <li>周、日和列表视图里，日历格子旁边有一个小月历用来跳转，一个 <b>显示</b> （Show）列表，每类都有颜色和数量（日程、待办、
+          鼠群、保种和物种、耗材、实验流程、仪器、休假、关联日历），还有仪器和
+          正在进行的流程。</li>
+        <li><b>新建日程</b> （New event）可以建日程、待办（今天、明天、下周或某天到期）、<b>会议</b> （Meeting）、<b>预约仪器</b> （Book equipment）、<b>休假</b> （Time away）
+          和 <b>开始流程</b> （Start a protocol）。拖动日程、待办或预约就能移动它。勾了 <b>全天</b> （All day）、
+          又结束在后面某一天的日程，会占满中间的每一天；月视图里拖过这几天就能建一个。</li>
+        <li><b>会议</b> （Meetings）：每周一次的组会或文献讨论会。设好星期几、时间、地点，以及轮流报告的人。侧边栏的 <b>会议</b> 列出每个会议和下一位报告人；
+          打开一个会议，可以让轮值往后（<b>跳过 ›</b>）或往前（<b>‹</b>）移、新建 <b>下次会议的记录</b> （一个共享给会议里每个人的记录本页面）、<b>将接下来的会议加入日历</b>
+          （每次都注明报告人），或查看以往的记录。会议的日程里有它的记录链接。</li>
+        <li><b>谁能看到</b> （Who sees it），对日程或待办：<i>仅自己</i>（Only me）、<i>全实验室</i>（Everyone in the lab）或你的某个
+          <a href="project-groups.html">项目组</a>。仅自己的，其他人都看不到，管理员也不例外。共享的日程只有
+          添加者和管理员能修改；共享的待办，相关的任何人都能勾掉。新建日程默认属于实验室，新建待办默认
+          属于你自己。</li>
+        <li><b>重复</b> （Repeats）：日程每 N 天、周或月重复一次，或每月同一个星期几（<i>第一个星期一</i>），直到某个
+          日期。<b>删除这一次</b> （Delete this one）只去掉一个日期，<b>只改这一次</b> （Change this one only）只移动或修改这一次；保存（Save）则改动所有
+          重复。</li>
+        <li><b>流程</b> （Protocols）：把步骤按从第 0 天起的天数写一次（他莫昔芬第 0–4 天，第 14 天植入，第 42 天灌注），然后
+          为某个实验或队列启动。每一步都落在对应的日子上；移动第 0 天，所有步骤跟着移动。已启动的流程会保留启动时的
+          步骤，即使之后流程被修改。（这些是把日期排上日历；实验记录本里的实验流程记录的是实验台上的具体步骤。）</li>
+        <li><b>仪器</b> （Equipment）：在 <b>管理</b> （Manage）里添加实验室的仪器，在那里 <b>编辑</b> （Edit）一台仪器可以改名、注明位置或
+          改颜色；它的预约会跟着更新。与其他预约时间重叠的预约会被拒绝，并说明是谁
+          在什么时间预约了。新预约可以每天、每个工作日或每周重复，直到某个日期——每次重复都是一个独立的预约；只要
+          有一次冲突，就一个都不会建。打开一个预约后点 <b>复制</b> （Duplicate），会在另一天预约同一台仪器、同样的时段。</li>
+        <li><b>休假</b> （Time away）：请假或开会。<b>即将离开</b> （Away soon）列出这期间该人名下到期的事——动物、果蝇管、
+          待办、预约、流程步骤——并询问由谁代管；被指定的人会收到通知。</li>
+        <li><b>关联日历</b> （Connected calendars）把 Google 日历和任何 iCal 订阅并排显示，只读。订阅的地址须是互联网上的
+          https:// 或 webcal:// 地址：服务器不会读取文件，也不会读取实验室内部网络里的地址。</li>
+        <li><b>修改提议</b> （Proposed changes），在助手给你提议过之后出现：你待批准的提议会放进日历的内容，以虚线、只读显示，直到你批准或丢弃它们。点一下会打开它的提议（见 <a href="ai-panel.html#panel-proposals">面板里的提议</a>）。</li>
+        <li><b>在手机上</b>：一个私人链接（只含你自己的事，或全实验室的），可添加到 Apple、Google 或 Outlook 日历。大约
+          每小时更新一次。<b>生成新链接</b> （Make a new link）会让旧链接失效。Google 从互联网上读取这个链接，所以只有服务器能从互联网访问时才可用；
+          没有服务器时，请用 <b>Mac 日历</b>。</li>
+        <li id="mac-calendar"><b>Mac 日历</b> （Mac Calendar）：Mac 上的桌面版专有，不需要服务器。BioManager 会在 Mac 自带的日历 App
+          里让一个名为 BioManager 的日历保持最新，Mac 再把它同步到所在的账户，于是它会出现在 Google 日历或你的 iPhone 上。点一次 <b>允许访问</b> （Allow access），
+          选择 <i>只有我的</i> 或 <i>整个实验室的日历</i> 以及放在哪里，然后点 <b>开始</b> （Start）。
+          <ul>
+            <li><b>iPhone</b>：选择 iCloud。</li>
+            <li><b>Google 日历</b>：在“系统设置 → 互联网账户”中添加你的 Google 账户，并打开“日历”。Mac 不能在 Google 账户里新建日历，
+              所以请先在网页版 Google 日历中建一个名为 BioManager 的日历（设置 → 添加日历 → 创建新日历），等它出现在列表里再选择它。</li>
+            <li>BioManager 打开时才会更新：每 15 分钟一次，有改动后很快也会更新。<b>立即更新</b> （Update now）马上更新一次。</li>
+            <li>这个日历只属于 BioManager：放进去的其他内容会在下次更新时被移除，在那里做的修改也不会回到 BioManager。</li>
+            <li><b>停止</b> （Stop）会删除 BioManager 建的日历，或清空你自己建的那个。</li>
+          </ul></li>
+      </ul>
+      <figure class="gshot"><a href="../../assets/screenshots/calendar.webp" target="_blank" rel="noopener" title="查看原图"><img src="../../assets/screenshots/calendar.webp" alt="日历" loading="lazy" width="2000" height="1250"></a><figcaption>日历</figcaption></figure>
+    <!-- /page -->
+      <nav class="pager" aria-label="上一页 / 下一页"><a class="prev" href="sign-a-notebook-page.html"><small>上一页</small>签名实验记录</a><a class="next" href="book-equipment.html"><small>下一页</small>预约仪器</a></nav>
+      <div class="helpful" data-pagefind-ignore>
+        <span>这一页对你有帮助吗？</span>
+        <button type="button" data-helpful="yes" aria-pressed="false">有</button>
+        <a class="btn btn-small" data-helpful="no" href="https://github.com/gaspolymerase/biomanager/issues/new?title=用户指南：日历&amp;body=页面：https://biomanager.org/zh/guide/calendar%0A%0A哪里不清楚或缺了什么：" target="_blank" rel="noopener">没有</a>
+      </div>
+  </main>
+  
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-about">
+        <div class="brand"><img src="../../assets/icon.svg" alt="" width="22" height="22">BioManager</div>
+        <p>BioManager 免费开源。如果它帮到了你的实验室，欢迎在 GitHub 上点个星标，让更多实验室找到它；遇到问题或有想法，也欢迎在 GitHub 上提给我们。</p>
+        <div class="footer-btns">
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager"><svg class="star" width="16" height="16" aria-hidden="true"><use href="../../assets/icons.svg?v=0b14603361#star"/></svg>在 GitHub 上标星</a>
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager/issues/new/choose"><svg width="16" height="16" aria-hidden="true"><use href="../../assets/icons.svg?v=0b14603361#github"/></svg>提交反馈</a>
+        </div>
+      </div>
+      <nav class="footer-cols" aria-label="网站地图">
+        <div>
+          <p class="footer-h">产品</p>
+          <ul>
+            <li><a href="../features.html">功能</a></li>
+            <li><a href="../download.html">下载</a></li>
+            <li><a href="../server.html">为实验室部署</a></li>
+            <li><a href="../bioanalyst.html">BioAnalyst</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/releases">所有版本</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">上手</p>
+          <ul>
+            <li><a href="../guide.html">用户指南</a></li>
+            <li><a href="../guide/try-it-first.html">先试一遍</a></li>
+            <li><a href="../guide/coming-from-excel.html">从 Excel 过来</a></li>
+            <li><a href="../guide/troubleshooting.html">常见问题排查</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">项目</p>
+          <ul>
+            <li><a href="https://github.com/gaspolymerase/biomanager">GitHub 源代码</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 许可证</a></li>
+            <li><a href="../privacy.html">隐私</a></li>
+            <li><a href="../terms.html">使用条款</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <p class="footer-legal">以 <a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 许可证</a>发布。图标来自 <a href="https://lucide.dev">Lucide</a>（ISC 许可证），实验室用的图标为 BioManager 自绘。文字字体为 <a href="https://vercel.com/font">Geist</a>（SIL 开源字体许可证）。截图和视频中的人员和记录均为虚构。</p>
+  </div>
+</footer>
+<script src="../../site.js?v=e2f2c57af9"></script>
+</body>
+</html>

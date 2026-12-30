@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Language" content="zh-CN">
+  <title>数据与备份 — BioManager 用户指南</title>
+  <meta name="description" content="数据存在哪里、升级前如何自动备份、怎么自己备份，以及如何迁移到别处。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfdfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1413" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://biomanager.org/zh/guide/your-data">
+  <link rel="alternate" hreflang="en" href="https://biomanager.org/guide/your-data">
+  <link rel="alternate" hreflang="zh-CN" href="https://biomanager.org/zh/guide/your-data">
+  <link rel="alternate" hreflang="x-default" href="https://biomanager.org/guide/your-data">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BioManager">
+  <meta property="og:url" content="https://biomanager.org/zh/guide/your-data">
+  <meta property="og:title" content="数据与备份 — BioManager 用户指南">
+  <meta property="og:description" content="数据存在哪里、升级前如何自动备份、怎么自己备份，以及如何迁移到别处。">
+  <meta property="og:image" content="https://biomanager.org/assets/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="preload" href="../../assets/fonts/Geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../style.css?v=71f7ef363d">
+</head>
+<body class="docs-page">
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../"><img src="../../assets/icon.svg" alt="" width="28" height="28">BioManager</a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="../features.html">功能</a>
+      <a href="../server.html">为实验室部署</a>
+      <a href="../guide.html" aria-current="page">用户指南</a>
+      <a href="../bioanalyst.html">BioAnalyst</a>
+    </nav>
+    <a class="nav-gh" href="https://github.com/gaspolymerase/biomanager" aria-label="BioManager 的 GitHub 仓库"><svg aria-hidden="true"><use href="../../assets/icons.svg?v=0b14603361#github"/></svg><span>GitHub</span></a>
+    <a class="lang-link" href="../../guide/your-data.html" hreflang="en" lang="en" data-lang="en">English</a>
+    <a class="btn btn-small btn-primary" href="../download.html">下载</a>
+  </div>
+</header>
+
+<div class="wrap docs">
+  <aside class="docs-nav" aria-label="目录">
+    <button type="button" class="docs-search" data-search data-pagefind="../../pagefind/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>搜索用户指南</span><kbd>/</kbd>
+    </button>
+    <details class="docs-toc" open>
+      <summary>目录</summary>
+      <ol>
+        <li class="docs-group"><span>入门</span>
+          <ol>
+            <li><a href="../guide.html">指南首页</a></li>
+            <li><a href="what-it-is.html">BioManager 是什么</a></li>
+            <li><a href="coming-from-excel.html">从 Excel 过来</a></li>
+            <li><a href="install.html">安装与设置</a></li>
+            <li><a href="try-it-first.html">先试一遍</a></li>
+            <li><a href="bring-your-lab-in.html">把实验室搬进来</a></li>
+            <li><a href="import-from-excel.html">从 Excel 导入</a></li>
+            <li><a href="home-page.html">首页</a></li>
+          </ol></li>
+        <li class="docs-group"><span>日常操作</span>
+          <ol>
+            <li><a href="sheets.html">在表格里工作</a></li>
+            <li><a href="many-at-once.html">批量操作</a></li>
+            <li><a href="finding-things.html">查找</a></li>
+            <li><a href="undo-and-history.html">撤销与历史</a></li>
+            <li><a href="notifications.html">通知</a></li>
+            <li><a href="keyboard-shortcuts.html">快捷键</a></li>
+          </ol></li>
+        <li class="docs-group"><span>小鼠鼠群</span>
+          <ol>
+            <li><a href="mouse-colony.html">小鼠鼠群</a></li>
+            <li><a href="record-a-litter.html">记录产仔</a></li>
+            <li><a href="genotype-a-litter.html">鉴定一窝的基因型</a></li>
+            <li><a href="wean-a-litter.html">断奶分笼</a></li>
+            <li><a href="print-cage-cards.html">打印笼卡</a></li>
+            <li><a href="phones-and-cage-cards.html">在实验台：手机与笼卡</a></li>
+          </ol></li>
+        <li class="docs-group"><span>鱼、果蝇、植物及其他</span>
+          <ol>
+            <li><a href="zebrafish.html">斑马鱼</a></li>
+            <li><a href="flies-and-worms.html">果蝇和线虫</a></li>
+            <li><a href="plants.html">植物与大田作物</a></li>
+            <li><a href="any-organism.html">其他任意物种</a></li>
+          </ol></li>
+        <li class="docs-group"><span>分子生物学</span>
+          <ol>
+            <li><a href="plasmids.html">质粒、引物与菌种</a></li>
+          </ol></li>
+        <li class="docs-group"><span>样本与采购</span>
+          <ol>
+            <li><a href="samples-and-orders.html">样本、试剂、抗体、病毒</a></li>
+            <li><a href="receive-an-order.html">订单到货入库</a></li>
+          </ol></li>
+        <li class="docs-group"><span>实验与记录本</span>
+          <ol>
+            <li><a href="experiments.html">实验</a></li>
+            <li><a href="notebook.html">实验记录本与工具</a></li>
+            <li><a href="sign-a-notebook-page.html">签名实验记录</a></li>
+          </ol></li>
+        <li class="docs-group"><span>日程安排</span>
+          <ol>
+            <li><a href="calendar.html">日历</a></li>
+            <li><a href="book-equipment.html">预约仪器</a></li>
+          </ol></li>
+        <li class="docs-group"><span>实验室协作</span>
+          <ol>
+            <li><a href="who-can-do-what.html">谁能做什么</a></li>
+            <li><a href="project-groups.html">项目组</a></li>
+            <li><a href="people-and-guests.html">成员与访客</a></li>
+            <li><a href="invite-someone.html">邀请成员</a></li>
+            <li><a href="lab-setup.html">实验室设置</a></li>
+          </ol></li>
+        <li class="docs-group"><span>你的数据</span>
+          <ol>
+            <li><a href="your-data.html" aria-current="page">数据与备份</a></li>
+            <li><a href="restore-a-backup.html">从备份恢复</a></li>
+            <li><a href="scripts-and-api.html">脚本与 API</a></li>
+          </ol></li>
+        <li class="docs-group"><span>AI 助手</span>
+          <ol>
+            <li><a href="ai-assistants.html">AI 助手</a></li>
+            <li><a href="ai-panel.html">AI 面板</a></li>
+            <li><a href="connect-an-ai-assistant.html">连接 AI 助手</a></li>
+          </ol></li>
+        <li class="docs-group"><span>帮助</span>
+          <ol>
+            <li><a href="troubleshooting.html">疑难解答</a></li>
+            <li><a href="feedback.html">反馈</a></li>
+          </ol></li>
+      </ol>
+    </details>
+  </aside>
+  <main class="docs-main" data-pagefind-body>
+    <!-- page -->
+    <p class="eyebrow">数据与帮助</p>
+    <h1>你的数据与备份</h1>
+    <p class="summary">数据存在哪里、升级前如何自动备份、怎么自己备份，以及如何迁移到别处。</p>
+
+      <h2 id="the-desktop-app">桌面版</h2>
+      <table class="gtable">
+        <tr><th>macOS</th><td><code>~/Library/Application Support/Biomanager/</code></td></tr>
+        <tr><th>Windows</th><td><code>%APPDATA%\Biomanager\</code></td></tr>
+        <tr><th>Linux</th><td><code>~/.local/share/Biomanager/</code></td></tr>
+      </table>
+      <ul>
+        <li>你的数据存放在应用之外，所以更新或重装都不会动到它。</li>
+        <li>新版本改动旧版本建的数据库之前，会先把它复制到该文件夹里的 <code>data/backups/before-upgrade-….db</code>，和数据库本身 <code>data/biomanager.db</code> 放在一起
+          （保留最近十份）。每个版本发布前都会测试打开此前每个版本建的实验室数据，确保什么都不丢。</li>
+        <li>用 Time Machine 或“文件历史记录”备份这个文件夹；手动复制时请先关闭 BioManager。</li>
+      </ul>
+      <div class="note warn"><b>不要把 BioManager 的数据放在 Dropbox、OneDrive、Google Drive 或 iCloud Drive 里。</b> 同步会损坏
+        数据库文件。BioManager 发现自己在这类文件夹里时会提醒你。</div>
+      <h3 id="whole-lab">把整个实验室存成一个文件</h3>
+      <p><b>设置 → 你的数据 → 保存整个实验室</b> （Save the whole lab，管理员）会把所有记录、账号和上传的文件存成一个
+        <code>.biomanager</code> 文件：桌面版存到“下载”文件夹，服务器上则直接下载。它是一份可以随身带的备份，也是把实验室搬到另一台电脑
+        （新装桌面版首页上的 <b>换了新电脑？把实验室文件搬到这里</b>）或新服务器（<b>从桌面版搬来实验室</b>）的方法。Google 日历等已保存的连接不会包含在内，需要到新地方重新建立。</p>
+      <h3 id="set-aside">搁置的实验室</h3>
+      <p><b>新建实验室</b> （<b>设置 → 实验室</b>，或没人能登录时在登录页上）会把当前实验室整体搁置，打开一个空的。<b>找回已搁置的实验室</b>
+        （<b>设置 → 实验室</b>、登录页或新实验室的首页）会列出它们的名字和账号数；找回时，现在的实验室会被搁置在它的位置，所以两步都可以用同样的方法撤回。不会删除任何东西。</p>
+      <h2 id="a-lab-server">实验室服务器</h2>
+      <p>服务器每晚备份一次，每周恢复一次最新备份以证明备份可用，还可以把加密副本存到
+        异地——见<a href="../server.html#safe">保护数据安全</a>。</p>
+      <h2 id="lab-key">实验室密钥</h2>
+      <p>每个实验室都有自己的密钥。服务器每晚的备份、<b>保存整个实验室</b> （Save the whole lab）的文件，以及你电脑上的副本都用它加密，
+        所以拿到其中任何一份的人（丢失的笔记本、备份硬盘、发错人的文件）只能看到一堆随机字节。服务器以及加入它的实验室管理员的桌面版
+        都持有这把密钥，会替你打开这些文件；平时你不需要输入它。</p>
+      <ul>
+        <li><b>设置 → 你的数据 → 实验室密钥</b> （Settings → Your data → Lab key，管理员）显示这把密钥，以及恢复密钥上次在什么时候给谁看过。<b>显示恢复密钥</b> （Show the recovery key）会先要你的密码，然后显示出来。把它写在纸上或存进密码管理器，和备份分开保存。</li>
+        <li>万一服务器和所有管理员的电脑都丢了，恢复密钥是打开备份的唯一办法。新服务器用它恢复（<a href="restore-a-backup.html#lab-server">恢复备份</a>），
+          实验室文件或副本则可以在同一页的 <b>恢复的实验室没有密钥</b> （A lab back without its key）里，或者在搬入实验室文件时用它打开。</li>
+        <li>任何拿到恢复密钥的人都能读取实验室的备份：要像保管服务器自己的密码一样保管它。</li>
+      </ul>
+      <h2 id="copies">在你电脑上保留一份实验室副本</h2>
+      <p>桌面版加入你的实验室后（<b>打开你的实验室</b> （Open your lab），见下文），会自动在那台电脑上保留一份实验室副本，这样实验室的记录就不止
+        存在一台机器上：只要应用开着，每天做一份新副本、校验、保留最近 14 份，并同步上传的文件。电脑上的 <b>设置 → 设备与副本</b>
+        （Settings → Devices &amp; copies）显示上次复制的时间。</p>
+      <p>不想加入实验室的电脑，也可以用密钥保留副本：在服务器上，<b>设置 → 设备与副本</b>，填写电脑名称，点 <b>生成密钥</b> （Make a key，只显示一次）；
+        在那台电脑的桌面版里输入服务器地址和密钥，点 <b>保存并立即备份</b> （Save and copy now）。（管理员总是可以；成员需要 <b>设置 → 人员与权限 → 成员可以做什么</b> （Settings → People &amp; access → What members may do）允许。）<b>吊销</b> （Revoke）可以阻止某台电脑继续复制。</p>
+      <p>每份副本都同时用实验室密钥和那台电脑自己的密钥加密，所以没有恢复密钥，它只能在那台电脑上打开。管理员的副本是整个实验室，服务器万一丢失，
+        可以用它重建（<a href="../server.html#move">方法</a>）：存有这种副本的电脑，要像服务器本身一样对待。成员的副本只包含他们在应用里能看到的内容：
+        没有任何人的密码，没有别人的私人实验记录本页面、个人数据库或个人的待办和日程，也没有审计日志。访客不能保留副本。</p>
+      <h2 id="devices">一个实验室，多台设备</h2>
+      <p>一台设备保存实验室的 <b>主副本</b> （master copy）；其他设备都通过它的地址在主副本上工作，所以从不需要
+        合并，也不会因为两处同时写入而丢失内容。<b>设置 → 设备与副本 → 设备</b> （Settings → Devices &amp; copies → Devices）显示当前是哪台设备，以及每台
+        与实验室关联的电脑：它怎样使用实验室、版本，以及最后一次联络的时间。</p>
+      <h3 id="your-devices">你的设备</h3>
+      <p>你登录过的每台电脑、手机和浏览器都是你的一台设备，列在 <b>设置 → 设备与副本</b> 的 <b>你的设备</b> （Your devices）下：它是什么、
+        最后一次出现的时间和地点。直接输入新名字即可重命名；<b>退出登录</b> （Sign out）会立刻让那台设备退出，而不用改密码（丢失的手机、
+        共用的电脑）。在 <b>设置 → 个人资料</b> 里修改密码，其余设备也会退出，
+        包括你的应用、API 令牌和 AI 助手连接，除非你取消勾选 <b>同时退出我的应用、API 令牌和 AI 助手连接</b>。管理员还能看到 <b>所有人的设备</b> （Everyone’s devices）。</p>
+      <ul>
+        <li><b>桌面版作为你的一台设备加入实验室。</b> <b>打开你的实验室</b> （Open your lab，在新桌面版的首页，或 <b>Go → Your Lab's BioManager</b>）
+          先找到实验室的地址，再请你用在实验室的方式登录。用 Google 或 Microsoft 登录？选 <b>我用 Google 或 Microsoft 登录：使用代码</b>：
+          它会显示一个代码，在已经登录的电脑或手机上，于 <b>设备上显示了一个代码？</b> （A device shows a code?）下输入即可。之后应用窗口通过应用本身
+          使用实验室，从不直接打开服务器的页面，并保留每天的副本。<b>Go → This Computer's BioManager</b> 回到这台电脑自己的实验室，<b>Go → Your Lab's BioManager</b> 回到实验室。在它窗口里 <b>退出登录</b> 会问 <b>让这台电脑退出实验室？</b>，确认后这台设备失效，
+          它保留的实验室内容也会被清除。</li>
+        <li><b>手机应用</b> 在你通过它登录后成为你的一台设备，于是可以把动物房需要的内容存在手机上，没有信号时也能用
+          （<a href="phones-and-cage-cards.html#offline">离线工作</a>）。</li>
+        <li>你登录过的 <b>浏览器</b> 也会列出；在另一台设备上让它退出，它就在那边退出登录。</li>
+      </ul>
+      <ul>
+        <li><b>实验室服务器</b> 就是主副本，除非管理员把它移交出去。</li>
+        <li><b>在这个窗口中打开实验室</b> （Open the lab in this window，已关联的桌面版）：应用作为你的一台设备加入实验室，如上所述。</li>
+        <li><b>在网络上共享此实验室</b> （Share this lab on the network，桌面版，管理员）：这台电脑成为同一网络中所有设备的
+          主副本，其他设备打开它显示的地址，并用在那里的账号登录。它必须保持开机、不休眠。
+          连接没有加密，所以只在你信任的网络上共享；其他场合请用实验室服务器。它自己的页面
+          （搭建服务器、它的副本、它的设备）不会提供给其他设备。</li>
+        <li><b>设为主副本</b> （Make it the master，在主副本上，管理员）：针对一台持有管理员密钥、此刻打开着、版本相同的已关联
+          桌面版。一分钟内它会冻结主副本（只读，所以不会丢失任何修改），做最后一份副本，把自己原有的
+          数据保存在 <code>backups/before-taking-over-….db</code>，并在自己的网络上共享实验室。旧的主副本保持只读，
+          并显示横幅，引导所有人前往新地址。所有人都要用实验室账号重新登录。其他
+          服务的登录（Google 日历）不会带过去，需要重新连接。</li>
+        <li><b>交还主副本</b> （Give the master copy back，在持有主副本的桌面版上）：它的数据库和新文件会传回去；另一台设备
+          把原有内容保存在 <code>backups/before-taking-back-….db</code>，重新成为主副本。这台桌面版变为只读，
+          并在那里打开实验室；<b>回到本机自己的实验室</b> （Go back to this computer's own lab）恢复它接管之前的数据。</li>
+        <li>如果持有主副本的电脑丢失，管理员可以在旧的主副本上选择 <b>重新设为主副本</b> （Make this the master
+          again）：丢失的电脑上此后做的修改不会在这里。</li>
+      </ul>
+      <h2 id="everyone">导出你的数据</h2>
+      <p>任何表格上的 <b>导出</b> （Export）都会把显示的内容下载为 CSV，可以用 Excel 打开。在小鼠表格上，<b>导出 → Excel</b> （Export → Excel）
+        生成的工作簿可以用 <b>从 Excel 导入</b> （Import from Excel）再读回来。以 <code>=</code> 开头的备注在所有导出中都保持为文本，
+        绝不会变成公式。<b>导出我的数据</b> （Export my data，在 <b>设置 → 你的数据</b> 里）会把你自己的小鼠、笼、体重、
+        实验和质粒（CSV）、每个质粒带特征的 GenBank 序列文件和与它一起保存的文件、你的实验记录本页面和个人资料打包成一个 zip 下载。</p>
+      <h2 id="counts">BioManager 会向开发者发送什么</h2>
+      <p>你的记录不会离开你的电脑或实验室服务器，除非是你自己发出去的：你接入的日历或邮箱，或者你选用的实验室以外的 AI 模型（见 <a href="ai-panel.html#model">AI 面板</a>）。这些都不会发给 BioManager 的开发者。BioManager 是免费的，开发者靠几项匿名统计说明有实验室在依靠它，
+        并知道该先改进哪些部分。每个安装每天发送一条简短的消息，只有计数：</p>
+      <ul>
+        <li>版本号、是桌面版还是服务器、操作系统和数据库类型；</li>
+        <li>有多少成员，以及本周有多少人修改过内容，以区间表示（1、2–5、6–15、16–50、51+）；</li>
+        <li>开启了哪些内置功能，以及每类数据库各有几个；</li>
+        <li>一个随机的安装 ID，让每个实验室只算一次。</li>
+      </ul>
+      <p>绝不包括姓名、邮箱地址、任何人写的任何内容、你的数据库叫什么，以及电脑的名称或地址。
+        数据发送到 PostHog，并要求它不要推断来源位置。管理员可以在 <b>使用报告</b> （Usage report，<b>帮助 → 发送反馈 → 使用报告</b> （Help → Send feedback → Usage report））里看到发送的确切内容。统计默认开启，管理员可以在 <b>设置 → 一般</b> （Settings → General）
+        关闭 <b>与 BioManager 开发者分享匿名统计</b> （Share anonymous counts with BioManager's makers），或在使用报告里点 <b>关闭</b> （Switch off）。在
+        服务器上，在 <code>.env</code> 里设置 <code>BIOMANAGER_TELEMETRY=0</code>（或 <code>DO_NOT_TRACK=1</code>）可以永久关闭。</p>
+      <p>除了这些统计，你写的内容只有一种会到达 BioManager 的开发者：你自己勾选 <b>同时发给 BioManager 的开发者</b> （Also send this to BioManager's makers）
+        发出的反馈（<a href="feedback.html">反馈</a>）：那条反馈、它的页面和版本，以及你留下的联系方式。</p>
+    <!-- /page -->
+      <nav class="pager" aria-label="上一页 / 下一页"><a class="prev" href="lab-setup.html"><small>上一页</small>实验室设置</a><a class="next" href="restore-a-backup.html"><small>下一页</small>从备份恢复</a></nav>
+      <div class="helpful" data-pagefind-ignore>
+        <span>这一页对你有帮助吗？</span>
+        <button type="button" data-helpful="yes" aria-pressed="false">有</button>
+        <a class="btn btn-small" data-helpful="no" href="https://github.com/gaspolymerase/biomanager/issues/new?title=用户指南：数据与备份&amp;body=页面：https://biomanager.org/zh/guide/your-data%0A%0A哪里不清楚或缺了什么：" target="_blank" rel="noopener">没有</a>
+      </div>
+  </main>
+  <nav class="docs-rail" aria-label="本页内容">
+      <p>本页内容 · 阅读约 7 分钟</p>
+      <ol>
+        <li class="lvl2"><a href="#the-desktop-app">桌面版</a></li>
+        <li class="lvl3"><a href="#whole-lab">把整个实验室存成一个文件</a></li>
+        <li class="lvl3"><a href="#set-aside">搁置的实验室</a></li>
+        <li class="lvl2"><a href="#a-lab-server">实验室服务器</a></li>
+        <li class="lvl2"><a href="#lab-key">实验室密钥</a></li>
+        <li class="lvl2"><a href="#copies">在你电脑上保留一份实验室副本</a></li>
+        <li class="lvl2"><a href="#devices">一个实验室，多台设备</a></li>
+        <li class="lvl3"><a href="#your-devices">你的设备</a></li>
+        <li class="lvl2"><a href="#everyone">导出你的数据</a></li>
+        <li class="lvl2"><a href="#counts">BioManager 会向开发者发送什么</a></li>
+      </ol>
+    </nav>
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-about">
+        <div class="brand"><img src="../../assets/icon.svg" alt="" width="22" height="22">BioManager</div>
+        <p>BioManager 免费开源。如果它帮到了你的实验室，欢迎在 GitHub 上点个星标，让更多实验室找到它；遇到问题或有想法，也欢迎在 GitHub 上提给我们。</p>
+        <div class="footer-btns">
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager"><svg class="star" width="16" height="16" aria-hidden="true"><use href="../../assets/icons.svg?v=0b14603361#star"/></svg>在 GitHub 上标星</a>
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager/issues/new/choose"><svg width="16" height="16" aria-hidden="true"><use href="../../assets/icons.svg?v=0b14603361#github"/></svg>提交反馈</a>
+        </div>
+      </div>
+      <nav class="footer-cols" aria-label="网站地图">
+        <div>
+          <p class="footer-h">产品</p>
+          <ul>
+            <li><a href="../features.html">功能</a></li>
+            <li><a href="../download.html">下载</a></li>
+            <li><a href="../server.html">为实验室部署</a></li>
+            <li><a href="../bioanalyst.html">BioAnalyst</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/releases">所有版本</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">上手</p>
+          <ul>
+            <li><a href="../guide.html">用户指南</a></li>
+            <li><a href="../guide/try-it-first.html">先试一遍</a></li>
+            <li><a href="../guide/coming-from-excel.html">从 Excel 过来</a></li>
+            <li><a href="../guide/troubleshooting.html">常见问题排查</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">项目</p>
+          <ul>
+            <li><a href="https://github.com/gaspolymerase/biomanager">GitHub 源代码</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 许可证</a></li>
+            <li><a href="../privacy.html">隐私</a></li>
+            <li><a href="../terms.html">使用条款</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <p class="footer-legal">以 <a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 许可证</a>发布。图标来自 <a href="https://lucide.dev">Lucide</a>（ISC 许可证），实验室用的图标为 BioManager 自绘。文字字体为 <a href="https://vercel.com/font">Geist</a>（SIL 开源字体许可证）。截图和视频中的人员和记录均为虚构。</p>
+  </div>
+</footer>
+<script src="../../site.js?v=e2f2c57af9"></script>
+</body>
+</html>

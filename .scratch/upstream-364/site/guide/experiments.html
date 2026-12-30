@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Experiments — BioManager user guide</title>
+  <meta name="description" content="Treatment groups, doses from body weight, readouts and the stats, for every animal.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfdfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1413" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://biomanager.org/guide/experiments">
+  <link rel="alternate" hreflang="en" href="https://biomanager.org/guide/experiments">
+  <link rel="alternate" hreflang="zh-CN" href="https://biomanager.org/zh/guide/experiments">
+  <link rel="alternate" hreflang="x-default" href="https://biomanager.org/guide/experiments">
+  <script>try{if(!localStorage.getItem('bm-lang')&&/^zh/i.test((navigator.languages&&navigator.languages[0])||navigator.language||''))location.replace('../zh/guide/experiments.html'+location.hash)}catch(e){}</script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BioManager">
+  <meta property="og:url" content="https://biomanager.org/guide/experiments">
+  <meta property="og:title" content="Experiments — BioManager user guide">
+  <meta property="og:description" content="Treatment groups, doses from body weight, readouts and the stats, for every animal.">
+  <meta property="og:image" content="https://biomanager.org/assets/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/Geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=71f7ef363d">
+</head>
+<body class="docs-page">
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28">BioManager</a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="../features.html">Features</a>
+      <a href="../server.html">Run it for your lab</a>
+      <a href="../guide.html" aria-current="page">User guide</a>
+      <a href="../bioanalyst.html">BioAnalyst</a>
+    </nav>
+    <a class="nav-gh" href="https://github.com/gaspolymerase/biomanager" aria-label="BioManager on GitHub"><svg aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#github"/></svg><span>GitHub</span></a>
+    <a class="lang-link" href="../zh/guide/experiments.html" hreflang="zh-CN" lang="zh-CN" data-lang="zh">中文</a>
+    <a class="btn btn-small btn-primary" href="../download.html">Download</a>
+  </div>
+</header>
+
+<div class="wrap docs">
+  <aside class="docs-nav" aria-label="Contents">
+    <button type="button" class="docs-search" data-search data-pagefind="../pagefind/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>Search the guide</span><kbd>/</kbd>
+    </button>
+    <details class="docs-toc" open>
+      <summary>Contents</summary>
+      <ol>
+        <li class="docs-group"><span>Get started</span>
+          <ol>
+            <li><a href="../guide.html">Guide home</a></li>
+            <li><a href="what-it-is.html">What BioManager is</a></li>
+            <li><a href="coming-from-excel.html">Coming from Excel</a></li>
+            <li><a href="install.html">Install and set up</a></li>
+            <li><a href="try-it-first.html">Try it first</a></li>
+            <li><a href="bring-your-lab-in.html">Bring your lab in</a></li>
+            <li><a href="import-from-excel.html">Import from Excel</a></li>
+            <li><a href="home-page.html">Home</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Everyday skills</span>
+          <ol>
+            <li><a href="sheets.html">Working in a sheet</a></li>
+            <li><a href="many-at-once.html">Many at once</a></li>
+            <li><a href="finding-things.html">Finding things</a></li>
+            <li><a href="undo-and-history.html">Undo and history</a></li>
+            <li><a href="notifications.html">Notifications</a></li>
+            <li><a href="keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Your mouse colony</span>
+          <ol>
+            <li><a href="mouse-colony.html">Mouse colony</a></li>
+            <li><a href="record-a-litter.html">Record a litter</a></li>
+            <li><a href="genotype-a-litter.html">Genotype a litter</a></li>
+            <li><a href="wean-a-litter.html">Wean a litter</a></li>
+            <li><a href="print-cage-cards.html">Print cage cards</a></li>
+            <li><a href="phones-and-cage-cards.html">At the bench: phones and cage cards</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Fish, flies, plants and more</span>
+          <ol>
+            <li><a href="zebrafish.html">Zebrafish</a></li>
+            <li><a href="flies-and-worms.html">Flies and worms</a></li>
+            <li><a href="plants.html">Plants and field crops</a></li>
+            <li><a href="any-organism.html">Any other organism</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Molecular biology</span>
+          <ol>
+            <li><a href="plasmids.html">Plasmids, primers and stocks</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Samples and ordering</span>
+          <ol>
+            <li><a href="samples-and-orders.html">Samples, reagents, antibodies, viruses</a></li>
+            <li><a href="receive-an-order.html">Receive an order into stock</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Experiments and the notebook</span>
+          <ol>
+            <li><a href="experiments.html" aria-current="page">Experiments</a></li>
+            <li><a href="notebook.html">Notebook and utilities</a></li>
+            <li><a href="sign-a-notebook-page.html">Sign a notebook page</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Planning the week</span>
+          <ol>
+            <li><a href="calendar.html">Calendar</a></li>
+            <li><a href="book-equipment.html">Book equipment</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Working as a lab</span>
+          <ol>
+            <li><a href="who-can-do-what.html">Who can do what</a></li>
+            <li><a href="project-groups.html">Project groups</a></li>
+            <li><a href="people-and-guests.html">People and guests</a></li>
+            <li><a href="invite-someone.html">Invite someone to the lab</a></li>
+            <li><a href="lab-setup.html">Lab setup</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Your data</span>
+          <ol>
+            <li><a href="your-data.html">Your data and backups</a></li>
+            <li><a href="restore-a-backup.html">Restore a backup</a></li>
+            <li><a href="scripts-and-api.html">Scripts and the API</a></li>
+          </ol></li>
+        <li class="docs-group"><span>AI assistants</span>
+          <ol>
+            <li><a href="ai-assistants.html">AI assistants</a></li>
+            <li><a href="ai-panel.html">The AI panel</a></li>
+            <li><a href="connect-an-ai-assistant.html">Connect an AI assistant</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Help</span>
+          <ol>
+            <li><a href="troubleshooting.html">Troubleshooting</a></li>
+            <li><a href="feedback.html">Feedback</a></li>
+          </ol></li>
+      </ol>
+    </details>
+  </aside>
+  <main class="docs-main" data-pagefind-body>
+    <!-- page -->
+    <p class="eyebrow">Your databases</p>
+    <h1>Experiments, for every animal</h1>
+    <p class="summary">Treatment groups, doses from body weight, readouts and the stats, for every animal.</p>
+    <figure class="doc-clip"><div class="window"><video muted loop playsinline preload="none" width="1280" height="786" poster="../assets/clips/experiment.webp" data-clip-src="../assets/clips/experiment"></video></div></figure>
+      <h2 id="a-week">What this does for your week</h2>
+      <p>An experiment is where a colony turns into data, and it is where records usually fall apart: doses on a paper sheet,
+        weights in one person's phone, the groups remembered rather than written. This page keeps the regimen, the animals and
+        the readout together, so the export is the experiment.</p>
+      <table class="gtable">
+        <tr><th>Before it starts</th><td>Name it, set day 1 and the readout, and pull in the animals — a tank's fish or a
+          cohort of mice — so the groups are written down before the first dose.</td></tr>
+        <tr><th>Each manipulation</th><td><b>Record manipulation</b> writes what was just done to a whole group — Tamoxifen
+          20 mg/kg i.p. today — and doses are worked out from each animal's body weight rather than in your head.</td></tr>
+        <tr><th>At the bench</th><td>Scan the experiment's QR code with a phone for bench mode: one animal at a time, gloves on,
+          recorded where you stand (<a href="phones-and-cage-cards.html">At the bench</a>).</td></tr>
+        <tr><th>Afterwards</th><td>The chart shows the readout by group over the days. <b>Export</b> gives an Excel workbook —
+          long for Prism or R, wide for a glance, with every animal's manipulations beside it.</td></tr>
+      </table>
+      <p>What you stop doing: transcribing a dosing sheet, recalculating mg/kg at the cage, and rebuilding the groups from
+        memory when it is time to analyse.</p>
+
+      <p>Mice, zebrafish, flies, worms and your own organisms all have an <b>Experiments</b> tab beside their other tabs (Mice and
+        Cages; Tanks and Fish; the vials or plates). <b>New experiment</b> there can start with a whole cage, tank, rack or housing of
+        them. One page shows each experiment, and <b>All experiments</b> on it goes back to the tab.</p>
+      <table class="gtable">
+        <tr><th>Mice</th><td>Mice, or a whole cage. Body weight (or tumour volume, a clinical score, survival). Injections,
+          challenges, treatments, surgery, behaviour, stimulation, sampling, imaging.</td></tr>
+        <tr><th>Zebrafish</th><td>Fish rows, a whole tank, or a clutch's larvae. Survival (how many of those at the start are
+          alive), standard length or a phenotype. Drug in the water, microinjection, heat shock, injury or fin clip.</td></tr>
+        <tr><th>Flies and worms</th><td>Vials or plates, or a whole rack; say how many each started with. They have no body weight:
+          survival, or eclosion and climbing for flies, brood size and paralysis for worms. Drug in the food or on the plate, RNAi
+          feeding, temperature shifts, starvation, infection, flipping to fresh food.</td></tr>
+        <tr><th>Plants and field crops</th><td>Plants or sowings, or a whole tray or plot. Germination, height, rosette area, days
+          to flowering, leaf number, survival or a phenotype. Treatments and sprays, a watering regime, a light or temperature
+          shift, inoculation, transplanting, sampling, imaging.</td></tr>
+        <tr><th>Any other organism</th><td>Animals, groups or cohorts, or a whole housing. Body weight, length, survival or a score.</td></tr>
+      </table>
+      <p>An organism's weight, length or height typed in an experiment is kept on the animal too: its panel on the sheet
+        (<b>Inspector</b>) lists it under <b>Measurements</b>, as a mouse keeps its weights.</p>
+      <p>The sheet shows each animal's <b>Age on day 1</b>, as its database counts age: a mouse in weeks, a fish or a clutch in days
+        post fertilisation, a plant in days after sowing, any other organism in its own unit. The export has it too.</p>
+      <p>Any experiment can follow a readout of its own (<b>Readout → Something else…</b>): a number for each, or how many of
+        those at the start.</p>
+      <h2 id="derived">Readouts worked out from what you measure</h2>
+      <p>Some readouts are a sum, not a reading: a tumour's volume from the calipers, fold change from a qPCR run. Choose one
+        under <b>Readout → Worked out by BioManager from what you measure</b>, then type what you measured and let
+        BioManager do the arithmetic, the same way every time. <b>New experiment</b> offers them too, with the
+        <b>Control group</b> for ΔΔCt and fold change.</p>
+      <table class="gtable">
+        <tr><th>Tumour volume (L × W² / 2)</th><td>Length and width in mm, the length the longer side. In mm³.</td></tr>
+        <tr><th>Tumour volume (π/6 × L × W × H)</th><td>Three diameters in mm, for a lab that measures the height too.
+          Pick whichever your lab uses.</td></tr>
+        <tr><th>ΔCt</th><td>The Ct of the target gene and of the reference gene: target − reference.</td></tr>
+        <tr><th>ΔΔCt, Fold change (2^−ΔΔCt)</th><td>The same two Cts, against the mean ΔCt of the <b>Control group</b>
+          (set beside the readout) on the same day. Enter the control animals' Cts first, or the whole day at once.</td></tr>
+        <tr><th>% of baseline</th><td>A value and its baseline, such as today's weight and day 1's.</td></tr>
+        <tr><th>Absorbance, blank subtracted</th><td>A well's OD and the blank's.</td></tr>
+      </table>
+      <ul>
+        <li><b>Measure</b> (or <b>Record</b>) and <b>Another day</b> open the day with a box for each thing measured, for every
+          animal; click a value in the sheet to change what it was worked out from. Point at a value to see what was
+          measured, and <b>Export</b> has those beside each value.</li>
+        <li>In <b>Bench mode</b> each animal gets a box for each measurement, and the value it worked out is shown as you go
+          on.</li>
+        <li>A number left out, below zero, a width longer than the length, a Ct of 60 or <i>Undetermined</i> is refused,
+          saying why, rather than saved.</li>
+      </ul>
+      <h2 id="plates">Plates from a plate reader or qPCR machine</h2>
+      <p>An ELISA, a viability assay or a qPCR run gives one number per well, and the work is knowing which well was which
+        animal. Lay the plate out once, and each export goes straight into the readout.</p>
+      <ol>
+        <li><b>Plate layout</b>, above the sheet, opens the plate: 24, 48, 96 or 384 wells (<b>Wells</b>). Pick an animal on the
+          left, or <b>Blank</b>, or <b>Standard</b> with its concentration, then click a well or drag across several; a row
+          letter or column number takes the whole row or column, and <b>Empty</b> clears. <b>Fill in order</b> puts every
+          animal not yet on the plate into the next empty wells, two or three each, across the rows or down the columns.
+          Several wells for one animal are its replicates.</li>
+        <li>Give it a name and <b>Save layout</b>. It is kept with the experiment, and the next time the plate opens on the
+          layout you last read onto (<i>Same as last plate</i>); change it, or start a <b>New layout</b>.</li>
+        <li><b>Read a plate →</b>, then paste the export or choose its file (CSV, TSV or Excel). BioManager reads a grid with
+          row letters A–H and column numbers 1–12 (several reads in one file, such as two wavelengths, can be chosen
+          between), or a list of wells and values: Well and OD, or Well, Target and Ct (or Cq) from a qPCR run.</li>
+        <li><b>Readout</b> says what the plate fills: the experiment's main readout, or another measure of the same animals
+          kept beside it (below). <b>Another measure…</b> asks its name and its <b>Kind</b>: <b>A number</b>, with a unit,
+          such as <i>IL-6 ELISA</i> in pg/mL, or one worked out from two genes' Cts, <b>ΔCt: target − reference</b>,
+          <b>ΔΔCt, against a control group</b> or <b>Fold change (2^−ΔΔCt)</b> (the last two ask for the
+          <b>Control group</b>), so a qPCR run can fill a gene's ΔCt beside a tumour volume. The next plate offers it by
+          name, and asks for the genes again.</li>
+        <li>Each well's value shows on the plate, before anything is saved. A replicate far from the others (more than half a
+          cycle for a Ct, a fifth of the value otherwise) is ringed in orange; a well past what the instrument reads (an OD
+          over 10, a Ct over 50, <i>OVRFLW</i>) in red, and left out, as is <i>Undetermined</i>. Click any well to leave it
+          out, and again to put it back.</li>
+        <li>Below the plate, each animal's wells, their mean and spread (CV), and the value it gets. Set the <b>Day</b>, then
+          <b>Save readings</b>.</li>
+      </ol>
+      <table class="gtable">
+        <tr><th>A readout of your own, or another measure</th><td>(<b>Readout → Something else…</b> at the top, such as IL-6 in
+          pg/mL, or <b>Another measure…</b> in the plate.) The mean of each animal's wells, less the blank's mean (<b>Take off
+          the blank</b>). With standards of two or more concentrations, <b>Read each value off the standard curve</b> turns each
+          into a concentration, and <b>Curve</b> chooses the curve: <b>Linear</b>, a straight line through the standards;
+          <b>Log–log</b>, a straight line on log axes, for standards over several tenfold dilutions; or <b>4PL</b>, the
+          four-parameter logistic, the S-shaped curve of an ELISA, for five or more concentrations. BioManager starts with 4PL
+          when there are five or more standards spanning a tenfold dilution, and a straight line otherwise. The curve is drawn
+          beside the plate, with the standards as dots and each animal as a square on it, and its equation and r² below. A
+          value past the highest or lowest standard is marked; one past where a 4PL levels off can't be read at all, and says
+          so (dilute the sample and read it again). A 4PL that doesn't fit the standards is refused, in words, rather than
+          used.</td></tr>
+        <tr><th>Absorbance, blank subtracted</th><td>The mean OD less the blank's, kept with both.</td></tr>
+        <tr><th>ΔCt, ΔΔCt, fold change</th><td>Choose the <b>Target gene</b> and the <b>Reference gene</b> from the run
+          (a housekeeping gene on it, such as Gapdh or Actb, starts as the reference); each animal's mean Ct of each is used, and ΔΔCt and fold change are against the <b>Control group</b> as when you type
+          them.</td></tr>
+      </table>
+      <p>Saving a day that already has readings replaces them, and says so first. The plate is kept with the experiment:
+        <b>Plates read</b>, under the layout, lists each with its day, layout, what it filled and its file. A saved plate is
+        one step in <b>Batch history</b>: <b>Undo</b> there takes back all its readings and the plate together, and puts back
+        any readings it replaced. Only the experiment's owner (or an admin) lays out and reads plates, as with the rest of the
+        experiment.</p>
+      <h3 id="other-measures">Another measure beside the main readout</h3>
+      <p>An experiment has one main readout: the one its plan, <b>Main readout day</b>, tests by day and bench mode are
+        about. Something else measured on the same animals, such as an IL-6 ELISA at the end of a tumour experiment, is
+        another measure, kept beside it rather than in its place. Each gets its own button on the sheet, next to the main
+        readout's: the sheet shows its days (a cell can be typed or corrected there), and the chart below and its tests by day
+        follow the button chosen. <b>Export</b> gives each measure a sheet of its own, and its tests under the main readout's
+        in <b>Tests by day</b>. Changing the main readout keeps the other measures.</p>
+      <p>A measure worked out from Cts is typed in its cell as the two Cts, the target's then the reference's
+        (<i>24.8 − 18.2</i>); a ΔCt measure also takes the ΔCt itself. Pointing at a cell shows the Cts it was worked out
+        from, and its sheet in <b>Export</b> has them beside each value. ΔΔCt and fold change are against the control
+        group's mean ΔCt on the same day, as for the main readout.</p>
+      <p>The <b>•••</b> beside the measure shown opens it: change its name or unit (its readings stay with it), its
+        <b>Kind</b>, or the <b>Control group</b> of a ΔΔCt or fold change, or <b>Delete measure</b>. Another kind works its
+        readings out again: a number keeps each value, ΔCt takes each from its two Cts, and ΔΔCt or fold change needs the
+        two Cts of every reading (a number or a typed ΔCt has none, so it says so and changes nothing). Each change is one
+        step in <b>Batch history</b>. Deleting asks first, saying how many
+        readings go with it; it is one step in <b>Batch history</b>, whose <b>Undo</b> brings back the measure and its
+        readings together.</p>
+      <h2 id="the-page">The page</h2>
+      <ul>
+        <li><b>The experiment</b> on top: name, status, start (day 1), end, readout and description, saved as you type.</li>
+        <li><b>The sheet of its animals</b> switches between <b>Treatment</b> — each manipulation day a column: ✓ and the amount for
+          each animal that got it (click to change) — and the readout, a column a day, typed in place (<b>Another day</b> adds one).
+          It goes as a spreadsheet does: <kbd>Enter</kbd> moves to the next animal, <kbd>Shift</kbd>+<kbd>Enter</kbd> back, and each
+          value is saved as you leave it. <b>Weigh</b> (or <b>Measure</b>, <b>Count</b>), the main button while the sheet shows the
+          readout, opens one day with a box for every animal: type each and press <kbd>Enter</kbd> to go on, and after the last,
+          <kbd>Enter</kbd> saves them all.
+          Each animal's group is edited here too. <b>Randomize</b> shares them out into the groups you name, balanced by sex,
+          by cage (tank, rack or housing) and by weight, and shows the groups before setting them; it says the seed, which
+          gives the same groups again. For vials or plates, <b>Fill in</b> beside <b>At start</b> gives every one without a
+          count the same number, and <b>Add</b> asks how many each started with.</li>
+        <li><b>Record manipulation</b> records what was just done — <i>the HDM group got Tamoxifen 20 mg/kg i.p. today</i> — or a day
+          of the regimen. For a dose per body weight it works out each animal's amount from its latest weight, and the volume
+          given the solution (<i>10 mg/mL</i>). Tick the animals it was done to and, if you want, <b>make a sample record for each
+          one</b> in Samples, with the animal as its source.</li>
+        <li>Each day recorded keeps the <b>Reagent used</b> and its <b>Lot</b>, and the expiry the lot had. It starts as the item
+          picked in the regimen; when the regimen names only what is given (<i>Tamoxifen</i>), the one item of that name in your
+          inventories is picked, and kept on the regimen for next time (with several, they come first in the list: pick the
+          bottle you used). A new bottle is another item, or type its lot. A lot already past its expiry on the day is
+          recorded, with a warning. Tick <b>Take what they got off the inventory</b> to take the amounts (or volumes) the
+          animals got off the item's quantity, turned into its unit (a <b>Pack size</b> turns mL into ampoules); it is taken once, however often the day is saved, and <b>Undo: not done</b> puts it back. The
+          lot shows on the day in the list and the sheet, in <b>Export</b>, and in the experiment's notebook block.</li>
+        <li><b>The chart</b> shows the readout by group over the days (the value, or its % of the first; for a count, % of those at
+          the start). Each manipulation day is a dashed line: point at it to see what was done that day, by whom. Stars mark the
+          days the groups differ, and <b>Tests by day</b> below lists each test (Welch's t-test for two groups, one-way ANOVA for
+          more, χ² for counts), each day on its own. A survival readout is also tested over the whole experiment, group against
+          group, by the log-rank test, above the days: how many of each group died, against how many would have by chance.</li>
+      </ul>
+      <h2 id="the-regimen">The regimen</h2>
+      <p><b>Regimen</b> lists what is to be done and on which days: the kind, what, dose, route, solution, group and days
+        (<code>1</code>, <code>2-5</code>, <code>2/3/4/5</code>, <code>1, 8, 15</code>). Day 1 is the start date. A <b>Stimulation</b> (optogenetic,
+        electrical, TMS…) also has its <b>Frequency</b>, <b>Intensity</b>, <b>Pulse width</b> and <b>Duration</b>, as you
+        write them: <i>20 Hz</i>, <i>5 mW</i>, <i>5 ms</i>, <i>30 min</i>. The days to do
+        are on the calendar, and the experiment's owner gets a notification each morning of what is due (turn it off in
+        <b>Settings → Notifications → Experiments</b>). Nothing is done until someone records it on the page. <b>Save as a
+        regimen…</b> keeps it to plan the next cohort from.</p>
+      <h2 id="welfare">Animals that may need a look</h2>
+      <p>Home's card <a href="home-page.html#animals">Animals that may need a look</a> reads a mouse experiment's records too.
+        It says what they show, never a diagnosis:</p>
+      <ul>
+        <li><b>Losing weight</b>: a mouse whose latest weight is the lab's percentage (15% unless an admin sets another in
+          <b>Settings → General → Weight loss to flag</b>) or more below its first weight in an experiment that has started,
+          or below its heaviest of the last 30 days. An animal of your own database is flagged the same way, against its
+          first weight in an experiment, once the database keeps body weights (<b>Body weights</b> on in its
+          <b>Configure</b>); fish, flies, worms and plants are not.</li>
+        <li><b>Not weighed in their experiment</b>: in an active experiment whose readout is body weight, an animal (a mouse,
+          or any other organism weighed in the experiment) not weighed for longer than the longest gap between the regimen's weighing days (a <i>Readout day</i> on days 1, 4, 7: 3 days),
+          or 7 days when it plans none or its last has passed. Animals left out of the analysis aren't counted.</li>
+        <li><b>Status and experiment disagree</b>: a mouse whose status is <i>experiment</i> while it is in no planned,
+          active or paused experiment, or <i>geno</i>, <i>breeder</i> or <i>transfer</i> while it is in an active one.</li>
+      </ul>
+      <h2 id="planned">Planned experiments, and changes from the plan</h2>
+      <p>An AI assistant can design an experiment with you: the groups, the regimen from your saved regimens, how many
+        animals each group needs, and which animals the lab has for it (<a href="ai-assistants.html#plan">AI assistants</a>).
+        It arrives as <b>Planned</b>, and nothing of it is due yet: not on Home, the calendar or in notifications.</p>
+      <ol class="steps-list">
+        <li>Check the groups and their animals, the regimen, the <b>Main readout day</b> and the <b>Planned test</b>
+          (Welch's t-test, one-way ANOVA or χ²). Change anything; while it is planned, nothing asks why.</li>
+        <li>Press <b>Start</b>. Day 1 is today, unless you set a start date. BioManager keeps a copy of the plan.</li>
+      </ol>
+      <p>From then on, four changes ask for a one-line reason, because each can change what the result means: the main
+        readout or its day; the groups (adding, taking out or moving animals, renaming or merging a group); leaving an animal
+        out of the analysis; and the test. <b>Why the change from the plan?</b> takes the reason, and <b>Save with this
+        reason</b> saves both; <b>Cancel</b> leaves it as it was. Nothing is ever refused, and dates, notes and extra
+        readouts never ask.</p>
+      <ul>
+        <li><b>Leave out…</b> on an animal's row keeps its readout in the sheet but leaves it out of the chart and the tests by
+          day, with the reason; <b>Put back</b> counts it again.</li>
+        <li><b>Changes from the plan</b> lists each change: what, before → after, the reason, who and when. Below it,
+          <b>Planned → done</b> sets the plan beside what happened.</li>
+        <li>The Excel export gets a <i>Plan and deviations</i> sheet, so a paper's methods can say what was set in advance
+          and what changed.</li>
+        <li>Experiments started before this, and those made without a plan, never ask.</li>
+      </ul>
+
+      <h2 id="at-the-bench-and-afterwards">At the bench, and afterwards</h2>
+      <ul>
+        <li><b>Bench mode</b> (scan its QR code with a phone): pick what you are doing — the main readout, another measure of
+          the experiment, or a manipulation due — then one animal at a time with big numbers:
+          type each weight, count or value, or give each today's manipulation and tap <b>Given ✓</b>; record it at the end, with the
+          <b>Reagent used</b> and its <b>Lot</b> filled in as on the page. <b>Scan a card</b> reads a
+          cage, tank or vial card with the phone's camera and jumps to the animal in it.</li>
+        <li><b>Export</b> downloads an Excel workbook: the readout, long (for Prism or R) and wide, each animal's manipulations
+          with the reagent and lot it got, the tests by day, and a sheet for each other measure.</li>
+        <li><b>Add to notebook</b> makes your notebook page for the experiment, with a live view of its manipulations and readout
+          (<code>/experiment</code> adds one to any page; <b>Freeze a copy</b> keeps it as it is now).</li>
+        <li><b>Analysis</b> is there once a report sent back from <a href="../bioanalyst.html">BioAnalyst</a> is approved: it
+          opens the newest such page, which links each animal to its row in the colony. <b>BioAnalyst</b> beside it opens
+          the analysis itself in BioAnalyst, on the computer that made it; on another computer that has BioAnalyst, it opens
+          the experiment there.</li>
+      </ul>
+      <h2 id="projects">Projects and folders</h2>
+      <p>A grant or a paper is many experiments, often on different animals and run by different people. <b>Projects</b>, in
+        the sidebar under Workspace, keeps them by the work they are for: a project holds folders you name as you like
+        (<i>Aim 1</i>, <i>Pilot</i>, <i>Reviewer requests</i>, a figure), and folders can hold folders.</p>
+      <ul>
+        <li><b>New project</b>, then <b>New folder</b> on its page. Anyone in the lab may make one; whoever made it, whoever
+          made its project, or an admin may rename, move or delete it (<b>•••</b>).</li>
+        <li>Each experiment is in one folder, or in no project. <b>New experiment</b> on a folder's page starts one there, on
+          the animals of the database you pick; an experiment you already have goes in from its page, under
+          <b>Folder</b>. Moving it is dragging its row onto a folder's card, or changing its <b>Folder</b>; nothing else needs
+          moving, because its animals, readings and notebook pages go with it.</li>
+        <li>A folder's page adds up everything in it and in every folder inside it: <b>Experiments</b> (and how many are
+          active), <b>Animals used</b>, <b>Notebook pages</b> that show or link one of its experiments, <b>Analyses</b> (pages
+          tagged <i>analysis</i>, such as a report sent back from BioAnalyst, with <b>Open in BioAnalyst</b>), and what its orders cost (<b>Spent</b>, and what
+          is still asked for).</li>
+        <li>Beside them: <b>About</b>, what it is for; its <b>Notebook topic</b> (<b>Make a topic for it</b> makes one in
+          your notebook, inside the project's topic when that is yours); the <b>Data folder</b>, where its files are kept on
+          a shared drive or a link, with a button that copies it; and its <b>Orders</b>, where <b>File an order here</b> counts
+          an order toward this work.</li>
+        <li>Deleting a folder moves its folders and experiments up into the folder it was in. Deleting a project takes its
+          folders with it; its experiments and orders are kept, in no project. Either is one step in <b>Batch history</b>,
+          so <b>Undo</b> takes it back.</li>
+        <li>The API gives the same: <code>GET /api/v1/projects</code>, <code>GET /api/v1/projects/{id}</code> with the
+          totals, and <code>?folder=</code> on <code>/api/v1/experiments</code> (<a href="scripts-and-api.html">Scripts and the
+          API</a>).</li>
+      </ul>
+    <!-- /page -->
+      <nav class="pager" aria-label="Previous / Next"><a class="prev" href="receive-an-order.html"><small>Previous</small>Receive an order into stock</a><a class="next" href="notebook.html"><small>Next</small>Notebook and utilities</a></nav>
+      <div class="helpful" data-pagefind-ignore>
+        <span>Was this page helpful?</span>
+        <button type="button" data-helpful="yes" aria-pressed="false">Yes</button>
+        <a class="btn btn-small" data-helpful="no" href="https://github.com/gaspolymerase/biomanager/issues/new?title=Guide: Experiments&amp;body=Page: https://biomanager.org/guide/experiments%0A%0AWhat%20was%20unclear%20or%20missing:" target="_blank" rel="noopener">No</a>
+      </div>
+  </main>
+  <nav class="docs-rail" aria-label="On this page">
+      <p>On this page · 19 min read</p>
+      <ol>
+        <li class="lvl2"><a href="#a-week">What this does for your week</a></li>
+        <li class="lvl2"><a href="#derived">Readouts worked out from what you measure</a></li>
+        <li class="lvl2"><a href="#plates">Plates from a plate reader or qPCR machine</a></li>
+        <li class="lvl3"><a href="#other-measures">Another measure beside the main readout</a></li>
+        <li class="lvl2"><a href="#the-page">The page</a></li>
+        <li class="lvl2"><a href="#the-regimen">The regimen</a></li>
+        <li class="lvl2"><a href="#welfare">Animals that may need a look</a></li>
+        <li class="lvl2"><a href="#planned">Planned experiments, and changes from the plan</a></li>
+        <li class="lvl2"><a href="#at-the-bench-and-afterwards">At the bench, and afterwards</a></li>
+        <li class="lvl2"><a href="#projects">Projects and folders</a></li>
+      </ol>
+    </nav>
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-about">
+        <div class="brand"><img src="../assets/icon.svg" alt="" width="22" height="22">BioManager</div>
+        <p>BioManager is free and open source. If it helps your lab, a star on GitHub helps other labs find it; an issue there tells us what to fix or build next.</p>
+        <div class="footer-btns">
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager"><svg class="star" width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#star"/></svg>Star on GitHub</a>
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager/issues/new/choose"><svg width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#github"/></svg>Send feedback</a>
+        </div>
+      </div>
+      <nav class="footer-cols" aria-label="Site map">
+        <div>
+          <p class="footer-h">Product</p>
+          <ul>
+            <li><a href="../features.html">Features</a></li>
+            <li><a href="../download.html">Download</a></li>
+            <li><a href="../server.html">Run it for your lab</a></li>
+            <li><a href="../bioanalyst.html">BioAnalyst</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/releases">All releases</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">Learn</p>
+          <ul>
+            <li><a href="../guide.html">User guide</a></li>
+            <li><a href="../guide/try-it-first.html">Try it first</a></li>
+            <li><a href="../guide/coming-from-excel.html">Coming from Excel</a></li>
+            <li><a href="../guide/troubleshooting.html">Troubleshooting</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">Project</p>
+          <ul>
+            <li><a href="https://github.com/gaspolymerase/biomanager">Source on GitHub</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 licence</a></li>
+            <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="../terms.html">Terms</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <p class="footer-legal">Released under the <a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 licence</a>. Icons from <a href="https://lucide.dev">Lucide</a> (ISC licence), with the lab's own drawn for BioManager. Text in <a href="https://vercel.com/font">Geist</a> (SIL Open Font Licence). The people and records in the screenshots and clips are made up.</p>
+  </div>
+</footer>
+<script src="../site.js?v=e2f2c57af9"></script>
+</body>
+</html>

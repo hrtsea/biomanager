@@ -1,0 +1,58 @@
+=== 仪表板 (triggers=2)
+  [toolbar:布局] -> Brightening Serum 5% — Niacinamide + Peptide · 50 °C · pH | Brightening Serum 5% — Niacinamide + Peptide · 50 °C · Niacinamide assay | Vanilla Protein Shake — RTD · pH | Interior Matte White — Value · Scrub resistance | Interior Matte White — Value · Gloss (60°) | Brightening Serum 5% — Niacinamide + Peptide · 40 °C · pH | Interior Matte White — Premium · Viscosity (KU) | Vanilla Protein Shake — RTD · Viscosity | Brightening Serum 5% — Niacinamide + Peptide · 50 °C · Viscosity | Brightening Serum 5% — Niacinamide + Peptide · 40 °C · Niacinamide assay | IR Tablet 250 mg — Standard · Dissolution (30 min) | Daily Clarifying Shampoo · pH | Daily Clarifying Shampoo · Foam height (cylinder) | Vanilla Protein Shake — RTD · Aerobic plate count | Vanilla Protein Shake — RTD · Protein assay | Brightening Serum 5% — Niacinamide + Peptide · pH | Brightening Serum 5% — Niacinamide + Peptide · Niacinamide assay | Vanilla Protein Shake — RTD · Sensory (vanilla) | Floor Coat 2K — index 90 · Shore D hardness | Floor Coat 2K — index 90 · Glass transition (Tg, DSC)
+  [toolbar:排列] -> Brightening Serum 5% — Niacinamide + Peptide · 50 °C · pH | Brightening Serum 5% — Niacinamide + Peptide · 50 °C · Niacinamide assay | Vanilla Protein Shake — RTD · pH | Interior Matte White — Value · Scrub resistance | Interior Matte White — Value · Gloss (60°) | Brightening Serum 5% — Niacinamide + Peptide · 40 °C · pH | Interior Matte White — Premium · Viscosity (KU) | Vanilla Protein Shake — RTD · Viscosity | Brightening Serum 5% — Niacinamide + Peptide · 50 °C · Viscosity | Brightening Serum 5% — Niacinamide + Peptide · 40 °C · Niacinamide assay | IR Tablet 250 mg — Standard · Dissolution (30 min) | Daily Clarifying Shampoo · pH | Daily Clarifying Shampoo · Foam height (cylinder) | Vanilla Protein Shake — RTD · Aerobic plate count | Vanilla Protein Shake — RTD · Protein assay | Brightening Serum 5% — Niacinamide + Peptide · pH | Brightening Serum 5% — Niacinamide + Peptide · Niacinamide assay | Vanilla Protein Shake — RTD · Sensory (vanilla) | Floor Coat 2K — index 90 · Shore D hardness | Floor Coat 2K — index 90 · Glass transition (Tg, DSC)
+=== 项目 (triggers=5)
+  [dropdown:导出 ▾] -> donut | pie | bar | hbar | line | Active | Aisha Karim | Dana Okafor | Dr. Sarah Chen | Lena Vogt | Marco Rossi | Owen Brooks | Priya Nair | Priya Natarajan | Delete | Selected | Delete Now | ID | PROJ-0006 | Adhesives & Sealants — Waterborne PSA
+  [filter:] -> donut | pie | bar | hbar | line | Active | Aisha Karim | Dana Okafor | Dr. Sarah Chen | Lena Vogt | Marco Rossi | Owen Brooks | Priya Nair | Priya Natarajan | Delete | Selected | Delete Now | ID | PROJ-0006 | Adhesives & Sealants — Waterborne PSA
+  [sort:] -> donut | pie | bar | hbar | line | Active | Aisha Karim | Dana Okafor | Dr. Sarah Chen | Lena Vogt | Marco Rossi | Owen Brooks | Priya Nair | Priya Natarajan | Delete | Selected | Delete Now | ID | PROJ-0006 | Adhesives & Sealants — Waterborne PSA
+  [kebab:] -> donut | pie | bar | hbar | line | Active | Aisha Karim | Dana Okafor | Dr. Sarah Chen | Lena Vogt | Marco Rossi | Owen Brooks | Priya Nair | Priya Natarajan | Delete | Selected | Delete Now | ID | PROJ-0006 | Adhesives & Sealants — Waterborne PSA
+  [toolbar:排列] -> donut | pie | bar | hbar | line | Active | Aisha Karim | Dana Okafor | Dr. Sarah Chen | Lena Vogt | Marco Rossi | Owen Brooks | Priya Nair | Priya Natarajan | Delete | Selected | Delete Now | ID | PROJ-0006 | Adhesives & Sealants — Waterborne PSA
+=== 库存 (triggers=0)
+=== 配方 (triggers=5)
+  [dropdown:导出 ▾] -> CSV (.csv) | Excel (.xlsx) | 打印 / PDF… | title=将当前可见数据导出为 CSV（应用当前筛选、排序与可见列） | title=导出为 Excel (.xlsx)：Pro · 应用当前筛选、排序与可见列 | title=打印 / 另存为 PDF，按当前视图（表格、卡片或分组）输出
+  [sort:] -> Sort by | (1 active) | ID | Ingredients 全部 | Asc | Desc | + Add sort column | Clear all | title=Close | title=Move up | title=Move down | title=Remove this sort key
+  [fields:] -> Columns | ID | Reset
+  [kebab:⋮] -> ✕ Delete
+=== 步骤预设 (triggers=3)
+  [dropdown:导出 ▾] -> CSV (.csv) | Excel (.xlsx) | 打印 / PDF… | title=将当前可见数据导出为 CSV（应用当前筛选、排序与可见列） | title=导出为 Excel (.xlsx)：Pro · 应用当前筛选、排序与可见列 | title=打印 / 另存为 PDF，按当前视图（表格、卡片或分组）输出
+  [sort:] -> Sort by | (1 active) | Asc | Desc | + Add sort column | Clear all | title=Close | title=Move up | title=Move down | title=Remove this sort key
+=== 测试面板 (triggers=4)
+  [dropdown:导出 ▾] -> CSV (.csv) | Excel (.xlsx) | 打印 / PDF… | title=将当前可见数据导出为 CSV（应用当前筛选、排序与可见列） | title=导出为 Excel (.xlsx)：Pro · 应用当前筛选、排序与可见列 | title=打印 / 另存为 PDF，按当前视图（表格、卡片或分组）输出
+  [filter:] -> CSV (.csv) | Excel (.xlsx) | 打印 / PDF… | title=将当前可见数据导出为 CSV（应用当前筛选、排序与可见列） | title=导出为 Excel (.xlsx)：Pro · 应用当前筛选、排序与可见列 | title=打印 / 另存为 PDF，按当前视图（表格、卡片或分组）输出
+  [sort:] -> Sort by | (1 active) | ID | Asc | Desc | + Add sort column | Clear all | title=Close | title=Move up | title=Move down | title=Remove this sort key
+=== 测试方法 (triggers=4)
+  [dropdown:导出 ▾] -> CSV (.csv) | Excel (.xlsx) | 打印 / PDF… | title=将当前可见数据导出为 CSV（应用当前筛选、排序与可见列） | title=导出为 Excel (.xlsx)：Pro · 应用当前筛选、排序与可见列 | title=打印 / 另存为 PDF，按当前视图（表格、卡片或分组）输出
+  [sort:] -> Sort by | (1 active) | ID | Asc | Desc | + Add sort column | Clear all | title=Close | title=Move up | title=Move down | title=Remove this sort key
+=== 设备 (triggers=4)
+  [dropdown:导出 ▾] -> CSV (.csv) | Excel (.xlsx) | 打印 / PDF… | title=将当前可见数据导出为 CSV（应用当前筛选、排序与可见列） | title=导出为 Excel (.xlsx)：Pro · 应用当前筛选、排序与可见列 | title=打印 / 另存为 PDF，按当前视图（表格、卡片或分组）输出
+  [sort:] -> Sort by | (1 active) | ID | Asc | Desc | + Add sort column | Clear all | title=Close | title=Move up | title=Move down | title=Remove this sort key
+=== 批次 (triggers=4)
+  [dropdown:导出 ▾] -> CSV (.csv) | Excel (.xlsx) | 打印 / PDF… | title=将当前可见数据导出为 CSV（应用当前筛选、排序与可见列） | title=导出为 Excel (.xlsx)：Pro · 应用当前筛选、排序与可见列 | title=打印 / 另存为 PDF，按当前视图（表格、卡片或分组）输出
+  [sort:] -> Sort by | (1 active) | ID | Asc | Desc | + Add sort column | Clear all | title=Close | title=Move up | title=Move down | title=Remove this sort key
+=== 样品 (triggers=5)
+  [dropdown:导出 ▾] -> CSV (.csv) | Excel (.xlsx) | 打印 / PDF… | title=将当前可见数据导出为 CSV（应用当前筛选、排序与可见列） | title=导出为 Excel (.xlsx)：Pro · 应用当前筛选、排序与可见列 | title=打印 / 另存为 PDF，按当前视图（表格、卡片或分组）输出
+  [sort:] -> Sort by | (1 active) | ID | Asc | Desc | + Add sort column | Clear all | title=Close | title=Move up | title=Move down | title=Remove this sort key
+  [fields:] -> Columns | Reset
+=== 测试报告 (triggers=5)
+  [dropdown:导出 ▾] -> CSV (.csv) | Excel (.xlsx) | 打印 / PDF… | title=将当前可见数据导出为 CSV（应用当前筛选、排序与可见列） | title=导出为 Excel (.xlsx)：Pro · 应用当前筛选、排序与可见列 | title=打印 / 另存为 PDF，按当前视图（表格、卡片或分组）输出
+  [sort:] -> Sort by | (1 active) | ID | Asc | Desc | + Add sort column | Clear all | title=Close | title=Move up | title=Move down | title=Remove this sort key
+  [fields:] -> Columns | ID | Reset
+=== DOE 矩阵 (triggers=2)
+  [fl-dd:Formulas] -> Formula | Water (DI) (%) | first | Aggregate | mean | median | min | max | std | count | last | values | Layout | Hide column | Sodium Polyacrylate Dispersant (%) | Titanium Dioxide (rutile, R-706) (%) | Calcium Carbonate (ground, 3µm) (%) | Acrylic Latex Binder (50% NV) (%) | Hydroxyethyl Cellulose (thickener) (%) | Coalescent (Texanol) (%)
+  [fl-dd:组成 + 检测] -> Formula | Water (DI) (%) | first | Aggregate | mean | median | min | max | std | count | last | values | Layout | Hide column | Sodium Polyacrylate Dispersant (%) | Titanium Dioxide (rutile, R-706) (%) | Calcium Carbonate (ground, 3µm) (%) | Acrylic Latex Binder (50% NV) (%) | Hydroxyethyl Cellulose (thickener) (%) | Coalescent (Texanol) (%)
+=== 按结果查找 (triggers=0)
+=== 对比结果 (triggers=0)
+=== 稳定性与趋势 (triggers=0)
+=== 测试分析 (triggers=0)
+=== 工作流 (triggers=0)
+=== 活动日志 (triggers=0)
+=== 回收站 (triggers=0)
+=== 反馈 (triggers=0)
+=== 原料 (triggers=5)
+  [dropdown:数据 ▾] -> 导入原料（CSV）… | 导入价格（CSV）… | ERP 价格同步… | CSV (.csv) | Excel (.xlsx) | 打印 / PDF… | title=从 CSV / TSV 表格批量导入原料，自动映射列并在提交前提供试运行预览。 | title=从 CSV 文件批量更新原料价格：粘贴或上传，自动识别分隔符、欧式小数、前置说明行与列名。 | title=从已配置的 ERP JSON 源拉取原料价格（在对话框中配置 URL）。 | title=将当前可见数据导出为 CSV（应用当前筛选、排序与可见列） | title=导出为 Excel (.xlsx)：Pro · 应用当前筛选、排序与可见列 | title=打印 / 另存为 PDF，按当前视图（表格、卡片或分组）输出
+  [sort:] -> Sort by | (1 active) | ID | CAS 号 | MW (g/mol) | Tg (°C) | SMILES | Asc | Desc | + Add sort column | Clear all | title=Close | title=Move up | title=Move down | title=Remove this sort key
+  [fields:] -> Columns | ID | CAS 号 | Tg (°C) | MW (g/mol) | Reset
+  [kebab:⋮] -> Edit | ✕ Delete
+=== 文档 (triggers=3)
+  [dropdown:Export ▾] -> CSV (.csv) | Print / PDF… | title=Export the current list to CSV | title=Print / Save as PDF
+  [sort:] -> Sort by | No sort applied. Click | + Add sort column | below. | title=Close

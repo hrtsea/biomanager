@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Language" content="zh-CN">
+  <title>BioAnalyst — 在你自己的电脑上分析实验室的原始数据</title>
+  <meta name="description" content="BioAnalyst 在实验室自己的电脑上，把流式、酶标板、凝胶、图像和单细胞数据一路分析到图和报告。报告里的每个数字都能追溯到算出它的工具和它所用的数据。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfdfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1413" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://biomanager.org/zh/bioanalyst">
+  <link rel="alternate" hreflang="en" href="https://biomanager.org/bioanalyst">
+  <link rel="alternate" hreflang="zh-CN" href="https://biomanager.org/zh/bioanalyst">
+  <link rel="alternate" hreflang="x-default" href="https://biomanager.org/bioanalyst">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BioManager">
+  <meta property="og:url" content="https://biomanager.org/zh/bioanalyst">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="BioAnalyst">
+  <meta property="og:description" content="在你自己的电脑上分析实验室的原始数据。报告里的每个数字都能追溯到它的来源。">
+  <meta property="og:image" content="https://biomanager.org/assets/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/bioanalyst/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/Geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=71f7ef363d">
+</head>
+<body class="ba-page">
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="./"><img src="../assets/icon.svg" alt="" width="28" height="28">BioManager</a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="features.html">功能</a>
+      <a href="server.html">为实验室部署</a>
+      <a href="guide.html">用户指南</a>
+      <a href="bioanalyst.html" aria-current="page">BioAnalyst</a>
+    </nav>
+    <a class="nav-gh" href="https://github.com/gaspolymerase/biomanager" aria-label="BioManager 的 GitHub 仓库"><svg aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#github"/></svg><span>GitHub</span></a>
+    <a class="lang-link" href="../bioanalyst.html" hreflang="en" lang="en" data-lang="en">English</a>
+    <a class="btn btn-small btn-primary" href="#get">下载</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============================================================ 开头：一份数字可追溯的报告 -->
+  <section class="ba-hero">
+    <div class="wrap ba-hero-grid">
+      <div class="ba-hero-text">
+        <p class="ba-lockup"><picture><source srcset="../assets/bioanalyst/icon-dark.svg" media="(prefers-color-scheme: dark)"><img src="../assets/bioanalyst/icon.svg" alt="" width="44" height="44"></picture><span>BioAnalyst</span><span class="ba-family">BioManager 家族的一员</span></p>
+        <h1>实验室的原始数据，<br>每一次都按同样的方法分析。</h1>
+      </div>
+      <div class="ba-hero-side">
+        <p class="lede">从一个流式文件、一块酶标板、一张胶或一个单细胞矩阵，BioAnalyst 在你自己的电脑上一路分析到图和报告。把一次分析存成工作流，下周的新数据就会经过同样的门、同样的设置和同样的检查。报告里的每个数字都能点回它的来源。</p>
+        <div class="cta">
+          <a class="btn btn-primary btn-large" href="https://github.com/gaspolymerase/bioanalyst/releases/latest/download/BioAnalyst-macOS-AppleSilicon.dmg">下载 Mac 版</a>
+          <a class="btn btn-large" href="#try">在浏览器里试一试</a>
+        </div>
+      </div>
+
+      <figure class="ba-report" aria-labelledby="report-title" lang="en">
+        <div class="ba-report-bar">
+          <img src="../assets/bioanalyst/mark.svg" alt="" width="18" height="18">
+          <b id="report-title">IL-6 serum ELISA, plate 3</b>
+          <span lang="zh-CN">报告（英文原文）</span>
+        </div>
+        <div class="ba-report-main">
+        <div class="ba-report-body">
+          <h3>Curve fit</h3>
+          <p>A four-parameter logistic fit to the standards had R<sup>2</sup>
+            <button type="button" class="cite" data-k="r2" aria-pressed="false">0.997</button>.
+            The quantifiable range, from standard recovery and the precision profile, is
+            <button type="button" class="cite" data-k="lloq" aria-pressed="false">3.91 pg/mL</button> to
+            <button type="button" class="cite" data-k="uloq" aria-pressed="false">250 pg/mL</button> (in the well).</p>
+          <h3>Samples</h3>
+          <p>S02 read <button type="button" class="cite" data-k="s02" aria-pressed="true">89.7 pg/mL</button>
+            and S05 <button type="button" class="cite" data-k="s05" aria-pressed="false">90.2 pg/mL</button>;
+            S01 is <button type="button" class="cite" data-k="s01" aria-pressed="false">&lt;LLOQ</button>.
+            Samples outside the range are reported as &lt;LLOQ or &gt;ULOQ rather than extrapolated.</p>
+          <p class="ba-hint" lang="zh-CN">点任意一个带下划线的数字，看它从哪里来。</p>
+        </div>
+
+        <div class="ba-trace" aria-live="polite" lang="zh-CN">
+          <p class="ba-trace-head"><b data-f="value">89.7 pg/mL</b> 的来源</p>
+          <ol class="ba-rail">
+            <li><span class="ba-step">读自</span><span data-f="from"><code>plate.csv</code> 的 E3、F3 两孔：平均 OD 0.963，复孔 CV 3.0%</span><span class="ba-plate" aria-hidden="true"></span></li>
+            <li><span class="ba-step">计算</span><span data-f="tool"><code>elisa_fit</code>：在标准曲线上读出浓度，再按样本稀释倍数 × 2</span></li>
+            <li><span class="ba-step">存为</span><span data-f="id"><code>elisa/plate/S02/conc</code> = 89.6747 pg/mL</span></li>
+            <li><span class="ba-step">核对</span><span data-f="check">这个 ID 确实存在，且它的值四舍五入后正是报告里写的数，报告才被接受。</span></li>
+          </ol>
+        </div>
+        </div>
+        <figcaption lang="zh-CN">BioAnalyst 对演示板（样本为虚构）写出的真实报告，以及它的工具存下的数值。报告按 BioAnalyst 的原样保留英文。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============================================================ 试一试：四只真实小鼠上的门工作台 -->
+  <section class="section band" id="try">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>试试门工作台。<span class="mute">四只骨髓移植后的真实小鼠。移动一个门，每只小鼠都会重新计数。</span></h2>
+        <p>拖动“供体”或“受体”门，拉它的角改变大小，或者在图下方移动 PI 的活细胞分界。右边的表把每只小鼠和 FlowCAP-I 专家手动画的门对比。</p>
+      </div>
+
+      <div class="gb" data-gb="../assets/bioanalyst/hsct-4-mice.bin">
+        <div class="gb-main">
+          <div class="gb-head">
+            <b data-gb-title>小鼠 05</b>
+            <span>活细胞，CD45.1 对 CD45.2</span>
+            <button type="button" class="btn btn-small" data-gb-reset>恢复原来的门</button>
+          </div>
+          <div class="gb-frame">
+            <span class="gb-y" aria-hidden="true">CD45.2 APC，受体细胞</span>
+            <div class="gb-plot">
+              <canvas width="256" height="256" aria-hidden="true"></canvas>
+              <div class="gb-gate gb-donor" data-gate="donor" tabindex="0" role="group"><span class="gb-tag">供体 <b data-pct></b></span><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div>
+              <div class="gb-gate gb-host" data-gate="host" tabindex="0" role="group"><span class="gb-tag">受体 <b data-pct></b></span><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div>
+            </div>
+            <span class="gb-x" aria-hidden="true">CD45.1 FITC，供体细胞</span>
+          </div>
+          <div class="gb-pi">
+            <canvas width="512" height="56" aria-hidden="true"></canvas>
+            <span class="gb-cut" role="slider" tabindex="0" aria-label="活细胞：PI 分界" aria-valuemin="32" aria-valuemax="1023"></span>
+          </div>
+          <p class="gb-pi-label"><span>活细胞：PI 低</span><span>PI，死细胞</span></p>
+          <p class="gb-status" aria-live="polite"></p>
+        </div>
+
+        <div class="gb-side">
+          <div class="gb-mice">
+            <button type="button" class="gb-mouse" aria-pressed="true"><canvas width="128" height="128" aria-hidden="true"></canvas><span>小鼠 05</span><b data-pct></b></button>
+            <button type="button" class="gb-mouse" aria-pressed="false"><canvas width="128" height="128" aria-hidden="true"></canvas><span>小鼠 06</span><b data-pct></b></button>
+            <button type="button" class="gb-mouse" aria-pressed="false"><canvas width="128" height="128" aria-hidden="true"></canvas><span>小鼠 09</span><b data-pct></b></button>
+            <button type="button" class="gb-mouse" aria-pressed="false"><canvas width="128" height="128" aria-hidden="true"></canvas><span>小鼠 12</span><b data-pct></b></button>
+          </div>
+          <table class="gb-table">
+            <caption>供体细胞占活细胞的比例</caption>
+            <thead><tr><th scope="col">小鼠</th><th scope="col">你的门</th><th scope="col">FlowCAP 专家</th><th scope="col">相差</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">05</th><td></td><td></td><td></td></tr>
+              <tr><th scope="row">06</th><td></td><td></td><td></td></tr>
+              <tr><th scope="row">09</th><td></td><td></td><td></td></tr>
+              <tr><th scope="row">12</th><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+          <p class="gb-next">在 BioAnalyst 里，<b>Save as workflow</b>（存为工作流）会保存这些门，下一批小鼠的文件就按同样的门分析，中间不需要模型。</p>
+          <p class="gb-fine">每只小鼠文件里的全部事件，没有任何模拟数据：FlowCAP-I 的 HSCT 数据集（Aghaeepour 等，<i>Nature Methods</i> 2013），取自 R 包 <a href="https://cran.r-project.org/package=ks">ks</a>。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 它能做什么 -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>从原始文件到报告。<span class="mute">一路上每个数字都能核对。</span></h2>
+      </div>
+      <ul class="ba-feats">
+        <li><span class="ic"><svg aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#import"/></svg></span><b>直接读仪器导出的文件</b><span>FCS 文件、酶标仪和 qPCR 的导出表、胶和印迹的图片、显微镜图像栈、10x 矩阵：一共 <a href="#assays">15 种实验</a>。</span></li>
+        <li><span class="ic"><svg aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#search"/></svg></span><b>每个数字都有来源</b><span>报告里只能写经过测试的工具算出并保存的数字。点一下，就能看到它来自哪几个孔、哪个文件。</span></li>
+        <li><span class="ic"><svg aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#shield"/></svg></span><b>先由核查器检查数据</b><span>坏的复孔、超出范围的样本、没有反应的孔：每一条都是一个发现，由你接受或否决。</span></li>
+        <li><span class="ic"><svg aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#history"/></svg></span><b>每次都是同样的步骤</b><span>把一次分析存成工作流，用到新数据上：同样的门、设置、检查和图的版式。<a href="#automate">工作流怎么运行</a>。</span></li>
+        <li><span class="ic"><svg aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#table"/></svg></span><b>每一步也都能手动做</b><span>一次给所有样本设门，编辑 qPCR 板，重跑单细胞的代码。可以从 AI 的草稿开始，也可以完全不用 AI。<a href="#by-hand">手动工具</a>。</span></li>
+        <li><span class="ic"><svg aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#notebook"/></svg></span><b>能直接用的图和方法</b><span>按你实验室风格出的图，以及根据分析实际做过的步骤写成的方法部分，带每个参数和软件版本。这段文字不由模型来写。</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================ 自动化：工作流 -->
+  <section class="section band" id="automate">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>分析一次。<span class="mute">之后每一批新数据都走同样的分析。</span></h2>
+      </div>
+      <div class="ba-auto">
+        <ol class="ba-auto-steps">
+          <li><h3>存为工作流</h3><p>任何一次完成的分析都可以存。它会保存分析步骤、你固定下来的设置、作为模板的实验说明，以及图的版式。</p></li>
+          <li><h3>用到新数据上</h3><p>流式细胞术完全不需要模型就能重放：同样的门用在新文件上，每个阈值可以保持原值，也可以在新样本的密度低谷处重新找。其他实验以引导方式运行：模型把工作流的步骤当作实验室的标准流程来执行，有变动的地方由你确认。</p></li>
+          <li><h3>同样的检查，完整的报告</h3><p>文件检查、核查器和审核卡片照常运行，结果就是一次普通的分析：表格、图、报告和方法。任何一次分析也都可以按记录下来的步骤重放，不需要模型。</p></li>
+          <li><h3>和实验室共享</h3><p>放进共享的文献库文件夹，或者导出成一个文件给别的实验室导入。样本名和本地路径会被去掉，导入的代码要等对方实验室批准才会运行。</p></li>
+        </ol>
+        <aside class="ba-auto-proof">
+          <p class="ba-num">0.912 <span>连续三次</span></p>
+          <p>在一块 Seahorse 板上（BioAnalyst 没有专门工具的实验）跑三次，都按之前一次分析存下的工作流来做：三次得到完全相同的数字。不用工作流的三次，结果在 0.865 到 0.945 之间。</p>
+          <p class="ba-auto-catch">工作流会照搬第一次的做法，错误也一样。这个工作流把偏高 25% 的基础呼吸带进了每一次重跑，所以工作流的第一次运行以及其中的代码，都要等你审核。</p>
+          <p class="ba-auto-fine">探索性测试，用合成的数据板，每组 3 次，按 Agilent 的定义计算准确度。</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 和 BioManager 一起用 -->
+  <section class="section ba-flow" id="with-biomanager">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>从 BioManager 来，回 BioManager 去。 <span class="mute">你在那里记下的实验，就是在这里分析的对象。</span></h2>
+      </div>
+      <ol class="ba-steps">
+        <li>
+          <h3>选一个实验</h3>
+          <p>把 BioAnalyst 和实验室的 BioManager 连一次。它的 BioManager 页面会列出你有权查看的实验。</p>
+        </li>
+        <li>
+          <h3>点 <b>Analyse here</b></h3>
+          <p>读数按测量时的原样进来，连同动物、分组，以及一份说明做了什么的实验单。</p>
+        </li>
+        <li>
+          <h3>看发现的问题</h3>
+          <p>核查器会标出数据里看起来不对的地方，比如一个坏复孔、一个超出范围的样本，每一条由你决定怎么处理。</p>
+        </li>
+        <li>
+          <h3>点 <b>Send to BioManager</b></h3>
+          <p>报告作为一页实验记录送回去，等它的负责人批准。批准之前，BioManager 里什么都不会改。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================================================ 手动 -->
+  <section class="section band" id="by-hand">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>每一步都可以手动完成。 <span class="mute">在 AI 的草稿上改，或者完全不用 AI。</span></h2>
+        <p>每个工具在应用之前，都会先试算一遍，告诉你这次修改会改变什么。应用后生成一个新版本，步骤被记录下来，重做和重放脚本都会带上它。</p>
+      </div>
+
+      <figure class="ba-shot ba-shot-wide">
+        <img src="../assets/bioanalyst/gatebench-2d.webp" width="2000" height="1239" loading="lazy"
+             alt="设门工作台：在前向散射和侧向散射上放大显示淋巴细胞门，下面是每个样本及其百分比，右侧是每个样本现在和修改后的百分比">
+        <figcaption><b>Gate workbench</b>（设门工作台），用于流式细胞术。门放大显示，每个样本带着它的百分比排在旁边，还能画新的门：矩形、多边形、椭圆、四象限或区间。</figcaption>
+      </figure>
+
+      <div class="ba-shot-pair">
+        <figure class="ba-shot">
+          <img src="../assets/bioanalyst/qpcr-table.webp" width="2000" height="1239" loading="lazy"
+               alt="qPCR 孔表：每个孔的样本、靶基因和 Ct，需要检查的复孔，内参基因，以及修改后的倍数变化">
+          <figcaption><b>Well table</b>（孔表），用于 qPCR。改一个样本、靶基因或 Ct 值，排除一个孔，倍数变化随之更新。最离散的复孔会替你标出来。</figcaption>
+        </figure>
+        <figure class="ba-shot">
+          <img src="../assets/bioanalyst/notebook.webp" width="2000" height="1239" loading="lazy"
+               alt="单细胞 notebook：Python 代码单元，下面是聚类和细胞类型的 UMAP 图">
+          <figcaption><b>Notebook</b>，用于单细胞数据。整个分析是可以编辑、运行的 Python 单元，存为 Jupyter notebook。 <b>Use labels</b> 把你定的细胞类型送回分析。</figcaption>
+        </figure>
+      </div>
+      <p class="ba-also">没有现成工具能做？在代码编辑器里写一个 <b>custom step</b>（自定义步骤），先在沙箱里试过再保留。它算出的数字在报告里会标为未经验证。</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 检测类型 -->
+  <section class="section" id="assays">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>15 种实验，从原始文件到图。</h2>
+      </div>
+      <dl class="ba-assays">
+        <div><dt>细胞术</dt><dd>流式细胞术</dd></div>
+        <div><dt>板式实验</dt><dd>ELISA、酶标仪读板、qPCR、多重免疫检测</dd></div>
+        <div><dt>凝胶与印迹</dt><dd>Western blot、DNA 凝胶</dd></div>
+        <div><dt>成像</dt><dd>免疫荧光、明场免疫组化、三维成像、钙成像</dd></div>
+        <div><dt>测序与蛋白组</dt><dd>单细胞 RNA 测序、bulk RNA 测序、蛋白质组</dd></div>
+        <div><dt>动物实验</dt><dd>生存分析和肿瘤生长</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============================================================ 谁来跑分析 -->
+  <section class="section band" id="models">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>由你决定谁来跑分析。 <span class="mute">关于数字的规则，两种方式都一样。</span></h2>
+      </div>
+      <div class="ba-compare ba-compare-zh" role="table" aria-label="运行 BioAnalyst 的两种方式">
+        <div class="ba-row ba-row-head" role="row">
+          <span role="columnheader"></span>
+          <span role="columnheader">本地模型 <em>默认</em></span>
+          <span role="columnheader">Claude Code 或 Codex</span>
+        </div>
+        <div class="ba-row" role="row">
+          <span role="rowheader">数据去哪里</span>
+          <span role="cell">哪里都不去。数据留在这台电脑或实验室的网络里，公共模型接口一律拒绝。</span>
+          <span role="cell">发给 Anthropic 或 OpenAI。选项旁边会写明这一点。</span>
+        </div>
+        <div class="ba-row" role="row">
+          <span role="rowheader">需要什么</span>
+          <span role="cell">一块 32 GB 显卡上的开源权重模型（通义千问，35B，4-bit），在这台电脑或实验室的服务器上。</span>
+          <span role="cell">这台电脑上装好 Claude Code 或 Codex，用你自己的账号登录。</span>
+        </div>
+        <div class="ba-row" role="row">
+          <span role="rowheader">能报告什么</span>
+          <span role="cell">只有经过测试的工具算出并存下的数字。</span>
+          <span role="cell">一样。没有存储来源的数字会被拒绝。</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 测试结果 -->
+  <section class="section" id="evidence">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>同样的数据，同样的答案。<span class="mute">在全新的公开数据上公开测试。</span></h2>
+        <p>每一次比较都在抽取数据之前登记：每个数据集跑三次，检验方法事先定好，结果不论好坏都如实报告。模型决定做哪些步骤，计算由经过测试的工具来做，所以重跑会得到同一个数字。</p>
+      </div>
+
+      <div class="ba-evidence">
+        <div class="ba-claims">
+          <div>
+            <p class="ba-num">12 位中 10 位 <span>Claude Code：12 位中 0 位</span></p>
+            <p>三次运行给出完全相同答案的脑组织捐献者数，测的是各皮层的神经元密度。和 BioAnalyst 用同一个本地模型的 Biomni：12 位中 0 位。</p>
+          </div>
+          <div>
+            <p class="ba-num">0.215 <span>对 0.388</span></p>
+            <p>在这些捐献者上的误差，对比使用 Claude Opus 5.5 的 Claude Code。12 位中有 10 位误差更低。</p>
+          </div>
+          <div>
+            <p class="ba-num">100% <span>对 47% 和 97%</span></p>
+            <p>交出了所有要求的表格的运行，对比同一个本地模型上的普通 Python 沙箱和 Biomni。</p>
+          </div>
+          <div>
+            <p class="ba-num">0.678 <span>对 0.541 和 0.494</span></p>
+            <p>在 10 个全新的单细胞数据集上给细胞类型命名，三边用同一个本地模型：BioAnalyst 的工具，对比沙箱和 Biomni。</p>
+          </div>
+        </div>
+
+        <figure class="ba-chart ba-spread" aria-labelledby="chart-title">
+          <figcaption id="chart-title"><b>12 位捐献者的神经元密度，每位跑三次。</b>每个点是一次运行相对研究本身计数的误差，越低越好。三次结果相同时，三个点重合成一个。</figcaption>
+          <div class="ba-spread-panels">
+            <div class="ba-spread-panel ba-spread-ba">
+              <p class="ba-spread-name">BioAnalyst <small>本地模型</small></p>
+              <div class="ba-axis" aria-hidden="true"><span style="--x:0">0</span><span style="--x:0.25">0.3</span><span style="--x:0.5">0.6</span><span style="--x:0.75">0.9</span><span style="--x:1">1.2</span></div>
+              <ul class="ba-donors">
+                <li class="same" style="--lo:0.1133; --hi:0.1133" title="三次结果相同"><span>供体 1</span><span class="ba-lane"><i></i><b style="--v:0.1133"></b><b style="--v:0.1133"></b><b style="--v:0.1133"></b></span></li>
+                <li style="--lo:0.2083; --hi:0.7783" title="三次：0.93, 0.93, 0.25"><span>供体 2</span><span class="ba-lane"><i></i><b style="--v:0.7783"></b><b style="--v:0.7783"></b><b style="--v:0.2083"></b></span></li>
+                <li class="same" style="--lo:0.1950; --hi:0.1950" title="三次结果相同"><span>供体 3</span><span class="ba-lane"><i></i><b style="--v:0.1950"></b><b style="--v:0.1950"></b><b style="--v:0.1950"></b></span></li>
+                <li class="same" style="--lo:0.1075; --hi:0.1075" title="三次结果相同"><span>供体 4</span><span class="ba-lane"><i></i><b style="--v:0.1075"></b><b style="--v:0.1075"></b><b style="--v:0.1075"></b></span></li>
+                <li class="same" style="--lo:0.1583; --hi:0.1583" title="三次结果相同"><span>供体 5</span><span class="ba-lane"><i></i><b style="--v:0.1583"></b><b style="--v:0.1583"></b><b style="--v:0.1583"></b></span></li>
+                <li style="--lo:0.0775; --hi:0.1092" title="三次：0.09, 0.13, 0.09"><span>供体 6</span><span class="ba-lane"><i></i><b style="--v:0.0783"></b><b style="--v:0.1092"></b><b style="--v:0.0775"></b></span></li>
+                <li class="same" style="--lo:0.0608; --hi:0.0608" title="三次结果相同"><span>供体 7</span><span class="ba-lane"><i></i><b style="--v:0.0608"></b><b style="--v:0.0608"></b><b style="--v:0.0608"></b></span></li>
+                <li class="same" style="--lo:0.2325; --hi:0.2325" title="三次结果相同"><span>供体 8</span><span class="ba-lane"><i></i><b style="--v:0.2325"></b><b style="--v:0.2325"></b><b style="--v:0.2325"></b></span></li>
+                <li class="same" style="--lo:0.0442; --hi:0.0442" title="三次结果相同"><span>供体 9</span><span class="ba-lane"><i></i><b style="--v:0.0442"></b><b style="--v:0.0442"></b><b style="--v:0.0442"></b></span></li>
+                <li class="same" style="--lo:0.2317; --hi:0.2317" title="三次结果相同"><span>供体 10</span><span class="ba-lane"><i></i><b style="--v:0.2317"></b><b style="--v:0.2317"></b><b style="--v:0.2317"></b></span></li>
+                <li class="same" style="--lo:0.0533; --hi:0.0533" title="三次结果相同"><span>供体 11</span><span class="ba-lane"><i></i><b style="--v:0.0533"></b><b style="--v:0.0533"></b><b style="--v:0.0533"></b></span></li>
+                <li class="same" style="--lo:0.2742; --hi:0.2742" title="三次结果相同"><span>供体 12</span><span class="ba-lane"><i></i><b style="--v:0.2742"></b><b style="--v:0.2742"></b><b style="--v:0.2742"></b></span></li>
+              </ul>
+            </div>
+            <div class="ba-spread-panel ba-spread-cc">
+              <p class="ba-spread-name">Claude Code <small>Claude Opus 5.5</small></p>
+              <div class="ba-axis" aria-hidden="true"><span style="--x:0">0</span><span style="--x:0.25">0.3</span><span style="--x:0.5">0.6</span><span style="--x:0.75">0.9</span><span style="--x:1">1.2</span></div>
+              <ul class="ba-donors">
+                <li style="--lo:0.2483; --hi:0.3433" title="三次：0.30, 0.38, 0.41"><span>供体 1</span><span class="ba-lane"><i></i><b style="--v:0.2483"></b><b style="--v:0.3192"></b><b style="--v:0.3433"></b></span></li>
+                <li style="--lo:0.3200; --hi:0.5417" title="三次：0.65, 0.58, 0.38"><span>供体 2</span><span class="ba-lane"><i></i><b style="--v:0.5417"></b><b style="--v:0.4842"></b><b style="--v:0.3200"></b></span></li>
+                <li style="--lo:0.5517; --hi:0.9025" title="三次：0.80, 1.08, 0.66"><span>供体 3</span><span class="ba-lane"><i></i><b style="--v:0.6667"></b><b style="--v:0.9025"></b><b style="--v:0.5517"></b></span></li>
+                <li style="--lo:0.1725; --hi:0.2283" title="三次：0.21, 0.23, 0.27"><span>供体 4</span><span class="ba-lane"><i></i><b style="--v:0.1725"></b><b style="--v:0.1892"></b><b style="--v:0.2283"></b></span></li>
+                <li style="--lo:0.1483; --hi:0.2025" title="三次：0.18, 0.24, 0.24"><span>供体 5</span><span class="ba-lane"><i></i><b style="--v:0.1483"></b><b style="--v:0.2025"></b><b style="--v:0.1983"></b></span></li>
+                <li style="--lo:0.0975; --hi:0.1925" title="三次：0.23, 0.13, 0.12"><span>供体 6</span><span class="ba-lane"><i></i><b style="--v:0.1925"></b><b style="--v:0.1075"></b><b style="--v:0.0975"></b></span></li>
+                <li style="--lo:0.0133; --hi:0.2733" title="三次：0.04, 0.33, 0.02"><span>供体 7</span><span class="ba-lane"><i></i><b style="--v:0.0317"></b><b style="--v:0.2733"></b><b style="--v:0.0133"></b></span></li>
+                <li style="--lo:0.3383; --hi:0.4392" title="三次：0.45, 0.53, 0.41"><span>供体 8</span><span class="ba-lane"><i></i><b style="--v:0.3750"></b><b style="--v:0.4392"></b><b style="--v:0.3383"></b></span></li>
+                <li style="--lo:0.1617; --hi:0.2267" title="三次：0.27, 0.26, 0.19"><span>供体 9</span><span class="ba-lane"><i></i><b style="--v:0.2267"></b><b style="--v:0.2183"></b><b style="--v:0.1617"></b></span></li>
+                <li style="--lo:0.6558; --hi:0.9358" title="三次：0.93, 0.79, 1.12"><span>供体 10</span><span class="ba-lane"><i></i><b style="--v:0.7725"></b><b style="--v:0.6558"></b><b style="--v:0.9358"></b></span></li>
+                <li style="--lo:0.1108; --hi:0.3225" title="三次：0.36, 0.13, 0.39"><span>供体 11</span><span class="ba-lane"><i></i><b style="--v:0.2983"></b><b style="--v:0.1108"></b><b style="--v:0.3225"></b></span></li>
+                <li style="--lo:0.1608; --hi:0.2167" title="三次：0.19, 0.26, 0.19"><span>供体 12</span><span class="ba-lane"><i></i><b style="--v:0.1608"></b><b style="--v:0.2167"></b><b style="--v:0.1608"></b></span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="ba-sr"><table><caption>每次运行的神经元密度误差</caption><tr><th scope="col">供体</th><th scope="col">BioAnalyst 三次</th><th scope="col">Claude Code 三次</th></tr>
+          <tr><th scope="row">供体 1</th><td>0.14, 0.14, 0.14</td><td>0.30, 0.38, 0.41</td></tr>
+          <tr><th scope="row">供体 2</th><td>0.93, 0.93, 0.25</td><td>0.65, 0.58, 0.38</td></tr>
+          <tr><th scope="row">供体 3</th><td>0.23, 0.23, 0.23</td><td>0.80, 1.08, 0.66</td></tr>
+          <tr><th scope="row">供体 4</th><td>0.13, 0.13, 0.13</td><td>0.21, 0.23, 0.27</td></tr>
+          <tr><th scope="row">供体 5</th><td>0.19, 0.19, 0.19</td><td>0.18, 0.24, 0.24</td></tr>
+          <tr><th scope="row">供体 6</th><td>0.09, 0.13, 0.09</td><td>0.23, 0.13, 0.12</td></tr>
+          <tr><th scope="row">供体 7</th><td>0.07, 0.07, 0.07</td><td>0.04, 0.33, 0.02</td></tr>
+          <tr><th scope="row">供体 8</th><td>0.28, 0.28, 0.28</td><td>0.45, 0.53, 0.41</td></tr>
+          <tr><th scope="row">供体 9</th><td>0.05, 0.05, 0.05</td><td>0.27, 0.26, 0.19</td></tr>
+          <tr><th scope="row">供体 10</th><td>0.28, 0.28, 0.28</td><td>0.93, 0.79, 1.12</td></tr>
+          <tr><th scope="row">供体 11</th><td>0.06, 0.06, 0.06</td><td>0.36, 0.13, 0.39</td></tr>
+          <tr><th scope="row">供体 12</th><td>0.33, 0.33, 0.33</td><td>0.19, 0.26, 0.19</td></tr>
+          </table></div>
+        </figure>
+      </div>
+      <p class="ba-note">它输在哪里：细胞类型命名。四轮测试里都是 Claude Code 领先，包括最后一轮两边用同一个模型（0.658 对 BioAnalyst 的 0.615）；在这项任务上，它每次运行之间的差异和 BioAnalyst 差不多。<a href="https://github.com/gaspolymerase/bioanalyst/tree/main/results">每次运行的分数</a>和<a href="https://github.com/gaspolymerase/bioanalyst/tree/main/eval">每轮之前登记的方案</a>都在 GitHub 上。</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 获取 -->
+  <section class="section band" id="get">
+    <div class="wrap ba-get">
+      <div>
+        <h2>下载 BioAnalyst。</h2>
+        <p>免费、开源，适用于 Apple 芯片的 macOS。第一次打开时会下载 Python 和分析工具，约 1 GB，只需一次。它用本地模型，或你电脑上的 Claude Code、Codex 做分析，并连接到你实验室 3.4.1 或更新版本的 BioManager。</p>
+        <p class="ba-get-note">它还没有经过 Apple 签名：第一次打开时，请到 系统设置 › 隐私与安全性 里点 <b>仍要打开</b>。<a href="https://github.com/gaspolymerase/bioanalyst">源代码和各版本</a> · <a href="https://github.com/gaspolymerase/bioanalyst/issues/new">报告问题</a></p>
+      </div>
+      <div class="ba-get-cta">
+        <a class="btn btn-primary btn-large" href="https://github.com/gaspolymerase/bioanalyst/releases/latest/download/BioAnalyst-macOS-AppleSilicon.dmg">下载 Mac 版</a>
+        <a class="btn btn-large" href="download.html">先装 BioManager</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-about">
+        <div class="brand"><img src="../assets/icon.svg" alt="" width="22" height="22">BioManager</div>
+        <p>BioManager 免费开源。如果它帮到了你的实验室，欢迎在 GitHub 上点个星标，让更多实验室找到它；遇到问题或有想法，也欢迎在 GitHub 上提给我们。</p>
+        <div class="footer-btns">
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager"><svg class="star" width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#star"/></svg>在 GitHub 上标星</a>
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager/issues/new/choose"><svg width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#github"/></svg>提交反馈</a>
+        </div>
+      </div>
+      <nav class="footer-cols" aria-label="网站地图">
+        <div>
+          <p class="footer-h">产品</p>
+          <ul>
+            <li><a href="features.html">功能</a></li>
+            <li><a href="download.html">下载</a></li>
+            <li><a href="server.html">为实验室部署</a></li>
+            <li><a href="bioanalyst.html">BioAnalyst</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/releases">所有版本</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">上手</p>
+          <ul>
+            <li><a href="guide.html">用户指南</a></li>
+            <li><a href="guide/try-it-first.html">先试一遍</a></li>
+            <li><a href="guide/coming-from-excel.html">从 Excel 过来</a></li>
+            <li><a href="guide/troubleshooting.html">常见问题排查</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">项目</p>
+          <ul>
+            <li><a href="https://github.com/gaspolymerase/biomanager">GitHub 源代码</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 许可证</a></li>
+            <li><a href="privacy.html">隐私</a></li>
+            <li><a href="terms.html">使用条款</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <p class="footer-legal">以 <a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 许可证</a>发布。图标来自 <a href="https://lucide.dev">Lucide</a>（ISC 许可证），实验室用的图标为 BioManager 自绘。文字字体为 <a href="https://vercel.com/font">Geist</a>（SIL 开源字体许可证）。截图和视频中的人员和记录均为虚构。</p>
+  </div>
+</footer>
+
+<script>
+/* 报告里的数字：每一个都能显示它从哪里来。数值是 BioAnalyst 为演示板存下的。 */
+(function () {
+  var T = {
+    r2:   { value: 'R² 0.997',
+            from:  '<code>plate.csv</code> 里的八个标准品 STD1 到 STD8，浓度 3.9 到 500 pg/mL',
+            tool:  '<code>elisa_fit</code>：扣除空白（OD 0.092）后做四参数 logistic 拟合',
+            id:    '<code>elisa/plate/fit/r2</code> = 0.99743' },
+    lloq: { value: '3.91 pg/mL',
+            from:  '最低的标准品 STD8：3.906 pg/mL，平均 OD 0.084',
+            tool:  '<code>elisa_fit</code>：STD8 回算为标称值的 101.5%，CV 2.6%，在 80–120% 以内且低于 20%',
+            id:    '<code>elisa/plate/lloq</code> = 3.90625 pg/mL' },
+    uloq: { value: '250 pg/mL',
+            from:  'STD2（250 pg/mL，平均 OD 2.270）和 STD1（500 pg/mL，OD 2.768）',
+            tool:  '<code>elisa_fit</code>：STD2 回收率 89.5%；STD1 回收率 123.7%，所以不计入定量范围',
+            id:    '<code>elisa/plate/uloq</code> = 250 pg/mL' },
+    s02:  { value: '89.7 pg/mL',
+            from:  '<code>plate.csv</code> 的 E3、F3 两孔：平均 OD 0.963，复孔 CV 3.0%',
+            tool:  '<code>elisa_fit</code>：在标准曲线上读出浓度，再按样本稀释倍数 × 2',
+            id:    '<code>elisa/plate/S02/conc</code> = 89.6747 pg/mL' },
+    s05:  { value: '90.2 pg/mL',
+            from:  '<code>plate.csv</code> 的 C4、D4 两孔：平均 OD 0.967，复孔 CV 3.7%',
+            tool:  '<code>elisa_fit</code>：在标准曲线上读出浓度，再按样本稀释倍数 × 2',
+            id:    '<code>elisa/plate/S05/conc</code> = 90.2143 pg/mL' },
+    s01:  { value: '<LLOQ',
+            from:  '<code>plate.csv</code> 的 C3、D3 两孔：平均 OD 0.019，低于最低的标准品',
+            tool:  '<code>elisa_fit</code>：低于定量范围，所以报告为状态，不外推',
+            id:    '<code>elisa/plate/S01/status</code> = "&lt;LLOQ"' }
+  };
+  /* The demo plate's layout (layout.csv): which wells hold anything, and which wells each number was read from. */
+  var USED = 'ABCDEFGH'.split('').map(function (r) { return r === 'C' || r === 'D' || r === 'E' || r === 'F' || r === 'G' || r === 'H' ? 8 : 9; });
+  var WELLS = {
+    r2:   'A1 B1 C1 D1 E1 F1 G1 H1 A2 B2 C2 D2 E2 F2 G2 H2 A3 B3',
+    lloq: 'G2 H2', uloq: 'C1 D1 A1 B1',
+    s02: 'E3 F3', s05: 'C4 D4', s01: 'C3 D3'
+  };
+  var CHECK = {
+    num:  '这个 ID 确实存在，且它的值四舍五入后正是报告里写的数，报告才被接受。',
+    text: '这个 ID 确实存在，且存的正是这个状态，报告才被接受。'
+  };
+  var box = document.querySelector('.ba-trace');
+  if (!box) return;
+  var plate = box.querySelector('.ba-plate'), cells = {};
+  'ABCDEFGH'.split('').forEach(function (r, i) {
+    for (var c = 1; c <= 12; c++) {
+      var w = document.createElement('i');
+      if (c <= USED[i]) w.className = 'used';
+      cells[r + c] = w; plate.appendChild(w);
+    }
+  });
+  function light(k) {
+    Object.keys(cells).forEach(function (n) { cells[n].classList.remove('lit'); });
+    WELLS[k].split(' ').forEach(function (n) { cells[n].classList.add('lit'); });
+  }
+  light('s02');
+  var f = {};
+  box.querySelectorAll('[data-f]').forEach(function (el) { f[el.getAttribute('data-f')] = el; });
+  var buttons = document.querySelectorAll('.ba-report .cite');
+  function show(btn) {
+    var t = T[btn.getAttribute('data-k')];
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+    f.value.textContent = t.value;
+    f.from.innerHTML = t.from; f.tool.innerHTML = t.tool; f.id.innerHTML = t.id;
+    f.check.textContent = btn.getAttribute('data-k') === 's01' ? CHECK.text : CHECK.num;
+    light(btn.getAttribute('data-k'));
+    box.classList.remove('ba-fresh'); void box.offsetWidth; box.classList.add('ba-fresh');
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { show(b); }); });
+})();
+</script>
+<script src="../assets/bioanalyst/gates.js?v=328c0f33ca" defer></script>
+<script src="../site.js?v=e2f2c57af9"></script>
+</body>
+</html>

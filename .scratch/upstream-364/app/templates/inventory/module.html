@@ -1,0 +1,833 @@
+{% extends "base.html" %}
+{% from "_db_actions.html" import db_actions with context %}
+{% from "_rack_grid.html" import rack_grid, rack_dialog with context %}
+{% import "_sheet.html" as sheet_ui with context %}
+{% import "_sharing.html" as sharing with context %}
+{% from "_mouse_sheet.html" import mouse_table_id, mouse_tag_column %}
+
+{% set m = module %}
+{% set key = m.key %}
+{% set alive_title = 'Open'|tr('order') if m.kind == 'orders' else 'Available'|tr %}
+{% set dead_title = 'Closed'|tr('order') if m.kind == 'orders' else 'Not available'|tr %}
+{# The database's words in the page's language ("vial" of a cell line is
+   冻存管, not a fly vial); a lab's own words come back as typed. #}
+{% set noun = m.item_noun|tr('inventory') %}
+{% set nouns = m.item_noun_plural|tr('inventory') %}
+{% set mlabel = m.label|tr %}
+{% set name_label = m.name_label|tr('inventory') %}
+{% set category_label = m.category_label|tr('inventory') %}
+{% set owner_label = _('Requested by') if m.kind == 'orders' else _('Owner') %}
+
+{% block page_title %}{{ mlabel }}{% endblock %}
+{% block page_heading %}{{ mlabel }}{% endblock %}
+{% block page_subtitle %}{{ m.blurb|tr }}{% endblock %}
+{% block page_shell_class %}shell-page-wide workbench{% endblock %}
+{% block page_actions %}
+  {% if m.has('supplier') %}<a class="btn" href="{{ url_for('vendors.page') }}">{{ icon('vendor') }} {{ _('Vendors') }}</a>{% endif %}
+  {{ db_actions(url_for('inventory.configure', key=key), can_configure) }}
+{% endblock %}
+
+{# list="…" for a column whose earlier values are offered again as you type. #}
+{% macro rem(column) %}{% if remembered.suggest.get(column) %} list="inv-rem-{{ column }}"{% endif %}{% endmacro %}
+{# A dialog field that must be filled in (the dialog's script sets required). #}
+{% macro req(column) %}{% if column in module.required %} data-required="1"{% endif %}{% endmacro %}
+{# The boxes to choose from, each after the fridge or cabinet it is kept
+   in ("Fridge 2 › Box A"), so a closed cell says it too; racks come sorted
+   by place, so each place's boxes stand together. #}
+{% macro box_options(selected=none) %}
+  {% for rack in racks %}<option value="{{ rack.id }}" {% if rack.id == selected %}selected{% endif %}>{{ box_labels[rack.id] }}</option>{% endfor %}
+{% endmacro %}
+{% macro star(column) %}{% if column in module.required %}<span class="req-star" title="{{ _('Required') }}">*</span>{% endif %}{% endmacro %}
+
+
+{% block page_nav %}
+  {% include "_plasmid_tabs.html" %}
+  <div class="mb-3 flex flex-wrap items-center gap-2.5">
+    {% if m.has('storage') or m.has('board') or spends %}
+      <div class="dt-chips view-switch" data-view-switch="inv-{{ key }}" role="group" aria-label="{{ _('Layout') }}">
+        <button type="button" class="dt-chip" data-layout="table">{{ icon('table') }}{{ _('Table') }}</button>
+        {% if m.has('storage') %}<button type="button" class="dt-chip" data-layout="grid">{{ icon('grid') }}{{ _('Box grid') }}</button>{% endif %}
+        {% if m.has('board') %}<button type="button" class="dt-chip" data-layout="board">{{ icon('columns') }}{{ _('Board') }}</button>{% endif %}
+        {% if spends %}<button type="button" class="dt-chip" data-layout="spending">{{ icon('chart') }}{{ _('Spending') }}</button>{% endif %}
+      </div>
+    {% endif %}
+    {% if m.has('storage') %}
+      <div class="rack-chips" role="group" aria-label="{{ _('Boxes') }}">
+        <span class="rack-chips-label">{{ _('Boxes') }}</span>
+        {% for rack in racks %}
+          {% if rack.id in manageable_racks %}
+            <button type="button" class="btn btn-sm" data-record-edit="inv-rack-dialog"
+                    data-record-payload="{{ rack_edits[rack.id] }}">{{ icon('sliders') }} {{ box_labels[rack.id] }}</button>
+          {% elif rack.id in lent_racks %}
+            <span class="btn btn-sm is-static" title="{{ _('A box of %(database)s, which shares it with this one: change it there.', database=lent_racks[rack.id]) }}">{{ icon('box') }} {{ box_labels[rack.id] }}</span>
+          {% else %}
+            <span class="btn btn-sm is-static" title="{{ _('Only %(who)s or an admin can change this %(kind)s', who=rack.created_by, kind=rack.kind|tr('inventory')) }}">{{ icon('lock') }} {{ box_labels[rack.id] }}</span>
+          {% endif %}
+        {% endfor %}
+        <button type="button" class="btn btn-sm" data-record-edit="inv-rack-dialog"
+                data-record-payload='{{ {"rows": 9, "cols": 9, "kind": "box", "naming_mode": "grid", "naming_rows": "letters", "naming_cols": "numbers", "naming_order": "row_col", "naming_separator": "", "naming_start": "1"} | tojson }}'>
+          {{ icon('plus') }} {{ _('New box') }}
+        </button>
+      </div>
+    {% endif %}
+  </div>
+  {% if m.choosing_types %}
+    {% include "inventory/_type_picker.html" %}
+  {% endif %}
+  {% if m.tabs %}
+    {# All · one tab per type (Configure's Type choices) · +. A tab shows
+       that type's entries with the columns used for it, and the boxes that
+       hold it; + adds a type. #}
+    {% set others = request.args.to_dict() %}
+    {% set dropped = others.pop('type', none) %}
+    <nav class="mb-3 flex flex-wrap items-center gap-2" aria-label="{{ _('%(label)s tabs', label=category_label) }}" data-type-tabs>
+      <div class="dt-chips">
+        <a class="dt-chip no-underline" href="{{ url_for('inventory.module', key=key, **others) }}" {% if not tab %}aria-current="page"{% endif %}
+           title="{{ _('Every %(noun)s, with every column', noun=noun) }}">{{ _('All') }} <span class="dt-chip-count">{{ listed_all }}</span></a>
+        {% for t in m.tabs %}
+          <a class="dt-chip no-underline" href="{{ url_for('inventory.module', key=key, type=t, **others) }}" {% if t == tab %}aria-current="page"{% endif %}
+             {% if m.prefix_for(t) %}title="{{ _('Numbered %(first)s, %(second)s…', first=m.prefix_for(t) ~ '1', second=m.prefix_for(t) ~ '2') }}"{% endif %}
+             data-type-tab="{{ t }}">{{ t|tr(m.kind) }} <span class="dt-chip-count">{{ tab_counts[t] }}</span></a>
+        {% endfor %}
+        {% if can_add_type %}
+          <button type="button" class="dt-chip" data-on-click="open-dialog" data-arg="type-add-dialog"
+                  title="{{ _('Add a %(label)s: a new tab', label=category_label|lower) }}" aria-label="{{ _('Add a %(label)s', label=category_label|lower) }}">{{ icon('plus') }}</button>
+        {% endif %}
+      </div>
+    </nav>
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+{% from "_switched_off.html" import switched_off_notice with context %}
+{{ switched_off_notice(module.row) }}
+{% if hidden_old %}
+  <p class="mb-3 text-[12px] text-muted" data-hidden-ended>{% trans trimmed n='{:,}'.format(hidden_old), nouns=nouns, days=recent_days, url=request.path ~ '?' ~ (dict(request.args, ended='all') | urlencode) %}{{ n }} {{ nouns }} that ended over {{ days }} days ago aren't listed.
+    <a href="{{ url }}">Show them</a>.{% endtrans %}</p>
+{% elif show_ended %}
+  <p class="mb-3 text-[12px] text-muted">{% trans trimmed url=request.path ~ '?' ~ (dict(request.args) | urlencode | replace('ended=all', '')) %}Showing everything, however long ago it ended.
+    <a href="{{ url }}">Only recent</a>.{% endtrans %}</p>
+{% endif %}
+{{ sheet_ui.owners_list(usernames, 'inv-owner-options') }}
+{% if plasmid_options %}
+  <datalist id="inv-plasmid-options">{% for number, pname in plasmid_options %}<option value="{{ number }}">#{{ number }} · {{ pname }}</option>{% endfor %}</datalist>
+{% endif %}
+{% for column, values in remembered.suggest.items() %}
+  <datalist id="inv-rem-{{ column }}">{% for v in values %}<option value="{{ v }}"></option>{% endfor %}</datalist>
+{% endfor %}
+{% if m.has('storage') %}
+  <datalist id="inv-box-places">{% for place in places %}<option value="{{ place }}"></option>{% endfor %}</datalist>
+{% endif %}
+{# In a type's tab, a new entry is of that type. #}
+{% set new_payload = dict({"owner": current_user.username, "status": m.statuses[0] if m.statuses else "", "is_shared": "0"},
+                          **({"category": tab} if tab else {})) %}
+
+<div data-layout-scope>
+  {# =============================== TABLE =============================== #}
+  <div data-layout-panel="table">
+    {# Same card, toolbar and bottom bar as the mouse sheet: cells save as
+       you type (static/sheet.js), ticked rows get the selection bar, the
+       dot is green while an item is usable (or, for orders, open). #}
+    <section class="data-table-card sheet dt-held" data-table-id="inv-{{ key }}-{{ col_sig }}" data-dt-views="inv-{{ key }}" data-dt-inspector data-dt-kind="inventory_item" data-autosave-sheet
+             data-noun="{{ noun }}" data-noun-plural="{{ nouns }}" data-export-name="{{ key }}"
+             data-selection-scope data-selection-noun="{{ noun }}" data-selection-noun-plural="{{ nouns }}"
+             {% if rows_url %}data-dt-rows-url="{{ rows_url }}"{% endif %} data-dt-redraw-url="{{ redraw_url }}">
+      <div class="dt-toolbar">
+        <div class="dt-toolbar-search">
+          {{ icon('search', 'search-icon') }}
+          <input type="text" class="dt-search" placeholder="{{ _('Search %(what)s…', what=nouns) }}" autocomplete="off" aria-label="{{ _('Search') }}">
+        </div>
+        <div class="dt-chips" role="group" aria-label="{{ _('Show') }}">
+          <button type="button" class="dt-chip" data-dt-filter="" aria-pressed="true">{{ _('All') }} <span class="dt-chip-count">{{ counts.all }}</span></button>
+          {% if m.has('sharing') %}
+            <button type="button" class="dt-chip" data-dt-filter="mine:true" aria-pressed="false" title="{{ _('What you own') }}">{{ _('Mine') }} <span class="dt-chip-count">{{ counts.mine }}</span></button>
+            <button type="button" class="dt-chip" data-dt-filter="shared:true" aria-pressed="false" title="{{ _("The lab's common stock: anyone may use and edit it") }}">{{ _('Lab common') }} <span class="dt-chip-count">{{ counts.lab }}</span></button>
+          {% endif %}
+          {% if m.has('board') %}
+            <button type="button" class="dt-chip" data-dt-filter="open:true" aria-pressed="false" data-count-open>{{ 'Open'|tr('order') }} <span class="dt-chip-count">{{ counts.open }}</span></button>
+            {% for st in m.statuses %}
+              <button type="button" class="dt-chip" data-dt-filter="status:{{ st|lower }}" aria-pressed="false" data-count-status="{{ st|lower }}">{{ st|tr('inventory')|capitalize }} <span class="dt-chip-count">{{ counts.status[st] }}</span></button>
+            {% endfor %}
+          {% endif %}
+          {% if m.has('expiry') and counts.soon %}
+            <button type="button" class="dt-chip" data-dt-filter="expiring:true" aria-pressed="false" title="{{ _('Expires within 30 days') }}">{{ _('Expiring soon') }} <span class="dt-chip-count">{{ counts.soon }}</span></button>
+          {% endif %}
+          {% if m.has('expiry') and counts.expired %}
+            <button type="button" class="dt-chip" data-dt-filter="expired:true" aria-pressed="false">{{ _('Expired') }} <span class="dt-chip-count">{{ counts.expired }}</span></button>
+          {% endif %}
+        </div>
+        <div class="dt-toolbar-spacer"></div>
+        {{ sheet_ui.tools() }}
+        <a class="dt-toolbar-btn" data-dt-more href="{{ sheet_import_url('inventory:' ~ key) }}" title="{{ _('Bring in the Excel or CSV sheet you kept your %(nouns)s in', nouns=nouns) }}">{{ icon('import') }} {{ _('Import from Excel') }}</a>
+        {% if can_configure %}
+          <a class="dt-toolbar-btn" data-dt-more href="{{ url_for('inventory.renumber', key=key) }}" title="{{ _('Give every %(noun)s a new #, in the order of a column or as the number in its name', noun=noun) }}">{{ icon('sort') }} {{ _('Renumber') }}</a>
+        {% endif %}
+        <button type="button" class="dt-toolbar-btn" data-record-edit="item-dialog" data-record-payload='{{ dict(new_payload, count=10) | tojson }}'
+                title="{{ _('Several %(nouns)s at once: identical copies, or one per pasted name', nouns=nouns) }}">{{ icon('plus') }} {{ _('Add many') }}</button>
+        {% if m.kind == 'primers' %}
+          <button type="button" class="dt-toolbar-btn" data-on-click="open-dialog" data-arg="primer-pair-dialog"
+                  title="{{ _('A forward and a reverse primer at once, each named after the pair and linked to the other') }}">{{ icon('dna') }} {{ _('Add primer pair') }}</button>
+        {% endif %}
+        <button type="button" class="btn btn-primary h-8 gap-1.5 px-2.5 text-[12px]"
+                data-record-edit="item-dialog" data-record-payload='{{ new_payload | tojson }}'>
+          {{ icon('plus') }} {{ _('New %(noun)s', noun=noun) }}
+        </button>
+      </div>
+
+      <div class="dt-scroll">
+        <table class="dt sheet-table" data-resizable="1">
+          <thead>
+            <tr>
+              <th class="sheet-pin sheet-pin-0" style="width: 40px; min-width: 40px;">
+                <input type="checkbox" data-select-all aria-label="{{ _('Select all visible %(nouns)s', nouns=nouns) }}">
+              </th>
+              <th class="dt-sortable sheet-pin sheet-pin-1" data-sort-key="number" style="width: 64px; min-width: 64px;"
+                  {% if m.statuses %}{% set usable = m.available_statuses | map('tr', 'inventory') | join(_(', ')) %}title="{% if m.kind == 'orders' %}{{ _('The dot is green while the %(noun)s is open (%(statuses)s).', noun=noun, statuses=usable) }}{% elif m.has('expiry') %}{{ _('The dot is green while the %(noun)s is usable (%(statuses)s), red once it has expired.', noun=noun, statuses=usable) }}{% else %}{{ _('The dot is green while the %(noun)s is usable (%(statuses)s).', noun=noun, statuses=usable) }}{% endif %}"{% endif %}>
+                <span class="dt-col-head">{{ icon(m.icon, 'dt-col-icon') }}#<span class="dt-sort-indicator"></span></span>
+              </th>
+              <th class="dt-sortable" data-sort-key="name" style="width: 180px;">
+                <span class="dt-col-head">{{ icon('type', 'dt-col-icon') }}{{ name_label }}<span class="dt-sort-indicator"></span></span>
+              </th>
+              <th class="dt-sortable" data-sort-key="category" style="width: 108px;">
+                <span class="dt-col-head">{{ icon('tag', 'dt-col-icon') }}{{ category_label }}<span class="dt-sort-indicator"></span></span>
+              </th>
+              {% if m.statuses %}
+                <th class="dt-sortable" data-sort-key="status" style="width: 108px;">
+                  <span class="dt-col-head">{{ icon('status', 'dt-col-icon') }}{{ _('Status') }}<span class="dt-sort-indicator"></span></span>
+                </th>
+              {% endif %}
+              {% for f in table_fields %}
+                <th class="dt-sortable" data-sort-key="attr_{{ f.key }}" style="width: {{ f.width }}px;"{% if f.type == 'number' %} data-sort-type="number"{% endif %}>
+                  <span class="dt-col-head">{{ icon(f.icon or 'type', 'dt-col-icon') }}{{ f.label|tr('inventory')|head }}<span class="dt-sort-indicator"></span></span>
+                </th>
+                {% if f.type == 'source' %}
+                  {# The source mouse's Custom tag, read from the colony; it
+                     follows this person's Columns choice on the mouse sheet. #}
+                  <th data-mouse-tag style="width: 88px;"
+                      title="{{ _('How the source mouse is marked, read from the mouse colony. Hide Custom tag under Columns on the Mice tab and it goes from here too.') }}">
+                    <span class="dt-col-head">{{ icon('tag', 'dt-col-icon') }}{{ _('Custom tag') }}</span>
+                  </th>
+                {% endif %}
+              {% endfor %}
+              {% if m.has('sharing') %}
+                <th class="dt-sortable" data-sort-key="is_shared" style="width: 104px;" title="{{ _("Your own stock, or the lab's common stock that anyone may use and edit") }}">
+                  <span class="dt-col-head">{{ icon('users', 'dt-col-icon') }}{{ _('Belongs to') }}<span class="dt-sort-indicator"></span></span>
+                </th>
+              {% endif %}
+              <th class="dt-sortable" data-sort-key="owner" style="width: 92px;">
+                <span class="dt-col-head">{{ icon('user', 'dt-col-icon') }}{{ owner_label }}<span class="dt-sort-indicator"></span></span>
+              </th>
+              {% if m.has('supplier') %}
+                <th class="dt-sortable" data-sort-key="vendor" style="width: 112px;"><span class="dt-col-head">{{ icon('vendor', 'dt-col-icon') }}{{ _('Vendor') }}<span class="dt-sort-indicator"></span></span></th>
+                <th class="dt-sortable" data-sort-key="catalog_number" style="width: 100px;"><span class="dt-col-head">{{ icon('barcode', 'dt-col-icon') }}{{ _('Catalog #') }}<span class="dt-sort-indicator"></span></span></th>
+                <th class="dt-sortable" data-sort-key="lot" style="width: 80px;" data-default-hidden="1"><span class="dt-col-head">{{ icon('barcode', 'dt-col-icon') }}{{ _('Lot') }}<span class="dt-sort-indicator"></span></span></th>
+              {% endif %}
+              {% if m.has('quantity') %}
+                <th class="dt-sortable" data-sort-key="quantity" style="width: 60px;" data-num><span class="dt-col-head">{{ icon('count', 'dt-col-icon') }}{{ _('Qty') }}<span class="dt-sort-indicator"></span></span></th>
+                <th style="width: 56px;"><span class="dt-col-head">{{ icon('amount', 'dt-col-icon') }}{{ _('Unit') }}</span></th>
+                {% if low_stock %}
+                  <th class="dt-sortable" data-sort-key="low_at" style="width: 64px;" data-num title="{{ _('When the quantity falls to this (in its unit), the status turns low; at 0, empty') }}"><span class="dt-col-head">{{ icon('bell', 'dt-col-icon') }}{{ _('Low at') }}<span class="dt-sort-indicator"></span></span></th>
+                {% endif %}
+                {% if pack_sizes %}
+                  <th style="width: 72px;" data-default-hidden="1" data-num title="{{ _('What one of its unit holds (10 mL in an ampoule), so an amount used in mL or mg comes off as part of one') }}"><span class="dt-col-head">{{ icon('amount', 'dt-col-icon') }}{{ _('Pack size') }}</span></th>
+                {% endif %}
+              {% endif %}
+              {% if m.has('storage') %}
+                <th class="dt-sortable" data-sort-key="rack_id" style="width: {{ box_width }}px;"><span class="dt-col-head">{{ icon('box', 'dt-col-icon') }}{{ _('Box') }}<span class="dt-sort-indicator"></span></span></th>
+                <th class="dt-sortable" data-sort-key="position" style="width: 72px;"><span class="dt-col-head">{{ icon('position', 'dt-col-icon') }}{{ _('Position') }}<span class="dt-sort-indicator"></span></span></th>
+              {% else %}
+                <th class="dt-sortable" data-sort-key="location_note" style="width: 112px;" {% if m.kind == 'orders' %}data-default-hidden="1"{% endif %}><span class="dt-col-head">{{ icon('location', 'dt-col-icon') }}{{ _('Location') }}<span class="dt-sort-indicator"></span></span></th>
+              {% endif %}
+              {% if m.has('received') %}
+                <th class="dt-sortable" data-sort-key="received_on" style="width: 116px;"><span class="dt-col-head">{{ icon('calendar', 'dt-col-icon') }}{{ _('Received') }}<span class="dt-sort-indicator"></span></span></th>
+              {% endif %}
+              {% if m.has('expiry') %}
+                <th class="dt-sortable" data-sort-key="expires_on" style="width: 116px;"><span class="dt-col-head">{{ icon('died', 'dt-col-icon') }}{{ _('Expires') }}<span class="dt-sort-indicator"></span></span></th>
+              {% endif %}
+              <th style="min-width: 168px;"><span class="dt-col-head">{{ icon('note', 'dt-col-icon') }}{{ _('Notes') }}</span></th>
+              {% set actions_width = 170 if m.kind == 'orders' and stock_targets else (120 if order_module or m.kind == 'orders' else 96) %}
+              <th class="sheet-pin sheet-pin-end" style="width: {{ actions_width }}px; min-width: {{ actions_width }}px;"><span class="sr-only">{{ _('Actions') }}</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% include "inventory/_sheet_rows.html" %}
+          </tbody>
+        </table>
+        {# The rows not drawn, for search, sort, the chips and the count; each
+           page's rows come when it is shown (inventory_routes.LAZY_OVER). #}
+        {% if stubs %}<script type="application/json" data-dt-stubs>{{ stubs | stubs_json }}</script>{% endif %}
+        {# Each list a row's menu offers, sent once: a row holds only its own
+           choice until the menu is used (static/shell.js, fillChoices). #}
+        {% if m.categories %}<template id="choices-inv-category"><option value="">–</option>{% for c in m.categories %}<option value="{{ c }}">{{ c|tr(m.kind) }}</option>{% endfor %}</template>{% endif %}
+        {% if m.statuses %}<template id="choices-inv-status">{% for st in m.statuses %}<option value="{{ st }}">{{ st|tr('inventory') }}</option>{% endfor %}</template>{% endif %}
+        {% if m.has('storage') %}<template id="choices-inv-box"><option value="">–</option>{{ box_options() }}</template>{% endif %}
+        {% for fd in table_fields %}
+          {% if fd.type == 'select' %}<template id="choices-inv-f-{{ fd.key }}"><option value="">–</option>{% for o in fd.options %}<option value="{{ o }}">{{ o|tr('inventory') }}</option>{% endfor %}</template>
+          {% elif fd.type == 'multiselect' %}<template id="choices-inv-m-{{ fd.key }}">{% for o in fd.options %}<label><input type="checkbox" value="{{ o }}"> <span>{{ o|tr('inventory') }}</span></label>{% endfor %}</template>{% endif %}
+        {% endfor %}
+        {% if table_fields|selectattr('type', 'equalto', 'source')|list %}
+        <script nonce="{{ csp_nonce() }}">
+          /* Custom tag goes wherever this person has hidden it on the mouse
+             sheet (data-table.js keeps that choice by column number, on this
+             computer; templates/_mouse_sheet.html), the brief's line too. Before
+             the sheet sets itself up, so its column is simply off. */
+          (function () {
+            let hidden = [];
+            try { hidden = JSON.parse(localStorage.getItem({{ ('dt:' ~ mouse_table_id ~ ':hidden') | tojson }}) || '[]'); } catch (_) { return; }
+            if (!hidden.includes({{ mouse_tag_column }})) return;
+            const sheet = document.currentScript.closest('.dt-scroll').querySelector('table');
+            sheet.querySelectorAll('th[data-mouse-tag]').forEach((th) => { th.dataset.dtOff = '1'; });
+            const untag = (root) => {
+              root.querySelectorAll('[data-mouse-peek-tag]').forEach((el) => { el.removeAttribute('data-mouse-peek-tag'); });
+            };
+            untag(sheet);
+            // And the rows of a sheet the server pages, as they come.
+            sheet.closest('.data-table-card').addEventListener('dt:rows-loaded', (event) => event.detail.rows.forEach(untag));
+          })();
+        </script>
+        {% endif %}
+      </div>
+      {# One form per row; cells join it through form="…". The "_was"
+         copies are what the row showed: the server only takes a status,
+         received date or box that differs, so a row gone stale after a
+         board drag or grid move cannot undo it (app/formutil.py). #}
+      <template data-row-forms>
+        {% include "inventory/_row_forms.html" %}
+      </template>
+      <div class="dt-bottom-bar">
+        {# An empty row at once, unless a new one needs fields filled in first
+           (an order's name, vendor…): then its form. #}
+        {% if m.required %}
+          <button type="button" class="dt-bottom-action is-primary" data-record-edit="item-dialog" data-record-payload='{{ new_payload | tojson }}'>
+            {{ icon('plus') }} {{ _('New %(noun)s', noun=noun) }}
+          </button>
+        {% else %}
+          {{ sheet_ui.quick_add(url_for('inventory.save_item', key=key), _('New %(noun)s', noun=noun), new_payload) }}
+        {% endif %}
+        <span class="dt-bottom-count dt-count">{{ _('%(n)s %(noun)s', n=rows|length, noun=noun if rows|length == 1 else nouns) }}</span>
+        <div class="dt-bottom-spacer"></div>
+        <div class="dt-pagination">
+          <span class="dt-page-label">{{ _('Page 1') }}</span>
+          <button type="button" class="dt-prev" aria-label="{{ _('Previous page') }}">{{ icon('chevron-left') }}</button>
+          <button type="button" class="dt-next" aria-label="{{ _('Next page') }}">{{ icon('chevron-right') }}</button>
+          <select class="dt-page-size" aria-label="{{ _('Rows per page') }}"><option value="100" selected>100</option><option value="100000">{{ _('All') }}</option></select>
+        </div>
+      </div>
+
+      {# Batch actions on the ticked rows: one batch each, undoable from
+         Batch history. Rows you may not change are skipped and counted.
+         Done in place (data-selection-inplace, selection-bar.js): the ticked
+         rows are redrawn where they are, still ticked, the sheet not reloaded. #}
+      <div class="selbar" data-selection-bar hidden>
+        <span class="selbar-count" data-selection-count></span>
+        {% if m.statuses %}
+          <form method="post" action="{{ url_for('inventory.bulk', key=key) }}" class="selbar-group" data-selection-form data-selection-inplace>
+            <input type="hidden" name="action" value="status">
+            <select name="value" aria-label="{{ _('Status') }}">{% for s in m.statuses %}<option value="{{ s }}">{{ s|tr('inventory') }}</option>{% endfor %}</select>
+            <button type="submit" class="btn btn-sm">{{ _('Set status') }}</button>
+          </form>
+        {% endif %}
+        {% if m.has('storage') %}
+          <form method="post" action="{{ url_for('inventory.bulk', key=key) }}" class="selbar-group" data-selection-form data-selection-inplace>
+            <input type="hidden" name="action" value="rack">
+            <select name="value" aria-label="{{ _('Box') }}" required>
+              <option value="" disabled selected>{{ _('Choose a box…') }}</option>
+              {{ box_options() }}
+              <option value="unplace">{{ _('Unplace') }}</option>
+            </select>
+            <button type="submit" class="btn btn-sm">{{ _('Move') }}</button>
+          </form>
+        {% endif %}
+        {# Any column, custom ones too: a titer on 10 aliquots, "on hold" on a lot, a myco date on every line. #}
+        <form method="post" action="{{ url_for('inventory.bulk', key=key) }}" class="selbar-group" data-selection-form data-selection-inplace>
+          <input type="hidden" name="action" value="field">
+          <select name="field" aria-label="{{ _('Column to set') }}" data-bulk-field>
+            {% for f in bulk_fields %}<option value="{{ f.name }}" data-type="{{ f.type }}"{% if f.options %} data-options="{{ f.options|join('\n') }}"{% endif %}>{{ f.label|tr('inventory') }}</option>{% endfor %}
+          </select>
+          {# A source column is two answers: which colony, then the ID in it.
+             The "from" box shows only when a source column is chosen. #}
+          <select name="source_kind" aria-label="{{ _('Which colony they came from') }}" data-bulk-source hidden>
+            {% for source in sources %}<option value="{{ source.kind }}">{{ source.label|tr }}</option>{% endfor %}
+          </select>
+          <input name="value" aria-label="{{ _('Value') }}" placeholder="{{ _('value') }}" list="inv-bulk-field-options" data-bulk-value>
+          <datalist id="inv-bulk-field-options"></datalist>
+          <button type="submit" class="btn btn-sm">{{ _('Set field') }}</button>
+        </form>
+        {# "Tissue: Lung; Fixation: 4% PFA" in the notes (an old sheet's
+           columns) into the columns of those names. #}
+        <form method="post" action="{{ url_for('inventory.bulk', key=key) }}" class="selbar-group" data-selection-form data-selection-inplace
+              title="{{ _('Moves each “Column: value” in the notes into the column of that name; the rest stays in the notes') }}">
+          <input type="hidden" name="action" value="split_notes">
+          <button type="submit" class="btn btn-sm">{{ icon('columns') }} {{ _('Split notes') }}</button>
+        </form>
+        <form method="post" action="{{ url_for('inventory.bulk', key=key) }}" class="selbar-group" data-selection-form data-selection-inplace
+              title="{{ _('Only for %(nouns)s you own (admins: any)', nouns=nouns) }}">
+          <input type="hidden" name="action" value="owner">
+          <input name="value" list="inv-owner-options" placeholder="{{ _('requested by') if m.kind == 'orders' else _('owner') }}" value="{{ current_user.username }}" aria-label="{{ _('New owner') }}">
+          <button type="submit" class="btn btn-sm">{{ _('Set owner') }}</button>
+        </form>
+        {% if m.has('sharing') %}
+          <form method="post" action="{{ url_for('inventory.bulk', key=key) }}" class="selbar-group" data-selection-form data-selection-inplace
+                title="{{ _('Only for %(nouns)s you own (admins: any)', nouns=nouns) }}">
+            <input type="hidden" name="action" value="shared">
+            <select name="value" aria-label="{{ _('Belongs to') }}"><option value="1">{{ _('Lab common') }}</option>{% for gid, gname in groups_api.choices() %}<option value="g{{ gid }}">{{ _('Shared with %(name)s', name=gname) }}</option>{% endfor %}<option value="0">{{ _('Personal') }}</option></select>
+            <button type="submit" class="btn btn-sm">{{ _('Set') }}</button>
+          </form>
+        {% endif %}
+        <form method="post" action="{{ url_for('inventory.bulk', key=key) }}" class="selbar-group" data-selection-form data-selection-inplace
+              data-confirm="{{ _('Delete {n} %(nouns)s? Batch history can undo it.', nouns=nouns) }}">
+          <input type="hidden" name="action" value="delete">
+          <button type="submit" class="btn btn-sm btn-danger">{{ _('Delete') }}</button>
+        </form>
+        <form method="get" action="{{ url_for('labels.inventory_cards', key=key) }}" class="selbar-group" data-selection-form>
+          <button type="submit" class="btn btn-sm" title="{{ _('Labels with a QR code for the ticked %(nouns)s', nouns=nouns) }}">{{ icon('qrcode') }} {{ _('Labels') }}</button>
+        </form>
+        {% if m.kind == 'primers' %}
+          {# For ordering: names and sequences copied, or a CSV for the supplier (app/primer_records.py). #}
+          <button type="button" class="btn btn-sm" data-primers-copy-url="{{ url_for('inventory.order_sheet', key=key, fmt='txt') }}">{{ icon('copy') }} {{ _('Copy for ordering') }}</button>
+          <form method="get" action="{{ url_for('inventory.order_sheet', key=key, fmt='csv') }}" class="selbar-group" data-selection-form data-selection-download>
+            <button type="submit" class="btn btn-sm">{{ icon('download') }} {{ _('Export for ordering') }}</button>
+          </form>
+        {% endif %}
+        <div class="selbar-spacer"></div>
+        <button type="button" class="btn btn-sm btn-ghost" data-selection-clear>{{ _('Clear') }}</button>
+      </div>
+    </section>
+  </div>
+
+  {# ================================ GRID ================================ #}
+  {% if m.has('storage') %}
+    <div data-layout-panel="grid" hidden>
+      <section class="data-table-card">
+        {{ rack_grid('inv-' ~ key, None, url_for('inventory.place_item', key=key, item_id=0)|replace('/0/', '/{id}/'), src=grid_url,
+                     rack_noun='box', rack_dialog_id='inv-rack-dialog',
+                     new_rack_payload={'rows': 9, 'cols': 9, 'kind': 'box'},
+                     empty_text=_('No boxes yet. Use New box to add a freezer box or shelf.'),
+                     group_label='kept in' if racks|selectattr('place')|list else None, no_group=_('Not said')) }}
+      </section>
+    </div>
+  {% endif %}
+
+  {# ================================ BOARD =============================== #}
+  {% if m.has('board') and m.statuses %}
+    <div data-layout-panel="board" hidden>
+      <div class="board" data-board data-status-url="{{ url_for('inventory.set_status', key=key, item_id=0) }}"
+           data-board-src="{{ url_for('inventory.board', key=key, type=request.args.get('type'), ended=request.args.get('ended')) }}">
+        {# Its columns and cards come when the Board is first shown (_board.html). #}
+      </div>
+    </div>
+  {% endif %}
+
+  {# ============================== SPENDING ============================== #}
+  {% if spends %}{% include "inventory/_spending.html" %}{% endif %}
+</div>
+
+{# ============================ ITEM DIALOG ============================ #}
+<dialog id="item-dialog" class="record-dialog" aria-labelledby="item-dialog-title">
+  <form method="post" data-record-form
+        data-create-action="{{ url_for('inventory.save_item', key=key) }}"
+        data-update-action="{{ url_for('inventory.save_item', key=key) }}"
+        data-new-title="{{ _('New %(noun)s', noun=noun) }}" data-edit-title="{{ _('%(noun)s {label}', noun=noun|capitalize) }}"
+        data-new-submit="{{ _('Create %(noun)s', noun=noun) }}" data-edit-submit="{{ _('Save') }}">
+    <header class="record-dialog-head">
+      <div>
+        <h3 id="item-dialog-title" data-record-title>{{ _('New %(noun)s', noun=noun) }}</h3>
+        <p class="record-dialog-sub" data-new-only data-next-number="{{ next_number }}"{% if type_codes %} data-type-codes='{{ type_codes|tojson }}'{% endif %}>{% trans database=mlabel, noun=noun, number=next_number %}{{ database }} · a new {{ noun }} gets <span data-number-span>#{{ number }}</span>.{% endtrans %}{% if type_codes %} <span data-code-note hidden></span>{% endif %}{% if m.required %} {% trans %}Fields marked <span class="req-star">*</span> are needed.{% endtrans %}{% endif %}</p>
+      </div>
+      <button type="button" class="modal-close" data-on-click="close-dialog" aria-label="{{ _('Close') }}">{{ icon('close') }}</button>
+    </header>
+    <div class="record-dialog-body">
+      <input type="hidden" name="id">
+      <input type="hidden" name="from_order">
+      <label class="record-wide" data-name-label><span>{{ name_label }}{{ star('name') }}</span> <input name="name"{{ req('name') }}{{ rem('name') }} autocomplete="off" data-fill-key="name"></label>
+      <p class="record-wide record-fill-hint" data-fill-hint hidden></p>
+      <fieldset class="record-group" data-new-only>
+        <legend>{{ _('How many') }}</legend>
+        <label>{{ _('How many') }} <input type="number" name="count" min="1" max="50" value="1" data-add-count></label>
+        {% set examples = {'samples': 'S-201&#10;S-202', 'orders': 'Taq polymerase&#10;PBS tablets',
+                           'reagents': 'Tris base&#10;Agarose', 'antibodies': 'anti-GFP&#10;anti-NeuN',
+                           'viruses': 'AAV9-hSyn-GCaMP8m&#10;AAV5-CAG-tdTomato'} %}
+        <label class="col-span-full">{{ _('Or paste a list, one %(what)s per line', what=name_label|lower) }}
+          <textarea name="names" rows="2" placeholder="{% if m.kind in examples %}{{ examples[m.kind]|safe }}{% else %}{{ _('First') }}&#10;{{ _('Second') }}{% endif %}" data-add-names></textarea>
+          <span class="add-many-hint">{{ _('One %(noun)s per line, named after it; everything else below is the same for all.', noun=noun) }}
+            {% if m.has('storage') %}{{ _('In a box they go side by side from the position, into the next free cells.') }}{% endif %}
+            {% set shared_required = module.required_labels.values() | list | reject('equalto', m.name_label) | map('tr', 'inventory') | list %}
+            {% if shared_required and m.kind == 'orders' %}{% trans trimmed fields=shared_required | join(_(', ')) | lower %}The {{ fields }} you give apply to every line:
+              for items from different vendors, <b>Import</b> a spreadsheet instead, one row per order.{% endtrans %}{% endif %}</span>
+        </label>
+      </fieldset>
+      <fieldset class="record-group">
+        <legend>{{ noun|capitalize }}</legend>
+        <label><span>{{ category_label }}{{ star('category') }}</span>
+          {% if m.categories %}
+            <select name="category"{{ req('category') }}><option value="">{{ _('Not set') }}</option>{% for c in m.categories %}<option value="{{ c }}">{{ c|tr(m.kind) }}</option>{% endfor %}</select>
+          {% else %}<input name="category"{{ req('category') }}{{ rem('category') }}>{% endif %}
+        </label>
+        {% if m.statuses %}
+          <label>{{ _('Status') }} <select name="status" data-dialog-status>{% for s in m.statuses %}<option value="{{ s }}">{{ s|tr('inventory')|capitalize }}</option>{% endfor %}</select></label>
+        {% endif %}
+        <label>{{ owner_label }} <input name="owner" list="inv-owner-options" data-dialog-owner
+               {% if not is_admin %}title="{{ _('Only an admin can add a %(noun)s for someone else', noun=noun) }}"{% endif %}></label>
+        {% if m.has('sharing') %}
+          <label>{{ _('Belongs to') }}
+            <select name="is_shared" data-dialog-shared><option value="0">{{ _('Personal: only me (and admins) can edit') }}</option><option value="1">{{ _('Lab common: anyone can use and edit') }}</option>{% for gid, gname in groups_api.choices() %}<option value="g{{ gid }}">{{ _('%(group)s: its members can use and edit', group=gname) }}</option>{% endfor %}</select>
+          </label>
+        {% endif %}
+      </fieldset>
+      {% if m.has('supplier') or m.has('quantity') %}
+        <fieldset class="record-group">
+          <legend>{{ _('Supply') }}</legend>
+          {% if m.has('supplier') %}
+            <label><span>{{ _('Vendor') }}{{ star('vendor') }}</span> <input name="vendor"{{ req('vendor') }}{{ rem('vendor') }}></label>
+            <label><span>{{ _('Catalog #') }}{{ star('catalog_number') }}</span> <input name="catalog_number"{{ req('catalog_number') }}{{ rem('catalog_number') }} autocomplete="off" data-fill-key="catalog_number"></label>
+            <label><span>{{ _('Lot') }}{{ star('lot') }}</span> <input name="lot"{{ req('lot') }}></label>
+            {# What the lab keeps about the vendor typed (Vendors), with a way there. #}
+            <p class="record-wide record-fill-hint vendor-hint" data-vendor-hint data-vendors-url="{{ url_for('vendors.page') }}"
+               data-open-words="{{ _('Open in Vendors') }}" data-customer-words="{{ _('Customer number') }}" hidden></p>
+          {% endif %}
+          {% if m.has('quantity') %}
+            <label><span>{{ _('Quantity') }}{{ star('quantity') }}</span> <input name="quantity"{{ req('quantity') }}{{ rem('quantity') }}></label>
+            <label><span>{{ _('Unit') }}{{ star('unit') }}</span> <input name="unit" placeholder="{{ _('mL, mg, µL, kit…') }}"{{ req('unit') }}{{ rem('unit') }}></label>
+            {% if low_stock %}
+              <label title="{{ _('When the quantity falls to this (in its unit), the status turns low; at 0, empty') }}"><span>{{ _('Low at') }}</span> <input name="low_at" inputmode="decimal" placeholder="{{ _('e.g. 2') }}"></label>
+            {% endif %}
+            {% if pack_sizes %}
+              <label title="{{ _('What one of its unit holds (10 mL in an ampoule), so an amount used in mL or mg comes off as part of one') }}"><span>{{ _('Pack size') }}</span> <input name="pack_size" placeholder="{{ _('e.g. 10 mL') }}"></label>
+            {% endif %}
+          {% endif %}
+        </fieldset>
+      {% endif %}
+      {% if m.fields %}
+        <fieldset class="record-group">
+          <legend>{{ _('Details') }}</legend>
+          {% for fd in m.fields %}
+            {% set name = 'attr_' ~ fd.key %}
+            {% set flabel = fd.label|tr('inventory') %}
+            {# A column used for some types only shows while one of them is
+               chosen above (and is then left as it was). #}
+            <div class="contents" {% if fd.types %}data-for-types="{{ fd.types|map('lower')|join('|') }}"{% endif %}>
+            {% if fd.type == 'source' %}
+              <label>{{ _('%(field)s: from', field=flabel) }}
+                <select name="{{ name }}_kind" data-source-kind>
+                  <option value="">{{ _('Not recorded') }}</option>
+                  {% for source in sources %}<option value="{{ source.kind }}" data-list="inv-src-{{ loop.index0 }}">{{ source.label|tr }}</option>{% endfor %}
+                </select>
+              </label>
+              <label>{{ _('ID in that colony') }} <input name="{{ name }}_ref" data-source-ref autocomplete="off" placeholder="{{ _('e.g. mouse 12, tank T004') }}"></label>
+            {% elif fd.type == 'multiselect' %}
+              <fieldset class="multi-choices col-span-full"><legend>{{ flabel }}{{ star(name) }}</legend>
+                <input type="hidden" name="{{ name }}__several" value="1">
+                {% for o in fd.options %}<label><input type="checkbox" name="{{ name }}" value="{{ o }}" data-multi> {{ o|tr('inventory') }}</label>{% endfor %}
+              </fieldset>
+            {% elif fd.type == 'select' %}
+              <label><span>{{ flabel }}{{ star(name) }}</span> <select name="{{ name }}"{{ req(name) }}><option value="">{{ _('Not set') }}</option>{% for o in fd.options %}<option value="{{ o }}">{{ o|tr('inventory') }}</option>{% endfor %}</select></label>
+            {% elif fd.type == 'plasmid' %}
+              <label><span>{{ flabel }}{{ star(name) }}</span> <input name="{{ name }}" list="inv-plasmid-options" autocomplete="off"
+                     placeholder="{{ _('Plasmid # or name') }}"{{ req(name) }}></label>
+            {% elif fd.type == 'textarea' %}
+              <label class="col-span-full"><span>{{ flabel }}{{ star(name) }}</span> <textarea name="{{ name }}" rows="2"{{ req(name) }}></textarea></label>
+            {% else %}
+              {% if fd.key in derived_fields %}
+                <label><span>{{ flabel }}</span> <input name="{{ name }}" readonly tabindex="-1" placeholder="{{ _('from the sequence, on save') }}" title="{{ _('Worked out from the sequence when you save') }}"></label>
+              {% else %}
+              <label><span>{{ flabel }}{{ star(name) }}</span> <input name="{{ name }}"{% if fd.key == 'sequence' %} class="font-mono" spellcheck="false" autocomplete="off"{% if m.kind == 'primers' %} data-already-url="{{ url_for('inventory.same_sequence', key=key) }}" data-already-seen="seen_sequence"{% endif %}{% endif %} {% if fd.type == 'date' %}type="date"{% elif fd.type == 'url' %}type="url"{% elif fd.type == 'number' %}type="number" step="any"{% endif %}{% if fd.type == 'user' %} list="inv-owner-options"{% else %}{{ rem(name) }}{% endif %}{{ req(name) }}></label>
+              {% endif %}
+            {% endif %}
+            </div>
+          {% endfor %}
+        </fieldset>
+      {% endif %}
+      <fieldset class="record-group">
+        <legend>{{ _('Where and when') }}</legend>
+        {% if m.has('storage') %}
+          <label>{{ _('Box') }} <select name="rack_id"><option value="">{{ _('Not in a box') }}</option>{{ box_options() }}</select></label>
+          <label>{{ _('Position') }} <input name="position" class="font-mono" placeholder="{{ _('e.g. D7') }}"></label>
+        {% endif %}
+        <label {% if not m.has('storage') %}class="col-span-full"{% endif %}><span>{{ _('Location note') }}{{ star('location_note') }}</span> <input name="location_note" placeholder="{{ _('freezer, shelf, room…') }}"{{ req('location_note') }}{{ rem('location_note') }}></label>
+        {% if m.has('received') %}<label><span>{{ _('Received') }}{{ star('received_on') }}</span> <input type="date" name="received_on"{{ req('received_on') }}></label>{% endif %}
+        {% if m.has('expiry') %}<label><span>{{ _('Expires') }}{{ star('expires_on') }}</span> <input type="date" name="expires_on"{{ req('expires_on') }}></label>{% endif %}
+      </fieldset>
+      <label class="record-wide">{{ _('Notes') }} <textarea name="notes" rows="3"></textarea></label>
+      {% if m.kind != 'orders' %}
+        <section class="record-wide used-in" data-used-in="{{ key }}" hidden>
+          <h4>{{ _('Used in notebook pages') }}</h4>
+          <p class="used-in-hint">{% trans %}Link it from a page by typing <code data-used-in-code></code>.{% endtrans %}</p>
+          <div data-used-in-list></div>
+        </section>
+      {% endif %}
+    </div>
+    <footer class="record-dialog-foot">
+      <button type="button" class="btn" data-on-click="close-dialog">{{ _('Cancel') }}</button>
+      <button type="submit" class="btn btn-primary" data-record-submit>{{ _('Create %(noun)s', noun=noun) }}</button>
+    </footer>
+  </form>
+</dialog>
+
+{% if can_add_type %}
+  {# ============ + AT THE END OF THE TYPE TABS: A NEW TYPE ============ #}
+  <dialog id="type-add-dialog" class="record-dialog record-dialog-narrow" aria-labelledby="type-add-title">
+    <form method="post" action="{{ url_for('inventory.add_type', key=key) }}">
+      <header class="record-dialog-head">
+        <div>
+          <h3 id="type-add-title">{{ _('Add a %(label)s', label=category_label|lower) }}</h3>
+          <p class="record-dialog-sub">{{ _('It gets a tab of its own, with the columns every type has. Configure can give it columns of its own.') }}</p>
+        </div>
+        <button type="button" class="modal-close" data-on-click="close-dialog" aria-label="{{ _('Close') }}">{{ icon('close') }}</button>
+      </header>
+      <div class="record-dialog-body">
+        <label>{{ _('Name') }} <input name="name" required maxlength="80" autocomplete="off" placeholder="{{ _('e.g. slides, plasma, CSF') }}"></label>
+        <label>{{ _('Prefix') }} <input name="prefix" maxlength="12" autocomplete="off" class="field font-mono" placeholder="{{ _('e.g. PL') }}"></label>
+        <p class="record-wide field-hint normal-case tracking-normal">{{ _('Its %(nouns)s are numbered on their own after the prefix: PL1, PL2… Leave it empty to name them yourself.', nouns=nouns) }}</p>
+      </div>
+      <footer class="record-dialog-foot">
+        <button type="button" class="btn" data-on-click="close-dialog">{{ _('Cancel') }}</button>
+        <button type="submit" class="btn btn-primary">{{ icon('plus') }} {{ _('Add') }}</button>
+      </footer>
+    </form>
+  </dialog>
+{% endif %}
+
+{% if m.kind == 'primers' %}
+<dialog id="primer-pair-dialog" class="record-dialog" aria-labelledby="primer-pair-title">
+  <form method="post" action="{{ url_for('inventory.add_primer_pair', key=key) }}">
+    <header class="record-dialog-head">
+      <div>
+        <h3 id="primer-pair-title">{{ _('Add primer pair') }}</h3>
+        <p class="record-dialog-sub">{% trans trimmed nouns=nouns %}Two {{ nouns }}, <i>name</i>-F and <i>name</i>-R, each with the other as its Pair.
+          Length, GC and Tm are worked out from each sequence.{% endtrans %}</p>
+      </div>
+      <button type="button" class="modal-close" data-on-click="close-dialog" aria-label="{{ _('Close') }}">{{ icon('close') }}</button>
+    </header>
+    <div class="record-dialog-body">
+      <label class="record-wide">{{ _('Name of the pair') }} <input name="name" required autocomplete="off" placeholder="{{ _('e.g. GAPDH qPCR') }}"></label>
+      <label class="record-wide">{{ _('Forward (5′→3′)') }} <input name="forward" required class="font-mono" spellcheck="false" autocomplete="off"
+             data-already-url="{{ url_for('inventory.same_sequence', key=key) }}" data-already-seen="seen_forward"></label>
+      <label class="record-wide">{{ _('Reverse (5′→3′)') }} <input name="reverse" required class="font-mono" spellcheck="false" autocomplete="off"
+             data-already-url="{{ url_for('inventory.same_sequence', key=key) }}" data-already-seen="seen_reverse"></label>
+      <label>{{ category_label }}
+        {% if m.categories %}<select name="category"><option value="">{{ _('Not set') }}</option>{% for c in m.categories %}<option value="{{ c }}">{{ c|tr(m.kind) }}</option>{% endfor %}</select>
+        {% else %}<input name="category">{% endif %}
+      </label>
+      {% if 'target' in m.fields|map(attribute='key')|list %}<label>{{ 'Target'|tr('inventory') }} <input name="attr_target" autocomplete="off" placeholder="{{ _('gene or amplicon') }}"></label>{% endif %}
+      {% if m.statuses %}<label>{{ _('Status') }} <select name="status">{% for st in m.statuses %}<option value="{{ st }}">{{ st|tr('inventory')|capitalize }}</option>{% endfor %}</select></label>{% endif %}
+      {% if m.has('supplier') %}<label>{{ _('Vendor') }} <input name="vendor" autocomplete="off"></label>{% endif %}
+      {% if m.has('sharing') %}
+        <label>{{ _('Belongs to') }} <select name="is_shared"><option value="0">{{ _('Personal') }}</option><option value="1">{{ _('Lab common') }}</option>{% for gid, gname in groups_api.choices() %}<option value="g{{ gid }}">{{ gname }}</option>{% endfor %}</select></label>
+      {% endif %}
+      {% if m.has('storage') %}
+        <label>{{ _('Box') }} <select name="rack_id"><option value="">{{ _('Not in a box') }}</option>{{ box_options() }}</select></label>
+        <p class="record-wide text-[12px] text-muted">{{ _('In a box, the pair takes the next two free positions.') }}</p>
+      {% endif %}
+    </div>
+    <footer class="record-dialog-foot">
+      <button type="button" class="btn" data-on-click="close-dialog">{{ _('Cancel') }}</button>
+      <button type="submit" class="btn btn-primary">{{ _('Add the pair') }}</button>
+    </footer>
+  </form>
+</dialog>
+{% endif %}
+
+{% if reorder %}
+  {# "Order again" from a reagent or antibody: the new-order dialog opens with it on load. #}
+  <button type="button" hidden data-record-edit="item-dialog" data-reorder-open
+          data-record-payload='{{ reorder | tojson }}'></button>
+{% endif %}
+
+{% if m.kind == 'orders' and stock_targets %}
+  {# ============ A RECEIVED ORDER: ADD IT TO STOCK? ============ #}
+  <dialog id="stock-offer-dialog" class="record-dialog record-dialog-narrow" aria-labelledby="stock-offer-title">
+    <form method="post" data-action="{{ url_for('inventory.order_to_reagents', key=key, item_id=0) }}" data-stock-offer>
+      <header class="record-dialog-head">
+        <div>
+          <h3 id="stock-offer-title">{{ _('Add it to stock?') }}</h3>
+          <p class="record-dialog-sub">{% trans %}<span data-offer-name></span> has arrived.{% endtrans %}</p>
+        </div>
+        <button type="button" class="modal-close" data-on-click="close-dialog" aria-label="{{ _('Close') }}">{{ icon('close') }}</button>
+      </header>
+      <div class="record-dialog-body">
+        <p class="record-wide text-[13px] leading-snug text-muted">
+          {% trans trimmed %}A new record in stock, with its name, vendor, catalog #, lot and quantity already filled in.
+          Then add where it is kept.{% endtrans %}
+        </p>
+        <label>{{ _('Add to') }}
+          <select name="target" data-offer-target>
+            {% for st in stock_targets %}<option value="{{ st.key }}" data-kind="{{ st.kind }}"{% if target_categories[st.key] %} data-category="{{ target_categories[st.key] }}"{% endif %}>{{ st.label|tr }}</option>{% endfor %}
+          </select>
+        </label>
+        <label>{{ _('Belongs to') }}
+          <select name="shared"><option value="1">{{ _('Lab common: anyone can use it') }}</option><option value="0">{{ _('Personal: mine') }}</option></select>
+        </label>
+      </div>
+      <footer class="record-dialog-foot">
+        <button type="button" class="btn" data-on-click="close-dialog">{{ _('Not now') }}</button>
+        <button type="submit" class="btn btn-primary">{{ icon('flask') }} {{ _('Add to stock') }}</button>
+      </footer>
+    </form>
+  </dialog>
+{% endif %}
+
+{% if m.has('storage') %}
+  {% call rack_dialog('inv-rack-dialog', url_for('inventory.save_rack', key=key), url_for('inventory.save_rack', key=key),
+                      url_for('inventory.delete_rack', key=key, rack_id=0), noun='box', layout_kind='inventory_box') %}
+    <label class="col-span-full">{{ _('Kind') }}
+      <select name="kind">
+        {% for kind in ['box', 'rack', 'shelf', 'drawer', 'freezer'] %}<option value="{{ kind }}">{{ kind|tr('inventory')|capitalize }}</option>{% endfor %}
+      </select>
+    </label>
+    <label data-box-count>{{ _('How many') }}
+      <input type="number" name="count" min="1" max="50" value="1"
+             title="{{ _('Several boxes alike, named after this one: Tower A 1, Tower A 2…') }}">
+    </label>
+    <label class="col-span-full">{{ _('Kept in') }}
+      <input name="place" list="inv-box-places" maxlength="120" autocomplete="off" placeholder="{{ _('e.g. Fridge 2, explosion-proof cabinet') }}">
+      <span class="text-[12px] text-muted">{{ _('The fridge, freezer or cabinet it is in. Its contents are found by it, in search too.') }}</span>
+    </label>
+    {% if stored_at_field %}
+      <label class="col-span-full">{{ stored_at_field.label|tr('inventory') }}
+        <select name="stored_at">
+          <option value="">{{ _('Not said') }}</option>
+          {% for o in stored_at_field.options %}<option value="{{ o }}">{{ o|tr('inventory') }}</option>{% endfor %}
+        </select>
+        <span class="text-[12px] text-muted">{{ _('What goes in this box takes it as its %(field)s.', field=stored_at_field.label|tr('inventory')) }}</span>
+      </label>
+    {% endif %}
+    {% if box_holders %}
+      <fieldset class="col-span-full">
+        <legend>{{ _('Also holds') }}</legend>
+        <input type="hidden" name="also_holds_sent" value="1">
+        <div class="flex flex-wrap gap-x-4 gap-y-1">
+          {% for other in box_holders %}
+            <label class="flex items-center gap-2"><input type="checkbox" name="also_holds" value="{{ other.id }}" data-multi> {{ other.label }}</label>
+          {% endfor %}
+        </div>
+        <span class="text-[12px] text-muted">{{ _('One box for several databases: their entries can go in it too, and its grid shows them all.') }}</span>
+      </fieldset>
+    {% endif %}
+  {% endcall %}
+{% endif %}
+{% endblock %}
+
+{% block body_end %}
+<script src="{{ url_for('static', filename='used-in.js') }}?v={{ asset_version('used-in.js') }}" defer></script>
+{% if spends %}<script src="{{ url_for('static', filename='spending.js') }}?v={{ asset_version('spending.js') }}" defer></script>{% endif %}
+<script src="{{ url_for('static', filename='mouse-peek.js') }}?v={{ asset_version('mouse-peek.js') }}" defer></script>
+{% if m.kind == 'primers' %}<script src="{{ url_for('static', filename='already-check.js') }}?v={{ asset_version('already-check.js') }}" defer></script>{% endif %}
+<script nonce="{{ csp_nonce() }}">
+  /* The item dialog asks only for the columns used for the type chosen
+     (Configure's Used for); one left out keeps what it held. */
+  (function () {
+    const dialog = document.getElementById('item-dialog');
+    const type = dialog && dialog.querySelector('select[name="category"], input[name="category"]');
+    if (!type) return;
+    const follow = () => {
+      const chosen = String(type.value || '').trim().toLowerCase();
+      dialog.querySelectorAll('[data-for-types]').forEach((group) => {
+        const off = Boolean(chosen) && !group.dataset.forTypes.split('|').includes(chosen);
+        group.hidden = off;
+        group.querySelectorAll('input, select, textarea').forEach((el) => {
+          if (off) { el.dataset.offType = el.disabled ? 'was' : '1'; el.disabled = true; }
+          else if (el.dataset.offType) { el.disabled = el.dataset.offType === 'was'; delete el.dataset.offType; }
+        });
+      });
+    };
+    type.addEventListener('change', follow);
+    type.addEventListener('input', follow);
+    dialog.addEventListener('record-dialog:open', () => {
+      dialog.querySelectorAll('[data-off-type]').forEach((el) => { delete el.dataset.offType; });
+      follow();
+    });
+  })();
+  /* Beside Vendor: what the lab keeps about it (app/vendors.py), and a
+     link to it on the Vendors page. */
+  (function () {
+    const dialog = document.getElementById('item-dialog');
+    const hint = dialog && dialog.querySelector('[data-vendor-hint]');
+    const input = dialog && dialog.querySelector('input[name="vendor"]');
+    if (!hint || !input) return;
+    // Read when first needed: its JSON comes later in the page than this script.
+    let kept = null;
+    const details = () => {
+      if (kept === null) {
+        try { kept = JSON.parse(document.getElementById('inv-vendor-details').textContent || '{}'); } catch (_) { kept = {}; }
+      }
+      return kept;
+    };
+    const keyOf = (v) => (v || '').split(/\s+/).filter(Boolean).join(' ').toLowerCase();
+    const show = () => {
+      hint.textContent = '';
+      const name = input.value.trim();
+      const v = details()[keyOf(name)];
+      // A vendor the lab knows: kept on the Vendors page, or used before.
+      const used = Array.from(document.querySelectorAll('#inv-rem-vendor option')).some((o) => keyOf(o.value) === keyOf(name));
+      if (!name || (!v && !used)) { hint.hidden = true; return; }
+      const parts = [];
+      if (v && v.website) {
+        const a = document.createElement('a');
+        a.href = v.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = v.website;
+        parts.push(a);
+      }
+      if (v && v.customer_number) parts.push(`${hint.dataset.customerWords} ${v.customer_number}`);
+      if (v) [v.contact, v.email, v.phone].filter(Boolean).forEach((x) => parts.push(x));
+      const open = document.createElement('a');
+      open.href = `${hint.dataset.vendorsUrl}?q=${encodeURIComponent(name)}`;
+      open.textContent = hint.dataset.openWords;
+      parts.push(open);
+      parts.forEach((p, i) => {
+        if (i) hint.appendChild(document.createTextNode(' · '));
+        hint.appendChild(typeof p === 'string' ? document.createTextNode(p) : p);
+      });
+      hint.hidden = false;
+    };
+    input.addEventListener('input', show);
+    input.addEventListener('change', show);
+    dialog.addEventListener('record-dialog:open', () => setTimeout(show, 0));
+  })();
+  /* "How many" is for a new box only. */
+  (function () {
+    const dialog = document.getElementById('inv-rack-dialog');
+    if (!dialog) return;
+    dialog.addEventListener('record-dialog:open', (event) => {
+      const isNew = Boolean(event.detail && event.detail.isNew);
+      dialog.querySelectorAll('[data-box-count]').forEach((el) => { el.hidden = !isNew; });
+    });
+  })();
+</script>
+{% if m.kind == 'primers' %}
+<script nonce="{{ csp_nonce() }}">
+  /* Copy for ordering: the ticked primers as name<TAB>sequence lines, ready
+     to paste into a supplier's bulk-entry box. The text is fetched inside
+     the click so the clipboard still counts it as the person's own act. */
+  (function () {
+    const button = document.querySelector('[data-primers-copy-url]');
+    if (!button) return;
+    button.addEventListener('click', () => {
+      const ids = [...document.querySelectorAll('.mouse-select:checked, [data-select-row]:checked')].map((b) => b.value);
+      if (!ids.length) return;
+      const url = button.dataset.primersCopyUrl + '?' + ids.map((id) => 'selected_ids=' + encodeURIComponent(id)).join('&');
+      const text = fetch(url, { credentials: 'same-origin' }).then((r) => (r.ok ? r.text() : Promise.reject(r.status)));
+      const label = button.lastChild;
+      const done = () => { label.textContent = ' ' + t('Copied %(n)s', { n: ids.length }); };
+      let write;
+      if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+        write = navigator.clipboard.write([new ClipboardItem({ 'text/plain': text.then((s) => new Blob([s], { type: 'text/plain' })) })]);
+      } else if (navigator.clipboard) {
+        write = text.then((s) => navigator.clipboard.writeText(s));
+      } else {
+        write = Promise.reject();
+      }
+      write.then(done, () => text.then((s) => BioDialog.prompt(t('Copy the text below.'), s, { okLabel: t('Done') })));
+    });
+  })();
+</script>
+{% endif %}
+{# A colony's IDs (a mouse colony's can run to 100,000) are fetched from
+   sourcesUrl when an ID box is first used, not sent with the page. #}
+<script type="application/json" id="inv-page-data">{{ {"isAdmin": is_admin, "me": current_user.username,
+                                                        "openStatuses": m.open_statuses | map('lower') | list,
+                                                        "sourcesUrl": url_for('inventory.source_ids', key=key) if sources else ""} | tojson }}</script>
+<script type="application/json" id="inv-fill-data">{{ remembered.fill | tojson }}</script>
+<script type="application/json" id="inv-vendor-details">{{ vendor_details | tojson }}</script>
+<script type="application/json" id="inventory-page-data">{{ {"noun": noun, "nouns": nouns}|tojson }}</script>
+<script src="{{ url_for('static', filename='inventory-page.js') }}?v={{ asset_version('inventory-page.js') }}"></script>
+<script src="{{ url_for('static', filename='inventory-several.js') }}?v={{ asset_version('inventory-several.js') }}"></script>
+{% endblock %}

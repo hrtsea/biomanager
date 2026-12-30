@@ -1,0 +1,293 @@
+Row actions | button.card-kebab/aria-label,button.card-kebab/title | 实验/批次,测试方法,测试面板,设备,项目
+Tech | span.badge.badge-blue/text | 原料
+Liquid | span.badge.badge-gray/text | 原料
+Binder | span.badge.badge-purple/text | 原料
+Coatings | span.badge.badge-blue/text | 原料
+Film Former | span.badge.badge-purple/text | 原料
+Technical | span.badge.badge-blue/text | 原料
+pH Adjuster | span.badge.badge-purple/text | 原料
+Cosmetic | span.badge.badge-blue/text | 原料
+USP | span.badge.badge-blue/text | 原料
+Active Ingredient | span.badge.badge-purple/text | 原料
+PharmaCosmetic | span.badge.badge-blue/text | 原料
+Thickener | span.badge.badge-purple/text | 原料
+Powder | span.badge.badge-gray/text | 原料
+Filler | span.badge.badge-purple/text | 原料
+NF | span.badge.badge-blue/text | 原料
+Biocide | span.badge.badge-purple/text | 原料
+Preservative | span.badge.badge-purple/text | 原料
+Plasticizer | span.badge.badge-purple/text | 原料
+Accelerator | span.badge.badge-purple/text | 原料
+Solvent | span.badge.badge-purple/text | 原料
+Purified | span.badge.badge-blue/text | 原料
+Reactive diluent | span.badge.badge-purple/text | 原料
+Sweetener | span.badge.badge-purple/text | 原料
+Stabilizer | span.badge.badge-purple/text | 原料
+Colorant | span.badge.badge-purple/text | 原料
+Coalescing Aid | span.badge.badge-purple/text | 原料
+Disintegrant | span.badge.badge-purple/text | 原料
+Chelating Agent | span.badge.badge-purple/text | 原料
+Rheology Modifier | span.badge.badge-purple/text | 原料
+Humectant | span.badge.badge-purple/text | 原料
+Fat source | span.badge.badge-purple/text | 原料
+Epoxy hardener | span.badge.badge-purple/text | 原料
+Epoxy resin | span.badge.badge-purple/text | 原料
+Lubricant | span.badge.badge-purple/text | 原料
+Bulking Agent | span.badge.badge-purple/text | 原料
+Defoamer | span.badge.badge-purple/text | 原料
+Flavor | span.badge.badge-purple/text | 原料
+Conditioning Agent | span.badge.badge-purple/text | 原料
+Builder | span.badge.badge-purple/text | 原料
+Dispersant | span.badge.badge-purple/text | 原料
+Emulsifier | span.badge.badge-purple/text | 原料
+Tackifier | span.badge.badge-purple/text | 原料
+Opacifier | span.badge.badge-purple/text | 原料
+Antioxidant | span.badge.badge-purple/text | 原料
+More: chemistry tools and (on phones) columns / import / export | button.btn.btn-secondary/title | 原料
+2-EHA / BA / AA | div./title | 原料
+Styrene-acrylic | div./title | 原料
+Fetch structure from PubChem | button.btn.btn-secondary/title | 原料
+C1=CC(=CN=C1)C(=O)N | img.fl-struct-img/title | 原料
+Pal-GHK | div./title | 原料
+Polysaccharide | div./title | 原料
+#FAFAFA · PW 18 | div./title | 原料
+#3A5F3A · PG 17 | div./title | 原料
+#C8A415 · PY 42 | div./title | 原料
+HLB 14 | div./title | 原料
+HLB 13 | div./title | 原料
+HLB 40 | div./title | 原料
+Cellulose ether | div./title | 原料
+C(C(CO)O)O | img.fl-struct-img/title | 原料
+Glycosaminoglycan | div./title | 原料
+CC1(C)CC(N)CC(C)(CN)C1 | img.fl-struct-img/title | 原料
+HLB 12 | div./title | 原料
+Rosin ester | div./title | 原料
+#FFFFFF · PW 6 | div./title | 原料
+Cleaner | span.badge.badge-purple/text | 配方
+Serum | span.badge.badge-purple/text | 配方
+Lotion | span.badge.badge-purple/text | 配方
+Shampoo | span.badge.badge-purple/text | 配方
+Coating | span./title,span.badge.badge-blue/text,span.badge.badge-purple/text | 设备,配方
+Paint | span.badge.badge-purple/text | 配方
+Tablet | span.badge.badge-purple/text | 配方
+Beverage | span.badge.badge-purple/text | 配方
+Adhesive | span.badge.badge-purple/text | 配方
+Free-text or smart query over name / industry / description / steps. | input./title | 步骤预设
+Show only favorited step presets | button.btn.btn-secondary/title | 步骤预设
+Microbiological | span.badge.badge-blue/text | 测试方法
+Physical & composition | span.badge.badge-blue/text | 测试方法
+Mechanical | span./title,span.badge.badge-blue/text | 测试方法,设备
+Thermal | span./title,span.badge.badge-blue/text | 测试方法,设备
+Optical & color | span.badge.badge-blue/text | 测试方法
+Performance & aging | span.badge.badge-blue/text | 测试方法
+Sensory | span.badge.badge-blue/text | 测试方法
+Optical | span./title,span.badge.badge-blue/text | 设备
+In service | span.badge/text | 设备
+Analytical | span./title,span.badge.badge-blue/text | 设备
+Rheology | span./title,span.badge.badge-blue/text | 设备
+Mixing & dispersion | span./title,span.badge.badge-blue/text | 设备
+Dissolution | span./title,span.badge.badge-blue/text | 设备
+Microbiology | span./title,span.badge.badge-blue/text | 设备
+Weathering | span./title,span.badge.badge-blue/text | 设备
+Surface | span./title,span.badge.badge-blue/text | 设备
+Compression | span./title,span.badge.badge-blue/text | 设备
+Processing | span./title,span.badge.badge-blue/text | 设备
+Blending | span./title,span.badge.badge-blue/text | 设备
+78 Missing SDS · 5% covered | button./text | 文档
+0 Notebook notes | button./text | 文档
+0 Added last 7 days | button./text | 文档
+Attached Documents | button.dlt-row.dlt-root/text | 文档
+Ingredients19 | button.dlt-row.dlt-lib/text | 文档
+Export the document register | button.btn.btn-secondary/title | 文档
+Missing SDS · 5% covered — click to filter | button./title | 文档
+Notebook notes — click to filter | button./title | 文档
+Added last 7 days — click to filter | button./title | 文档
+Search, or a query: type == COA AND expires_in < 60 | input./title | 文档
+Filter by type / format / expiry | button.btn.btn-secondary/title | 文档
+Libraries | aside.dlt/aria-label | 文档
+Collapse libraries | button.asm-sidebar-close/aria-label | 文档
+Ordinal scale: each value is its position on the scale (1 = Poor, 2 = Fair, 3 = Good, 4 = Very good, 5 = Excellent), so a mean is a mean of ranks. | span./title | DOE 矩阵
+Zoom the table | input.asm-zoom-range/aria-label | DOE 矩阵
+Last… | option./text | 按结果查找,测试分析
+90 days | option./text | 按结果查找,测试分析
+1 year | option./text | 按结果查找,测试分析
+Quick range | select.fl-dq-range/title | 按结果查找,测试分析
+Pick tests ( ) | label./text | 对比结果
+Viscosity reference check — bench 1 — 2026-05-20 Daily Clarifying Shampoo · 2026-05-20 Δ 0.1% | label./text | 对比结果
+Viscosity reference check — bench 2 — 2026-05-20 Daily Clarifying Shampoo · 2026-05-20 Δ 0.1% | label./text | 对比结果
+Viscosity reference check — bench 3 — 2026-05-20 Daily Clarifying Shampoo · 2026-05-20 Δ 0.1% | label./text | 对比结果
+Viscosity reference check — bench 1 — 2026-04-30 Daily Clarifying Shampoo · 2026-04-30 Δ 0.1% | label./text | 对比结果
+Viscosity reference check — bench 2 — 2026-04-30 Daily Clarifying Shampoo · 2026-04-30 Δ 0.1% | label./text | 对比结果
+Viscosity reference check — bench 3 — 2026-04-30 Daily Clarifying Shampoo · 2026-04-30 Δ 0.1% | label./text | 对比结果
+Viscosity reference check — bench 1 — 2026-04-10 Daily Clarifying Shampoo · 2026-04-10 Δ 0.1% | label./text | 对比结果
+Viscosity reference check — bench 2 — 2026-04-10 Daily Clarifying Shampoo · 2026-04-10 Δ 0.1% | label./text | 对比结果
+Viscosity reference check — bench 3 — 2026-04-10 Daily Clarifying Shampoo · 2026-04-10 Δ 0.1% | label./text | 对比结果
+Viscosity reference check — bench 1 — 2026-03-21 Daily Clarifying Shampoo · 2026-03-21 Δ 0.1% | label./text | 对比结果
+Viscosity reference check — bench 2 — 2026-03-21 Daily Clarifying Shampoo · 2026-03-21 Δ 0.1% | label./text | 对比结果
+Viscosity reference check — bench 3 — 2026-03-21 Daily Clarifying Shampoo · 2026-03-21 Δ 0.1% | label./text | 对比结果
+Viscosity reference check — bench 1 — 2026-03-01 Daily Clarifying Shampoo · 2026-03-01 Δ 0.1% | label./text | 对比结果
+Viscosity reference check — bench 2 — 2026-03-01 Daily Clarifying Shampoo · 2026-03-01 Δ 0.1% | label./text | 对比结果
+Viscosity reference check — bench 3 — 2026-03-01 Daily Clarifying Shampoo · 2026-03-01 Δ 0.1% | label./text | 对比结果
+Newest | button.fl-seg.on/text | 对比结果
+Serum QC (25 °C) — 2026-05-26 | div.tc-name/title | 对比结果
+Serum QC (40 °C) — 2026-05-26 | div.tc-name/title | 对比结果
+7-day cure — index 110 | div.tc-name/title | 对比结果
+Clarifying QC — 2026-05-20 | div.tc-name/title | 对比结果
+Moisturizing QC — 2026-05-20 | div.tc-name/title | 对比结果
+Shake QC — 2026-05-20 | div.tc-name/title | 对比结果
+Tablet QC — 2026-05-20 | div.tc-name/title | 对比结果
+Viscosity reference check — bench 1 — 2026-05-20 | div.tc-name/title | 对比结果
+Viscosity reference check — bench 2 — 2026-05-20 | div.tc-name/title | 对比结果
+Viscosity reference check — bench 3 — 2026-05-20 | div.tc-name/title | 对比结果
+7-day cure — index 105 | div.tc-name/title | 对比结果
+Matte White QC — 2026-05-18 | div.tc-name/title | 对比结果
+7-day cure — index 100 | div.tc-name/title | 对比结果
+7-day cure — index 95 | div.tc-name/title | 对比结果
+7-day cure — index 90 | div.tc-name/title | 对比结果
+Moisturizing QC — 2026-04-30 | div.tc-name/title | 对比结果
+Serum QC (25 °C) — 2026-04-30 | div.tc-name/title | 对比结果
+Serum QC (40 °C) — 2026-04-30 | div.tc-name/title | 对比结果
+Serum QC (50 °C) — 2026-04-30 | div.tc-name/title | 对比结果
+Viscosity reference check — bench 1 — 2026-04-30 | div.tc-name/title | 对比结果
+Viscosity reference check — bench 2 — 2026-04-30 | div.tc-name/title | 对比结果
+Viscosity reference check — bench 3 — 2026-04-30 | div.tc-name/title | 对比结果
+APC QC — 2026-04-25 | div.tc-name/title | 对比结果
+Label PSA QC — 2026-04-25 | div.tc-name/title | 对比结果
+Shake QC — 2026-04-20 | div.tc-name/title | 对比结果
+Matte White QC — 2026-04-16 | div.tc-name/title | 对比结果
+Sage tint QC — replicate 3 | div.tc-name/title | 对比结果
+Sage tint QC — replicate 2 | div.tc-name/title | 对比结果
+Sage tint QC | div.tc-name/title | 对比结果
+Clarifying QC — 2026-04-10 | div.tc-name/title | 对比结果
+Moisturizing QC — 2026-04-10 | div.tc-name/title | 对比结果
+Tablet QC — 2026-04-10 | div.tc-name/title | 对比结果
+Viscosity reference check — bench 1 — 2026-04-10 | div.tc-name/title | 对比结果
+Viscosity reference check — bench 2 — 2026-04-10 | div.tc-name/title | 对比结果
+Viscosity reference check — bench 3 — 2026-04-10 | div.tc-name/title | 对比结果
+Serum QC (25 °C) — 2026-03-31 | div.tc-name/title | 对比结果
+Serum QC (40 °C) — 2026-03-31 | div.tc-name/title | 对比结果
+Serum QC (50 °C) — 2026-03-31 | div.tc-name/title | 对比结果
+Moisturizing QC — 2026-03-23 | div.tc-name/title | 对比结果
+Degreaser QC — 2026-03-21 | div.tc-name/title | 对比结果
+Moisturizing QC — 2026-03-21 | div.tc-name/title | 对比结果
+Shake QC — 2026-03-21 | div.tc-name/title | 对比结果
+Viscosity reference check — bench 1 — 2026-03-21 | div.tc-name/title | 对比结果
+Viscosity reference check — bench 2 — 2026-03-21 | div.tc-name/title | 对比结果
+Viscosity reference check — bench 3 — 2026-03-21 | div.tc-name/title | 对比结果
+Tape PSA QC — 2026-03-16 | div.tc-name/title | 对比结果
+Matte White QC — 2026-03-15 | div.tc-name/title | 对比结果
+Value tier QC — replicate 3 | div.tc-name/title | 对比结果
+Value tier QC — replicate 2 | div.tc-name/title | 对比结果
+Value tier QC | div.tc-name/title | 对比结果
+Tablet QC (400 mg) — 2026-03-05 | div.tc-name/title | 对比结果
+Moisturizing QC — 2026-03-01 | div.tc-name/title | 对比结果
+Serum QC (25 °C) — 2026-03-01 | div.tc-name/title | 对比结果
+Serum QC (40 °C) — 2026-03-01 | div.tc-name/title | 对比结果
+Serum QC (50 °C) — 2026-03-01 | div.tc-name/title | 对比结果
+Viscosity reference check — bench 1 — 2026-03-01 | div.tc-name/title | 对比结果
+Viscosity reference check — bench 2 — 2026-03-01 | div.tc-name/title | 对比结果
+Viscosity reference check — bench 3 — 2026-03-01 | div.tc-name/title | 对比结果
+Clarifying QC — 2026-02-21 | div.tc-name/title | 对比结果
+APC QC — 2026-02-19 | div.tc-name/title | 对比结果
+Shake QC — 2026-02-19 | div.tc-name/title | 对比结果
+Label PSA QC — 2026-02-14 | div.tc-name/title | 对比结果
+Matte White QC — 2026-02-11 | div.tc-name/title | 对比结果
+Tablet QC — 2026-02-09 | div.tc-name/title | 对比结果
+Serum QC (25 °C) — 2026-01-30 | div.tc-name/title | 对比结果
+Serum QC (40 °C) — 2026-01-30 | div.tc-name/title | 对比结果
+Serum QC (50 °C) — 2026-01-30 | div.tc-name/title | 对比结果
+Matte White QC — 2026-01-10 | div.tc-name/title | 对比结果
+Viscosity 18 pts | button.fl-ppick-trig/text | 稳定性与趋势
+MA-3 | button.fl-seg/text | 稳定性与趋势
+MA-5 | button.fl-seg/text | 稳定性与趋势
+Daily Clarifying Shampoo Haircare — Shampoo · 18 tests | label./text | 稳定性与趋势
+Brightening Serum 5% — Niacinamide + Peptide Cosmetic Skincare — Brightening Serum · 14 tests | label./text | 稳定性与趋势
+Moisturizing Shampoo Haircare — Shampoo · 6 tests | label./text | 稳定性与趋势
+Interior Matte White — Premium Architectural Coatings — Interior Matte · 5 tests | label./text | 稳定性与趋势
+Vanilla Protein Shake — RTD Food & Beverage — Vanilla Protein Shake (RTD) · 4 tests | label./text | 稳定性与趋势
+Interior Matte — Sage Architectural Coatings — Interior Matte · 3 tests | label./text | 稳定性与趋势
+Interior Matte White — Value Architectural Coatings — Interior Matte · 3 tests | label./text | 稳定性与趋势
+IR Tablet 250 mg — Standard Pharmaceutical — Immediate-Release Tablet · 3 tests | label./text | 稳定性与趋势
+All-Purpose Cleaner — Citrus Household & Industrial — Surfactant Cleaner · 2 tests | label./text | 稳定性与趋势
+Waterborne PSA — Label Adhesives & Sealants — Waterborne PSA · 2 tests | label./text | 稳定性与趋势
+Insights 1 info | button./text | 稳定性与趋势
+sm | button.fl-seg/text | 稳定性与趋势
+md | button.fl-seg.on/text | 稳定性与趋势
+lg | button.fl-seg/text | 稳定性与趋势
+95% CI band | label.stab-check/text | 稳定性与趋势
+% change | button.fl-seg/text | 稳定性与趋势
+Elapsed | button.fl-seg/text | 稳定性与趋势
+About Stability & Trends | button.btn.btn-info-subtle/aria-label | 稳定性与趋势
+Show one project | input./aria-label | 稳定性与趋势
+Drag to resize the picker | div.test-compare-resizer/title | 稳定性与趋势
+Daily Clarifying Shampoo | span.stab-pick-chip/title | 稳定性与趋势
+Shore D hardness5 | th.sortable.multiline/text | 测试分析
+Glass transition (Tg, DSC)10 | th.sortable.multiline/text | 测试分析
+Pot life (100 g, 23 °C) | th.sortable.multiline/text | 测试分析
+Taber abrasion (CS-17)5 | th.sortable.multiline/text | 测试分析
+pH11 | th.sortable.multiline/text | 测试分析
+pH · 25 °C1 | th.sortable.multiline/text | 测试分析
+pH · 40 °C1 | th.sortable.multiline/text | 测试分析
+pH · 50 °C1 | th.sortable.multiline/text | 测试分析
+Brix2 | th.sortable.multiline/text | 测试分析
+Protein assay2 | th.sortable.multiline/text | 测试分析
+Viscosity9 | th.sortable.multiline/text | 测试分析
+Viscosity · 25 °C1 | th.sortable.multiline/text | 测试分析
+Viscosity · 40 °C1 | th.sortable.multiline/text | 测试分析
+Viscosity · 50 °C1 | th.sortable.multiline/text | 测试分析
+Aerobic plate count2 | th.sortable.multiline/text | 测试分析
+Active matter4 | th.sortable.multiline/text | 测试分析
+Foam height (Ross–Miles)2 | th.sortable.multiline/text | 测试分析
+Viscosity (KU)3 | th.sortable.multiline/text | 测试分析
+Density3 | th.sortable.multiline/text | 测试分析
+Contrast ratio3 | th.sortable.multiline/text | 测试分析
+Gloss (60°)3 | th.sortable.multiline/text | 测试分析
+Scrub resistance3 | th.sortable.multiline/text | 测试分析
+Dry-to-touch3 | th.sortable.multiline/text | 测试分析
+Solids (NV)2 | th.sortable.multiline/text | 测试分析
+Peel (180°, paper)2 | th.sortable.multiline/text | 测试分析
+Loop tack2 | th.sortable.multiline/text | 测试分析
+Shear (hold)2 | th.sortable.multiline/text | 测试分析
+Foam height (cylinder)2 | th.sortable.multiline/text | 测试分析
+Niacinamide assay1 | th.sortable.multiline/text | 测试分析
+Niacinamide assay · 40 °C1 | th.sortable.multiline/text | 测试分析
+Niacinamide assay · 50 °C1 | th.sortable.multiline/text | 测试分析
+Microbial (TVC)1 | th.sortable.multiline/text | 测试分析
+Microbial (TVC) · 40 °C1 | th.sortable.multiline/text | 测试分析
+Microbial (TVC) · 50 °C1 | th.sortable.multiline/text | 测试分析
+API assay2 | th.sortable.multiline/text | 测试分析
+Hardness2 | th.sortable.multiline/text | 测试分析
+Friability2 | th.sortable.multiline/text | 测试分析
+Disintegration2 | th.sortable.multiline/text | 测试分析
+Dissolution (30 min)2 | th.sortable.multiline/text | 测试分析
+Sensory (vanilla)2 | th.sortable.multiline/text | 测试分析
+Appearance4 | th.sortable.multiline/text | 测试分析
+Appearance · 25 °C1 | th.sortable.multiline/text | 测试分析
+Appearance · 40 °C1 | th.sortable.multiline/text | 测试分析
+Appearance · 50 °C1 | th.sortable.multiline/text | 测试分析
+Demo User | option./text | 活动日志
+Origin batch (not made from another batch) | span./title | 实验/批次
+200 L · click to change unit | span.inv-oh/title | 实验/批次
+4 kg · click to change unit | span.inv-oh/title | 实验/批次
+507.6 g · click to change unit | span.inv-oh/title | 实验/批次
+10 kg · click to change unit | span.inv-oh/title | 实验/批次
+502.8 g · click to change unit | span.inv-oh/title | 实验/批次
+498 g · click to change unit | span.inv-oh/title | 实验/批次
+493.2 g · click to change unit | span.inv-oh/title | 实验/批次
+488 g · click to change unit | span.inv-oh/title | 实验/批次
+3 kg · click to change unit | span.inv-oh/title | 实验/批次
+18 kg · click to change unit | span.inv-oh/title | 实验/批次
+15 kg · click to change unit | span.inv-oh/title | 实验/批次
+8 kg · click to change unit | span.inv-oh/title | 实验/批次
+20 kg · click to change unit | span.inv-oh/title | 实验/批次
+Derived from BATCH-0009 | span./title | 实验/批次
+Open parent batch | a./title | 实验/批次
+2 kg · click to change unit | span.inv-oh/title | 实验/批次
+50 kg · click to change unit | span.inv-oh/title | 实验/批次
+Derived from BATCH-0002 | span./title | 实验/批次
+20 g · click to change unit | span.inv-oh/title | 实验/批次
+Derived from BATCH-0007 | span./title | 实验/批次
+200 g · click to change unit | span.inv-oh/title | 实验/批次
+Derived from BATCH-0001 | span./title | 实验/批次
+60 g · click to change unit | span.inv-oh/title | 实验/批次
+In Testing | span.badge.badge-amber/text | 实验/样品

@@ -1,0 +1,604 @@
+{% extends "base.html" %}
+
+{% block page_title %}{% if library %}{{ libraries[library][0]|tr('notebook') }}{% elif selected_page %}{{ selected_page.title }}{% elif topic_view %}{{ topic_view.title|tr }}{% else %}{{ _('Notebook') }}{% endif %}{% endblock %}
+{% block page_heading %}{{ _('Notebook') }}{% endblock %}
+{% block page_shell_class %}shell-page-flush{% endblock %}
+
+{# A topic's icon: one of ours, an emoji (the system's own) or an SVG of the
+   person's own, drawn as a picture (app/topic_icons.py). #}
+{% macro ticon(value, cls='') -%}
+  {%- if value and value.startswith('emoji:') -%}<span class="ti-emoji{{ ' ' ~ cls if cls }}" aria-hidden="true">{{ value[6:] }}</span>
+  {%- elif value and value.startswith('svg:uploads/') -%}<img class="ti-svg{{ ' ' ~ cls if cls }}" src="{{ url_for('static', filename=value[4:]) }}" alt="" loading="lazy">
+  {%- else -%}{{ icon(value or 'folder', cls) if cls else icon(value or 'folder') }}{%- endif -%}
+{%- endmacro %}
+
+{% macro page_link(page, active_id, tab_id=None) -%}
+  <li class="notebook-page-item {% if active_id == page.id %}active{% endif %}{% if page.children %} has-children{% endif %}"
+      data-page-id="{{ page.id }}" data-page-title="{{ page.title|lower }}"{% if page.tab_id %} data-tab-id="{{ page.tab_id }}"{% endif %}>
+    {% if page.children %}<button type="button" class="nb-subpages-toggle" aria-expanded="true" aria-label="{{ _('Show or hide its pages') }}" data-subpages="{{ page.id }}">{{ icon('chevron-right') }}</button>{% endif %}
+    <a href="{{ url_for('notebook', page=page.id) }}">
+      {{ icon(kind_icons.get(page.kind or 'note', 'file'), 'notebook-page-icon') }}
+      <span class="page-title-label">{{ page.title if page.title and page.title != 'Untitled page' else _('Untitled page') }}</span>
+      {% if page.owner_name %}<span class="nb-side-owner">{{ page.owner_name }}</span>{% endif %}
+      {% if page.status %}<span class="nb-status-dot" data-status="{{ page.status }}" title="{{ statuses.get(page.status, '')|tr }}"></span>{% endif %}
+    </a>
+    {% if page.children %}<ul class="notebook-page-list notebook-subpages">{% for child in page.children %}{{ page_link(child, active_id) }}{% endfor %}</ul>{% endif %}
+  </li>
+{%- endmacro %}
+
+{# A topic in the sidebar, as a folder: its name opens its page of cards,
+   the arrow folds it, and inside are its topics, then its pages. Drag a
+   topic onto another to put it inside, or above or below one to reorder. #}
+{# Someone else's topic shared with you (`shared`): no dragging and no menu;
+   + only if it is shared with you to edit. #}
+{% macro topic_node(tab, active_id, shared=False) -%}
+  <details class="notebook-tab{% if tab.inbox %} is-inbox{% endif %}{% if shared %} is-shared{% endif %}" {% if tab.id in open_topics %}open{% endif %} data-tab-id="{{ tab.id }}" data-parent-id="{{ tab.parent_id or '' }}" data-icon="{{ tab.icon }}"{% if shared %} data-shared="{{ tab.role }}"{% endif %}>
+    {# The row itself is a group, out of the Tab order: its arrow is the
+       button that folds it, beside its link and its own buttons. #}
+    <summary role="group" tabindex="-1" aria-label="{{ tab.title|tr }}"{% if not tab.inbox and not shared %} draggable="true"{% endif %}>
+      <button type="button" class="nb-tab-fold" aria-expanded="{{ 'true' if tab.id in open_topics else 'false' }}" aria-label="{{ _('Show or hide its pages') }}">{{ icon('chevron-right', 'notebook-tab-caret') }}</button>
+      {{ ticon(tab.icon, 'nb-tab-icon') }}
+      <a class="tab-title" href="{{ url_for('notebook', tab=tab.id) }}" draggable="false"{% if topic_view and topic_view.id == tab.id %} aria-current="page"{% endif %}>{{ tab.title|tr }}</a>
+      {% if shared and tab.depth == 0 %}<span class="nb-side-owner">{{ tab.owner_name }}</span>{% endif %}
+      <span class="tab-count">{{ tab.flat|length or '' }}</span>
+      <span class="tab-actions">
+        {% if not shared or tab.role == 'edit' %}<button type="button" title="{{ _('New page in this topic') }}" aria-label="{{ _('New page in this topic') }}" data-topic-new-page="{{ tab.id }}">{{ icon('plus') }}</button>{% endif %}
+        {% if not shared %}<button type="button" title="{{ _('More') }}" aria-label="{{ _('More') }}" aria-haspopup="true" data-topic-menu="{{ tab.id }}"{% if tab.inbox %} data-inbox{% endif %}>{{ icon('ellipsis') }}</button>{% endif %}
+      </span>
+    </summary>
+    {% if tab.topics %}<div class="notebook-subtopics">{% for child in tab.topics %}{{ topic_node(child, active_id, shared) }}{% endfor %}</div>{% endif %}
+    <ul class="notebook-page-list notebook-tab-pages">
+      {% for page in tab.pages %}{{ page_link(page, active_id) }}{% else %}{% if not tab.topics %}<li class="notebook-empty">{{ _('No pages yet.') }}</li>{% endif %}{% endfor %}
+    </ul>
+  </details>
+{%- endmacro %}
+
+{# A topic chosen from a list: indented under the topic it sits in. #}
+{% macro topic_label(tab) -%}{{ tab.indent }}{{ tab.title|tr }}{%- endmacro %}
+
+{# A page as a card, on a topic's page and the notebook's home: open it,
+   star it, and (a page of your own in a topic) move it to another topic. #}
+{% macro page_card(c, movable=False) -%}
+  {# A card: a sketch of the page (its cover, or its title over lines, and a
+     table's bands or a list's dots as the page has them), then its title,
+     kind, topic and day. #}
+  <article class="nb-card" data-page-id="{{ c.id }}" data-kind="{{ c.kind }}"{% if movable %} draggable="true"{% endif %}>
+    <a class="nb-card-link" href="{{ url_for('notebook', page=c.id) }}" draggable="false"{% if c.gist %} title="{{ c.gist }}"{% endif %}>
+      <span class="nb-thumb" data-shape="{{ c.shape }}" aria-hidden="true">
+        {%- if c.cover %}<img src="{{ c.cover }}" alt="" loading="lazy">
+        {%- else %}
+          <span class="nb-thumb-title">{{ c.title if c.title != 'Untitled page' else _('Untitled page') }}</span>
+          <i class="nb-sk"></i><i class="nb-sk"></i>
+          {%- if c.shape == 'sheet' %}<span class="nb-thumb-sheet"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          {%- elif c.shape == 'steps' %}<span class="nb-thumb-steps"><span><i></i><b></b></span><span><i></i><b></b></span></span>
+          {%- else %}<i class="nb-sk"></i>{% endif %}
+        {%- endif %}
+      </span>
+      <b class="nb-card-title">{{ c.title if c.title != 'Untitled page' else _('Untitled page') }}</b>
+    </a>
+    <footer>
+      <span class="nb-kind-pill" data-kind="{{ c.kind }}">{{ kinds.get(c.kind, 'Note')|tr('notebook') }}</span>
+      {% if c.tab_icon %}<span class="nb-card-topic">{{ ticon(c.tab_icon) }}</span>{% endif %}
+      {% if c.status %}<span class="nb-card-status" data-status="{{ c.status }}">{{ statuses.get(c.status, '')|tr }}</span>{% endif %}
+      <small>
+        {%- if c.owner_name %}{{ c.owner_name }} · {% endif -%}
+        {%- if c.inside %}{{ ngettext('%(num)s page inside', '%(num)s pages inside', c.inside) }} · {% endif -%}
+        <time datetime="{{ c.updated_at }}" data-when>{{ c.updated_at[:10] }}</time>
+      </small>
+      <button type="button" class="nb-star{% if c.favorite %} is-on{% endif %}" data-star="{{ c.id }}" aria-pressed="{{ 'true' if c.favorite else 'false' }}" title="{{ _('Favorite') }}" aria-label="{{ _('Favorite') }}">{{ icon('star') }}</button>
+      {% if movable %}
+        <label class="nb-lib-file" title="{{ _('Move to another topic') }}">{{ icon('folder') }}
+          <select data-move-page="{{ c.id }}" aria-label="{{ _('Move to another topic') }}">
+            {% for tab in tabs %}<option value="{{ tab.id }}"{% if topic_view and tab.id == topic_view.id %} selected{% endif %}>{{ topic_label(tab) }}</option>{% endfor %}
+          </select>
+        </label>
+      {% endif %}
+    </footer>
+  </article>
+{%- endmacro %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='notebook-build/notebook-app.css') }}?v={{ asset_version('notebook-build/notebook-app.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='notebook.css') }}?v={{ asset_version('notebook.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='icon-picker.css') }}?v={{ asset_version('icon-picker.css') }}">
+
+{% set active_id = selected_page.id if selected_page else None %}
+<section class="notebook-shell nb-shell{% if selected_page or library or topic_view or home %} has-page{% endif %}" id="nb-shell">
+  {# Hidden sidebar, as this browser left it: set before the page draws, so it doesn't flash. #}
+  <script nonce="{{ csp_nonce() }}">try { if (localStorage.getItem('nb-side') === 'closed') { document.getElementById('nb-shell').classList.add('is-side-closed'); document.body.classList.add('nb-side-is-closed'); } if (localStorage.getItem('nb-wide') === '1') document.getElementById('nb-shell').classList.add('is-wide'); } catch (e) {}</script>
+  <aside class="notebook-sidebar" id="nb-sidebar" aria-label="{{ _('Pages') }}">
+    {% if selected_page or library or topic_view or home %}
+      <button type="button" class="nb-side-toggle" id="nb-side-toggle" aria-expanded="false">{{ icon('list') }} {{ _('All pages') }} {{ icon('chevron-down') }}</button>
+    {% endif %}
+    {# Its name (the notebook's home), the one New page (into the topic you are
+       in), and hiding it; then one search: typing narrows the pages here, Enter
+       searches inside them. #}
+    <div class="notebook-sidebar-head">
+      <a class="nb-side-home{% if home %} is-active{% endif %}" href="{{ url_for('notebook') }}"{% if home %} aria-current="page"{% endif %}>
+        <span class="nb-side-home-icon">{{ icon('notebook') }}</span><span class="nb-side-home-name">{{ _('%(name)s’s notebook', name=me.name) }}</span>
+      </a>
+      <button type="button" class="nb-side-hide" id="nb-new-page" title="{{ _('New page') }}" aria-label="{{ _('New page') }}">{{ icon('plus') }}</button>
+      <button type="button" class="nb-side-hide" data-side-toggle title="{{ _('Hide the sidebar') }} (Ctrl+\)" aria-label="{{ _('Hide the sidebar') }}">{{ icon('sidebar') }}</button>
+    </div>
+    <form class="notebook-search-row" id="nb-search-form" role="search" title="{{ _('Type to narrow the pages here; Enter searches inside them') }}">
+      {{ icon('search', 'notebook-search-icon') }}
+      <input id="notebook-page-filter" type="search" placeholder="{{ _('Find a page…') }}" autocomplete="off" aria-label="{{ _('Search the notebook') }}">
+    </form>
+
+    <div class="nb-side-scroll">
+      {# Starred pages, in your order: drag one to reorder, or a page here to star it. #}
+      <div class="nb-favorites{% if not side.favorites %} is-empty{% endif %}" id="nb-favorites">
+        <div class="notebook-section-label">{{ _('Favorites') }}</div>
+        <ul class="notebook-page-list" id="nb-favorite-list">
+          {% for p in side.favorites %}{{ page_link(p, active_id) }}{% endfor %}
+        </ul>
+        <p class="nb-fav-hint">{{ _('Star a page, or drag one here.') }}</p>
+      </div>
+
+      {% if side.running %}
+        <div class="notebook-section-label">{{ _('Running experiments') }}</div>
+        <ul class="notebook-page-list">
+          {% for p in side.running %}{{ page_link({'id': p.id, 'title': p.title, 'kind': 'experiment', 'status': p.status}, active_id) }}{% endfor %}
+        </ul>
+      {% endif %}
+
+      {% if side.shared or shared_topics %}
+        <div class="notebook-section-label">{{ _('Shared with me') }}</div>
+        {# Topics lab mates shared with you, with their pages; then single pages. #}
+        {% for tab in shared_topics %}{{ topic_node(tab, active_id, True) }}{% endfor %}
+        {% if side.shared %}
+          <ul class="notebook-page-list">
+            {% for p in side.shared %}{{ page_link(p, active_id) }}{% endfor %}
+          </ul>
+        {% endif %}
+      {% endif %}
+
+      {# Topics are your folders: + makes one, ••• renames, moves or deletes it, and a page dragged onto one moves there. #}
+      <div class="nb-side-section" id="nb-topics-head">
+        <span class="notebook-section-label">{{ _('Topics') }}</span>
+        <button type="button" class="nb-side-add" id="nb-topic-add" title="{{ _('New topic') }}" aria-label="{{ _('New topic') }}">{{ icon('plus') }}</button>
+      </div>
+      <form class="nb-topic-new" id="nb-topic-new" hidden>
+        {{ icon('folder') }}<input name="title" placeholder="{{ _('Name the topic, then Enter') }}" aria-label="{{ _('New topic') }}" autocomplete="off" maxlength="160">
+      </form>
+      <div class="notebook-tabs" id="notebook-tabs">
+        {% for tab in tabs if tab.depth == 0 %}
+          {{ topic_node(tab, active_id) }}
+        {% else %}
+          <p class="notebook-empty-topics">{{ _('No topics yet.') }}</p>
+        {% endfor %}
+      </div>
+
+      {% if side.tags %}
+        <details class="nb-side-group">
+          <summary class="notebook-section-label">{{ icon('chevron-right', 'notebook-tab-caret') }} {{ _('Tags') }} <span class="nb-count">{{ side.tags|length }}</span></summary>
+          <div class="nb-tag-cloud">
+            {% for t in side.tags %}<button type="button" class="nb-tag" data-tag="{{ t.tag }}">#{{ t.tag }} <span>{{ t.count }}</span></button>{% endfor %}
+          </div>
+        </details>
+      {% endif %}
+    </div>
+
+    {# The day's log and the lab's libraries, always at the foot. Each opens in
+       the page; /protocol in a page opens the drawer to insert one. #}
+    <nav class="nb-side-links" aria-label="{{ _('Notebook tools') }}">
+      <a href="{{ url_for('nb.today') }}"><span class="nb-lib-mark" data-lib="today">{{ icon('calendar-clock') }}</span>{{ _('Today') }}</a>
+      {% for key, lib in libraries.items() %}
+        <a href="{{ url_for('notebook_library', library=key) }}"{% if library == key %} class="is-active" aria-current="page"{% endif %}
+           {% if key == 'meetings' %}title="{{ _('Meetings and who presents are kept in the calendar') }}"{% endif %}><span class="nb-lib-mark" data-lib="{{ key }}">{{ icon(lib[1]) }}</span>{{ lib[0]|tr('notebook') }}</a>
+      {% endfor %}
+    </nav>
+  </aside>
+  {# On a wider window it is docked beside the scrolling page, from below the
+     tabs to the bottom, so it never scrolls with the page (notebook.css). #}
+  <script nonce="{{ csp_nonce() }}">
+    (function () {
+      var side = document.getElementById('nb-sidebar'), home = side.parentNode, after = side.nextSibling;
+      var dock = document.querySelector('.shell-main');
+      var wide = window.matchMedia('(min-width: 768px)');
+      function place() {
+        if (wide.matches && dock) { side.classList.add('is-docked'); dock.appendChild(side); }
+        else if (side.parentNode !== home) { side.classList.remove('is-docked'); home.insertBefore(side, after); }
+      }
+      place();
+      if (wide.addEventListener) wide.addEventListener('change', place);
+    })();
+  </script>
+
+  <div class="notebook-main">
+    <div class="nb-side-show nb-side-capsule">
+      <button type="button" data-side-toggle title="{{ _('Show the sidebar') }} (Ctrl+\)" aria-label="{{ _('Show the sidebar') }}">{{ icon('sidebar') }}</button>
+      <button type="button" data-new-page-kind="" title="{{ _('New page') }}" aria-label="{{ _('New page') }}">{{ icon('plus') }}</button>
+    </div>
+    {% if library %}
+      {# Drawn by static/notebook-library.js from /notebook/api/<library>. #}
+      <div class="nb-library" id="nb-library" data-library="{{ library }}">
+        <p class="nb-muted">{{ _('Loading…') }}</p>
+      </div>
+    {% elif selected_page %}
+      {% set p = selected_page %}
+      {% set can_edit = p.role in ('owner', 'edit') %}
+      <div class="notebook-editor nb-page{% if p.cover %} has-cover{% endif %}" data-page-id="{{ p.id }}" data-kind="{{ p.kind }}">
+        <div class="nb-page-top">
+          {# Where the page is, like a file path: its topic (a folder; click to
+             move it) and the pages it was made in. #}
+          <nav class="nb-page-where nb-breadcrumb" aria-label="{{ _('Where this page is') }}">
+            <span class="nb-side-capsule nb-crumb-capsule">
+              <button type="button" class="nb-crumb-side" data-side-toggle title="{{ _('Show the sidebar') }} (Ctrl+\)" aria-label="{{ _('Show the sidebar') }}">{{ icon('sidebar') }}</button>
+              <button type="button" class="nb-crumb-side" data-new-page-kind="" title="{{ _('New page') }}" aria-label="{{ _('New page') }}">{{ icon('plus') }}</button>
+            </span>
+            {% if p.real_role == 'owner' %}
+              {% for up in p.tab_path %}<a class="nb-crumb-page nb-crumb-topic" href="{{ url_for('notebook', tab=up.id) }}">{{ ticon(up.icon) }}{{ up.title|tr }}</a><span class="nb-crumb-sep">/</span>{% endfor %}
+              <button type="button" class="nb-crumb-folder" id="nb-move-btn" aria-haspopup="true" aria-expanded="false" title="{{ _('Move to another topic') }}">{{ ticon(p.tab_icon) }}<span>{{ p.tab_title|tr }}</span></button>
+              <div class="nb-head-menu nb-move-menu" id="nb-move-menu" hidden>
+                <input type="search" class="nb-head-search" id="nb-move-search" placeholder="{{ _('Move to a topic…') }}" aria-label="{{ _('Move to a topic…') }}" autocomplete="off">
+                <div class="nb-head-list" id="nb-move-list">
+                  {% for tab in tabs %}<button type="button" class="nb-head-item{% if tab.id == p.tab_id %} is-on{% endif %}" data-move-to="{{ tab.id }}" data-name="{{ (tab.title|tr)|lower }}" style="padding-left: {{ 8 + 14 * tab.depth }}px">{{ ticon(tab.icon) }}<span>{{ tab.title|tr }}</span><small>{% if tab.id == p.tab_id %}✓{% else %}{{ tab.flat|length }}{% endif %}</small></button>{% endfor %}
+                </div>
+                <button type="button" class="nb-head-item nb-head-add" id="nb-move-new">{{ icon('folder-plus') }}<span data-label="{{ _('New topic') }}" data-named="{{ _('New topic “%(name)s”', name='%(name)s') }}">{{ _('New topic') }}</span></button>
+              </div>
+            {% else %}
+              <span class="nb-crumb">{% trans owner=p.owner_name %}by {{ owner }}{% endtrans %} · {{ _('signed') if p.locked else (_('you can edit') if can_edit else _('view only')) }}</span>
+            {% endif %}
+            {% for parent in p.parents %}<span class="nb-crumb-sep">/</span><a class="nb-crumb-page" href="{{ url_for('notebook', page=parent.id) }}">{{ parent.title }}</a>{% endfor %}
+            <span class="nb-crumb-sep">/</span><span class="nb-crumb-here" id="nb-crumb-here">{{ p.title if p.title and p.title != 'Untitled page' else _('Untitled page') }}</span>
+          </nav>
+          <div class="nb-page-tools">
+            <div class="nb-presence" id="nb-presence" role="group" aria-label="{{ _('Also here') }}"></div>
+            <span id="page-saved-state" class="page-saved-state" aria-live="polite"></span>
+            <button type="button" class="nb-tool nb-star{% if p.favorite %} is-on{% endif %}" data-star="{{ p.id }}" aria-pressed="{{ 'true' if p.favorite else 'false' }}" title="{{ _('Favorite') }}" aria-label="{{ _('Favorite') }}">{{ icon('star') }}</button>
+            {% if p.real_role == 'owner' %}<button type="button" class="nb-tool" data-panel="share" title="{{ _('Share with lab mates') }}">{{ icon('users') }}<span>{% if p.shared %}{{ _('Shared') }}{% else %}{{ _('Share') }}{% endif %}</span></button>{% endif %}
+            <button type="button" class="nb-tool" data-panel="comments" title="{{ _('Comments') }}">{{ icon('note') }}<span>{{ _('Comments') }}</span>{% if p.open_comments %}<b class="nb-badge" id="nb-comment-count">{{ p.open_comments }}</b>{% endif %}</button>
+            <button type="button" class="nb-tool{% if p.locked %} is-signed{% endif %}" data-panel="sign" title="{{ _('Signed and locked: see the signatures, witness it, or amend it') if p.locked else _('Sign this page as the record of your work, which locks it') }}">{{ icon('success' if p.locked else 'edit') }}<span class="nb-hide-sm">{{ _('Signed') if p.locked else _('Sign') }}</span></button>
+            {# The page as paper, or across the window (kept in this browser). #}
+            <button type="button" class="nb-tool" id="nb-wide-btn" aria-pressed="false" data-wide-label="{{ _('Fit the window') }}" data-narrow-label="{{ _('Page width') }}" title="{{ _('Fit the page to the window, or back to its paper width') }}">{{ icon('columns') }}<span class="nb-hide-sm">{{ _('Fit the window') }}</span></button>
+            <button type="button" class="nb-tool" data-panel="history" title="{{ _('Version history') }}">{{ icon('history') }}<span class="nb-hide-sm">{{ _('History') }}</span></button>
+            <button type="button" class="nb-tool" id="nb-run" title="{{ _('Go through the checklist step by step') }}" hidden>{{ icon('list-check') }}<span class="nb-hide-sm">{{ _('Run') }}</span></button>
+            <div class="nb-more">
+              <button type="button" class="nb-tool" id="nb-more-btn" aria-haspopup="true" aria-expanded="false" title="{{ _('More') }}">{{ icon('ellipsis') }}</button>
+              <div class="nb-more-menu" id="nb-more-menu" hidden>
+                <button type="button" data-more="source">{{ icon('type') }} {{ _('Edit as Markdown') }}</button>
+                <a href="{{ url_for('nb.page_export', page_id=p.id) }}" download>{{ icon('download') }} {{ _('Download .md') }}</a>
+                <button type="button" data-more="print">{{ icon('print') }} {{ _('Print / PDF') }}</button>
+                <button type="button" data-more="template">{{ icon('template') }} {{ _('Save as template') }}</button>
+                {% if can_edit %}<button type="button" data-more="version">{{ icon('success') }} {{ _('Save a named version') }}</button>{% endif %}
+                {# Any page, not only meeting notes: a task line naming @someone becomes their to-do. #}
+                {% if can_edit and p.kind != 'meeting' %}<button type="button" data-action="action-items" title="{{ _('Each open task that names @someone becomes their to-do on the calendar') }}">{{ icon('list-check') }} {{ _('Send @name tasks as to-dos') }}</button>{% endif %}
+                {% if p.real_role == 'owner' and not p.signed %}<button type="button" data-more="delete" class="is-danger">{{ icon('trash') }} {{ _('Delete page') }}</button>{% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {# The cover, as a Notion page has one: any picture, a paper's figure most of all. #}
+        <div class="nb-cover" id="nb-cover"{% if not p.cover %} hidden{% endif %}>
+          <img id="nb-cover-img" src="{{ p.cover }}" alt="">
+          {% if can_edit %}<div class="nb-cover-tools"><button type="button" data-cover="change">{{ _('Change cover') }}</button><button type="button" data-cover="remove">{{ _('Remove') }}</button></div>{% endif %}
+        </div>
+
+        <div class="nb-title-row">
+          {# The page's icon is its kind: click it to change what kind of page this is. #}
+          {% set kind_label = kinds.get(p.kind, 'Note')|tr('notebook') %}
+          <div class="nb-title-icons">
+            {% if can_edit %}
+              <button type="button" class="nb-kind-icon" id="nb-kind-btn" data-kind="{{ p.kind }}" aria-haspopup="true" aria-expanded="false" title="{{ _('Kind of page: %(kind)s. Click to change it.', kind=kind_label) }}">{{ icon(kind_icons.get(p.kind, 'file')) }}<span>{{ kind_label }}</span>{{ icon('chevron-down') }}</button>
+              <div class="nb-head-menu nb-kind-menu" id="nb-kind-menu" hidden>
+                {% for key, label in kinds.items() %}
+                  <button type="button" class="nb-head-item{% if key == p.kind %} is-on{% endif %}" data-kind="{{ key }}">{{ icon(kind_icons.get(key, 'file')) }}<span><b>{{ label|tr('notebook') }}</b><small>{{ kind_hints[key]|tr('notebook') }}</small></span>{% if key == p.kind %}<i>✓</i>{% endif %}</button>
+                {% endfor %}
+              </div>
+              <button type="button" class="nb-add-cover" id="nb-add-cover"{% if p.cover %} hidden{% endif %}>{{ icon('image') }} {{ _('Add cover') }}</button>
+            {% else %}
+              <span class="nb-kind-icon" data-kind="{{ p.kind }}">{{ icon(kind_icons.get(p.kind, 'file')) }}<span>{{ kind_label }}</span></span>
+            {% endif %}
+          </div>
+          <textarea id="page-title" class="page-title" rows="1" placeholder="{{ _('Untitled page') }}" autocomplete="off" spellcheck="true" aria-label="{{ _('Title') }}" {% if not can_edit %}readonly{% endif %}>{{ '' if p.title == 'Untitled page' else p.title }}</textarea>
+        </div>
+
+        <div class="page-meta" id="page-meta">
+          <label class="nb-chip nb-date-chip" title="{{ _('Page date') }}">{{ icon('calendar') }}<input type="date" id="page-entry-date" class="page-date-input" value="{{ p.entry_date }}" aria-label="{{ _('Page date') }}" {% if not can_edit %}disabled{% endif %}></label>
+          {% if p.kind == 'experiment' %}
+            <span class="nb-status nb-chip" data-status="{{ p.status }}">
+              {% if can_edit %}
+                <select id="nb-status" aria-label="{{ _('Status') }}">
+                  {% for key, label in statuses.items() if key %}<option value="{{ key }}" {% if key == p.status %}selected{% endif %}>{{ label|tr }}</option>{% endfor %}
+                </select>
+              {% else %}{{ statuses.get(p.status, '')|tr }}{% endif %}
+            </span>
+            {# Starting stamps the time, so the record shows when the work began. #}
+            {% if can_edit and not p.started_at %}
+              <button type="button" class="nb-chip-btn is-primary" data-action="start" title="{{ _('Stamps the time the work began') }}">{{ icon('clock') }} {{ _('Start experiment') }}</button>
+            {% elif can_edit and p.status == 'running' %}
+              <button type="button" class="nb-chip-btn" data-action="finish" data-outcome="done">{{ icon('success') }} {{ _('Finished') }}</button>
+              <button type="button" class="nb-chip-btn" data-action="finish" data-outcome="failed">{{ icon('error') }} {{ _('Did not work') }}</button>
+            {% endif %}
+          {% endif %}
+          <span class="nb-stamps" id="nb-stamps"></span>
+          <span class="nb-tags" id="nb-tags"></span>
+        </div>
+        {# A paper's or a talk's details (and any a page brought from before), as rows: notebook-page.js. #}
+        <div class="nb-props" id="nb-props" hidden></div>
+        {# The pages that link this one, once there are any (notebook-page.js). #}
+        <div class="nb-linked-from" id="nb-linked-from" hidden></div>
+
+        {% if p.locked %}
+          <div class="nb-callout nb-signed" id="nb-signed-callout">
+            <span>{{ icon('lock') }} {% trans name=p.signed_by.name, at=p.signed_by.at, local=p.signed_by.local %}Signed by <b>{{ name }}</b> on <time datetime="{{ at }}">{{ local }}</time>: this page is a locked record.{% endtrans %}
+              {% if p.real_role == 'owner' %}{{ _('To change it, amend it (the reason stays in the record).') }}{% endif %}</span>
+            <button type="button" class="btn" data-panel="sign">{{ icon('success') }} {{ _('Signatures') }}</button>
+          </div>
+        {% endif %}
+        {% if p.protocol %}
+          <div class="nb-callout is-quiet">{{ icon('protocol') }} {% trans url=url_for('notebook', page=p.protocol.id), title=p.protocol.title %}Follows <a href="{{ url }}">{{ title }}</a>{% endtrans %}{% if p.protocol.version %} · v{{ p.protocol.version }}{% endif %}</div>
+        {% endif %}
+        {% if p.kind == 'protocol' %}
+          <div class="nb-bar">
+            <span class="nb-pill{% if not p.release %} is-quiet{% endif %}">{% if p.release %}v{{ p.release }}{% else %}{{ _('Draft') }}{% endif %}</span>
+            <button type="button" class="nb-chip-btn is-primary" data-action="start-experiment">{{ icon('flask') }} {{ _('Start experiment') }}</button>
+            {% if can_edit %}<button type="button" class="nb-chip-btn" data-action="release" title="{{ _('Experiments started from now on follow this version') }}">{{ icon('success') }} {{ _('Save as v%(number)s', number=(p.release or 0) + 1) }}</button>{% endif %}
+            <button type="button" class="nb-chip-btn" data-panel="experiments">{{ icon('list') }} {{ _('Experiments that used it') }}</button>
+            {% if ai_panel_shown() %}<button type="button" class="nb-chip-btn" data-ai-ask="{{ _('Which papers in my Reading are about this protocol? Search them with its title, its steps and the strains and reagents it uses, and list each paper with the passage that matches and its page.') }}" title="{{ _('The AI panel searches the papers in your Reading') }}">{{ icon('book-open') }} {{ _('Papers about this') }}</button>
+            <button type="button" class="nb-chip-btn" data-ai-ask="{{ _('Compare this protocol with the paper it cites in my Reading; if it cites none or several, ask me which. Read the paper’s methods and list, step by step, where they differ (amounts, times, temperatures, anaesthesia, strains, equipment), each with the paper’s quote and page, and what either leaves out. Change nothing.') }}" title="{{ _('The AI panel sets this protocol beside a paper’s methods') }}">{{ icon('columns') }} {{ _('Compare with a paper') }}</button>{% endif %}
+            {% if p.real_role in ('owner', 'edit') %}
+              <label class="nb-folder-select" title="{{ _('The folder it is in, in the lab’s protocols') }}">{{ icon('folder') }}
+                <select id="nb-protocol-folder" aria-label="{{ _('Folder') }}">
+                  <option value="">{{ _('No folder') }}</option>
+                  {% for f in p.folders %}<option value="{{ f.id }}" {% if f.id == p.folder_id %}selected{% endif %}>{{ f.name }}</option>{% endfor %}
+                </select>
+              </label>
+            {% endif %}
+          </div>
+        {% endif %}
+        {% if p.kind == 'meeting' and can_edit %}
+          <div class="nb-bar">
+            {% if p.presenter_name %}<span class="nb-bar-text">{{ icon('person-chalkboard') }} {% trans name=p.presenter_name %}Presenter: <b>{{ name }}</b>{% endtrans %}</span>{% endif %}
+            <button type="button" class="nb-chip-btn" data-action="action-items" title="{{ _('Each open task that names @someone becomes their to-do on the calendar') }}">{{ icon('list-check') }} {{ _('Send @name tasks as to-dos') }}</button>
+          </div>
+        {% endif %}
+        {% if p.kind == 'daily' and can_edit %}
+          <form class="nb-quicklog" id="nb-quicklog">
+            {{ icon('clock') }}
+            <input id="nb-quicklog-input" placeholder="{{ _('Log a line; the time is added') }}" autocomplete="off" aria-label="{{ _('Log entry') }}">
+            <button type="submit" class="btn btn-primary">{{ _('Log') }}</button>
+          </form>
+          {% if p.real_role == 'owner' %}
+            <label class="nb-daily-start" title="{{ _('The first time you open the notebook each day, it makes that day’s log, with what’s due and what’s left from the last one, and opens it.') }}">
+              <input type="checkbox" id="nb-daily-start"{% if p.daily_start %} checked{% endif %}> {{ _('Open the notebook on each day’s log') }}
+            </label>
+          {% endif %}
+        {% endif %}
+        {% if not can_edit and not p.locked %}
+          <div class="nb-callout is-quiet">{{ icon('eye') }} {% trans owner=p.owner_name %}You can read and comment; {{ owner }} can let you edit.{% endtrans %}</div>
+        {% endif %}
+
+        <div id="editor-mount" class="tiptap-editor-host"></div>
+        <textarea id="initial-body" hidden aria-hidden="true">{{ p.body }}</textarea>
+      </div>
+    {% elif topic_view %}
+      {# A topic's own page, as Notability shows a subject: the topics inside
+         it, then its pages as cards or a list, newest, by name or in your order. #}
+      {% set tv = topic_view %}
+      <div class="nb-topic" id="nb-topic" data-topic-id="{{ tv.id }}">
+        <nav class="nb-topic-trail" aria-label="{{ _('Where you are') }}">
+          <a href="{{ url_for('notebook') }}">{{ icon('home') }}{{ _('Notebook') }}</a>
+          {% for up in tv.trail[:-1] %}<span class="nb-crumb-sep">/</span><a href="{{ url_for('notebook', tab=up.id) }}" data-drop-topic="{{ up.id }}">{{ ticon(up.icon) }}{{ up.title|tr }}</a>{% endfor %}
+        </nav>
+        <header class="nb-topic-head">
+          {% if tv.inbox or tv.shared %}
+            <span class="nb-topic-icon">{{ ticon(tv.icon) }}</span>
+          {% else %}
+            <button type="button" class="nb-topic-icon" data-topic-edit="{{ tv.id }}" title="{{ _('Name and icon') }}" aria-label="{{ _('Name and icon') }}">{{ ticon(tv.icon) }}</button>
+          {% endif %}
+          <h1 class="nb-topic-title">{{ tv.title|tr }}</h1>
+          <div class="nb-topic-tools">
+            {% if tv.shared %}
+              <span class="nb-topic-shared">{{ icon('users') }} {% if tv.role == 'edit' %}{{ _('Shared by %(name)s · you can edit', name=tv.owner_name) }}{% else %}{{ _('Shared by %(name)s · you can read', name=tv.owner_name) }}{% endif %}</span>
+            {% else %}
+              {% if not tv.inbox %}<button type="button" class="btn" data-topic-share="{{ tv.id }}" title="{{ _('Share this topic with lab mates') }}">{{ icon('users') }} {{ _('Share') }}</button>{% endif %}
+              <button type="button" class="btn nb-icon-only" data-topic-menu="{{ tv.id }}"{% if tv.inbox %} data-inbox{% endif %} aria-haspopup="true" title="{{ _('More') }}" aria-label="{{ _('More') }}">{{ icon('ellipsis') }}</button>
+            {% endif %}
+          </div>
+        </header>
+        {% if tv.inbox %}<p class="nb-lib-blurb">{{ _('Pages that are in no topic yet. Protocols, and papers and talks, are kept in Protocols and Reading instead, and a meeting’s notes with its meeting in the calendar.') }}</p>{% endif %}
+
+        {% if tv.topics %}
+          <h2 class="nb-lib-label">{{ _('Topics') }}</h2>
+          <div class="nb-lib-folders nb-topic-folders">
+            {% for sub in tv.topics %}
+              <a class="nb-lib-folder" href="{{ url_for('notebook', tab=sub.id) }}" data-drop-topic="{{ sub.id }}">{{ ticon(sub.icon) }}<span><b>{{ sub.title|tr }}</b><small>{{ ngettext('%(num)s page', '%(num)s pages', sub.flat|length) }}{% if sub.topics %} · {{ ngettext('%(num)s topic', '%(num)s topics', sub.topics|length) }}{% endif %}</small></span></a>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <div class="nb-topic-bar">
+          <h2 class="nb-lib-label">{{ _('Pages') }} <span class="nb-count">{{ tv.flat|length }}</span></h2>
+          {% if tv.cards %}
+            <div class="seg" role="group" aria-label="{{ _('Sort') }}">
+              {% for key, label in sorts.items() %}<a class="seg-item{% if tv.sort == key %} is-active{% endif %}" href="{{ url_for('notebook', tab=tv.id, sort=key if key != 'edited' else None) }}"{% if tv.sort == key %} aria-current="true"{% endif %}>{{ label|tr }}</a>{% endfor %}
+            </div>
+            <div class="seg" role="group" aria-label="{{ _('Layout') }}">
+              <button type="button" class="seg-item is-active" data-cards-view="cards" title="{{ _('Cards') }}" aria-label="{{ _('Cards') }}">{{ icon('grid') }}</button>
+              <button type="button" class="seg-item" data-cards-view="list" title="{{ _('List') }}" aria-label="{{ _('List') }}">{{ icon('list') }}</button>
+            </div>
+          {% endif %}
+        </div>
+        {% if tv.cards %}
+          <div class="nb-cards" id="nb-cards" data-sort="{{ tv.sort }}">
+            {% for c in tv.cards %}{{ page_card(c, not tv.shared) }}{% endfor %}
+          </div>
+          {% if tv.sort == 'order' %}<p class="nb-muted nb-topic-note">{{ _('Drag a card, or a page in the sidebar, to change the order.') }}</p>{% endif %}
+        {% else %}
+          <div class="nb-topic-empty">
+            {{ icon('file') }}
+            <p>{{ _('No pages here yet.') }}</p>
+            {% if not tv.shared or tv.role == 'edit' %}<button type="button" class="btn btn-primary" data-topic-new-page="{{ tv.id }}">{{ icon('plus') }} {{ _('New page') }}</button>{% endif %}
+          </div>
+        {% endif %}
+      </div>
+    {% elif home and (home.recent or home.topics) %}
+      {# The notebook's home, as in the design: its name, a capsule to start a
+         page of each kind, what you starred, what changed lately (as pages
+         or a list), and your topics as chips. #}
+      <div class="nb-home" id="nb-home">
+        <header class="nb-home-head">
+          <div class="nb-home-titles">
+            <div class="nb-home-kicker">{{ _('Notebook') }}</div>
+            <h1 class="nb-topic-title">{{ _('%(name)s’s notebook', name=me.name) }}</h1>
+          </div>
+          <div class="nb-home-new" role="group" aria-label="{{ _('New page') }}">
+            <button type="button" class="nb-home-new-btn is-main" data-new-page-kind=""><span class="nb-home-mark">{{ icon('plus') }}</span>{{ _('New page') }}</button>
+            <a class="nb-home-new-btn" href="{{ url_for('nb.today') }}" title="{{ kind_hints['daily']|tr('notebook') }}"><span class="nb-home-mark" data-kind="daily">{{ icon('calendar-clock') }}</span>{{ _("Today's log") }}</a>
+            {% for key, letter in (('protocol', 'P'), ('reading', 'R'), ('meeting', 'M')) %}
+              <button type="button" class="nb-home-new-btn" data-new-kind="{{ key }}" title="{{ kind_hints[key]|tr('notebook') }}"><span class="nb-home-mark" data-kind="{{ key }}">{{ letter }}</span>{{ (_('Paper') if key == 'reading' else kinds[key]|tr('notebook')) }}</button>
+            {% endfor %}
+          </div>
+        </header>
+        {% if home.favorites %}
+          <div class="nb-home-bar"><h2>{{ _('Favorites') }}</h2></div>
+          <div class="nb-cards">{% for c in home.favorites %}{{ page_card(c) }}{% endfor %}</div>
+        {% endif %}
+        {% if home.recent %}
+          <div class="nb-home-bar">
+            <h2>{{ _('Recently edited') }}</h2><span>{{ _('Pages you can open, newest first') }}</span>
+            <div class="seg nb-home-seg" role="group" aria-label="{{ _('Show as') }}">
+              <button type="button" class="seg-item is-active" data-cards-view="cards">{{ _('Pages') }}</button>
+              <button type="button" class="seg-item" data-cards-view="list">{{ _('List') }}</button>
+            </div>
+          </div>
+          <div class="nb-cards" id="nb-cards">{% for c in home.recent %}{{ page_card(c) }}{% endfor %}</div>
+        {% endif %}
+        <div class="nb-home-bar"><h2>{{ _('Topics') }}</h2></div>
+        <div class="nb-home-topics">
+          {% for sub in home.topics %}
+            <a class="nb-topic-chip" href="{{ url_for('notebook', tab=sub.id) }}" data-drop-topic="{{ sub.id }}">
+              <span class="nb-topic-chip-icon">{{ ticon(sub.icon) }}</span>
+              <span><b>{{ sub.title|tr }}</b><small>{{ ngettext('%(num)s page', '%(num)s pages', sub.flat|length) }}{% if sub.topics %} · {{ ngettext('%(num)s topic', '%(num)s topics', sub.topics|length) }}{% endif %}</small></span>
+            </a>
+          {% endfor %}
+          <button type="button" class="nb-topic-chip is-new" data-home-new-topic>{{ icon('plus') }} {{ _('New topic') }}</button>
+        </div>
+      </div>
+    {% else %}
+      <div class="nb-welcome">
+        <h2>{{ _('Start a page') }}</h2>
+        <div class="nb-starter-grid">
+          {% for key, label in kinds.items() if key != 'daily' %}
+            <button type="button" class="nb-starter" data-new-kind="{{ key }}">
+              {{ icon(kind_icons.get(key, 'file')) }}<b>{{ label|tr('notebook') }}</b><small>{{ kind_hints[key]|tr('notebook') }}</small>
+            </button>
+          {% endfor %}
+          <a class="nb-starter" href="{{ url_for('nb.today') }}">{{ icon('calendar-clock') }}<b>{{ _("Today's log") }}</b><small>{{ kind_hints['daily']|tr('notebook') }}</small></a>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="nb-head-menu nb-topic-menu" id="nb-topic-menu" hidden role="menu">
+    <button type="button" class="nb-head-item" data-topic-do="page">{{ icon('plus') }}<span>{{ _('New page in this topic') }}</span></button>
+    <button type="button" class="nb-head-item" data-topic-do="sub" data-not-inbox>{{ icon('folder-plus') }}<span>{{ _('New topic inside') }}</span></button>
+    <button type="button" class="nb-head-item" data-topic-do="edit" data-not-inbox>{{ icon('edit') }}<span>{{ _('Name and icon') }}</span></button>
+    <button type="button" class="nb-head-item" data-topic-do="share" data-not-inbox>{{ icon('users') }}<span>{{ _('Share with lab mates…') }}</span></button>
+    <button type="button" class="nb-head-item" data-topic-do="move" data-not-inbox>{{ icon('sitemap') }}<span>{{ _('Move to…') }}</span></button>
+    <button type="button" class="nb-head-item is-danger" data-topic-do="delete">{{ icon('trash') }}<span>{{ _('Delete topic and its pages…') }}</span></button>
+  </div>
+
+  <aside class="nb-drawer" id="nb-drawer" hidden aria-live="polite">
+    <header class="nb-drawer-head"><h3 id="nb-drawer-title"></h3><button type="button" class="modal-close" id="nb-drawer-close" aria-label="{{ _('Close') }}">{{ icon('close') }}</button></header>
+    <div class="nb-drawer-body" id="nb-drawer-body"></div>
+  </aside>
+</section>
+
+{# New page: its title, its topic, what kind of page, and what to start from.
+   A daily log is the one Today opens (one a day, in Inbox), so picking it
+   leaves only the Kind, and Create page goes there (#182). #}
+<div class="notebook-modal" id="notebook-template-modal" hidden>
+  <div class="notebook-modal-backdrop" data-close-modal></div>
+  <form class="notebook-modal-card nb-new-card" id="nb-new-form" role="dialog" aria-labelledby="nb-new-heading" autocomplete="off" data-today-url="{{ url_for('nb.today') }}">
+    <header class="notebook-modal-head">
+      <h3 id="nb-new-heading">{{ _('New page') }}</h3>
+      <button type="button" class="modal-close" data-close-modal aria-label="{{ _('Close') }}">{{ icon('close') }}</button>
+    </header>
+    <div class="notebook-modal-body nb-new">
+      <label class="nb-new-field" data-not-kind="daily">
+        <span class="nb-new-label">{{ _('Title') }}</span>
+        <input name="title" maxlength="200" placeholder="{{ _('Untitled page') }}">
+      </label>
+      {% if tabs %}
+        <label class="nb-new-field" data-not-kind="daily">
+          <span class="nb-new-label">{{ _('Topic') }}</span>
+          <select name="tab_id">
+            {% for tab in tabs %}<option value="{{ tab.id }}"{% if (topic_chosen and tab.id == selected_tab_id) or (not topic_chosen and tab.inbox) %} selected{% endif %}>{{ topic_label(tab) }}</option>{% endfor %}
+          </select>
+        </label>
+      {% endif %}
+
+      <fieldset class="nb-new-group">
+        <legend class="nb-new-label">{{ _('Kind') }}</legend>
+        <div class="nb-new-kinds">
+          {% for key, label in kinds.items() %}
+            <label class="nb-new-kind">
+              <input type="radio" name="kind" value="{{ key }}"{% if loop.first %} checked{% endif %}>
+              <span class="nb-new-kind-icon">{{ icon(kind_icons.get(key, 'file')) }}</span>
+              <span><b>{{ label|tr('notebook') }}</b><small>{{ kind_hints[key]|tr('notebook') }}</small></span>
+            </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+
+      {# A paper's details from its DOI or from Zotero, before the page is made. #}
+      <div class="nb-new-field nb-new-cite" data-only-kind="reading" hidden>
+        <span class="nb-new-label">{{ _('Paper') }}</span>
+        <div class="nb-new-cite-row">
+          <input name="cite" placeholder="{{ _('DOI, link, or an item copied from Zotero') }}" aria-label="{{ _('Paper') }}">
+          <button type="button" class="btn" id="nb-new-cite-go">{{ _('Look up') }}</button>
+        </div>
+        <small class="nb-new-found" id="nb-new-found" hidden></small>
+        <small class="nb-new-found is-warning" id="nb-new-already" role="status" hidden></small>
+      </div>
+
+      <fieldset class="nb-new-group" data-not-kind="daily">
+        <legend class="nb-new-label">{{ _('Start from') }}</legend>
+        <div class="nb-new-starts" id="nb-new-starts"></div>
+        <p class="nb-new-note">{{ _('Your own templates: ••• → Save as template on any page.') }}</p>
+      </fieldset>
+    </div>
+    <footer class="nb-new-foot">
+      <button type="button" class="btn btn-ghost" id="nb-import">{{ icon('import') }} {{ _('Import .md') }}</button>
+      <span class="nb-grow"></span>
+      <button type="button" class="btn" data-close-modal>{{ _('Cancel') }}</button>
+      <button type="submit" class="btn btn-primary">{{ _('Create page') }}</button>
+    </footer>
+  </form>
+</div>
+
+<script type="application/json" id="nb-data">{{ {
+  'page': selected_page,
+  'me': me,
+  'tabs': tabs | map(attribute='id') | list,
+  'tabTitles': tabs | map(attribute='title') | list,
+  'tabIndents': tabs | map(attribute='indent') | list,
+  'folderIcons': folder_icons,
+  'zotero': zotero,
+  'kinds': kinds,
+  'kindIcons': kind_icons,
+  'kindFields': kind_fields,
+  'statuses': statuses,
+  'selectedTab': selected_tab_id,
+  'topicChosen': topic_chosen,
+  'starters': starters,
+  'starterTitles': starters | map(attribute='title') | list,
+  'templateGroups': groups_api.choices(),
+  'labZone': lab_zone,
+  'shorts': shorts,
+  'library': library,
+} | tojson }}</script>
+
+{# The inventories a page can @link ("@antibodies 12"), for the editor's @ menu and chips. #}
+<script type="application/json" id="nb-mention-types">{{ mention_types | tojson }}</script>
+<script src="{{ url_for('static', filename='notebook-page.js') }}?v={{ asset_version('notebook-page.js') }}" defer></script>
+{# Topics, favourites and dragging: after notebook-page.js, whose helpers it borrows when they are there. #}
+<script src="{{ url_for('static', filename='notebook-topics.js') }}?v={{ asset_version('notebook-topics.js') }}" defer></script>
+<script src="{{ url_for('static', filename='notebook-build/notebook-app.js') }}?v={{ asset_version('notebook-build/notebook-app.js') }}" defer data-missing-flag="__notebookBundleMissing"></script>
+{# After the bundle: a recipe opens in its recipe editor. #}
+{% if library %}<script src="{{ url_for('static', filename='notebook-library.js') }}?v={{ asset_version('notebook-library.js') }}" defer></script>{% endif %}
+{% endblock %}

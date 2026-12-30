@@ -1,0 +1,41 @@
+Sort by                          || ui.stab.sort_by => 排序方式
+(1 active)                       || NEW
+Asc                              || NEW
+Desc                             || NEW
++ Add sort column                || NEW
+Clear all                        || ui.tpl.clear_all => 清除全部
+Close                            || api.report_preview.close => 关闭
+Move up                          || NEW
+Move down                        || NEW
+Remove this sort key             || NEW
+Columns                          || ui.asm.columns => 列
+Reset                            || ui.pt.reset => 重置
+Edit                             || main.main.signin.index.f2577ebc88 => 编辑
+✕ Delete                         || ui.test.delete_x => ✕ 删除
+Delete                           || ui.cli.act_delete => 删除
+Selected                         || ui.fm.selected_word => 所选
+Delete Now                       || NEW
+Export ▾                         || ui.toolbar.export => 导出 ▾
+Print / PDF…                     || ui.toolbar.print_item => 打印 / PDF…
+Export the current list to CSV   || NEW
+Print / Save as PDF              || ui.rpt.print_save_pdf => 打印／另存为 PDF
+Aggregate                        || NEW
+Layout                           || ui.dash.topbar.layout => 布局
+Hide column                      || NEW
+first                            || ui.eq.rpt_first => 首次
+mean                             || ui.find.agg_mean => 均值
+median                           || ui.find.median => 中位数
+min                              || ui.find.agg_min => 最小值
+max                              || ui.find.agg_max => 最大值
+std                              || ui.ta.rk_std => 标准差
+count                            || ui.proj.axis_count => 数量
+last                             || ui.ecal.last => 上次
+values                           || ui.stab.values => 数值
+donut                            || NEW
+pie                              || NEW
+bar                              || ui.fma.col_bar => 条形图
+hbar                             || NEW
+line                             || ui.nl.claim.line => 项目
+No sort applied. Click           || NEW
+below.                           || NEW
+Formula                          || email.digest.kind.formulation => 配方

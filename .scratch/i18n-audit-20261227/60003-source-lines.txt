@@ -1,0 +1,314 @@
+=== You, click to manage people
+=== You (you)
+=== Added to the staff of
+=== Auto-empty:
+  js/views/trash.js:260  retentionCtl = `<span style="font-size:12px;color:var(--text-muted);margin-right:4px">Auto-empty:</span>
+=== Automatically delete trashed items
+  js/views/trash.js:261  <select onchange="_setTrashRetention(this.value)" title="Automatically delete trashed items older than this (owner only)" style="padding:6px 10px;border:1px solid var(--border);bor
+=== Change email
+  js/gemini.js:2341  - Settings (account menu → **Settings**): **Preferences** = personal — **Appearance**: Light / Dark / Match system, and Black / Blue in dark, per device; **Customize** opens its ow
+  js/team-trial.js:159  // as Settings › Change email (js/pro/index.js proChangeEmail, which the Free app doesn't load): the current password,
+  js/pro/index.js:11328  '<button class="btn btn-secondary btn-sm" onclick="proOpenEmailDialog()">Change email</button>') +
+  js/pro/index.js:11872  showModal(flMsg('ui.pro.change_email', null, "Change email"),
+=== Change password
+  js/pro/index.js:11330  '<button class="btn btn-secondary btn-sm" onclick="proTogglePwForm(this)">Change password</button>',
+  js/pro/index.js:12541  // (Change password, or Later / ×), the question comes back, at most three times.
+  js/pro/index.js:12563  }, flMsg('ui.pro.change_password', null, "Change password"));
+  team/portal.js:1336  body.innerHTML = ((globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("main.team.team.portal.26c2884b3a", { defaultValue: "<p class=\"lead\">{{p0}}</p> <div class=\"
+  team/portal.js:1349  <label>Change password every ${pick('sec-expiry', EXPIRY_OPTS, w.password_expiry_days ?? null, (v) => (v ? v + ' days' : 'never (no expiry)'))}</label>
+=== Update password
+  js/pro/index.js:11335  '<button type="button" class="btn btn-primary btn-sm" style="align-self:flex-start" onclick="proChangePassword(this)">Update password</button>' +
+  signin/index.html:756  <button type="submit" class="signin-btn" id="recovery-submit" data-i18n="main.main.signin.index.e362975b67">Update password</button>
+  signin/index.html:1340  recoverySubmit.disabled = false; recoverySubmit.textContent = ((globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("main.main.signin.index.e362975b67", { defaultValu
+=== Close other sessions
+  js/pro/index.js:11346  '<button class="btn btn-secondary btn-sm" id="pro-sessions-close-others" hidden onclick="proCloseOtherSessions()">Close other sessions</button>' +
+=== Danger zone
+  admin/index.html:6136  return rows + `<div class="m-danger"><button type="button" class="m-fold${mDangerOpen ? ' open' : ''}" id="m-fold" aria-expanded="${mDangerOpen}"><span>Danger zone</span><span clas
+  js/entity-clipboard.js:524  ? flMsg('ui.eclip.full_export_error', null, "This is a full Export (a backup), not a bundle. Restore it with Danger zone → Import JSON, which replaces everything.")
+  js/gemini.js:2340  if (has('setting', 'settings', 'preference', 'preferences', 'backup', 'export json', 'import', 'appearance', 'color', 'theme', 'dark', 'light', 'interface', 'version number', 'work
+  js/pro/index.js:11276  // (Danger zone moved to the Security tab.)
+  js/pro/index.js:11350  // --- Danger zone (folded by default) ---
+  js/pro/index.js:11353  '<span>Danger zone</span><span class="sec-fold-chev" aria-hidden="true"></span>' +
+  js/views/data.js:67  <li>${flMsg('ui.dat.help_danger', { p0: here, p1: cloud ? ', for everyone in it' : '', p2: wipeLine }, "<strong>Danger zone</strong>: <em>Import JSON</em> replaces everything {{p0}
+  js/views/data.js:1288  // the extra length was worth. Danger zone stays CLOSED (destructive, rarely
+=== Delete account
+  admin/index.html:6134  + mAct('Delete account', 'Cancel billing, ban sign-in, 30-day soft delete. Happens now, not on Save.',
+  js/pro/index.js:11358  '<button class="btn settings-btn-danger btn-sm" onclick="proDeleteAccount()">Delete account</button>' +
+=== Show devices
+  js/pro/index.js:11584  if (btn) { btn.textContent = open ? flMsg('ui.pro.hide_devices', null, "Hide devices") : flMsg('ui.pro.show_devices', null, "Show devices"); btn.setAttribute('aria-expanded', Strin
+=== Show 11 more
+=== Demo datasets
+  js/tour-steps.js:888  title: flMsg('ui.tour.ws.data_view.title', null, "Where your data lives"), body: flMsg('ui.tour.ws.data_view.body', null, "Free keeps everything in this browser: export a backup fi
+  js/views/data.js:64  <li>${flMsg('ui.dat.help_demos', null, "<strong>Demo datasets</strong>: <em>Add</em> puts sample data alongside yours and <em>Remove demo data</em> takes it out again. <em>Replace 
+  js/views/data.js:1285  // Defaults: My Data + Demo datasets start OPEN — they are the two things people
+  js/views/data.js:1690  </div>`, p3: _dataFoldSection('demos', 'Demo datasets', `
+  js/views/data.js:2038  ${_dataFoldSection('demos', 'Demo datasets', `
+=== My Data
+  js/tour-steps.js:884  // Point at My Data (export / import), not the whole page: the top of the
+  js/views/data.js:1285  // Defaults: My Data + Demo datasets start OPEN — they are the two things people
+  js/views/data.js:1982  `, true, _shared, 'Demo data changes the shared workspace, so only its owner can add or remove it.'), p4: _dataFoldSection('mydata', 'My Data', `
+  js/views/data.js:2332  ${_dataFoldSection('mydata', 'My Data', `
+=== Export JSON
+  js/attachments.js:20  // the binary blob would also bloat the "Export JSON" backup).
+  js/backups.js:275  // Shortened: the Restore buttons and Export JSON are labelled, so spelling out
+  js/gemini.js:2340  if (has('setting', 'settings', 'preference', 'preferences', 'backup', 'export json', 'import', 'appearance', 'color', 'theme', 'dark', 'light', 'interface', 'version number', 'work
+  js/utils.js:46  // as a file: Export JSON, CSV download, PNG save, PDF save, etc.
+  js/views/data.js:1212  ? flMsg('ui.dat.records_near', null, "Your records are nearly out of room. This is the limit that binds — deleting files or backups won’t free it. Export JSON and prune, or move to
+  js/views/data.js:1258  ((globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("main.core.js.views.data.fccae0eb07", { defaultValue: "{{p0}} <div style=\"margin-top:14px;padding-top:12px;bord
+  js/views/data.js:1276  Everything here lives in this browser on this device. Clearing site data removes it — <b>Export JSON</b> is the copy that leaves.
+  js/views/data.js:1990  <button class="btn btn-primary fl-viewer-ok" ${_exportBlocked ? 'disabled ' : ''}onclick="exportData()"><img class="dl-icon" src="icns-svg/actions/export.svg?v=a571b71cd4" alt=""> 
+=== Import bundle (add)
+  js/entity-clipboard.js:590  // load it via Data → Import bundle (add)). Same engine as the bulk-bar
+  js/gemini.js:2340  if (has('setting', 'settings', 'preference', 'preferences', 'backup', 'export json', 'import', 'appearance', 'color', 'theme', 'dark', 'light', 'interface', 'version number', 'work
+  js/views/data.js:63  <li>${flMsg('ui.dat.help_import_bundle', null, "<strong>Import bundle (add)</strong>: brings records in from a file and keeps yours. Matching records are reused.")}</li>
+  js/views/data.js:1688  document.getElementById(_tgt).innerHTML = ((globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("main.core.js.views.data.4e22ae87df", { defaultValue: "{{p0}} {{p1}} {
+  js/views/data.js:1999  <div class="card-header"><h2 style="font-size:14px">Import bundle (add)</h2></div>
+  js/views/data.js:2004  <button class="btn btn-secondary" ${_importBlocked ? 'disabled ' : ''}onclick="importBundleClick()">${ICON.upload} Import bundle (add)…</button>
+  js/views/data.js:2349  <div class="card-header"><h2 style="font-size:14px">Import bundle (add)</h2></div>
+  js/views/data.js:2354  <button class="btn btn-secondary" ${_importBlocked ? 'disabled ' : ''}onclick="importBundleClick()">${ICON.upload} Import bundle (add)…</button>
+=== Storage & backups
+  js/views/data.js:39  // at the bottom of the (closed) Storage & backups fold, and it had drifted: it
+  js/views/data.js:1310  // One-line summary shown in the folded "Storage & backups" header — the
+=== Sort by
+  js/gemini.js:2318  if (has('stability', 'trend', 'trends', 'time point', 'timepoint', 'shelf life', 'arrhenius', 'drift', 'control chart', 'pull schedule', 'pull', 'histogram', 'next pull')) sections
+  js/inventory.js:2853  const th = (t, align, col) => `<th style="text-align:${align || 'left'};padding:7px 10px;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted);font-w
+  js/list-shell.js:698  ? `<button class="btn btn-secondary btn-sm" data-sort-panel-btn onclick="openSortPanel('${view}','${tableId}',this)" title="${flMsg('ui.toolbar.sort_title', null, 'Sort by one or m
+  js/list-shell.js:699  : `<button class="btn btn-secondary btn-sm" data-sort-panel-btn onclick="openSortPanel('${view}','${tableId}',this)" title="${flMsg('ui.toolbar.sort_title', null, 'Sort by one or m
+  js/sorting.js:485  <span>Sort by${keys.length ? ` <span style="color:var(--text-muted);font-weight:400">(${keys.length} active)</span>` : ''}</span>
+  js/views/batch-stock.js:571  const th = (col, label, align) => `<th style="padding:6px 10px;${align ? 'text-align:' + align + ';' : ''}cursor:pointer;user-select:none;white-space:nowrap" onclick="_bstkSortClic
+  js/views/batch-stock.js:2192  const th = (col, label, align) => `<th style="padding:6px 10px;${align ? 'text-align:' + align + ';' : ''}cursor:pointer;user-select:none;white-space:nowrap" onclick="_fstkSortClic
+  js/views/stability.js:2619  _stabGrp(_stabLbl(flMsg('ui.stab.sort_by', null, "Sort by")) + _stabSeg('drift', 'sortBy', [
+=== Clear all
+  admin/index.html:2794  <button class="mini" id="af-clear" title="Clear all filters">Clear</button>
+  admin/index.html:3570  pop.innerHTML = ((globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("main.admin.admin.index.71b21d5963", { defaultValue: "<div class=\"filter-head\"><span>Filter ev
+  admin/index.html:3574  <div class="filter-foot"><button class="filter-clear" id="filter-clear">Clear all</button><button class="filter-done" id="filter-done">Done</button></div>`)));
+  js/gemini.js:2309  if (has('safety', 'sds', 'ghs', 'pubchem', 'hazard')) sections.push(`  · safety: Safety tab → **Lookup safety (PubChem)** (fetches GHS by CAS/name) · **Extract from SDS** · **Uploa
+  js/sorting.js:480  ? `<button class="btn btn-secondary btn-sm" onclick="sortPanelClearAll('${view}')">Clear all</button>`
+  js/views/assembler-designer.js:1183  <button class="btn btn-secondary btn-sm" onclick="_asmDesignerClearTargets()" data-tip="${flMsg('ui.asd.clear_targets_tip', null, "Clear all targets and hide the candidates panel")
+  js/views/assembler.js:6784  ? `<button type="button" onclick="_asmFilterResetAll()" class="btn btn-secondary btn-sm" style="margin-left:auto" data-tip="Reset search, chips, range and similar-to back to empty 
+  js/views/assembler.js:6875  // Close + reopen so the header "Clear all" badge count updates and the
+=== Columns
+  admin/index.html:910  /* Filter + Columns are now square icon buttons (.fs-btn) with a corner .icon-badge,
+  admin/index.html:3075  // Includes/Doesn't include = substring match. Columns map to the displayed cell.
+  admin/index.html:3231  // toggles on/off from the "Columns" button. Reuses RECENT_COLS (type/val/opts).
+  admin/index.html:3260  // Columns the per-column header filters are actively constraining. The header
+  admin/index.html:4431  // label) when the Columns toggle is on. Event/Country → a multi-select button
+  js/ai-tools.js:62  parameters: { type: 'object', properties: { type: _AI_T, query: { type: 'string' }, fields: { type: 'array', items: { type: 'string' }, description: 'Columns besides uid and name, 
+  js/ai-tools.js:226  function _aiToolColumns(t, rows, want) {
+  js/ai-tools.js:280  if (want.length) return head + '\n' + _aiToolColumns(args.type, shown, want);
+=== Delete Now
+  js/list-shell.js:905  // no-confirm "Delete Now" label as a hint that Shift skips the confirm dialog.
+  js/utils.js:4602  // no-confirm "Delete Now" (the button label swaps via body.fl-shift-held).
+  js/utils.js:4607  deleteBtn = `<button class="btn btn-danger btn-sm bulk-delete-btn" onclick="event.shiftKey?(${confirmedCall}):(${deleteCall})"><span class="fl-cross" aria-hidden="true"></span> <sp
+=== Close filters
+  js/list-shell.js:841  <button class="ing-filter-overlay-close" data-fl-close aria-label="Close filters"><span class="fl-cross" aria-hidden="true"></span></button>
+  js/utils.js:5124  return `<div class="fl-filter-row-x"><button type="button" class="ing-filter-overlay-close" onclick="${onclick}" aria-label="Close filters"><span class="fl-cross" aria-hidden="true
+  js/views/formulations.js:1003  <button class="ing-filter-overlay-close" onclick="closeFormFilterOverlay()" aria-label="Close filters"><span class="fl-cross" aria-hidden="true"></span></button>
+  js/views/ingredients.js:2098  <button class="ing-filter-overlay-close" onclick="closeIngFilterOverlay()" aria-label="${flMsg("ui.tpl.close_filters", null, "Close filters")}"><span class="fl-cross" aria-hidden="
+  js/views/procedureTemplates.js:161  <button class="ing-filter-overlay-close" onclick="closePtmplFilterOverlay()" aria-label="Close filters"><span class="fl-cross" aria-hidden="true"></span></button>
+  js/views/templates.js:117  <button class="ing-filter-overlay-close" onclick="closeTmplFilterOverlay()" aria-label="${flMsg('ui.tpl.close_filters', null, "Close filters")}"><span class="fl-cross" aria-hidden=
+=== Load a demo dataset
+  js/modals.js:306  '<li><strong>Load a demo dataset</strong> (' + settings('data') + ') to explore what TTLab does with real data.</li>' +
+=== Invite members
+  js/modals.js:339  ? '<li><strong>Invite members</strong> to collaborate in your workspace — as read-only, or read &amp; write.</li>'
+=== Connect to MCP
+  js/modals.js:345  '<li><strong>Connect to MCP</strong> (' + settings('account') + ') lets an AI model read your TTLab workspace. Treat the token like a password.</li>' +
+  js/pro/index.js:11270  '<div><div class="settings-tab-row-label">🔌 Connect to MCP</div>' +
+  js/pro/index.js:12706  // ---- Connect to MCP (v2: dedicated, revocable, READ-ONLY tokens) ----
+  js/pro/index.js:12803  '⚠ <strong>FORMLAB_MCP_TOKEN</strong> grants read-only access to this workspace. Treat it like a password — don\'t share or commit the config. You can revoke it any time from Conne
+  js/pro/index.js:12816  showModal(flMsg('ui.pro.connect_to_mcp', null, "Connect to MCP"),
+  mcp/cloud.js:11  // TTLab → Connect to MCP) to the `mcp-data` Edge Function, which:
+  mcp/cloud.js:76  throw new Error('Cloud mode needs FORMLAB_MCP_TOKEN (mint it from TTLab → Connect to MCP).');
+  mcp/index.js:47  // from TTLab → Connect to MCP). Otherwise we fall back to export-file mode.
+=== Sync to cloud
+  js/gemini.js:2341  - Settings (account menu → **Settings**): **Preferences** = personal — **Appearance**: Light / Dark / Match system, and Black / Blue in dark, per device; **Customize** opens its ow
+  js/modals.js:341  '<li>If data looks out of sync, <strong>Sync to cloud</strong> (' + settings('account') + ') reloads it from the cloud. Otherwise every committed edit uploads on its own.</li>' +
+  js/pro/index.js:10855  // "Sync to cloud" (Settings → Account; was "Reset this device" in Data): replace this device's copy of the open
+  js/pro/index.js:10864  if (!user || !SB || !user.workspaceId) { toastOrLog(flMsg('ui.pro.sync_to_cloud_needs_a_cloud_workspace', null, "Sync to cloud needs a cloud workspace.")); return; }
+  js/pro/index.js:10874  title: flMsg('ui.pro.sync_to_cloud_title', null, "Sync to cloud?"),
+  js/pro/index.js:10877  confirmLabel: flMsg('ui.pro.sync_to_cloud', null, "Sync to cloud"), danger: pre.dropped > 0, onConfirm: go,
+  js/pro/index.js:11255  '<div><div class="settings-tab-row-label"><img class="svg-icon" src="icns-svg/workspace-files/cloud.svg?v=03a4e68391" alt=""> Sync to cloud</div>' +
+  js/pro/index.js:12035  // "Re-sync from cloud" (a merge-only pull) was folded into Sync to cloud (Dan, 16 Dec, 43x):
+=== Wipe all data
+  js/modals.js:330  ? '<li><strong>Wipe all data</strong> erases your whole cloud storage and moves it to Trash, saving a backup in case it was accidental.</li>'
+  js/modals.js:331  : '<li><strong>Wipe all data</strong> clears this device, saving a backup in case it was accidental.</li>') +
+  js/pro/index.js:13100  //  workspace?" It ran the same wipeAllDataConfirmed as Settings › Data › Wipe all data, one
+  js/views/data.js:53  : flMsg('ui.dat.wipe_local_line', null, "<em>Wipe all data</em> empties this browser, Trash and history included. <em>Restore previous data</em> undoes it.");
+  js/views/data.js:2027  : ((globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("main.core.js.views.data.68670a3886", { defaultValue: "Replaces everything on this device with a backup file. 
+  js/views/data.js:2394  <div style="font-size:13.5px;font-weight:600;margin-bottom:6px;color:var(--danger)">⌦ ${_onCloud ? 'Erase cloud workspace' : 'Wipe all data'}</div>
+  js/views/data.js:2425  // ---- Wipe all data (Danger Zone) ----
+  js/views/data.js:2477  title: cloudActive ? (cloudOnly ? flMsg('ui.dat.wipe_clear_cloud_q', null, "Clear this cloud workspace?") : flMsg('ui.dat.wipe_erase_cloud_q', null, "Erase this cloud workspace?"))
+=== Questions or comments?
+  js/modals.js:361  '<p style="margin:0"><strong>Questions or comments?</strong> Use the resources above, ' +
+=== Reset
+  admin/i18n-messages.js:4  export const MESSAGES = {"en":{"api.admin_email_code.already_set_up":"This console is already set up.","api.admin_email_code.bad_email":"That is not a valid email address.","api.ad
+  admin/index.html:631  the label). Resets the header's uppercase/spacing so control text reads normal. */
+  admin/index.html:885  /* Text buttons in the fs-btn style (Totals, Report, CSV, Reset zoom) size to their label, everywhere. */
+  admin/index.html:1815  // Reset column widths — two columns with inward arrows (collapse back to default).
+  admin/index.html:2751  admin_change_email: ((globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("main.admin.admin.index.6918a6e3d5", { defaultValue: "Changed sign-in email" }) : ('Changed 
+  admin/index.html:3198  if (!confirm(((globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("main.admin.admin.index.2b49e823e8", { defaultValue: "Reset the “External only” filter to its defau
+  admin/index.html:3403  // Reset the CURRENT layout's widths back to defaults (the other layout keeps its own).
+  admin/index.html:3404  function evResetWidths() { evWidths = {}; try { localStorage.removeItem(evWidthsKey()); } catch (_) {} }
+=== Edit
+  index.html:1170  ((globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("main.main.index.c1e19c51a9", { defaultValue: "<div style=\"max-width:560px\"><div style=\"font-weight:600;font-
+  index.html:1181  '<li><strong>Shared workspace</strong> — invite teammates as Editor or Viewer</li>' +
+  index.html:1221  try { if (window._proFlushProfileEdits) window._proFlushProfileEdits(); } catch (_) {}
+  admin/email-shell.js:3  // Edit here, then: cp supabase/functions/_shared/email-shell.js admin/ and redeploy every function that emails.
+  admin/free-emails.js:3  // Edit here, then: cp supabase/functions/_shared/{free-emails,email-shell}.js admin/ and redeploy send-free-lifecycle.
+  admin/index.html:1929  // the Pro Editor / Viewer role there.
+  admin/index.html:5345  if (!c) return '<div class="an-section"><div class="empty" style="padding:40px 20px">Consent records start with migration 0279. Apply it in the SQL Editor, then reload.</div></div>
+  admin/index.html:6689  Both are switched in the SQL Editor (<code>fl_purge_settings</code>). Approving starts nothing until the purge switch is on.</p>
+=== Hide column
+  js/gemini.js:2332  if (has('column', 'aggregate', 'mean', 'median', 'min', 'max', 'std', 'doe')) sections.push(`- DOE Matrix columns: a column header's menu sets its **Aggregate** statistic (mean, me
+  js/views/assembler.js:8910  <button class="btn btn-secondary btn-sm asm-toolbar-toggle${asm.hideEmptyCols?' on':''}" onclick="toggleAsmHideEmpty()" data-tip="Hide columns with no values">${asm.hideEmptyCols?'
+  js/views/assembler.js:9176  ${!isComputed ? `<button onclick="event.stopPropagation();asmHideCol('${escJsAttr(c.key)}')" style="background:var(--dk-red-bg, #fef2f2);border:1px solid var(--dk-red-line, #fecaca
+=== Aggregate
+  js/gemini.js:1333  const agg = (typeof _tsAggregateByT === 'function') ? _tsAggregateByT(m.points) : [];
+  js/gemini.js:2332  if (has('column', 'aggregate', 'mean', 'median', 'min', 'max', 'std', 'doe')) sections.push(`- DOE Matrix columns: a column header's menu sets its **Aggregate** statistic (mean, me
+  js/views/assembler.js:947  const agg = (typeof _tsAggregateByT === 'function') ? _tsAggregateByT(m.points) : null;
+  js/views/assembler.js:1001  function _asmAggregate(rawValues, fn, ordinal) {
+  js/views/assembler.js:1502  // One row per origin batch (parentBatchId === null). Aggregates
+  js/views/assembler.js:1684  return _asmAggregate(values, fn);
+  js/views/assembler.js:1740  return _asmAggregate(scalars, aggFn, _asmIsOrdCol(col));
+  js/views/assembler.js:1791  // Same _asmAggregate() call that produced the cell's own displayed value,
+=== Print / PDF
+  js/compare-export.js:146  <button onclick="_flCompareMenuPick('print')" title="${flMsg('ui.cmpexp.tip_print', null, "Print / Save this comparison as PDF")}"><img class="svg-icon" src="icns-svg/actions/print
+  js/features.js:82  // Print / PDF stay free (Jun: gate the output, never the panel).
+  js/gemini.js:2299  if (has('list', 'filter', 'export', 'column', 'search', 'table', 'card', 'group', 'last tested', 'approval', 'csv', 'excel', 'pdf')) sections.push(`- Lists: search box takes plain 
+  js/gemini.js:2312  - Inventory pages: **Inventory** (sidebar) → tabs Overview · Materials · Finished goods · Shipments · Locations · Suppliers, plus **Reorder list** and **Data ▾** (Import: **Stockta
+  js/gemini.js:2316  if (has('open in', 'views', 'saved view', 'save current view', 'export', 'analyze', 'compare', 'stability', 'doe', 'design space', 'find by results', 'test analytics', 'csv', 'exce
+  js/list-shell.js:691  <button onclick="_closeAllCardKebabs();${pdfOnclick}" title="${flMsg('ui.toolbar.print_title', null, 'Print / Save as PDF. Uses current view (table, cards, or group)')}"><img class
+  js/report-engine.js:1104  // The free Print / PDF of a view (29 Nov): the same cleaned copy as the branded report, without the letterhead or
+  js/views/assembler.js:8456  ${flMenuItemHtml({ onclick: 'asmPrintMatrix()', icon: '<img class="emoji-icon-sm" src="icns-svg/actions/export.svg?v=a571b71cd4" alt=""> ', label: 'Print / PDF', tag: flMsg('ui.asm
+=== Export ▾
+  js/dropdown.js:21  //   trigger:  <button onclick="flMenuToggle('my-dd', event)">Export ▾</button>
+  js/gemini.js:2299  if (has('list', 'filter', 'export', 'column', 'search', 'table', 'card', 'group', 'last tested', 'approval', 'csv', 'excel', 'pdf')) sections.push(`- Lists: search box takes plain 
+  js/gemini.js:2316  if (has('open in', 'views', 'saved view', 'save current view', 'export', 'analyze', 'compare', 'stability', 'doe', 'design space', 'find by results', 'test analytics', 'csv', 'exce
+  js/list-shell.js:486  // Any trigger, not only the ⋯: Export ▾ and Data ▾ open through here too, and kept their pressed look after the
+  js/list-shell.js:670  //   exportMenu — collapse CSV / XLSX / PDF into one "Export ▾" dropdown
+  js/list-shell.js:673  // "Export ▾" dropdown holding CSV / Excel / PDF — reusable so it can live either
+  js/list-shell.js:683  : `<button class="${cls}" onclick="_toggleCardKebab(this)"><img class="dl-icon" src="icns-svg/actions/export.svg?v=a571b71cd4" alt=""> ${flMsg('ui.toolbar.export', null, 'Export ▾'
+  js/list-shell.js:702  // e.g. Ingredients moves Export ▾ up to the top action bar).
+=== Accounts
+  index.html:526  // Header stays "Accounts & More" — it names the menu, and the identity is
+  index.html:658  try { if (typeof window.proClearAllAccounts === 'function') await window.proClearAllAccounts(); } catch (_) {}
+  index.html:794  <span data-i18n="main.main.index.c6b8733760">Accounts &amp; More</span>
+  index.html:1084  <span class="sac-name" id="sac-name" data-i18n="main.main.index.0655edce77">Accounts</span>
+  admin/index.html:350  /* ── Table dock (Accounts, Teams, Audit log; see wireDock) ──────────────────
+  admin/index.html:1110  /* Accounts: the search on its own line, then both filters and the two buttons (icons only) on one. */
+  admin/index.html:2039  <button class="${tab==='accounts'?'on':''}" data-tab="accounts">Accounts</button>
+  admin/index.html:2067  if (tab === 'accounts') return reloadAccounts();
+=== Workspaces
+  index.html:1088  <!-- Workspaces for Free too (22 Oct): Free has one, Local storage, with its Lab defaults and Data. -->
+  index.html:1089  <button class="settings-nav-item" data-tab="workspace" onclick="switchSettingsTab('workspace')"><span class="settings-nav-ico"><img src="/icns-svg/workspace-files/double-person.svg
+  index.html:1093  Workspaces › <it> › Lab defaults / Data (22 Oct), so every "Settings → Data" link still lands. -->
+  index.html:1152  // Workspaces / Data are specialized and reached by an explicit click — we no
+  index.html:1226  // A place is { tab } or, under Workspaces, { tab: 'workspace', ws, sub }: ws is a workspace id or
+  index.html:1252  // "Workspaces › Team workspace › Data": every part but the last goes there.
+  index.html:1304  var W = { label: ((globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("main.main.index.17d2a9cd36", { defaultValue: "Workspaces" }) : ('Workspaces'))), loc: { tab: '
+  index.html:1312  : ((globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("main.main.index.6a3b941284", { defaultValue: "<div class=\"ws-head\">Workspaces</div><div class=\"ws-list\">{
+=== Sign-in
+  sw.js:90  + '<p style="font:15px system-ui;margin:40px">You\'re offline. Sign-in comes back when you reconnect.</p>',
+  admin/index.html:98  /* ── Sign-in / denied card ─────────────────────────────────── */
+  admin/index.html:117  /* ── Sign-in surface — matches lab.formvix.com/signin ──────────
+  admin/index.html:990  /* Sign-in second-factor subtitle */
+  admin/index.html:1071  /* Sign-in alert policy */
+  admin/index.html:2983  { key: 'signin_viewed',        label: 'Sign-in viewed', hint: 'Landed on /signin' },
+  admin/index.html:3039  // every other event (Sign-in viewed, activations, Try-Free CTA) reads the cache
+  admin/index.html:5554  ${setBlock('Sign-in alerts', 'An email when a new device signs in to this console.', 'alert-body')}
+=== Optional
+  js/ai-tools.js:84  about: { type: 'string', description: 'Optional extra words for what you need (e.g. "formula versions restore").' },
+  js/db.js:1101  // below + js/inventory-lots.js. Optional per ingredient.
+  js/db.js:3643  // A lot is a received batch of one ingredient with its own balance. Optional
+  js/inventory.js:1151  // Receive-a-lot modal. Optionally link a CoA document and auto-fill its lot #/
+  js/inventory.js:1485  // Optionally propagate the lot's price to the ingredient's list cost (used for
+  js/modals.js:380  // Optional `source` tags WHERE the upgrade intent came from (e.g. 'backup_nudge',
+  js/modals.js:573  // Optional third choice: a secondary action button between Cancel and the
+  js/talk.js:1442  // offer, which looks for the assignee's own work, had nothing, and the request closed with no link). Optional: blank
+=== 60 minutes
+  js/gemini.js:2333  if (has('review', 'approve ', 'approve?', 'approval', 'sign', 'signature', 'e-sign', 'part 11', 'audit', 'integrity check', 'withdraw', 'return', 'override', 'signing lock', 'reaso
+  js/pro/index.js:1153  // PW1-c (0198): a Team owner sets both limits per workspace (5 to 60 minutes, 1 to 7 days); the server ends a session
+  js/pro/index.js:5228  // PW1-c (0198): a Team workspace's session limits; Pro keeps 60 minutes / 7 days. Read on their own (before 0198 the
+  js/pro/index.js:8112  // limits then apply before the idle check (Jun's sandbox, 26 Oct: Maria's tab kept 60 minutes after the owner set 5).
+  team/portal.js:20  // and the workspace's idle limit (PW1-c, 5 to 60 minutes) signs it out. Its own origin, so the app's
+=== Off
+  admin/fl-turnstile.js:48  // This address's database (js/db-hosts.js, loaded first). Off production (staging, or a local
+  admin/index.html:3335  cell:e=>{ const w = fmtWhen(e.created_at, adminOffsetMin()), i = w.indexOf(', ');
+  admin/index.html:3836  function browserOffsetMin() { try { return -new Date().getTimezoneOffset(); } catch (_) { return 0; } }
+  admin/index.html:3839  function zoneOffsetMin(zone) {
+  admin/index.html:3841  const p = new Intl.DateTimeFormat('en-US', { timeZone: zone, timeZoneName: 'longOffset' }).formatToParts(new Date())
+  admin/index.html:3848  function adminOffsetMin() {
+  admin/index.html:3850  if (!s || s === 'auto') return browserOffsetMin();
+  admin/index.html:3851  if (/\//.test(s)) { const z = zoneOffsetMin(s); return z === null ? browserOffsetMin() : z; }
+=== Approvals
+  js/gemini.js:2333  if (has('review', 'approve ', 'approve?', 'approval', 'sign', 'signature', 'e-sign', 'part 11', 'audit', 'integrity check', 'withdraw', 'return', 'override', 'signing lock', 'reaso
+  js/utils.js:632  let _flPendingSign = null;   // ES1: the approved records the next print window lists in its Approvals block
+  js/utils.js:711  `<div style="font-weight:700;margin-bottom:4px">${unsigned ? flMsg('ui.util.sig_approvals', null, "Approvals") : flMsg('ui.util.sig_esignatures', null, "Electronic signatures")}</d
+  js/pro/index.js:9591  '<p style="margin:0 0 8px">Approvals, owner overrides and withdrawals will no longer ask for the password, and you may set a retention for the audit trail in the Audit Log.</p>' +
+  js/pro/index.js:11309  _secGroup('Approvals', _reviewOverrideBoxHtml('approvals')) +
+  js/views/spec-change.js:399  toast(`${flMsg('ui.spc.undone', { n: undo.reports.length }, `Spec change undone on ${undo.reports.length} report${undo.reports.length === 1 ? '' : 's'}.`)}${nResent ? flMsg('ui.spc
+=== Part 11 controls
+  index.html:1273  (ws === 'local' ? '' : row('security', ((globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("main.main.index.40549a4f21", { defaultValue: "Exports & AI, reviews, Par
+  js/audit-pack.js:144  c.trimmedThrough ? flMsg('ui.audpack.chk_trimmed', { p0: c.trimmedThrough }, "  the chain starts after row #{{p0}} (a retention, with Part 11 controls off)") : '',
+  js/gemini.js:2333  if (has('review', 'approve ', 'approve?', 'approval', 'sign', 'signature', 'e-sign', 'part 11', 'audit', 'integrity check', 'withdraw', 'return', 'override', 'signing lock', 'reaso
+  js/gemini.js:3868  // Team with Part 11 controls (3C-6a): saving approved work waits for the person's own "Reason for change" (the
+  js/review.js:35  // 3C-6 (0184): does saving a change to this record need a reason? Team, the workspace's Part 11 controls on, and the
+  js/workflows.js:146  // Approved work (Part 11 controls on): the records these steps would change that
+  js/pro/index.js:1027  flMsg('ui.pro.saving_this_change', null, " Saving this change ") + (released || keeps ? 'is' : flMsg('ui.pro.drops_the_approval_and_is', null, "drops the approval and is")) + flMsg
+  js/pro/index.js:2255  // P11-2 (0181): the owner's "Part 11 controls" switch, which carries the signatures with it. Before 0181 only the
+=== Your account
+  index.html:502  let intro = 'Your account has an authenticator app, so TTLab asks for its 6-digit code when you sign in.';
+  admin/i18n-messages.js:4  export const MESSAGES = {"en":{"api.admin_email_code.already_set_up":"This console is already set up.","api.admin_email_code.bad_email":"That is not a valid email address.","api.ad
+  js/backup.js:374  _acctCheckEmailBanner(_pend.email, flMsg('ui.bkp.account_waiting', null, "Your account is waiting"));
+  js/mfa-recovery.js:75  const c = ui.show('<h2>' + flMsg('ui.mfa.title', null, "Recovery options") + '</h2><p>' + flMsg('ui.mfa.platform_admin_note', null, "Your account also signs in to the platform cons
+  js/pro/index.js:3565  // Team admin), so those workspaces stay out of the list; Settings › Security › Your account links to the Team admin.
+  js/pro/index.js:9615  if (!f.verified.length) { undo(); toastOrLog(flMsg('ui.pro.set_up_your_own_authenticator_app_first_yo', null, "Set up your own authenticator app first (Your account › Authenticator
+  js/pro/index.js:11313  '<div class="sec-group-label">Your account</div>' +
+  js/pro/index.js:11315  // --- Your account, as rows (Jun, 26 Oct): email (0130), password, authenticator app (PW1-d), sessions. Each change
+=== Password
+  admin/email-shell.js:30  export const changePassword = (label, locale = "en") => {
+  admin/fl-turnstile.js:18  //   supabase.auth.signInWithPassword({ email, password, options: { captchaToken: token } });
+  admin/index.html:1300  /* Password step: the email is a small locked pill under "Welcome back". */
+  admin/index.html:2986  { key: 'signin_success',       label: 'Signed in',      hint: 'Password sign-in succeeded' },
+  admin/index.html:6128  + mAct('Password', 'Email the user a reset link. Sends now.', '<button class="mini" data-act="resetpw">Send reset</button>')
+  admin/index.html:6166  auth_confirm: ((globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("main.admin.admin.index.c0570f2547", { defaultValue: "Confirm-your-email link" }) : ('Confirm-your
+  admin/index.html:6297  captchaToken => sb.auth.resetPasswordForEmail(r.email, { captchaToken }),
+  admin/index.html:7624  <label for="pw">Password</label>
+=== On
+  index.html:44  (fv_refresh) is a separate HttpOnly cookie set by the backend.
+  index.html:47  bootstrap is the ONLY place that branches on tier. Once Pro
+  index.html:280  // Cards and background: flPageLift, flBgOn and flBgChoice in js/views/data.js, on the same terms.
+  index.html:282  var _lift = _pe ? _pe === 'lift' : _glass, _bgOn = _bs ? _bs === '1' : _floating;
+  index.html:284  var _has = _bgOn && (localStorage.getItem('formlab_app_bg_image') === '1' || (!!_tx0 && _tx0 !== 'none') || (!!_bgc0 && _bgc0 !== '#ffffff'));
+  index.html:314  if (_bgOn) {
+  index.html:627  // out" in the funnel. One-shot: read and clear, so the next real Logout
+  index.html:643  // click. One-shot, like the reason above. On top of the local scope:
+=== None
+  admin/index.html:5731  body.innerHTML = `<div class="sess-row">${mail ? esc(mail) : ((globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("main.admin.admin.index.eba61905c1", { defaultValue
+  admin/index.html:6077  const others = ms === null ? 'Loading…' : ms.length ? ms.map(m => esc(`${wsLabel(m)} (${roleNames(m)})`)).join('<br>') : 'None';
+  admin/index.html:6630  <td>${t.require_mfa ? 'Required' : t.owner_mfa ? 'Owner only' : '<span class="warn">None</span>'}</td>
+  admin/index.html:6869  ${fact('Billing', onlineBilling(t.billing) ? `Card, ${subVia(t)}${t.subscription_status ? ' · ' + esc(t.subscription_status) : ''}` : t.billing === 'manual' ? 'Invoice, by hand' : 
+  admin/index.html:7439  app.innerHTML = ((globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("main.admin.admin.index.5932ad3b9e", { defaultValue: "<div class=\"gate-shell\"> <div class=\"ga
+  admin/index.html:7443  <p class="gate-sub">The admin console signs you out after a period, for security. Sign in again to continue. None of your data or settings were affected.</p>
+  js/audit-pack.js:189  '  prev = None',
+  js/audit-pack.js:197  '          if (r[col] or None) != body[i]: print("row", r["seq"], col, "differs from what was fingerprinted")',
+=== Add
+  index.html:399  install icon (Add to Home Screen / dock) uses the blue tile below. -->
+  index.html:836  <button class="sidebar-account-popup-action" id="account-switch-btn" style="display:none" onclick="toggleAccountMenu(); proAddAccount()" title="Switch between accounts saved on thi
+  admin/fl-config.js:26  "postalAddress": "Zotlab.cn, 2501 Chatham Rd Suite N, Springfield, IL 62704, USA",
+  admin/index.html:2961  modalEl.querySelector('iframe').srcdoc = m.freeEmailHtml(c, { unsub: window.flSiteOrigin('labOrigin') + '/unsubscribe/', postal: FL_BRAND_CFG.postalAddress || '' })
+  admin/index.html:2990  { key: 'activated_ingredient', label: 'Added an ingredient',hint: 'First ingredient created (activation)' },
+  admin/index.html:3570  pop.innerHTML = ((globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("main.admin.admin.index.71b21d5963", { defaultValue: "<div class=\"filter-head\"><span>Filter ev
+  admin/index.html:3573  <button class="filter-add" id="filter-add">＋ Add Rule</button>
+  admin/index.html:5733  <div class="mfa-actions"><button class="mini primary" id="te-save">${mail ? ((globalThis.FL_I18N && globalThis.FL_I18N.t ? globalThis.FL_I18N.t("main.admin.admin.index.16bb4f4def",
+=== Deletes your account
+  js/pro/index.js:11357  '<div class="sec-danger-desc">Deletes your account, data, and subscription. Cannot be undone after 30 day confirmation. Data export recommended.</div>' +
+=== Context
+  js/ai-context.js:4  // buildDbContext() (js/gemini.js) used to ship the WHOLE workspace on every
+  js/ai-context.js:6  // module decides, per question, which rows are worth sending; buildDbContext
+  js/ai-context.js:18  //   3. totals are always stated (the spine, rendered by buildDbContext);
+  js/ai-context.js:245  function aiRetrieveContext(db, question, history, opts) {
+  js/ai-context.js:314  root.aiRetrieveContext = aiRetrieveContext;
+  js/ai-tools.js:12  // Context mode "Tools" (AI drawer → Context: Focused / Full / Tools). Each turn the model gets
+  js/ai-tools.js:16  // and sends back only the rows asked for. Rows are rendered by buildDbContext's own formatters,
+  js/ai-tools.js:48  // buildDbContext's section title for each collection (projects render their own table).

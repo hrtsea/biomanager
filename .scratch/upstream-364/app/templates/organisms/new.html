@@ -1,0 +1,345 @@
+{% extends "base.html" %}
+
+{% block page_title %}{{ _('New database') }}{% endblock %}
+{% block page_heading %}{{ _('New database') }}{% endblock %}
+{% block page_subtitle %}{{ _('Pick a template, switch on what you need, and say how your lab works.') }}{% endblock %}
+
+{% block page_actions %}
+  <a class="btn" href="{{ url_for('organisms.index') }}">{{ icon('database') }} {{ _('All databases') }}</a>
+{% endblock %}
+
+{# New database (organism_routes._builder_templates): a template on the
+   left; on the right what it does, as switches, and, for animals and
+   plants, the questions its reminders are made of (wean at P21, flip every
+   14 days at 25 °C), with the template's own days. Each template is a form
+   of its own, posted where that kind of database is made; the name and who
+   it is for are shared, and join the form picked (static: new.html's
+   script). #}
+
+{% set tab_names = {'animals': _('Animals'), 'plants': _('Plants'), 'inventory': _('Lab inventory')} %}
+{% set questions = {
+  'mouse:wean': _('At what age do you wean and split cages?'),
+  'mouse:genotype': _('At what age do you genotype?'),
+  'mouse:retire': _('How old are breeders when you retire them?'),
+  'zebrafish:graduate': _('How long in the nursery before the fish go on the system?'),
+  'zebrafish:fin_clip': _('At what age do you fin-clip for genotyping?'),
+  'zebrafish:turnover': _('How often do you renew a line?'),
+  'plant:out_of_cold': _('How many days do seeds stay in the cold after sowing?'),
+  'plant:germination': _('When do you count germination?'),
+  'plant:transplant': _('How many days after sowing do you transplant?'),
+  'plant:harvest': _('How many days after sowing do you harvest seed?'),
+  'plant:germination_test': _('How long after harvest do you test stored seed?'),
+  'field_crop:transplant': _('How long in the nursery before transplanting?'),
+  'field_crop:flowering': _('How many days until flowering?'),
+  'field_crop:harvest': _('How many days until harvest?'),
+  'fly': _('How often do you flip vials?'),
+  'worm': _('How often do you chunk plates?'),
+} %}
+{% set hints = {
+  'p': _('Reminds you at P%(n)s', n='{n}'),
+  'dpf': _('Reminds you at %(n)s dpf', n='{n}'),
+  'sow': _('Reminds you %(n)s days after sowing', n='{n}'),
+  'birth': _('Reminds you %(n)s days after birth', n='{n}'),
+  'age': _('Reminds you when they are %(age)s old', age='{age}'),
+  'every': _('Every %(n)s days (%(age)s)', n='{n}', age='{age}'),
+  'harvest': _('%(n)s days after harvest (%(age)s)', n='{n}', age='{age}'),
+} %}
+{% set feature_names = {'storage': _('boxes'), 'board': _('board'), 'sharing': _('mine / lab'), 'quantity': _('quantity'),
+                        'supplier': _('vendor'), 'expiry': _('expiry'), 'received': _('received'), 'tabs': _('a tab per type')} %}
+
+{% macro chip(name, value, label, on, title='', locked=false, requires='') %}
+  <label class="newdb-chip{% if locked %} is-locked{% endif %}"{% if title %} title="{{ title }}"{% endif %}>
+    <input type="checkbox" name="{{ name }}" value="{{ value }}"{% if on %} checked{% endif %}{% if locked %} data-core="1"{% endif %}{% if requires %} data-requires="{{ requires }}"{% endif %}>
+    {% if locked %}{{ icon('lock') }}{% else %}<span class="newdb-chip-on">{{ icon('check') }}</span><span class="newdb-chip-off">{{ icon('plus') }}</span>{% endif %}
+    <span data-chip-label>{{ label }}</span>
+  </label>
+{% endmacro %}
+
+{% macro stepper(name, value, label, unit) %}
+  <span class="newdb-step">
+    <button type="button" data-step="-1" aria-label="{{ _('Fewer days: %(what)s', what=label) }}">−</button>
+    <input type="number" name="{{ name }}" value="{{ value }}" min="1" max="3650" inputmode="numeric" aria-label="{{ label }}">
+    <button type="button" data-step="1" aria-label="{{ _('More days: %(what)s', what=label) }}">+</button>
+    {% if unit %}<small>{{ unit }}</small>{% endif %}
+  </span>
+{% endmacro %}
+
+{% block content %}
+<div class="newdb" data-newdb
+     data-months="{{ _('about %(n)s months', n='{n}') }}" data-years="{{ _('about %(n)s years', n='{n}') }}"
+     data-count-text="{{ _('%(n)s on', n='{n}') }}">
+
+  <div class="seg newdb-tabs" role="tablist" aria-label="{{ _('Kind of database') }}">
+    {% for key, items in templates.items() if items %}
+      <button type="button" class="seg-item{% if key == tab %} is-active{% endif %}" role="tab" data-tab="{{ key }}"
+              aria-selected="{{ 'true' if key == tab else 'false' }}">{{ tab_names[key] }}</button>
+    {% endfor %}
+  </div>
+
+  <div class="newdb-body">
+    <div class="newdb-list">
+      {% for key, items in templates.items() %}
+        <div class="newdb-grid" role="tabpanel" data-tab-panel="{{ key }}"{% if key != tab %} hidden{% endif %}>
+          {% for t in items %}
+            <button type="button" class="newdb-tpl" data-pick="{{ t.id }}" aria-pressed="{{ 'true' if t.id == picked else 'false' }}">
+              <span class="db-card-mark" data-tone="{{ t.tone }}">{{ icon(t.icon) }}</span>
+              <span class="newdb-tpl-name">{{ t.label|tr }}{% if t.kind == 'builtin' %}<span class="badge badge-quiet">{{ _('Ready-made') }}</span>{% endif %}</span>
+              <span class="newdb-tpl-blurb">{{ t.blurb|tr }}</span>
+            </button>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    </div>
+
+    <aside class="newdb-side">
+      {% for items in templates.values() %}{% for t in items %}
+        {% if t.kind == 'organism' %}{% set action = url_for('organisms.new_module') %}
+        {% elif t.kind == 'stock' %}{% set action = url_for('stocks.new_module') %}
+        {% elif t.kind == 'inventory' %}{% set action = url_for('inventory.new_module') %}
+        {% else %}{% set action = url_for('organisms.switch_builtin', key=t.key) %}{% endif %}
+        <form method="post" action="{{ action }}" class="newdb-panel" id="newdb-{{ t.id|replace(':', '-') }}"
+              data-panel="{{ t.id }}" data-kind="{{ t.kind }}" data-default-label="{{ t.label|tr }}"
+              {% if t.label_plural %}data-default-plural="{{ t.label_plural|tr }}"{% endif %}{% if t.id != picked %} hidden{% endif %}>
+          <header class="newdb-head">
+            <span class="db-card-mark" data-tone="{{ t.tone }}">{{ icon(t.icon) }}</span>
+            <span class="min-w-0">
+              <h2>{{ t.label|tr }}</h2>
+              {% if t.words %}
+                <small>{{ _('Calls them: %(words)s', words=(t.words|map('tr', 'noun' if t.kind == 'organism' else 'stocks')|join(' · '))) }}</small>
+              {% endif %}
+            </span>
+          </header>
+          <p class="newdb-blurb">{{ t.blurb|tr }}</p>
+
+          {% if t.kind == 'builtin' %}
+            <input type="hidden" name="on" value="1">
+            <button type="submit" class="btn btn-primary btn-lg newdb-go">{{ icon('plus') }} {{ _('Add it to the lab') }}</button>
+
+          {% elif t.kind == 'organism' %}
+            <input type="hidden" name="preset_key" value="{{ t.key }}">
+            <input type="hidden" name="label_plural" value="" data-plural>
+            <input type="hidden" name="blurb" value="{{ t.blurb }}">
+            <section class="newdb-sec">
+              <div class="newdb-sec-head"><h3>{{ _('What it does') }}</h3><small data-count></small></div>
+              {% for group, caps in t.groups %}
+                <div class="newdb-chips-group">
+                  <h4>{{ group|tr }}</h4>
+                  <div class="newdb-chips">
+                    {% for c in caps %}{{ chip('capabilities', c.key, c.label|tr('capability'), c.on, c.blurb|tr, c.core, c.requires|join(' ')) }}{% endfor %}
+                  </div>
+                </div>
+              {% endfor %}
+            </section>
+            <section class="newdb-sec">
+              <div class="newdb-sec-head"><h3>{{ _('How does your lab do it?') }}</h3></div>
+              {% if t.rules %}
+                <div class="newdb-qs">
+                  {% for r in t.rules %}
+                    {% set q = questions.get(t.key ~ ':' ~ r.key) or (r.label|tr) %}
+                    <div class="newdb-q" data-needs="{{ r.needs|join(' ') }}" data-hint="{{ hints[r.hint] }}">
+                      <span class="newdb-q-text"><b>{{ q }}</b>{% if not r.temp_offsets %}<small data-hint-text></small>{% endif %}</span>
+                      {% if r.temp_offsets %}
+                        <span class="newdb-temps">
+                          {% for temp, days in r.temp_offsets.items() %}
+                            <label class="newdb-temp"><small>{{ temp }} °C</small>
+                              <input type="number" name="rule_temp_{{ r.key }}_{{ temp }}" value="{{ days }}" min="1" max="3650" inputmode="numeric"
+                                     aria-label="{{ q }} {{ temp }} °C"><small>{{ _('days') }}</small></label>
+                          {% endfor %}
+                        </span>
+                      {% else %}
+                        {{ stepper('rule_days_' ~ r.key, r.offset_days, q, _('days')) }}
+                      {% endif %}
+                    </div>
+                  {% endfor %}
+                </div>
+                <p class="newdb-note" data-note-schedule hidden>{{ _('Switch on %(name)s and it asks how your lab times each step.', name=_('Derived schedule')|tr('capability')) }}</p>
+                <p class="newdb-note" data-note-more hidden
+                   data-one="{{ _('Switch on %(names)s and it asks one more question.', names='{names}') }}"
+                   data-many="{{ _('Switch on %(names)s and it asks %(n)s more questions.', names='{names}', n='{n}') }}"></p>
+              {% else %}
+                <p class="newdb-note">{{ _('This template has no reminders. Once the database exists, add your own in its settings.') }}</p>
+              {% endif %}
+            </section>
+
+          {% elif t.kind == 'stock' %}
+            <input type="hidden" name="kind" value="{{ t.key }}">
+            <section class="newdb-sec">
+              <div class="newdb-sec-head"><h3>{{ _('What it does') }}</h3></div>
+              <div class="newdb-chips">
+                {% for word in [t.settings.unit_noun_plural|tr('stocks'), t.settings.rack_noun_plural|tr('stocks'),
+                                t.settings.room_noun_plural|tr('stocks'), _('Crosses')] %}
+                  <span class="newdb-chip is-fixed">{{ icon('check') }}<span>{{ word }}</span></span>
+                {% endfor %}
+                {% if t.settings.frozen %}<span class="newdb-chip is-fixed">{{ icon('check') }}<span>{{ _('frozen stocks') }}</span></span>{% endif %}
+              </div>
+            </section>
+            <section class="newdb-sec">
+              <div class="newdb-sec-head"><h3>{{ _('How does your lab do it?') }}</h3></div>
+              <div class="newdb-qs">
+                <div class="newdb-q">
+                  <span class="newdb-q-text"><b>{{ questions[t.key] }}</b><small>{{ _('Days between them at each temperature, counted from the last one.') }}</small></span>
+                  <span class="newdb-temps">
+                    {% for row in t.temps %}
+                      <label class="newdb-temp"><small>{{ row.temp }} °C</small>
+                        <input type="number" name="flip_{{ row.temp }}" value="{{ row.days }}" min="1" max="365" inputmode="numeric"
+                               aria-label="{{ questions[t.key] }} {{ row.temp }} °C"><small>{{ _('days') }}</small></label>
+                    {% endfor %}
+                  </span>
+                </div>
+              </div>
+            </section>
+
+          {% else %}
+            <input type="hidden" name="preset" value="{{ t.key }}">
+            <input type="hidden" name="features_sent" value="1">
+            <section class="newdb-sec">
+              <div class="newdb-sec-head"><h3>{{ _('What it does') }}</h3><small data-count></small></div>
+              <div class="newdb-chips">
+                {% for f in t.features %}{{ chip('features', f.key, feature_names.get(f.key, f.key), f.on, f.label|tr) }}{% endfor %}
+              </div>
+            </section>
+          {% endif %}
+        </form>
+      {% endfor %}{% endfor %}
+
+      {# The name and who it is for, joined to the form picked (form=). #}
+      <section class="newdb-name" data-name-step>
+        <label class="field-label">{{ _('Name') }}
+          <input name="label" required maxlength="120" value="{{ typed_label }}" data-label autocomplete="off">
+        </label>
+        {% include "lab/_audience_field.html" %}
+        <button type="submit" class="btn btn-primary btn-lg newdb-go" data-create>{{ icon('check') }} {{ _('Create database') }}</button>
+      </section>
+    </aside>
+  </div>
+</div>
+{% endblock %}
+
+{% block body_end %}
+<script nonce="{{ csp_nonce() }}">
+  (function () {
+    const root = document.querySelector('[data-newdb]');
+    if (!root) return;
+    const nameStep = root.querySelector('[data-name-step]');
+    const labelInput = nameStep.querySelector('[data-label]');
+    const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, k) => (k in values ? values[k] : ''));
+    const about = (n) => {
+      if (n >= 365) {
+        const years = Math.round(n / 36.5) / 10;
+        return fill(root.dataset.years, { n: String(years).replace(/\.0$/, '') });
+      }
+      return fill(root.dataset.months, { n: Math.max(1, Math.round(n / 30.4)) });
+    };
+    let current = null;
+
+    // What the panel says follows its switches: the count, and only the
+    // questions whose features are on, with a note on what would add more.
+    function refresh(panel) {
+      const boxes = Array.from(panel.querySelectorAll('.newdb-chip input[type="checkbox"]'));
+      const on = new Set(boxes.filter((b) => b.checked).map((b) => b.value));
+      const count = panel.querySelector('[data-count]');
+      if (count) count.textContent = fill(root.dataset.countText, { n: on.size });
+      const missing = [];
+      panel.querySelectorAll('.newdb-q[data-needs]').forEach((q) => {
+        const needs = q.dataset.needs.split(' ').filter(Boolean);
+        const off = needs.filter((k) => !on.has(k));
+        q.hidden = off.length > 0;
+        q.querySelectorAll('input').forEach((input) => { input.disabled = q.hidden; });
+        if (off.length && on.has('schedule')) off.forEach((k) => { if (!missing.includes(k)) missing.push(k); });
+        const n = Number(q.querySelector('input[type="number"]')?.value || 0);
+        const hint = q.querySelector('[data-hint-text]');
+        if (hint) hint.textContent = fill(q.dataset.hint, { n, age: about(n) });
+      });
+      const noteSchedule = panel.querySelector('[data-note-schedule]');
+      if (noteSchedule) noteSchedule.hidden = on.has('schedule');
+      const noteMore = panel.querySelector('[data-note-more]');
+      if (noteMore) {
+        const asks = Array.from(panel.querySelectorAll('.newdb-q[data-needs]'))
+          .filter((q) => q.dataset.needs.split(' ').some((k) => missing.includes(k))).length;
+        const names = missing.map((k) => {
+          const box = boxes.find((b) => b.value === k);
+          return '“' + (box ? box.closest('label').querySelector('[data-chip-label]').textContent.trim() : k) + '”';
+        }).join(', ');
+        noteMore.hidden = !on.has('schedule') || !asks;
+        noteMore.textContent = fill(asks === 1 ? noteMore.dataset.one : noteMore.dataset.many, { names, n: asks });
+      }
+    }
+
+    function pick(id, keepName) {
+      const panel = root.querySelector('[data-panel="' + CSS.escape(id) + '"]');
+      if (!panel) return;
+      const was = current;
+      root.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p !== panel; });
+      root.querySelectorAll('[data-pick]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.pick === id ? 'true' : 'false'));
+      // The name follows the template until someone types one of their own.
+      const typed = labelInput.value.trim();
+      if (!keepName && (!typed || (was && typed === was.dataset.defaultLabel))) labelInput.value = panel.dataset.defaultLabel;
+      if (!labelInput.value.trim()) labelInput.value = panel.dataset.defaultLabel;
+      nameStep.hidden = panel.dataset.kind === 'builtin';
+      nameStep.querySelectorAll('input, button, select').forEach((el) => el.setAttribute('form', panel.id));
+      current = panel;
+      refresh(panel);
+      const url = new URL(window.location.href);
+      ['preset', 'kind', 'inventory', 'tab'].forEach((k) => url.searchParams.delete(k));
+      const [kind, key] = id.split(':');
+      if (kind === 'organism') url.searchParams.set('preset', key);
+      else if (kind === 'stock') url.searchParams.set('kind', key);
+      else if (kind === 'inventory') url.searchParams.set('inventory', key);
+      else url.searchParams.set('tab', panel.closest('.newdb').querySelector('.seg-item.is-active')?.dataset.tab || 'animals');
+      history.replaceState(history.state, '', url);
+    }
+
+    root.querySelectorAll('[data-tab]').forEach((button) => button.addEventListener('click', () => {
+      const tab = button.dataset.tab;
+      root.querySelectorAll('[data-tab]').forEach((b) => {
+        const on = b === button;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      root.querySelectorAll('[data-tab-panel]').forEach((p) => { p.hidden = p.dataset.tabPanel !== tab; });
+      const first = root.querySelector('[data-tab-panel="' + tab + '"] [data-pick]');
+      if (first) pick(first.dataset.pick);
+    }));
+    root.querySelectorAll('[data-pick]').forEach((button) => button.addEventListener('click', () => pick(button.dataset.pick)));
+
+    root.addEventListener('click', (event) => {
+      // A feature every database has can't be switched off.
+      const core = event.target.closest('.newdb-chip input[data-core]');
+      if (core) { event.preventDefault(); return; }
+      const step = event.target.closest('[data-step]');
+      if (!step) return;
+      const input = step.parentElement.querySelector('input');
+      const v = Number(input.value) || 1;
+      const by = v >= 180 ? 30 : (v >= 60 ? 7 : 1);
+      input.value = Math.max(1, Math.min(3650, v + by * Number(step.dataset.step)));
+      refresh(step.closest('[data-panel]'));
+    });
+    root.addEventListener('change', (event) => {
+      const box = event.target.closest('.newdb-chip input');
+      // Switching one on switches on what it needs (rack positions need housing).
+      if (box && box.checked && box.dataset.requires) {
+        box.dataset.requires.split(' ').forEach((k) => {
+          const need = box.closest('form').querySelector('.newdb-chip input[value="' + CSS.escape(k) + '"]');
+          if (need) need.checked = true;
+        });
+      }
+      const panel = event.target.closest('[data-panel]');
+      if (panel) refresh(panel);
+    });
+    root.addEventListener('input', (event) => {
+      if (event.target.matches('.newdb-q input')) refresh(event.target.closest('[data-panel]'));
+    });
+    // A database named as its template takes the template's plural too.
+    nameStep.querySelector('[data-create]').addEventListener('click', () => {
+      const plural = current && current.querySelector('[data-plural]');
+      if (plural) {
+        const typed = labelInput.value.trim();
+        plural.value = typed === current.dataset.defaultLabel ? (current.dataset.defaultPlural || typed) : typed;
+      }
+    });
+
+    const start = root.querySelector('[data-panel]:not([hidden])') || root.querySelector('[data-panel]');
+    if (start) pick(start.dataset.panel, Boolean(labelInput.value.trim()));
+  })();
+</script>
+{% endblock %}

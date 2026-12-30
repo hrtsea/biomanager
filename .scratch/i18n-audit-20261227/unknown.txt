@@ -1,0 +1,799 @@
+DOE  | text | DOE 矩阵,仪表板（首页）,原料,反馈,回收站,对比结果
+EN  | text | DOE 矩阵,仪表板（首页）,原料,反馈,回收站,对比结果
+TT  | text | DOE 矩阵,仪表板（首页）,原料,反馈,回收站,对比结果
+TTLab Free  | title | DOE 矩阵,仪表板（首页）,原料,反馈,回收站,对比结果
+TTLab v1.16.20 (build 47p)  | title | DOE 矩阵,仪表板（首页）,原料,反馈,回收站,对比结果
+formvix.com  | text | DOE 矩阵,仪表板（首页）,原料,反馈,回收站,对比结果
+Daily Clarifying Shampoo  | text,title | DOE 矩阵,活动日志,稳定性与趋势,配方
+Contrast ratio  | text | DOE 矩阵,测试分析,测试方法
+Moisturizing Shampoo  | text | DOE 矩阵,稳定性与趋势,配方
+Sensory (vanilla)  | text | DOE 矩阵,测试分析,测试方法
+Viscosity  | text | 测试分析,测试方法,稳定性与趋势
+Viscosity (KU)  | text | DOE 矩阵,测试分析,测试方法
+White Mill Base (grind)  | text | DOE 矩阵,仪表板（首页）,配方
+pH  | text | DOE 矩阵,测试分析,测试方法
+API assay  | text | 测试分析,测试方法
+Active matter  | text | 测试分析,测试方法
+Aerobic plate count  | text | 测试分析,测试方法
+BYK  | text | 原料,设备
+Binder  | text | 原料,设备
+Brix  | text | 测试分析,测试方法
+Brookfield Viscometer (bench 3)  | text | 活动日志,设备
+CSV  | text | DOE 矩阵,活动日志
+Citrus Bloom Body Lotion  | text | DOE 矩阵,配方
+Citrus Bloom Fragrance Oil  | text | DOE 矩阵,配方
+Coating  | text,title | 设备,配方
+Disintegration  | text | 测试分析,测试方法
+Dissolution (30 min)  | text | 测试分析,测试方法
+Dry-to-touch  | text | 测试分析,测试方法
+Foam height (Ross–Miles)  | text | 测试分析,测试方法
+Foam height (cylinder)  | text | 测试分析,测试方法
+Fragrance  | text | 原料,配方
+Friability  | text | 测试分析,测试方法
+Glass transition (Tg, DSC)  | text | 测试分析,测试方法
+Gloss (60°)  | text | 测试分析,测试方法
+Hardness  | text | 测试分析,测试方法
+Heavy-Duty Degreaser  | text | DOE 矩阵,配方
+In-Can Preservative (BIT 20%)  | text | 原料,活动日志
+In-house  | text | 原料,测试方法
+Loop tack  | text | 测试分析,测试方法
+Mechanical  | text,title | 测试方法,设备
+Microbial (TVC)  | text | 测试分析,测试方法
+Niacinamide assay  | text | 测试分析,测试方法
+PNG  | text | 对比结果,稳定性与趋势
+Pearly  | text | DOE 矩阵,测试分析
+Peel (180°, paper)  | text | 测试分析,测试方法
+Phenoxyethanol  | text | 原料,活动日志
+Pot life (100 g, 23 °C)  | text | 测试分析,测试方法
+Protein assay  | text | 测试分析,测试方法
+Scrub resistance  | text | 测试分析,测试方法
+Shampoo  | text | 稳定性与趋势,配方
+Shear (hold)  | text | 测试分析,测试方法
+Shore D hardness  | text | 测试分析,测试方法
+Solids (NV)  | text | 测试分析,测试方法
+TTLab  | text | 仪表板（首页）,反馈
+Taber abrasion (CS-17)  | text | 测试分析,测试方法
+Thermal  | text,title | 测试方法,设备
+Yellow  | text | DOE 矩阵,测试分析
+% change  | text | 稳定性与趋势
++54.8 cP/month  | text | 稳定性与趋势
+1 info  | text | 稳定性与趋势
+1 ingredient  | text | 原料
+1260 Infinity II  | text | 设备
+18 pts  | text | 稳定性与趋势
+2 ingredients  | text | 原料
+2-EHA / BA / AA  | title | 原料
+3 ingredients  | text | 原料
+4 ingredients  | text | 原料
+5 ingredients  | text | 原料
+6 ingredients  | text | 原料
+60° Glossmeter  | text | 设备
+708-DS  | text | 设备
+83.4 mL weight-per-gallon cup  | text | 设备
+9 ingredients  | text | 原料
+916 Ti-Touch  | text | 设备
+95% CI band  | text | 稳定性与趋势
+>= Good  | text | 测试方法
+ADH-ANL-01  | text | 设备
+ADH-COA-01  | text | 设备
+ADH-MEC-01  | text | 设备
+ADH-MIX-01  | text | 设备
+ADH-THM-01  | text | 设备
+ADM  | text | 原料
+AMETEK  | text | 设备
+AN  | text | 设备
+AOAC 990.12  | text | 测试方法
+API assay (%)  | text | DOE 矩阵
+API-XR (active pharmaceutical ingredient)  | text | 原料
+API-XR (active pharmaceutical ingredient) (%)  | text | DOE 矩阵
+API-XR_CoA_lot-API2601.pdf  | text | 文档
+API-XR_SDS.pdf  | text | 文档
+ASE Thickener (30%)  | text | 原料
+ASE Thickener (30%) (%)  | text | DOE 矩阵
+ASTM D1173  | text | 测试方法
+ASTM D1475  | text | 测试方法
+ASTM D1640  | text | 测试方法
+ASTM D2240  | text | 测试方法
+ASTM D2471  | text | 测试方法
+ASTM D2486  | text | 测试方法
+ASTM D2805  | text | 测试方法
+ASTM D4060  | text | 测试方法
+ASTM D523  | text | 测试方法
+ASTM D562  | text | 测试方法
+ASTM E1356 (DSC)  | text | 测试方法
+About Stability & Trends  | aria-label | 稳定性与趋势
+Accelerator  | text | 原料
+Acrylic Emulsion (PSA base, 55%)  | text | 原料
+Acrylic Emulsion (PSA base, 55%) (%)  | text | DOE 矩阵
+Acrylic Latex Binder (50% NV)  | text | 原料
+Acrylic Latex Binder (50% NV) (%)  | text | DOE 矩阵
+Active Ingredient  | text | 原料
+Active matter (%)  | text | DOE 矩阵
+Added last 7 days  | text | 文档
+Adhesive  | text | 配方
+Aerobic plate count (CFU/mL)  | text | DOE 矩阵
+Agilent  | text | 设备
+Aisha Karim  | text | 项目
+Ammonia Solution (25%)  | text | 原料
+Ammonia Solution (25%) (%)  | text | DOE 矩阵
+Analytical  | text,title | 设备
+Antioxidant  | text | 原料
+Ashland  | text | 原料
+Atago  | text | 设备
+Attached Documents  | text | 文档
+Aurum Pharma Chem  | text | 原料
+Automatic Titrator  | text | 设备
+BASF  | text | 原料
+BIT_preservative_SDS.pdf  | text | 文档
+BYK-Gardner spectro-guide  | text | 设备
+Barium Sulfate (blanc fixe)  | text | 原料
+Barium Sulfate (blanc fixe) (%)  | text | DOE 矩阵
+Bench Coater / Drawdown  | text | 设备
+Benchtop pH Meter  | text | 设备
+Benzalkonium Chloride (50%)  | text | 原料
+Benzalkonium Chloride (50%) (%)  | text | DOE 矩阵
+Benzisothiazolinone (preservative)  | text | 原料
+Benzisothiazolinone (preservative) (%)  | text | DOE 矩阵
+Benzyl Alcohol (plasticizer)  | text | 原料
+Benzyl Alcohol (plasticizer) (%)  | text | DOE 矩阵
+Beverage  | text | 配方
+Beverage QC  | text | 测试面板
+Biocide  | text | 原料
+Blending  | text,title | 设备
+Bloomage  | text | 原料
+Brenntag  | text | 原料
+Brix (°Bx)  | text | DOE 矩阵
+Brookfield  | text | 设备
+Brookfield DV2T  | text | 测试方法
+Brookfield Viscometer  | text | 设备
+Brookfield Viscometer (bench 2)  | text | 设备
+Builder  | text | 原料
+Bulking Agent  | text | 原料
+Bunge  | text | 原料
+Butyl Glycol (2-butoxyethanol)  | text | 原料
+Butyl Glycol (2-butoxyethanol) (%)  | text | DOE 矩阵
+Büchi  | text | 设备
+C12–C14 Alkyl Glycidyl Ether  | text | 原料
+C12–C14 Alkyl Glycidyl Ether (%)  | text | DOE 矩阵
+CFU/g  | text | 测试方法
+CFU/mL  | text | 测试方法
+CLN-ANL-01  | text | 设备
+CLN-MIX-01  | text | 设备
+CLN-SRF-01  | text | 设备
+COA  | text | 文档
+COS-ANL-01  | text | 设备
+COS-ANL-02  | text | 设备
+COS-MIC-01  | text | 设备
+COS-MIX-01  | text | 设备
+COS-STB-01  | text | 设备
+COS-STB-02  | text | 设备
+COS-VIS-01  | text | 设备
+CP Kelco  | text | 原料
+Calcium Carbonate (ground, 3µm)  | text | 原料
+Calcium Carbonate (ground, 3µm) (%)  | text | DOE 矩阵
+Cane Sugar (sucrose)  | text | 原料
+Cane Sugar (sucrose) (%)  | text | DOE 矩阵
+Cargill  | text | 原料
+Carrageenan (kappa)  | text | 原料
+Carrageenan (kappa) (%)  | text | DOE 矩阵
+Cellulose ether  | title | 原料
+Centella Asiatica Extract  | text | 原料
+Centella Asiatica Extract (%)  | text | DOE 矩阵
+Chelating Agent  | text | 原料
+Chemours  | text | 原料
+Chromium Oxide Green  | text | 原料
+Chromium Oxide Green (%)  | text | DOE 矩阵
+Citric Acid  | text | 原料
+Citric Acid (%)  | text | DOE 矩阵
+Citric Acid (anhydrous)  | text | 原料
+Citric Acid (anhydrous) (%)  | text | DOE 矩阵
+Citric Acid (food)  | text | 原料
+Citric Acid (food) (%)  | text | DOE 矩阵
+Citrus Bloom Accord CB-7  | text | 原料
+Citrus Bloom Accord CB-7 (%)  | text | DOE 矩阵
+Citrus Fragrance  | text | 原料
+Citrus Fragrance (%)  | text | DOE 矩阵
+Citrus-Bloom-Accord-CB-7_Allergen-Declaration.pdf  | text | 文档
+Citrus-Bloom-Accord-CB-7_IFRA-Certificate-51.pdf  | text | 文档
+Clariant  | text | 原料
+Cleaner  | text | 配方
+Cleaner QC  | text | 测试面板
+Clear, pale yellow  | text | DOE 矩阵
+Clear, pale y…  | text | 测试分析
+Coalescent (Texanol)  | text | 原料
+Coalescent (Texanol) (%)  | text | DOE 矩阵
+Coalescing Aid  | text | 原料
+Coatings  | text | 原料
+Cocamide MEA  | text | 原料
+Cocamide MEA (%)  | text | DOE 矩阵
+Cocamidopropyl Betaine (30%)  | text | 原料
+Cocamidopropyl Betaine (30%) (%)  | text | DOE 矩阵
+Collapse libraries  | aria-label | 文档
+Colorant  | text | 原料
+Compression  | text,title | 设备
+Conditioning Agent  | text | 原料
+Convection Oven  | text | 设备
+Cosmetic  | text | 原料
+Cost / kg (CNY)  | text | DOE 矩阵
+Cowles Disperser  | text | 设备
+Created Brightening Serum 5%  | text | 活动日志
+Created Daily Clarifying Shampoo  | text | 活动日志
+Created IR Tablet 250 mg  | text | 活动日志
+Croda  | text | 原料
+Croscarmellose Sodium  | text | 原料
+Croscarmellose Sodium (%)  | text | DOE 矩阵
+Cured film properties after 7 days at 23 °C / 50 % RH.  | text | 测试面板
+DFE Pharma  | text | 原料
+DMP-30 Accelerator  | text | 原料
+DMP-30 Accelerator (%)  | text | DOE 矩阵
+DRS 2000  | text | 设备
+DSC 250  | text | 设备
+DT3  | text | 设备
+DV-E  | text | 设备
+DV2T  | text | 设备
+Daily Clarifying  | text | 稳定性与趋势
+Daily Clarifying Shampoo:  | text | 稳定性与趋势
+Dana Okafor  | text | 项目
+Defoamer  | text | 原料
+Density Cup (ASTM D1475)  | text | 设备
+Differential Scanning Calorimeter (DSC)  | text | 设备
+Digital Refractometer  | text | 设备
+Dipotassium Phosphate  | text | 原料
+Dipotassium Phosphate (%)  | text | DOE 矩阵
+Dipropylene Glycol (fragrance grade)  | text | 原料
+Dipropylene Glycol (fragrance grade) (%)  | text | DOE 矩阵
+Dipropylene-Glycol_Allergen-Declaration.pdf  | text | 文档
+Dipropylene-Glycol_IFRA-Certificate-51.pdf  | text | 文档
+Disintegrant  | text | 原料
+Disintegration (min)  | text | DOE 矩阵
+Disintegration Tester  | text | 设备
+Disodium EDTA  | text | 原料
+Disodium EDTA (%)  | text | DOE 矩阵
+Dispermat LC  | text | 设备
+Dispersant  | text | 原料
+Dissolution  | text,title | 设备
+Dissolution (30 min) (%)  | text | DOE 矩阵
+Dissolution Apparatus II  | text | 设备
+Dow  | text | 原料
+Dr. Sarah Chen  | text | 项目
+Dry-to-touch (min)  | text | DOE 矩阵
+DuPont  | text | 原料
+EPX-MEC-01  | text | 设备
+EPX-MEC-02  | text | 设备
+EPX-THM-01  | text | 设备
+EQP-0001  | text | 设备
+EQP-0002  | text | 设备
+EQP-0003  | text | 设备
+EQP-0004  | text | 设备
+EQP-0005  | text | 设备
+EQP-0006  | text | 设备
+EQP-0007  | text | 设备
+EQP-0008  | text | 设备
+EQP-0009  | text | 设备
+EQP-0010  | text | 设备
+EQP-0011  | text | 设备
+EQP-0012  | text | 设备
+EQP-0013  | text | 设备
+EQP-0014  | text | 设备
+EQP-0015  | text | 设备
+EQP-0016  | text | 设备
+EQP-0017  | text | 设备
+EQP-0018  | text | 设备
+EQP-0019  | text | 设备
+EQP-0020  | text | 设备
+EQP-0021  | text | 设备
+EQP-0022  | text | 设备
+EQP-0023  | text | 设备
+EQP-0024  | text | 设备
+EQP-0025  | text | 设备
+EQP-0026  | text | 设备
+EQP-0027  | text | 设备
+EQP-0028  | text | 设备
+EQP-0029  | text | 设备
+EQP-0030  | text | 设备
+EQP-0031  | text | 设备
+EQP-0032  | text | 设备
+EQP-0033  | text | 设备
+EQP-0034  | text | 设备
+EQP-0035  | text | 设备
+EQP-0036  | text | 设备
+EQP-0037  | text | 设备
+EQP-0038  | text | 设备
+EQP-0039  | text | 设备
+EQP-0040  | text | 设备
+EQP-0041  | text | 设备
+Eastman  | text | 原料
+Elapsed  | text | 稳定性与趋势
+Emulsifier  | text | 原料
+Epoxy hardener  | text | 原料
+Epoxy resin  | text | 原料
+Epoxy resin|Binder  | text | 原料
+Ethylhexylglycerin  | text | 原料
+Ethylhexylglycerin (%)  | text | DOE 矩阵
+Evonik  | text | 原料
+FB-ANL-01  | text | 设备
+FB-ANL-02  | text | 设备
+FB-MIX-01  | text | 设备
+FB-PRC-01  | text | 设备
+FINAT FTM 1  | text | 测试方法
+FINAT FTM 8  | text | 测试方法
+FINAT FTM 9  | text | 测试方法
+FRAG  | text | 文档
+FT2  | text | 设备
+Fat source  | text | 原料
+Filler  | text | 原料
+Film Former  | text | 原料
+Film Former|Binder  | text | 原料
+Fine Fragrance: Citrus Bloom  | text | 项目
+Firmenich  | text | 原料
+FiveEasy  | text | 设备
+Flavor  | text | 原料
+Foam height (Ross–Miles) (mm)  | text | DOE 矩阵
+Foam height (cylinder) (mm)  | text | DOE 矩阵
+Food  | text | 原料
+Fragrance (cosmetic)  | text | 原料
+Fragrance (cosmetic) (%)  | text | DOE 矩阵
+Friability (%)  | text | DOE 矩阵
+Friability Tester  | text | 设备
+GT-5  | text | 设备
+GU  | text | 测试方法
+Gardco  | text | 设备
+Gel Timer  | text | 设备
+Givaudan  | text | 原料
+Glanbia  | text | 原料
+Glass transition (Tg, DSC) (°C)  | text | DOE 矩阵
+Gloss (60°) (GU)  | text | DOE 矩阵
+Glycerin  | text | 原料
+Glycerin (%)  | text | DOE 矩阵
+Glycosaminoglycan  | title | 原料
+HC-ANL-01  | text | 设备
+HC-ANL-02  | text | 设备
+HC-MIX-01  | text | 设备
+HC-VIS-01  | text | 设备
+HC-VIS-02  | text | 设备
+HC-VIS-03  | text | 设备
+HD3000  | text | 设备
+HLB 12  | title | 原料
+HLB 13  | title | 原料
+HLB 14  | title | 原料
+HLB 40  | title | 原料
+HPLC  | text | 测试方法
+HPLC (USP <621>)  | text | 测试方法
+HPLC (assay)  | text | 设备
+HV-5 (5 HP, VFD)  | text | 设备
+Hardness (kp)  | text | DOE 矩阵
+Hexion  | text | 原料
+High-Oleic Sunflower Oil  | text | 原料
+High-Oleic Sunflower Oil (%)  | text | DOE 矩阵
+High-Shear Inline Mixer  | text | 设备
+Hildebrand  | text | 设备
+Hockmeyer  | text | 设备
+Humectant  | text | 原料
+Hydroxyethyl Cellulose (thickener)  | text | 原料
+Hydroxyethyl Cellulose (thickener) (%)  | text | DOE 矩阵
+ICL  | text | 原料
+IKA  | text | 设备
+IN160  | text | 设备
+IOI  | text | 原料
+IOI Oleo  | text | 原料
+Imerys  | text | 原料
+In service  | text | 设备
+In-Can Preservative (BIT 20%) (%)  | text | DOE 矩阵
+In-house shake test  | text | 测试方法
+Interior Paint QC  | text | 测试面板
+Iron Oxide Yellow (synthetic)  | text | 原料
+Iron Oxide Yellow (synthetic) (%)  | text | DOE 矩阵
+Isophorone Diamine (IPDA)  | text | 原料
+Isophorone Diamine (IPDA) (%)  | text | DOE 矩阵
+JSON  | text | DOE 矩阵
+Jungbunzlauer  | text | 原料
+K-Control 626  | text | 设备
+KBF-720  | text | 设备
+KU  | text | 测试方法
+KU-3  | text | 设备
+KjelMaster K-375  | text | 设备
+Kjeldahl (AOAC 991.20)  | text | 测试方法
+Kjeldahl Protein Analyzer  | text | 设备
+Kraton  | text | 原料
+Krebs Viscometer  | text | 设备
+Lab Dissolver  | text | 设备
+Lab Homogeniser  | text | 设备
+Lactose Monohydrate (spray-dried)  | text | 原料
+Lactose Monohydrate (spray-dried) (%)  | text | DOE 矩阵
+Lanxess  | text | 原料
+Lavandin Oil Grosso  | text | 原料
+Lavandin Oil Grosso (%)  | text | DOE 矩阵
+Lavandin-Oil-Grosso_Allergen-Declaration.pdf  | text | 文档
+Lavandin-Oil-Grosso_IFRA-Certificate-51.pdf  | text | 文档
+Lena Vogt  | text | 项目
+Libraries  | aria-label,text | 文档
+Lightnin XJ  | text | 设备
+Linalool  | text | 原料
+Linalool (%)  | text | DOE 矩阵
+Linalool_IFRA-Certificate-51.pdf  | text | 文档
+Liquid  | text | 原料
+Liquid Epoxy Resin (BPA, EEW 187)  | text | 原料
+Liquid Epoxy Resin (BPA, EEW 187) (%)  | text | DOE 矩阵
+Lonza  | text | 原料
+Loop tack (N)  | text | DOE 矩阵
+Lotion  | text | 配方
+Lubricant  | text | 原料
+MA-3  | text | 稳定性与趋势
+MA-5  | text | 稳定性与趋势
+MIX  | text | 原料
+MX  | text | 设备
+Magnesium Stearate  | text | 原料
+Magnesium Stearate (%)  | text | DOE 矩阵
+Maltodextrin DE12  | text | 原料
+Maltodextrin DE12 (%)  | text | DOE 矩阵
+Marco Rossi  | text | 项目
+Memmert  | text | 设备
+Meridian Aroma Works  | text | 原料
+Metrohm  | text | 设备
+Mettler Toledo  | text | 设备
+Microbiological  | text | 测试方法
+Microbiological Incubator  | text | 设备
+Microbiology  | text,title | 设备
+Microcrystalline Cellulose (PH-102)  | text | 原料
+Microcrystalline Cellulose (PH-102) (%)  | text | DOE 矩阵
+Mineral-Oil Defoamer  | text | 原料
+Mineral-Oil Defoamer (%)  | text | DOE 矩阵
+Mixed pilot batch paint-w1  | text | 活动日志
+Mixed pilot batch paint-w2  | text | 活动日志
+Mixing & dispersion  | text,title | 设备
+Morton  | text | 原料
+MultiTest 50  | text | 设备
+Münzing  | text | 原料
+N/25mm  | text | 测试方法
+NF  | text | 原料
+Natural Vanilla Flavor  | text | 原料
+Natural Vanilla Flavor (%)  | text | DOE 矩阵
+Newest  | text | 对比结果
+Niacinamide (Vitamin B3)  | text | 原料
+Niacinamide (Vitamin B3) (%)  | text | DOE 矩阵
+Niacinamide_PC_CoA.pdf  | text | 文档
+Notebook notes  | text | 文档
+Nouryon  | text | 原料
+Olin  | text | 原料
+Opacifier  | text | 原料
+Opacity Meter  | text | 设备
+Optical  | text,title | 设备
+Optical & color  | text | 测试方法
+Out of service  | text | 设备
+Oven 1 h / 105°C  | text | 测试方法
+Owen Brooks  | text | 项目
+PAL-3  | text | 设备
+PARAM-0001  | text | 测试方法
+PARAM-0002  | text | 测试方法
+PARAM-0003  | text | 测试方法
+PARAM-0004  | text | 测试方法
+PARAM-0005  | text | 测试方法
+PARAM-0006  | text | 测试方法
+PARAM-0007  | text | 测试方法
+PARAM-0008  | text | 测试方法
+PARAM-0009  | text | 测试方法
+PARAM-0010  | text | 测试方法
+PARAM-0011  | text | 测试方法
+PARAM-0012  | text | 测试方法
+PARAM-0013  | text | 测试方法
+PARAM-0014  | text | 测试方法
+PARAM-0015  | text | 测试方法
+PARAM-0016  | text | 测试方法
+PARAM-0017  | text | 测试方法
+PARAM-0018  | text | 测试方法
+PARAM-0019  | text | 测试方法
+PARAM-0020  | text | 测试方法
+PARAM-0021  | text | 测试方法
+PARAM-0022  | text | 测试方法
+PARAM-0023  | text | 测试方法
+PARAM-0024  | text | 测试方法
+PARAM-0025  | text | 测试方法
+PARAM-0026  | text | 测试方法
+PARAM-0027  | text | 测试方法
+PARAM-0028  | text | 测试方法
+PARAM-0029  | text | 测试方法
+PARAM-0030  | text | 测试方法
+PARAM-0031  | text | 测试方法
+PDS  | text | 文档
+PK 8-qt  | text | 设备
+PNT-ANL-01  | text | 设备
+PNT-MEC-01  | text | 设备
+PNT-MIX-01  | text | 设备
+PNT-OPT-01  | text | 设备
+PNT-OPT-02  | text | 设备
+PNT-VIS-01  | text | 设备
+PNT-WTH-01  | text | 设备
+PSA QC  | text | 测试面板
+Paint  | text | 配方
+Pal-GHK  | title | 原料
+Palmitoyl Tripeptide-1 (5% sol.)  | text | 原料
+Palmitoyl Tripeptide-1 (5% sol.) (%)  | text | DOE 矩阵
+Palmitoyl_Tripeptide-1_CoA.pdf  | text | 文档
+Patterson-Kelley  | text | 设备
+Peel (180°, paper) (N/25mm)  | text | DOE 矩阵
+Peel/Tack Tester  | text | 设备
+Pentylene Glycol  | text | 原料
+Pentylene Glycol (%)  | text | DOE 矩阵
+Performance & aging  | text | 测试方法
+Peter Greven  | text | 原料
+PharmaCosmetic  | text | 原料
+Phenoxyethanol (%)  | text | DOE 矩阵
+Phenoxyethanol + Ethylhexylglycerin  | text | 原料
+Phenoxyethanol + Ethylhexylglycerin (%)  | text | DOE 矩阵
+Phenoxyethanol_SDS.pdf  | text | 文档
+Phipps & Bird  | text | 设备
+Physical & composition  | text | 测试方法
+Piccola B  | text | 设备
+Pick tests (  | text | 对比结果
+Pigment  | text | 原料
+Pigment|Filler  | text | 原料
+Pigment|Opacifier  | text | 原料
+Pinned NV, P:B ratio, Cost/kg to summary  | text | 活动日志
+Plasticizer  | text | 原料
+Plasticizer|Accelerator  | text | 原料
+Polyquaternium-10  | text | 原料
+Polyquaternium-10 (%)  | text | DOE 矩阵
+Polysaccharide  | title | 原料
+Pot life (100 g, 23 °C) (min)  | text | DOE 矩阵
+Powder  | text | 原料
+Preservative  | text | 原料
+Priya Nair  | text | 项目
+Priya Natarajan  | text | 项目
+Processing  | text,title | 设备
+Project: any  | placeholder | 稳定性与趋势
+Propeller Mixer  | text | 设备
+Protein assay (g/100g)  | text | DOE 矩阵
+Provital  | text | 原料
+Purified  | text | 原料
+Q-Lab  | text | 设备
+QUV Accelerated Weathering  | text | 设备
+QUV/spray  | text | 设备
+RK PrintCoat  | text | 设备
+RM-100  | text | 设备
+RX-BLD-01  | text | 设备
+RX-CMP-01  | text | 设备
+RX-DIS-01  | text | 设备
+RX-DIS-02  | text | 设备
+RX-MEC-01  | text | 设备
+RX-MEC-02  | text | 设备
+Reactive diluent  | text | 原料
+Refractometer  | text | 测试方法
+Release + 25/40 °C stability panel for leave-on serum.  | text | 测试面板
+Release + ICH stability panel for IR tablets.  | text | 测试面板
+Release + aging panel for waterborne PSAs.  | text | 测试面板
+Release + ambient shelf-life panel for RTD protein shake.  | text | 测试面板
+Release + stability panel for interior latex paint.  | text | 测试面板
+Release + stability panel for rinse-off shampoo.  | text | 测试面板
+Release + storage-stability panel for liquid cleaners.  | text | 测试面板
+Rheology  | text,title | 设备
+Rheology Modifier  | text | 原料
+Rhoplex_acrylic_binder_PDS.pdf  | text | 文档
+Riva  | text | 设备
+Rosin ester  | title | 原料
+Ross–Miles Foam Column  | text | 设备
+Rotary Tablet Press  | text | 设备
+Rotational Rheometer  | text | 设备
+SDS  | text | 文档
+SPX  | text | 设备
+Sachtleben  | text | 原料
+Sage tint QC  | text,title | 对比结果
+Salt (NaCl)  | text | 原料
+Salt (NaCl) (%)  | text | DOE 矩阵
+Schülke  | text | 原料
+Scrub Abrasion Tester  | text | 设备
+Scrub resistance (cycles)  | text | DOE 矩阵
+Search, or a query: type == COA AND expires_in < 60  | title | 文档
+Select 1+ tests to render the plot.  | text | 对比结果
+Sensory  | text | 测试方法
+Sensory panel  | text | 测试方法
+Serum  | text | 配方
+SevenCompact  | text | 设备
+Shampoo QC  | text | 测试面板
+Shear (hold) (min)  | text | DOE 矩阵
+Shore D Durometer  | text | 设备
+Shore D hardness (D)  | text | DOE 矩阵
+Show one project  | aria-label | 稳定性与趋势
+Silverson  | text | 设备
+Silverson AX5  | text | 设备
+Skincare Serum QC  | text | 测试面板
+Slight yellow…  | text | 测试分析
+Slightly hazy  | text | 测试分析
+Sodium Chloride  | text | 原料
+Sodium Chloride (%)  | text | DOE 矩阵
+Sodium Citrate  | text | 原料
+Sodium Citrate (%)  | text | DOE 矩阵
+Sodium Hyaluronate (LMW)  | text | 原料
+Sodium Hyaluronate (LMW) (%)  | text | DOE 矩阵
+Sodium Laureth Sulfate (70%)  | text | 原料
+Sodium Laureth Sulfate (70%) (%)  | text | DOE 矩阵
+Sodium Polyacrylate Dispersant  | text | 原料
+Sodium Polyacrylate Dispersant (%)  | text | DOE 矩阵
+Solid  | text | 原料
+Solids (NV) (%)  | text | DOE 矩阵
+Solvay  | text | 原料
+Solvent  | text | 原料
+Sotax  | text | 设备
+Soy Lecithin  | text | 原料
+Soy Lecithin (%)  | text | DOE 矩阵
+Stability Chamber 25°C/60%RH  | text | 设备
+Stability Chamber 40°C/75%RH  | text | 设备
+Stabilizer  | text | 原料
+Stable Micro Systems  | text | 设备
+Stepan  | text | 原料
+Styrene-acrylic  | title | 原料
+Sub-formula  | text | 配方
+Sucralose  | text | 原料
+Sucralose (%)  | text | DOE 矩阵
+Surface  | text,title | 设备
+Surfactant  | text | 原料
+Sweep/Anchor Mixer  | text | 设备
+Sweetener  | text | 原料
+Symrise  | text | 原料
+TA Instruments  | text | 设备
+TA.XTplus  | text | 设备
+TMPL-0001  | text | 测试面板
+TMPL-0002  | text | 测试面板
+TMPL-0003  | text | 测试面板
+TMPL-0004  | text | 测试面板
+TMPL-0005  | text | 测试面板
+TMPL-0006  | text | 测试面板
+TMPL-0007  | text | 测试面板
+TMPL-0008  | text | 测试面板
+TMPL-0009  | text | 测试面板
+Taber Abraser  | text | 设备
+Taber Industries  | text | 设备
+Taber abrasion (CS-17) (mg / 1000 cycles)  | text | DOE 矩阵
+Tablet  | text | 配方
+Tablet Hardness Tester  | text | 设备
+Tablet QC  | text | 测试面板
+Tackifier  | text | 原料
+Tackifier Dispersion (rosin ester, 50%)  | text | 原料
+Tackifier Dispersion (rosin ester, 50%) (%)  | text | DOE 矩阵
+Tate & Lyle  | text | 原料
+Tech  | text | 原料
+Techne  | text | 设备
+Technical  | text | 原料
+Tetra Pak  | text | 设备
+Thickener  | text | 原料
+Thor  | text | 原料
+TiO2_R-706_CoA_lot-A47.pdf  | text | 文档
+TiO2_R-706_SDS.pdf  | text | 文档
+Titanium Dioxide (rutile, R-706)  | text | 原料
+Titanium Dioxide (rutile, R-706) (%)  | text | DOE 矩阵
+Titration  | text | 测试方法
+Tocopherol (Vitamin E)  | text | 原料
+Tocopherol (Vitamin E) (%)  | text | DOE 矩阵
+UF110  | text | 设备
+UHT / Aseptic Unit  | text | 设备
+US$0.01 / kg  | text | 原料
+US$0.02 / kg  | text | 原料
+US$0.22 / kg  | text | 原料
+US$0.30 / kg  | text | 原料
+US$0.60 / kg  | text | 原料
+US$0.80 / kg  | text | 原料
+US$0.90 / kg  | text | 原料
+US$1.10 / kg  | text | 原料
+US$1.20 / kg  | text | 原料
+US$1.40 / kg  | text | 原料
+US$1.50 / kg  | text | 原料
+US$1.60 / kg  | text | 原料
+US$1.70 / kg  | text | 原料
+US$1.80 / kg  | text | 原料
+US$1.90 / kg  | text | 原料
+US$11.00 / kg  | text | 原料
+US$12.00 / kg  | text | 原料
+US$14.00 / kg  | text | 原料
+US$140.00 / kg  | text | 原料
+US$2.00 / kg  | text | 原料
+US$2.10 / kg  | text | 原料
+US$2.20 / kg  | text | 原料
+US$2.30 / kg  | text | 原料
+US$2.40 / kg  | text | 原料
+US$2.50 / kg  | text | 原料
+US$2.80 / kg  | text | 原料
+US$2.90 / kg  | text | 原料
+US$22.00 / kg  | text | 原料
+US$240.00 / kg  | text | 原料
+US$25.00 / kg  | text | 原料
+US$28.00 / kg  | text | 原料
+US$3.10 / kg  | text | 原料
+US$3.40 / kg  | text | 原料
+US$3.50 / kg  | text | 原料
+US$3.60 / kg  | text | 原料
+US$3.85 / kg  | text | 原料
+US$320.00 / kg  | text | 原料
+US$38.00 / kg  | text | 原料
+US$4.00 / kg  | text | 原料
+US$4.10 / kg  | text | 原料
+US$4.20 / kg  | text | 原料
+US$480.00 / kg  | text | 原料
+US$5.00 / kg  | text | 原料
+US$54.00 / kg  | text | 原料
+US$6.00 / kg  | text | 原料
+US$6.20 / kg  | text | 原料
+US$6.80 / kg  | text | 原料
+US$60.00 / kg  | text | 原料
+US$65.00 / kg  | text | 原料
+US$7.50 / kg  | text | 原料
+US$8.00 / kg  | text | 原料
+US$8.50 / kg  | text | 原料
+US$9.00 / kg  | text | 原料
+US$9.50 / kg  | text | 原料
+US$95.00 / kg  | text | 原料
+US$96.00 / kg  | text | 原料
+USP  | text | 原料
+USP <1216>  | text | 测试方法
+USP <1217>  | text | 测试方法
+USP <61>  | text | 测试方法
+USP <701>  | text | 测试方法
+USP <711> App. II  | text | 测试方法
+V-Blender  | text | 设备
+VMA-Getzmann  | text | 设备
+VTIS pilot  | text | 设备
+Value tier QC  | text,title | 对比结果
+Viscosity (cP)  | text | DOE 矩阵
+Viscosity Reference Check  | text | 测试面板
+Visual inspection vs. retain  | text | 测试方法
+WPC80_CoA_lot-WP331.pdf  | text | 文档
+Water  | text | 原料
+Water (%)  | text | DOE 矩阵
+Water (Aqua)  | text | 原料
+Water (Aqua) (%)  | text | DOE 矩阵
+Water (DI)  | text | 原料
+Water (DI) (%)  | text | DOE 矩阵
+Weathering  | text,title | 设备
+Wetting Agent (nonionic)  | text | 原料
+Wetting Agent (nonionic) (%)  | text | DOE 矩阵
+Whey Protein Concentrate (WPC80)  | text | 原料
+Whey Protein Concentrate (WPC80) (%)  | text | DOE 矩阵
+White Musk Accord WM-2  | text | 原料
+White Musk Accord WM-2 (%)  | text | DOE 矩阵
+White-Musk-Accord-WM-2_Allergen-Declaration.pdf  | text | 文档
+White-Musk-Accord-WM-2_IFRA-Certificate-51.pdf  | text | 文档
+Xanthan Gum  | text | 原料
+Xanthan Gum (%)  | text | DOE 矩阵
+Zotlab.cn  | text | 反馈
+cP  | text | 测试方法
+cycles  | text | 测试方法
+formula rows  | text | DOE 矩阵
+formulation ×  | text | 稳定性与趋势
+g/mL  | text | 测试方法
+kp  | text | 测试方法
+lg  | text | 稳定性与趋势
+md  | text | 稳定性与趋势
+mg / 1000 cycles  | text | 测试方法
+micro-TRI-gloss  | text | 设备
+mm  | text | 测试方法
+name@example.com  | placeholder | 反馈
+pH Adjuster  | text | 原料
+pH Meter  | text | 设备
+parameter ·  | text | 稳定性与趋势
+sm  | text | 稳定性与趋势
+support@  | text | 反馈
+¥0.654 / kg  | text | 配方
+¥10.38 / kg  | text | 配方
+¥10.88 / kg  | text | 配方
+¥11.94 / kg  | text | 配方
+¥118.21 / kg  | text | 配方
+¥12.38 / kg  | text | 配方
+¥13.90 / kg  | text | 配方
+¥14.53 / kg  | text | 配方
+¥2.09 / kg  | text | 配方
+¥20.59 / kg  | text | 配方
+¥23.55 / kg  | text | 配方
+¥23.68 / kg  | text | 配方
+¥23.81 / kg  | text | 配方
+¥23.94 / kg  | text | 配方
+¥24.06 / kg  | text | 配方
+¥3.30 / kg  | text | 配方
+¥36.96 / kg  | text | 配方
+¥419.41 / kg  | text | 配方
+¥463.26 / kg  | text | 配方
+¥5.78 / kg  | text | 配方
+¥5.83 / kg  | text | 配方
+¥6.55 / kg  | text | 配方
+¥657.01 / kg  | text | 配方
+¥8.17 / kg  | text | 配方
+°Bx  | text | 测试方法
+▣ Fine Fragrance: Citrus Bloom  | text | 配方
+✦ What's in Pro?  | text | 库存

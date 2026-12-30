@@ -1,0 +1,1897 @@
+[2026-12-30 13:24:56,410] WARNING in security: No accounts yet. Create the first admin at /register with setup code 0143-6e8e-bf47 (also saved in C:\Users\steven\AppData\Local\Temp\biomanager-tests-3aa85h70\setup-code).
+Exception in thread Thread-4 (_readerthread):
+Traceback (most recent call last):
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\subprocess.py", line 1599, in _readerthread
+    buffer.append(fh.read())
+                  ^^^^^^^^^
+  File "<frozen codecs>", line 322, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xb2 in position 6: invalid start byte
+803 test classes in 4 processes
+[2026-12-30 13:25:24,886] WARNING in security: No accounts yet. Create the first admin at /register with setup code bbdb-244f-fce6 (also saved in C:\Users\steven\AppData\Local\Temp\biomanager-tests-b316aca7\setup-code).
+[2026-12-30 13:25:24,902] WARNING in security: No accounts yet. Create the first admin at /register with setup code 31f7-ec09-e233 (also saved in C:\Users\steven\AppData\Local\Temp\biomanager-tests-bnyb2iix\setup-code).
+[2026-12-30 13:25:25,104] WARNING in security: No accounts yet. Create the first admin at /register with setup code 36b1-41fd-7ddc (also saved in C:\Users\steven\AppData\Local\Temp\biomanager-tests-cz2mqpi_\setup-code).
+[2026-12-30 13:25:25,377] WARNING in security: No accounts yet. Create the first admin at /register with setup code a506-eecc-94f9 (also saved in C:\Users\steven\AppData\Local\Temp\biomanager-tests-z33iw7cz\setup-code).
+[2026-12-30 13:25:28,626] ERROR in app: database unavailable on /colony: database is locked
+[2026-12-30 13:25:28,645] ERROR in app: database unavailable on /colony: database is locked
+  [1/803] tests.test_cages.CageUpdateTests: 22 tests, ok (5.3 s)
+  [2/803] tests.test_notebook.ZoteroTests: 21 tests, ok (9.6 s)
+  [3/803] tests.test_inventory.BoxTests: 19 tests, ok (5.2 s)
+  [4/803] tests.test_server_setup.Wizard: 20 tests, FAILED 3 (12.6 s)
+  [5/803] tests.test_mice.MouseBatchEditTests: 19 tests, ok (3.5 s)
+  [6/803] tests.test_inventory.BulkTests: 19 tests, ok (9.4 s)
+  [7/803] tests.test_sheet_import.Importing: 30 tests, ok (27.1 s)
+  [8/803] tests.test_ai_scenarios.test_injection_lot__Lots: 17 tests, ok (9.1 s)
+  [9/803] tests.test_injection_lot.Lots: 17 tests, ok (9.8 s)
+  [10/803] tests.test_plants.SeedLots: 17 tests, ok (10.0 s)
+  [11/803] tests.test_admin.RackHandOverPage: 16 tests, ok (10.5 s)
+  [12/803] tests.test_zebrafish.LineTests: 16 tests, ok (4.2 s)
+  [13/803] tests.test_colony_tabs.BatchMiceTests: 15 tests, ok (1.7 s)
+  [14/803] tests.test_organisms.GenotypingTests: 16 tests, ok (10.4 s)
+  [15/803] tests.test_chemicals.ChemicalTests: 15 tests, ok (4.1 s)
+  [16/803] tests.test_inventory.ItemPermissionTests: 15 tests, ok (2.5 s)
+  [17/803] tests.test_stocks.UnitActionTests: 15 tests, ok (3.1 s)
+  [18/803] tests.test_zebrafish.PermissionTests: 15 tests, ok (4.6 s)
+Google sign-in refused: ID token rejected: The specified alg value is not allowed
+  [19/803] tests.test_organisms.ScheduleTests: 15 tests, ok (10.1 s)
+  [20/803] tests.test_zebrafish.TankEditTests: 15 tests, ok (3.5 s)
+  [21/803] tests.test_cages.CageBulkTests: 14 tests, ok (2.0 s)
+Google sign-in refused: ID token rejected: Audience doesn't match
+[2026-12-30 13:26:25,384] WARNING in app: overflow on /calendar/events.json: date value out of range
+[2026-12-30 13:26:25,515] WARNING in app: overflow on /calendar/events.json: date value out of range
+Google sign-in refused: ID token issuer 'https://evil.example' is not 'https://accounts.google.com'
+Google sign-in refused: ID token nonce does not match this sign-in
+  [22/803] tests.test_calendar_subscriptions.Subscriptions: 14 tests, ok (3.6 s)
+Google sign-in refused: ID token rejected: Signature verification failed
+  [23/803] tests.test_colony_tabs.GiveBirthGenotypingTests: 14 tests, ok (5.2 s)
+  [24/803] tests.test_pages.PagesRender: 21 tests, ok (63.3 s)
+Google sign-in refused: ID token rejected: Signature has expired
+Google sign-in refused: ID token rejected: The specified alg value is not allowed
+  [25/803] tests.test_inventory.ConfigureTests: 14 tests, ok (6.8 s)
+  [26/803] tests.test_lab.Notifications: 14 tests, ok (5.0 s)
+  [27/803] tests.test_notebook.TopicTests: 14 tests, ok (7.0 s)
+  [28/803] tests.test_stocks.FlipAndShiftTests: 14 tests, ok (3.8 s)
+  [29/803] tests.test_oidc.SigningIn: 15 tests, ok (26.4 s)
+  [30/803] tests.test_telemetry.Heartbeat: 14 tests, FAILED 1 (4.4 s)
+  [31/803] tests.test_organisms.AnimalAndHousingTests: 13 tests, ok (3.0 s)
+  [32/803] tests.test_plasmids.PermissionTests: 13 tests, ok (4.4 s)
+  [33/803] tests.test_stocks.CrossAndCollectionTests: 13 tests, ok (4.7 s)
+  [34/803] tests.test_stocks.PermissionTests: 13 tests, ok (5.5 s)
+  [35/803] tests.test_notebook_blocks.Blocks: 13 tests, ok (9.7 s)
+  [36/803] tests.test_stocks.WormTests: 13 tests, ok (4.7 s)
+  [37/803] tests.test_stocks.SettingsAndModuleTests: 13 tests, ok (7.8 s)
+  [38/803] tests.test_batches.UndoRules: 12 tests, ok (3.7 s)
+  [39/803] tests.test_colony_tabs.ExperimentPermissionTests: 12 tests, ok (3.4 s)
+  [40/803] tests.test_inventory.SampleSourceTests: 12 tests, ok (4.2 s)
+  [41/803] tests.test_zebrafish.MatingTests: 13 tests, ok (11.4 s)
+  [42/803] tests.test_mac_calendar.OnTheMac: 12 tests, ok (6.4 s)
+  [43/803] tests.test_experiment_steps.Recording: 12 tests, ok (8.1 s)
+  [44/803] tests.test_mice.MousePermissionTests: 12 tests, ok (1.7 s)
+  [45/803] tests.test_mice.MouseStatusTests: 12 tests, ok (1.8 s)
+  [46/803] tests.test_mice.ColumnsTheLabAdds: 12 tests, ok (6.2 s)
+  [47/803] tests.test_seqverify.Alignment: 12 tests, ok (0.8 s)
+  [48/803] tests.test_organisms.ModuleBuilderTests: 12 tests, ok (3.1 s)
+  [49/803] tests.test_organisms.PlacementTests: 12 tests, ok (5.0 s)
+  [50/803] tests.test_organisms.ConfigureTests: 12 tests, ok (6.9 s)
+  [51/803] tests.test_stocks.VialCreationTests: 12 tests, ok (3.6 s)
+  [52/803] tests.test_uploads_access.NotebookPictures: 12 tests, ok (4.3 s)
+  [53/803] tests.test_actions.EachActionDoesWhatThePageDoes: 11 tests, ok (1.4 s)
+  [54/803] tests.test_ai_scenarios.test_actions__EachActionDoesWhatThePageDoes: 11 tests, ok (2.9 s)
+  [55/803] tests.test_zebrafish.FishTests: 12 tests, ok (5.3 s)
+  [56/803] tests.test_inventory.StatusTests: 11 tests, ok (1.6 s)
+  [57/803] tests.test_inventory.AddManyTests: 11 tests, ok (3.6 s)
+  [58/803] tests.test_inventory.ModuleLifecycleTests: 11 tests, ok (4.2 s)
+[2026-12-30 13:27:11,403] WARNING in app: integrity error on /organisms/newts_4x535/line/save: UNIQUE constraint failed: organism_lines.module_id_fk, organism_lines.code
+  [59/803] tests.test_notebook.ProtocolLibraryTests: 11 tests, ok (1.9 s)
+  [60/803] tests.test_organisms.LinesCohortsCrossesTests: 11 tests, ok (3.7 s)
+  [61/803] tests.test_plasmids.BoxTests: 11 tests, ok (2.7 s)
+  [62/803] tests.test_plasmids.SequenceRouteTests: 11 tests, ok (2.5 s)
+  [63/803] tests.test_record_links.RecordLinks: 11 tests, ok (2.8 s)
+  [64/803] tests.test_paper_files.PaperText: 11 tests, ok (7.7 s)
+  [65/803] tests.test_lab.SetupSurvey: 11 tests, ok (13.5 s)
+  [66/803] tests.test_zebrafish.TankCreateTests: 11 tests, ok (4.0 s)
+  [67/803] tests.test_ai_cli.TheOtherClis: 10 tests, FAILED 1 (0.6 s)
+  [68/803] tests.test_speed.SheetPagingTests: 11 tests, ok (10.7 s)
+  [69/803] tests.test_appearance.DrawingTests: 10 tests, ok (1.1 s)
+  [70/803] tests.test_cages.CageCreateTests: 10 tests, ok (0.7 s)
+  [71/803] tests.test_guests.PassTests: 10 tests, ok (8.4 s)
+  [72/803] tests.test_batches.EachDatabaseBatchCanBeUndone: 10 tests, ok (10.5 s)
+E:\steven\Documents\zotlab\biomanager\app\organism_service.py:960: SAWarning: DELETE statement on table 'calendar_repeats' expected to delete 1 row(s); 0 were matched.  Please set confirm_deleted_rows=False within the mapper configuration to prevent this warning.
+  session.flush()
+  [73/803] tests.test_low_stock.LowStockTests: 10 tests, ok (3.3 s)
+  [74/803] tests.test_lab_calendar.RepeatTests: 10 tests, ok (4.4 s)
+  [75/803] tests.test_orders.RequiredTests: 10 tests, ok (5.4 s)
+  [76/803] tests.test_sync.Push: 11 tests, ok (32.6 s)
+  [77/803] tests.test_organisms.AddManyTests: 10 tests, ok (4.2 s)
+  [78/803] tests.test_plasmids.CreatePlasmidTests: 10 tests, ok (2.5 s)
+  [79/803] tests.test_plate_layouts.LayingItOnTheLayout: 10 tests, ok (0.0 s)
+  [80/803] tests.test_plasmids.LineageTests: 10 tests, ok (5.3 s)
+  [81/803] tests.test_notebook.ReadingTests: 10 tests, ok (20.2 s)
+  [82/803] tests.test_stocks.BulkAndUndoTests: 10 tests, ok (5.3 s)
+  [83/803] tests.test_storage_places.PlaceTests: 10 tests, ok (1.8 s)
+  [84/803] tests.test_ai_scenarios.test_assistant_fixes_propose__Fixes: 9 tests, ok (4.3 s)
+  [85/803] tests.test_ai_scenarios.AroundAnApproval: 9 tests, ok (6.2 s)
+  [86/803] tests.test_security.SignIn: 11 tests, ok (55.4 s)
+  [87/803] tests.test_assistant_packages.AssistantPackages: 9 tests, FAILED 1 (0.1 s)
+  [88/803] tests.test_ai_scenarios.test_second_litters__TwoLitters: 9 tests, ok (3.6 s)
+  [89/803] tests.test_cages.HowManyCagesTests: 9 tests, ok (0.7 s)
+  [90/803] tests.test_assistant_fixes_propose.Fixes: 9 tests, ok (3.9 s)
+  [91/803] tests.test_colony_tabs.LitterUpdateTests: 9 tests, ok (1.5 s)
+[2026-12-30 13:28:14,167] ERROR in devices: devices: taking the master copy over failed
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\app\devices.py", line 775, in take_over
+    raise RuntimeError(result.get("error") or "The last copy failed.")
+RuntimeError: no network
+  [92/803] tests.test_cages.CageSheetTests: 9 tests, ok (2.8 s)
+  [93/803] tests.test_lab.PersonalDatabases: 9 tests, ok (4.8 s)
+  [94/803] tests.test_orders.OrderAgainTests: 9 tests, ok (3.7 s)
+  [95/803] tests.test_plasmids.ImportFidelityTests: 9 tests, ok (0.7 s)
+  [96/803] tests.test_second_litters.TwoLitters: 9 tests, ok (4.2 s)
+refused cross-site POST /colony/cages/create from 127.0.0.1 (Sec-Fetch-Site: cross-site)
+refused cross-site POST /colony/cages/create from 127.0.0.1 (Sec-Fetch-Site: same-site)
+refused cross-site POST /colony/cages/create from 127.0.0.1 (Origin: https://evil.example)
+refused cross-site POST /colony/cages/create from 127.0.0.1 (Referer: https://evil.example/page)
+refused cross-site POST /colony/cages/create from 127.0.0.1 (Origin: https://evil.example)
+refused cross-site POST /colony/cages/create from 127.0.0.1 (Origin: null)
+  [97/803] tests.test_security.CrossSiteRequests: 9 tests, ok (0.6 s)
+  [98/803] tests.test_ai_blocks.AToolsAnswer: 8 tests, ok (0.0 s)
+  [99/803] tests.test_ai_cli.TheCommandLine: 8 tests, FAILED 3 (0.5 s)
+  [100/803] tests.test_security.SessionsFollowThePassword: 10 tests, ok (35.4 s)
+  [101/803] tests.test_devices.DesktopDeviceTests: 9 tests, ok (22.1 s)
+  [102/803] tests.test_ai_scenarios.test_planned_experiments__ChangesFromThePlan: 8 tests, ok (6.6 s)
+  [103/803] tests.test_cages.MouseRackTests: 8 tests, ok (0.9 s)
+  [104/803] tests.test_cages.PlaceCageTests: 8 tests, ok (2.0 s)
+  [105/803] tests.test_ai_scenarios.test_second_litters__GenotypingAndWeaning: 8 tests, ok (6.6 s)
+  [106/803] tests.test_cloning.GoldenGate: 8 tests, ok (0.0 s)
+  [107/803] tests.test_cloning.Overlaps: 8 tests, ok (0.0 s)
+  [108/803] tests.test_clones.VerifyTab: 8 tests, ok (3.3 s)
+  [109/803] tests.test_cloning.TheTray: 8 tests, ok (0.4 s)
+  [110/803] tests.test_colony_tabs.DropdownsTabTests: 8 tests, ok (2.0 s)
+  [111/803] tests.test_colony_tabs.ExperimentMembersTests: 8 tests, ok (3.9 s)
+  [112/803] tests.test_colony_tabs.StrainTests: 8 tests, ok (1.9 s)
+  [113/803] tests.test_ai_relay.TheServer: 8 tests, ok (20.5 s)
+  [114/803] tests.test_colony_tabs.WeanDistributeTests: 8 tests, ok (2.8 s)
+  [115/803] tests.test_colony_tabs.OneWeaningListTests: 8 tests, ok (7.2 s)
+  [116/803] tests.test_connector.FromTheInternet: 8 tests, ok (2.0 s)
+  [117/803] tests.test_groups.SharedRecordTests: 8 tests, ok (2.8 s)
+  [118/803] tests.test_lab_calendar.BookingTests: 8 tests, ok (1.6 s)
+  [119/803] tests.test_first_run.GettingStarted: 8 tests, ok (19.2 s)
+  [120/803] tests.test_lab_copy.SnapshotTests: 9 tests, FAILED 1 (59.1 s)
+  [121/803] tests.test_labels.Labels: 8 tests, ok (2.5 s)
+  [122/803] tests.test_mice.AuditedMoveTests: 8 tests, ok (1.8 s)
+  [123/803] tests.test_mutagenesis.TheDesign: 8 tests, ok (0.3 s)
+  [124/803] tests.test_lab_copy.DesktopTests: 8 tests, FAILED 5 (24.0 s)
+  [125/803] tests.test_notebook.PageKindTests: 8 tests, ok (3.6 s)
+  [126/803] tests.test_devices.MasterTests: 8 tests, ok (31.5 s)
+  [127/803] tests.test_notebook.SubPageTests: 8 tests, ok (3.0 s)
+  [128/803] tests.test_organisms.BulkTests: 8 tests, ok (4.7 s)
+  [129/803] tests.test_paper_files.PapersForTheAI: 8 tests, ok (5.4 s)
+  [130/803] tests.test_planned_experiments.ChangesFromThePlan: 8 tests, ok (5.1 s)
+  [131/803] tests.test_plate_layouts.ReadingExports: 8 tests, ok (0.0 s)
+  [132/803] tests.test_plasmids.AutosaveTests: 8 tests, ok (1.7 s)
+  [133/803] tests.test_plasmids.AddManyTests: 8 tests, ok (2.6 s)
+  [134/803] tests.test_proposals.Proposing: 8 tests, ok (3.0 s)
+  [135/803] tests.test_lab_copy.KeyTests: 8 tests, FAILED 1 (21.0 s)
+CSP blocked 'inline' on 'http://localhost/colony' ('script-src-elem')
+  [136/803] tests.test_security.ContentSecurityPolicy: 8 tests, ok (2.1 s)
+  [137/803] tests.test_sheet_import.Matching: 8 tests, ok (0.3 s)
+  [138/803] tests.test_sheet_import.Tidying: 8 tests, ok (0.1 s)
+  [139/803] tests.test_zebrafish.ClutchTests: 8 tests, ok (2.4 s)
+  [140/803] tests.test_shared_boxes.SharedBoxTests: 8 tests, ok (3.7 s)
+  [141/803] tests.test_second_litters.GenotypingAndWeaning: 8 tests, ok (6.4 s)
+  [142/803] tests.test_zebrafish.WaterTests: 8 tests, ok (3.4 s)
+  [143/803] tests.test_actions.APreview: 7 tests, ok (0.8 s)
+  [144/803] modules.chem.tests.test_reagent_workflow.TheFlow: 8 tests, ok (3.6 s)
+  [145/803] tests.test_actions_more.InventoryActions: 7 tests, ok (1.1 s)
+  [146/803] tests.test_actions_pages.ChangingAPage: 7 tests, ok (1.1 s)
+  [147/803] modules.chem.tests.test_chem_cache.Reading: 8 tests, ok (6.0 s)
+  [148/803] tests.test_security.SignUp: 8 tests, ok (13.0 s)
+  [149/803] tests.test_ai_history.History: 7 tests, ok (4.6 s)
+  [150/803] tests.test_ai_scenarios.test_actions__APreview: 7 tests, ok (0.9 s)
+  [151/803] tests.test_ai_scenarios.test_actions_more__InventoryActions: 7 tests, ok (2.0 s)
+  [152/803] tests.test_ai_scenarios.test_derived__Formulas: 7 tests, ok (0.0 s)
+  [153/803] tests.test_ai_keys.TheKey: 7 tests, ok (6.2 s)
+  [154/803] tests.test_ai_scenarios.test_actions_pages__ChangingAPage: 7 tests, ok (2.7 s)
+  [155/803] tests.test_already_in_lab.Primers: 7 tests, ok (2.9 s)
+  [156/803] tests.test_cages.SharedPositionTests: 7 tests, ok (1.8 s)
+  [157/803] tests.test_cloning.DigestingPuc19: 7 tests, ok (0.0 s)
+  [158/803] tests.test_appearance.ChoiceTests: 7 tests, ok (4.5 s)
+  [159/803] tests.test_ai_scenarios.test_sample_numbering__NumberedByTypeTest: 7 tests, ok (7.3 s)
+  [160/803] tests.test_contained.AContainedTransaction: 7 tests, ok (2.9 s)
+  [161/803] tests.test_derived.Formulas: 7 tests, ok (0.0 s)
+  [162/803] tests.test_cloning.MakingTheProduct: 7 tests, ok (4.8 s)
+  [163/803] tests.test_inventory.CsvImportTests: 7 tests, ok (6.8 s)
+  [164/803] tests.test_digest.DigestTab: 7 tests, ok (8.2 s)
+  [165/803] tests.test_database_keys.RenameInventory: 7 tests, ok (13.9 s)
+  [166/803] tests.test_lab.Bell: 7 tests, ok (7.4 s)
+  [167/803] tests.test_mice.CohortDobTests: 7 tests, ok (1.6 s)
+E:\steven\Documents\zotlab\biomanager\app\record_numbers.py:76: SAWarning: Object of type <MouseRecord> not in session, add operation along 'LitterRecord.mice' will not proceed
+  session.flush()
+  [168/803] tests.test_mice.MouseLifecycleTests: 7 tests, ok (1.1 s)
+  [169/803] tests.test_inventory.OrderToStockTests: 7 tests, ok (10.8 s)
+  [170/803] tests.test_notebook.LibraryFolderTests: 7 tests, ok (5.3 s)
+  [171/803] tests.test_notebook.SharingTests: 7 tests, ok (8.5 s)
+  [172/803] tests.test_orders.OfferStockTests: 7 tests, ok (9.6 s)
+  [173/803] tests.test_orders.RememberedTests: 7 tests, ok (7.9 s)
+  [174/803] tests.test_ai_relay.ThroughTheRelay: 7 tests, ok (59.0 s)
+  [175/803] tests.test_plasmids.SequenceParserTests: 7 tests, ok (0.1 s)
+  [176/803] tests.test_plasmids.SequenceVersionTests: 7 tests, ok (4.5 s)
+  [177/803] tests.test_plants.ThePlantPresets: 7 tests, ok (6.8 s)
+  [178/803] tests.test_oidc.ConnectingFromSettings: 7 tests, ok (29.1 s)
+  [179/803] tests.test_proposals.Approving: 7 tests, ok (11.4 s)
+  [180/803] tests.test_sample_numbering.NumberedByTypeTest: 7 tests, ok (15.1 s)
+  [181/803] tests.test_samples_from_a_page.SamplesFromAPage: 7 tests, ok (3.4 s)
+  [182/803] tests.test_sample_types.TypeTabsTest: 7 tests, ok (10.7 s)
+  [183/803] tests.test_settings.SavedAsYouChangeTests: 7 tests, ok (5.1 s)
+  [184/803] tests.test_start_new_lab.SetAside: 7 tests, ok (0.5 s)
+  [185/803] tests.test_spending.TheView: 7 tests, ok (8.3 s)
+  [186/803] tests.test_stocks.GenotypeTests: 7 tests, ok (3.8 s)
+  [187/803] tests.test_uploads_access.OtherKinds: 7 tests, ok (1.0 s)
+  [188/803] tests.test_vendors.Vendors: 7 tests, ok (6.1 s)
+  [189/803] modules.chem.tests.test_controlled.Matching: 7 tests, ok (0.0 s)
+  [190/803] tests.test_admin.UserAdministration: 6 tests, ok (3.5 s)
+  [191/803] tests.test_ai_cell.TheCell: 6 tests, ok (2.5 s)
+  [192/803] tests.test_whats_new.ThePopup: 7 tests, ok (14.6 s)
+  [193/803] tests.test_ai_keys.Adapters: 6 tests, ok (0.5 s)
+  [194/803] tests.test_lab_move.ANewServerTakesALab: 0 tests, FAILED 1 (84.6 s)
+  [195/803] tests.test_relay.Relay: 7 tests, ok (47.0 s)
+  [196/803] tests.test_ai_cloud_access.Approving: 6 tests, ok (6.9 s)
+  [197/803] tests.test_ai_panel.ATurn: 6 tests, ok (5.1 s)
+  [198/803] tests.test_ai_scenarios.test_planned_experiments__Designing: 6 tests, ok (4.1 s)
+  [199/803] tests.test_ai_scenarios.test_measures__ACtMeasure: 6 tests, ok (6.0 s)
+  [200/803] tests.test_api.Tokens: 6 tests, ok (3.1 s)
+  [201/803] tests.test_compare.TheComparison: 6 tests, ok (2.1 s)
+  [202/803] tests.test_connector.ConnectPage: 6 tests, ok (2.6 s)
+  [203/803] tests.test_connector.SigningIn: 6 tests, ok (2.7 s)
+  [204/803] tests.test_desktop_menu.Versions: 6 tests, ok (0.0 s)
+  [205/803] tests.test_desktop_windows.Missing: 6 tests, ok (0.0 s)
+  [206/803] tests.test_digest.Cutting: 6 tests, ok (0.0 s)
+  [207/803] tests.test_door.StartingOrOpeningALab: 6 tests, ok (0.5 s)
+  [208/803] tests.test_appearance.ThemeTests: 6 tests, ok (6.9 s)
+  [209/803] tests.test_databases_page.DatabasesPageTests: 6 tests, ok (4.3 s)
+  [210/803] tests.test_feature_library.FeaturePackTests: 6 tests, ok (3.5 s)
+  [211/803] tests.test_group_access.SharedThingsTests: 6 tests, ok (2.4 s)
+  [212/803] tests.test_glycerol_stocks.StockResistanceTests: 6 tests, ok (5.0 s)
+  [213/803] tests.test_feature_library.LibraryRouteTests: 6 tests, ok (7.4 s)
+  [214/803] tests.test_guests.InternetGateTests: 6 tests, ok (3.9 s)
+  [215/803] tests.test_groups.TodoTests: 6 tests, ok (16.4 s)
+  [216/803] tests.test_home_layouts.PerDatabaseHomeTests: 6 tests, ok (16.8 s)
+  [217/803] tests.test_mice.TheEarTag: 6 tests, ok (1.8 s)
+  [218/803] tests.test_measures.ACtMeasure: 6 tests, ok (7.1 s)
+  [219/803] tests.test_notebook_topic_shares.TopicSharing: 6 tests, ok (5.8 s)
+  [220/803] tests.test_ai_relay.TheSettingsPane: 6 tests, ok (48.3 s)
+  [221/803] tests.test_organisms.ModuleDeleteAndBuiltinTests: 6 tests, ok (8.3 s)
+  [222/803] tests.test_paper_files.MethodsIntoAProtocol: 6 tests, ok (5.8 s)
+  [223/803] tests.test_plants.Segregation: 6 tests, ok (0.0 s)
+  [224/803] tests.test_oidc.NewPeople: 6 tests, ok (12.6 s)
+  [225/803] tests.test_planned_experiments.Designing: 6 tests, ok (3.9 s)
+  [226/803] tests.test_plasmids.LegacyBoxMigrationTests: 6 tests, ok (3.6 s)
+  [227/803] tests.test_plate_layouts.StandardCurves: 6 tests, ok (0.1 s)
+  [228/803] tests.test_plasmids.MoveTests: 6 tests, ok (1.0 s)
+  [229/803] tests.test_plasmids.BulkTests: 6 tests, ok (6.1 s)
+E:\steven\Documents\zotlab\biomanager\app\services.py:81: SAWarning: Object of type <MouseRecord> not in session, add operation along 'LitterRecord.mice' will not proceed
+  session.flush()
+  [230/803] tests.test_proposals_more.More: 6 tests, ok (3.6 s)
+  [231/803] tests.test_projects.Folders: 6 tests, ok (4.0 s)
+  [232/803] tests.test_server_updates.TheDailyCheckTests: 6 tests, ok (0.9 s)
+  [233/803] tests.test_reports.AnimalUse: 6 tests, ok (3.6 s)
+  [234/803] tests.test_sheet_layout.CageNumber: 6 tests, ok (1.9 s)
+  [235/803] tests.test_sequence_view.TheTabs: 6 tests, ok (4.2 s)
+  [236/803] tests.test_zebrafish.RackTests: 6 tests, ok (3.1 s)
+  [237/803] modules.chem.tests.test_chem_cache.Writing: 6 tests, ok (1.5 s)
+  [238/803] modules.chem.tests.test_reaction_block.Substances: 6 tests, ok (1.2 s)
+  [239/803] tests.test_actions.ZebrafishActions: 5 tests, ok (0.9 s)
+  [240/803] tests.test_zebrafish.SacLogTests: 6 tests, ok (6.7 s)
+  [241/803] tests.test_zebrafish.TankBulkTests: 6 tests, ok (6.0 s)
+  [242/803] tests.test_ai_scenarios.test_actions__ZebrafishActions: 5 tests, ok (2.0 s)
+  [243/803] tests.test_ai_keys.WhereItGoes: 5 tests, ok (6.9 s)
+  [244/803] tests.test_actions_renumber.Renumbering: 5 tests, ok (8.9 s)
+  [245/803] tests.test_ai_scenarios.test_followups__PackSizes: 5 tests, ok (2.9 s)
+  [246/803] tests.test_assistant_compute.GenotypeModel: 5 tests, ok (0.0 s)
+  [247/803] tests.test_assistant_compute.Power: 5 tests, ok (0.2 s)
+  [248/803] tests.test_bulk_weigh.BulkWeighTests: 5 tests, ok (1.5 s)
+  [249/803] tests.test_ai_scenarios.test_derived__OnThePage: 5 tests, ok (5.4 s)
+  [250/803] tests.test_cages.CagePurposeTests: 5 tests, ok (3.0 s)
+  [251/803] tests.test_cloning.TakingAPieceOffAPlasmid: 5 tests, ok (0.4 s)
+  [252/803] tests.test_ai_scenarios.test_actions_renumber__Renumbering: 5 tests, ok (13.0 s)
+  [253/803] tests.test_cloning.ThePrimersAGibsonNeeds: 5 tests, ok (1.4 s)
+  [254/803] tests.test_colony_tabs.PresetTests: 5 tests, ok (1.8 s)
+  [255/803] tests.test_captures.Capturing: 5 tests, ok (5.8 s)
+  [256/803] tests.test_colony_tabs.WhereThingsAreTests: 5 tests, ok (2.2 s)
+  [257/803] tests.test_connector.Endpoint: 5 tests, ok (1.7 s)
+  [258/803] tests.test_integrity.MigratingAnOldDatabase: 6 tests, ok (68.8 s)
+  [259/803] tests.test_desktop_linux.DrawnInSoftware: 5 tests, ok (0.0 s)
+  [260/803] tests.test_desktop_linux.InTheBrowser: 5 tests, ok (0.0 s)
+  [261/803] tests.test_desktop_menu.Checking: 5 tests, ok (0.5 s)
+  [262/803] tests.test_digest.TheGel: 5 tests, ok (0.0 s)
+  [263/803] tests.test_door.FrontPage: 5 tests, ok (0.7 s)
+  [264/803] tests.test_derived.OnThePage: 5 tests, ok (4.5 s)
+  [265/803] tests.test_feedback.ToTheMakers: 5 tests, ok (2.9 s)
+  [266/803] tests.test_database_keys.EveryDatabaseHasItsOwnName: 5 tests, ok (7.8 s)
+  [267/803] tests.test_gateway.TheRecombination: 5 tests, ok (0.0 s)
+  [268/803] tests.test_followups.PackSizes: 5 tests, ok (2.5 s)
+  [269/803] tests.test_databases_page.TheSidebarOrder: 5 tests, ok (8.8 s)
+  [270/803] tests.test_group_access.LabPanesTests: 5 tests, ok (4.5 s)
+  [271/803] tests.test_groups.EventTests: 5 tests, ok (5.4 s)
+  [272/803] tests.test_groups.GroupPageTests: 5 tests, ok (4.4 s)
+  [273/803] tests.test_integrity.ForeignKeysEnforced: 5 tests, ok (0.5 s)
+  [274/803] tests.test_i18n.TheTranslations: 5 tests, ok (7.0 s)
+  [275/803] tests.test_lab.LabTimeAndDates: 5 tests, ok (8.7 s)
+  [276/803] tests.test_lab_icon.LabIconTests: 5 tests, ok (6.5 s)
+  [277/803] tests.test_llms_full.LlmsFull: 5 tests, ok (0.3 s)
+  [278/803] tests.test_lookup.Resolve: 5 tests, ok (4.7 s)
+  [279/803] tests.test_notebook.RecipeAndMarkdownTests: 5 tests, ok (1.5 s)
+  [280/803] tests.test_notebook.SyncTests: 5 tests, ok (1.8 s)
+  [281/803] tests.test_notebook.TemplateTests: 5 tests, ok (1.4 s)
+  [282/803] tests.test_oidc.Starting: 5 tests, ok (0.7 s)
+  [283/803] tests.test_plasmids.EditorAnnotationTests: 5 tests, ok (1.6 s)
+  [284/803] tests.test_fl_ingredients.TheIngredientUiModule: 5 tests, ok (36.5 s)
+  [285/803] tests.test_plasmids.PrimerRecordTests: 5 tests, ok (2.3 s)
+  [286/803] tests.test_rack_layout.NothingToAsk: 5 tests, ok (2.0 s)
+  [287/803] tests.test_home_layouts.HomeLayoutTests: 5 tests, ok (32.6 s)
+  [288/803] tests.test_primer_scan.FindSavedPrimers: 5 tests, ok (4.9 s)
+  [289/803] tests.test_rack_layout.Transposing: 5 tests, ok (3.3 s)
+  [290/803] tests.test_relay.KeptConnections: 5 tests, ok (3.4 s)
+  [291/803] tests.test_sequence_edit.TheOperations: 5 tests, ok (0.0 s)
+  [292/803] tests.test_server_updates.UpdateScriptTests: 5 tests, ok (0.0 s)
+  [293/803] tests.test_security.Uploads: 5 tests, ok (1.4 s)
+  [294/803] tests.test_speed.BreedersTabSpeedTests: 5 tests, ok (3.7 s)
+  [295/803] tests.test_sample_types.SplitNotesTest: 5 tests, ok (6.0 s)
+  [296/803] tests.test_speed.InventorySheetSpeedTests: 5 tests, ok (1.7 s)
+  [297/803] tests.test_speed.InventoryPagingTests: 5 tests, ok (6.0 s)
+  [298/803] tests.test_lab_move.TheLabFile: 5 tests, FAILED 3 (32.2 s)
+  [299/803] tests.test_spending.HowItAddsUp: 5 tests, ok (0.0 s)
+  [300/803] tests.test_stewardship.TankOwnerTests: 5 tests, ok (1.2 s)
+  [301/803] tests.test_sync_clock.EveryChangeGetsTheNextNumber: 5 tests, ok (0.8 s)
+  [302/803] tests.test_speed.RowFormsTests: 5 tests, ok (5.5 s)
+  [303/803] tests.test_topic_icons.CleaningAnSvg: 5 tests, ok (0.0 s)
+  [304/803] tests.test_speed.TextCellsTests: 5 tests, ok (5.7 s)
+  [305/803] tests.test_whats_new.WhichNotes: 5 tests, ok (0.0 s)
+  [306/803] tests.test_task_board.BoardTests: 5 tests, ok (2.5 s)
+  [307/803] tests.test_viruses.PlasmidColumnTests: 5 tests, ok (2.7 s)
+  [308/803] tests.test_year_review.YearNumbersTests: 5 tests, ok (1.9 s)
+  [309/803] modules.chem.tests.test_chemical_experiments.Pages: 5 tests, ok (2.0 s)
+  [310/803] modules.chem.tests.test_controlled.TheApprovalABorrowOrderNeeds: 5 tests, ok (0.0 s)
+  [311/803] modules.chem.tests.test_chemical_experiments.TheArithmetic: 5 tests, ok (1.9 s)
+  [312/803] tests.test_year_review.YearPageTests: 5 tests, ok (3.7 s)
+  [313/803] modules.chem.tests.test_reaction_block.Balance: 5 tests, ok (1.2 s)
+  [314/803] tests.test_actions_more.CalendarActions: 4 tests, ok (2.2 s)
+  [315/803] tests.test_actions.ExperimentActions: 4 tests, ok (3.3 s)
+  [316/803] tests.test_actions_more.NotebookActions: 4 tests, ok (0.6 s)
+  [317/803] tests.test_ai_attachments.Attachments: 4 tests, ok (2.4 s)
+  [318/803] tests.test_actions_pages.MakingTemplates: 4 tests, ok (3.2 s)
+  [319/803] tests.test_actions.FlyAndWormActions: 4 tests, ok (7.2 s)
+  [320/803] tests.test_ai_blocks.InThePanel: 4 tests, ok (1.6 s)
+  [321/803] tests.test_ai_cli.OnlyOnThisComputer: 4 tests, ok (0.7 s)
+  [322/803] tests.test_ai_panel.Pieces: 4 tests, ok (0.1 s)
+  [323/803] tests.test_speed.WholeSheetPagingTests: 5 tests, ok (17.7 s)
+  [324/803] tests.test_ai_cli.ATurn: 4 tests, ok (2.9 s)
+  [325/803] tests.test_ai_proposals.TheCard: 4 tests, ok (2.6 s)
+  [326/803] tests.test_ai_scenarios.test_actions_more__CalendarActions: 4 tests, ok (1.8 s)
+  [327/803] tests.test_ai_scenarios.test_actions_more__NotebookActions: 4 tests, ok (1.0 s)
+  [328/803] tests.test_ai_scenarios.test_actions__ExperimentActions: 4 tests, ok (4.9 s)
+  [329/803] tests.test_ai_cloud_access.Asking: 4 tests, ok (7.0 s)
+  [330/803] tests.test_ai_scenarios.test_actions_pages__MakingTemplates: 4 tests, ok (1.8 s)
+  [331/803] tests.test_ai_scenarios.test_actions__FlyAndWormActions: 4 tests, ok (6.7 s)
+  [332/803] tests.test_ai_scenarios.test_notebook_notes__NotesIntoTheLog: 4 tests, ok (1.0 s)
+  [333/803] tests.test_ai_scenarios.test_experiments__Rules: 4 tests, ok (2.1 s)
+  [334/803] tests.test_ai_scenarios.test_second_litters__TheActions: 4 tests, ok (2.2 s)
+  [335/803] tests.test_api_compute.BreedingPlan: 4 tests, ok (2.4 s)
+Exception in thread Thread-44 (_readerthread):
+Traceback (most recent call last):
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\subprocess.py", line 1599, in _readerthread
+    buffer.append(fh.read())
+                  ^^^^^^^^^
+  File "<frozen codecs>", line 322, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xb2 in position 6: invalid start byte
+  [336/803] tests.test_backup_uploads.UploadsKeptOnce: 4 tests, ok (0.2 s)
+  [337/803] tests.test_cell_text.ReadsACellAsThePageDoes: 4 tests, ok (0.0 s)
+  [338/803] tests.test_citations_cite.ShortForms: 4 tests, ok (0.0 s)
+  [339/803] tests.test_cloning.FeaturesOnAPiece: 4 tests, ok (0.0 s)
+  [340/803] tests.test_cloning.TurningAFragmentRound: 4 tests, ok (0.0 s)
+  [341/803] tests.test_ai_scenarios.test_sample_numbering__ChoosingTheFirstTypesTest: 4 tests, ok (4.5 s)
+  [342/803] tests.test_assistant_fixes_read.Due: 4 tests, ok (2.7 s)
+  [343/803] tests.test_colony_tabs.ExperimentCreateTests: 4 tests, ok (2.0 s)
+  [344/803] tests.test_ai_scenarios.test_experiments__EveryAnimalLooked: 4 tests, ok (7.7 s)
+  [345/803] tests.test_colony_tabs.FutureBirthTests: 4 tests, ok (1.5 s)
+  [346/803] tests.test_colony_tabs.GlobalSearchTests: 4 tests, ok (0.8 s)
+  [347/803] tests.test_deploy.MigrateToPostgres: 4 tests, ok (0.0 s)
+  [348/803] tests.test_colony_tabs.LitterAddExistingMouseTests: 4 tests, ok (1.8 s)
+  [349/803] tests.test_colony_tabs.LitterDeleteTests: 4 tests, ok (2.5 s)
+  [350/803] tests.test_experiments.Rules: 4 tests, ok (1.9 s)
+  [351/803] tests.test_feature_library.PLannotateTests: 4 tests, ok (2.3 s)
+  [352/803] tests.test_experiments.EveryAnimalLooked: 4 tests, ok (9.0 s)
+  [353/803] tests.test_databases_page.DraggingInTheSidebar: 4 tests, ok (11.2 s)
+  [354/803] tests.test_group_access.LeadsAndPartsTests: 4 tests, ok (2.0 s)
+  [355/803] tests.test_harmony_app.FitsTheServer: 4 tests, ok (0.0 s)
+  [356/803] tests.test_home_brief.OverviewBentoTests: 4 tests, ok (2.0 s)
+  [357/803] tests.test_groups.GroupDatabaseTests: 4 tests, ok (8.4 s)
+  [358/803] tests.test_i18n.TheComputersLanguage: 4 tests, ok (0.0 s)
+[2026-12-30 13:34:50,265] ERROR in devices: devices: taking the master copy back failed
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\app\devices.py", line 469, in _receive_in_app
+    backup = keep_a_copy("before-taking-back")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\biomanager\app\devices.py", line 515, in keep_a_copy
+    target.unlink(missing_ok=True)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py", line 1342, in unlink
+    os.unlink(self)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\biomanager-tests-bnyb2iix\\backups\\before-taking-back-20261230-053450.db'
+  [359/803] tests.test_devices.GiveBackTests: 4 tests, FAILED 1 (23.0 s)
+  [360/803] tests.test_integrity.UndoKeepsIdsAndReferences: 4 tests, ok (2.6 s)
+  [361/803] tests.test_lab_calendar.FeedTests: 4 tests, ok (1.6 s)
+  [362/803] tests.test_home_layouts.CustomizeHomeTests: 4 tests, ok (14.6 s)
+  [363/803] tests.test_lab_calendar.ProtocolTests: 4 tests, ok (1.5 s)
+  [364/803] tests.test_first_run.ANewLab: 4 tests, ok (25.0 s)
+  [365/803] tests.test_lab_devices.ThePhoneApp: 4 tests, ok (1.3 s)
+  [366/803] tests.test_lab_key.TheKey: 4 tests, FAILED 1 (0.5 s)
+  [367/803] tests.test_mac_calendar.WhatGoesIn: 4 tests, ok (0.0 s)
+  [368/803] tests.test_mcp.Tools: 4 tests, ok (1.8 s)
+  [369/803] tests.test_mice.TheStrain: 4 tests, ok (1.2 s)
+  [370/803] tests.test_mouse_changes.FromTheApi: 4 tests, ok (1.0 s)
+  [371/803] tests.test_notebook.MeetingTests: 4 tests, ok (2.0 s)
+  [372/803] tests.test_lab_devices.Joining: 4 tests, ok (10.4 s)
+  [373/803] tests.test_notebook_notes.NotesIntoTheLog: 4 tests, ok (1.5 s)
+  [374/803] tests.test_orders.StatusChipTests: 4 tests, ok (6.8 s)
+  [375/803] tests.test_page_scripts.PageScripts: 4 tests, ok (0.0 s)
+  [376/803] tests.test_paper_files.TwoColumns: 4 tests, ok (1.9 s)
+  [377/803] tests.test_organisms.EscapingTests: 4 tests, ok (7.6 s)
+  [378/803] tests.test_plasmids.SequenceDownloadTests: 4 tests, ok (2.2 s)
+  [379/803] tests.test_plasmids.PlasmidFileTests: 4 tests, ok (3.0 s)
+  [380/803] tests.test_plate_layouts.ForAnAssistant: 4 tests, ok (3.1 s)
+  [381/803] tests.test_plate_layouts.Layouts: 4 tests, ok (5.1 s)
+  [382/803] tests.test_plate_layouts.ReadingAPlate: 4 tests, ok (2.9 s)
+  [383/803] tests.test_projects.Experiments: 4 tests, ok (1.8 s)
+  [384/803] tests.test_rail_peek.PeekTests: 4 tests, ok (4.6 s)
+  [385/803] tests.test_reports.Handover: 4 tests, ok (7.8 s)
+  [386/803] tests.test_lab_copy.MemberCopyTests: 4 tests, FAILED 3 (38.9 s)
+  [387/803] tests.test_roles.Roles: 4 tests, ok (8.2 s)
+  [388/803] tests.test_security.BaseUrl: 4 tests, ok (0.0 s)
+SECRET_KEY is the published development value; ignoring it.
+  [389/803] tests.test_security.SecretKey: 4 tests, FAILED 1 (0.2 s)
+  [390/803] tests.test_second_litters.TheActions: 4 tests, ok (2.4 s)
+  [391/803] tests.test_sequence_fetch.Fetching: 4 tests, ok (0.2 s)
+  [392/803] tests.test_sample_numbering.ChoosingTheFirstTypesTest: 4 tests, ok (6.0 s)
+  [393/803] tests.test_sequence_fetch.ThroughThePage: 4 tests, ok (1.8 s)
+  [394/803] tests.test_integrity.DanglingReferencesInAnOldDatabase: 4 tests, ok (52.7 s)
+  [395/803] tests.test_sequence_edit.ThroughThePage: 4 tests, ok (3.2 s)
+  [396/803] tests.test_sheet_layout.LifeStageBands: 4 tests, ok (0.0 s)
+  [397/803] tests.test_seqverify.Verifying: 4 tests, ok (2.4 s)
+  [398/803] tests.test_server_updates.UpdateNowTests: 4 tests, ok (2.5 s)
+  [399/803] tests.test_sheet_views.SavedViewTests: 4 tests, ok (0.8 s)
+  [400/803] tests.test_several_choices.SeveralTests: 4 tests, ok (3.1 s)
+  [401/803] tests.test_speed.SacRemindersTests: 4 tests, ok (2.4 s)
+  [402/803] tests.test_sheet_layout.QuickAdd: 4 tests, ok (5.2 s)
+  [403/803] tests.test_stocks.StaleFormTests: 4 tests, ok (3.0 s)
+  [404/803] tests.test_utilities.LabTools: 4 tests, ok (2.5 s)
+  [405/803] modules.chem.tests.test_chemical_courses.Pages: 4 tests, ok (2.8 s)
+  [406/803] modules.chem.tests.test_chemical_courses.TheCourse: 4 tests, ok (3.7 s)
+  [407/803] tests.test_actions.OrganismActions: 3 tests, ok (3.3 s)
+  [408/803] tests.test_actions_more.PlasmidActions: 3 tests, ok (2.2 s)
+  [409/803] tests.test_signatures.Signing: 4 tests, ok (16.5 s)
+  [410/803] tests.test_actions_pages.ApprovingAPageChange: 3 tests, ok (2.1 s)
+  [411/803] tests.test_ai_blocks.TheShowTool: 3 tests, ok (0.0 s)
+  [412/803] tests.test_actions_pages.ProtocolFolders: 3 tests, ok (0.5 s)
+  [413/803] tests.test_sync.PhoneLitters: 4 tests, ok (14.5 s)
+  [414/803] tests.test_ai_choice.TheEffort: 3 tests, ok (0.6 s)
+  [415/803] tests.test_ai_panel.ItsInstructions: 3 tests, ok (0.0 s)
+  [416/803] tests.test_ai_choice.InThePanel: 3 tests, ok (1.2 s)
+  [417/803] tests.test_ai_keys.AKeyForAServerInTheLab: 3 tests, ok (1.1 s)
+  [418/803] tests.test_ai_scenarios.ActionsNoOtherTestApplies: 3 tests, ok (1.8 s)
+  [419/803] tests.test_ai_panel.TheSwitch: 3 tests, ok (3.1 s)
+  [420/803] tests.test_ai_proposals.OnTheCalendar: 3 tests, ok (3.3 s)
+  [421/803] tests.test_access_hardening.APasswordEndsWhatItMade: 3 tests, ok (16.5 s)
+  [422/803] tests.test_ai_scenarios.test_actions__OrganismActions: 3 tests, ok (3.7 s)
+  [423/803] tests.test_ai_scenarios.test_actions_pages__ApprovingAPageChange: 3 tests, ok (2.6 s)
+  [424/803] tests.test_ai_scenarios.test_actions_pages__ProtocolFolders: 3 tests, ok (1.4 s)
+  [425/803] tests.test_ai_scenarios.test_actions_more__PlasmidActions: 3 tests, ok (4.0 s)
+  [426/803] tests.test_ai_scenarios.test_derived__ProposedAndApi: 3 tests, ok (1.9 s)
+  [427/803] tests.test_ai_scenarios.test_experiments__EachDatabaseItsOwn: 3 tests, ok (4.1 s)
+  [428/803] tests.test_ai_scenarios.test_experiments__Zebrafish: 3 tests, ok (2.7 s)
+  [429/803] tests.test_ai_scenarios.test_experiments__FlyStocks: 3 tests, ok (5.1 s)
+  [430/803] tests.test_ai_scenarios.test_experiments__Organisms: 3 tests, ok (5.6 s)
+  [431/803] tests.test_ai_scenarios.test_followups__Plasmids: 3 tests, ok (2.3 s)
+  [432/803] tests.test_ai_scenarios.test_measures__RenamingAMeasure: 3 tests, ok (3.3 s)
+  [433/803] tests.test_ai_scenarios.test_second_litters__OnlyABreedingCageHasLitters: 3 tests, ok (0.6 s)
+  [434/803] tests.test_ai_scenarios.test_planned_experiments__AssistantsGiveReasonsToo: 3 tests, ok (3.2 s)
+  [435/803] tests.test_ai_scenarios.test_sample_numbering__PrefixesLaterTest: 3 tests, ok (5.8 s)
+  [436/803] tests.test_assistant_compute.Allocation: 3 tests, ok (0.0 s)
+  [437/803] tests.test_ai_scenarios.test_sample_numbering__AnAssistantSetsAPrefixTest: 3 tests, ok (5.9 s)
+  [438/803] tests.test_assistant_fixes_read.Paths: 3 tests, ok (1.2 s)
+  [439/803] tests.test_appearance.ChoiceRowTests: 3 tests, ok (5.8 s)
+  [440/803] tests.test_citations_cite.Citing: 3 tests, ok (0.7 s)
+  [441/803] tests.test_captures.ForTheAssistant: 3 tests, ok (1.6 s)
+  [442/803] tests.test_cloning.TheEnzymeTable: 3 tests, ok (0.0 s)
+  [443/803] tests.test_big_lab.LongEnded: 3 tests, ok (2.9 s)
+  [444/803] tests.test_cloning.AGoldenGateThroughThePages: 3 tests, ok (0.9 s)
+  [445/803] tests.test_colony_tabs.LitterCreateTests: 3 tests, ok (1.2 s)
+  [446/803] tests.test_deploy.Ports: 3 tests, ok (0.0 s)
+A stored token was encrypted with a different SECRET_KEY; treating it as missing.
+  [447/803] tests.test_deploy.TokensAtRest: 3 tests, ok (0.2 s)
+  [448/803] tests.test_cloning.TheWizardPage: 3 tests, ok (1.6 s)
+  [449/803] tests.test_desktop_menu.Bridge: 3 tests, ok (0.2 s)
+  [450/803] tests.test_daily_log_plan.ThePlan: 3 tests, ok (1.5 s)
+  [451/803] tests.test_desktop_menu.Installing: 3 tests, FAILED 1 (0.2 s)
+  [452/803] tests.test_desktop_windows.InTheBrowser: 3 tests, ok (0.0 s)
+  [453/803] tests.test_digest.Methylation: 3 tests, ok (0.0 s)
+  [454/803] tests.test_digest.Suggesting: 3 tests, ok (0.3 s)
+  [455/803] tests.test_desktop_menu.Downloads: 3 tests, ok (1.1 s)
+  [456/803] tests.test_derived.ProposedAndApi: 3 tests, ok (1.7 s)
+  [457/803] tests.test_appearance.FontTests: 3 tests, ok (11.5 s)
+  [458/803] tests.test_experiments.EachDatabaseItsOwn: 3 tests, ok (3.0 s)
+  [459/803] tests.test_door.Joining: 3 tests, ok (4.0 s)
+  [460/803] tests.test_experiments.FlyStocks: 3 tests, ok (4.3 s)
+  [461/803] tests.test_experiments.Zebrafish: 3 tests, ok (2.4 s)
+  [462/803] tests.test_feedback.Feedback: 3 tests, ok (3.0 s)
+  [463/803] tests.test_followups.Plasmids: 3 tests, ok (2.4 s)
+  [464/803] tests.test_harmony_app.Resources: 3 tests, ok (0.0 s)
+  [465/803] tests.test_harmony_app.ThePrivacyNotice: 3 tests, ok (0.0 s)
+  [466/803] tests.test_experiments.Organisms: 3 tests, ok (5.0 s)
+  [467/803] tests.test_group_access.GroupDatabaseTests: 3 tests, ok (1.3 s)
+  [468/803] tests.test_glycerol_stocks.GlycerolStockTests: 3 tests, ok (3.1 s)
+  [469/803] tests.test_home_brief.BriefTests: 3 tests, ok (2.2 s)
+  [470/803] tests.test_i18n.DatesAndNotes: 3 tests, ok (0.1 s)
+  [471/803] tests.test_i18n.TheDesktopWindow: 3 tests, ok (0.2 s)
+  [472/803] tests.test_i18n.TheSignInPage: 3 tests, ok (0.3 s)
+  [473/803] tests.test_integrity.FreshSchema: 3 tests, ok (0.0 s)
+  [474/803] tests.test_integrity.IdsAreNeverReused: 3 tests, ok (0.4 s)
+E:\steven\Documents\zotlab\biomanager\app\services.py:81: SAWarning: Object of type <MouseRecord> not in session, add operation along 'LitterRecord.mice' will not proceed
+  session.flush()
+  [475/803] tests.test_inventory.ExpiryTests: 3 tests, ok (3.4 s)
+  [476/803] tests.test_lab_calendar.AwayTests: 3 tests, ok (1.8 s)
+  [477/803] tests.test_i18n.APersonsChoice: 3 tests, ok (7.9 s)
+  [478/803] tests.test_home_layouts.TracksTests: 3 tests, ok (9.0 s)
+BioManager: the lab could not be set aside: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\tmphrc2_o5k\\data\\biomanager.db'
+BioManager: the lab could not be set aside: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\tmpeiiy9_8y\\data\\biomanager.db'
+  [479/803] tests.test_lab_move.BringingBackALabSetAside: 3 tests, FAILED 2 (0.4 s)
+  [480/803] tests.test_lab_move.MovingToAServer: 3 tests, ok (1.6 s)
+  [481/803] tests.test_lab_move.OpeningALab: 3 tests, ok (0.2 s)
+  [482/803] tests.test_mac_calendar.ThePackagedMacApp: 3 tests, ok (0.0 s)
+  [483/803] tests.test_home_layouts.ColonyPanelTests: 3 tests, ok (12.6 s)
+  [484/803] tests.test_mentions.MentionsInNotes: 3 tests, ok (1.5 s)
+  [485/803] tests.test_measures.RenamingAMeasure: 3 tests, ok (3.4 s)
+  [486/803] tests.test_notebook.CommentTests: 3 tests, ok (1.5 s)
+  [487/803] tests.test_notebook.MentionLinkTests: 3 tests, ok (0.7 s)
+  [488/803] tests.test_lab_key.ThePage: 3 tests, ok (7.5 s)
+  [489/803] tests.test_notebook.PersonCards: 3 tests, ok (1.1 s)
+  [490/803] tests.test_notebook.TagsAndSearchTests: 3 tests, ok (0.6 s)
+  [491/803] tests.test_notebook.ProtocolTests: 3 tests, ok (1.1 s)
+Microsoft sign-in refused: ID token issuer 'https://login.microsoftonline.com/tenant-2/v2.0' is not 'https://login.microsoftonline.com/tenant-1/v2.0'
+  [492/803] tests.test_notebook.NotificationSwitchTests: 3 tests, ok (2.5 s)
+  [493/803] tests.test_notebook.VersionTests: 3 tests, ok (1.2 s)
+  [494/803] tests.test_lab_devices.TheList: 3 tests, ok (11.3 s)
+  [495/803] tests.test_phone_lab.EveryPhoneAppKeepsIt: 3 tests, ok (0.1 s)
+  [496/803] tests.test_oidc.Microsoft: 3 tests, ok (2.8 s)
+  [497/803] tests.test_planned_experiments.AssistantsGiveReasonsToo: 3 tests, ok (2.2 s)
+  [498/803] tests.test_primers.PrimerRecords: 3 tests, ok (2.2 s)
+  [499/803] tests.test_plate_layouts.AnotherMeasure: 3 tests, ok (3.5 s)
+  [500/803] tests.test_organisms.HubAndViewsTests: 3 tests, ok (6.4 s)
+  [501/803] tests.test_rack_layout.Shrinking: 3 tests, ok (2.0 s)
+  [502/803] tests.test_roles.InstitutionSignIn: 3 tests, ok (0.1 s)
+  [503/803] tests.test_reports.ToolsAndPrompts: 3 tests, ok (1.8 s)
+  [504/803] tests.test_orders.OwnListStockTests: 3 tests, ok (9.7 s)
+  [505/803] tests.test_projects.Notebook: 3 tests, ok (4.9 s)
+  [506/803] tests.test_second_litters.OnlyABreedingCageHasLitters: 3 tests, ok (1.0 s)
+  [507/803] tests.test_sample_numbering.AnAssistantSetsAPrefixTest: 3 tests, ok (7.0 s)
+  [508/803] tests.test_sample_numbering.PrefixesLaterTest: 3 tests, ok (6.2 s)
+  [509/803] tests.test_sequence_view.ThePrimer: 3 tests, ok (0.0 s)
+  [510/803] tests.test_seqverify.ReadingFiles: 3 tests, ok (0.0 s)
+  [511/803] tests.test_sample_types.AddTypeTest: 3 tests, ok (6.3 s)
+  [512/803] tests.test_security.SecurityHeaders: 3 tests, ok (1.0 s)
+  [513/803] tests.test_server_updates.SettingsTests: 3 tests, ok (8.5 s)
+  [514/803] tests.test_server_updates.VersionPane: 3 tests, ok (8.5 s)
+  [515/803] tests.test_sheet_import.Reading: 3 tests, ok (0.1 s)
+  [516/803] tests.test_sheet_layout.VialStage: 3 tests, ok (0.0 s)
+  [517/803] tests.test_settings.SettingsSaysWhoseAndWhereTests: 3 tests, ok (11.4 s)
+  [518/803] tests.test_sheet_views.PanelHistoryTests: 3 tests, ok (3.1 s)
+  [519/803] tests.test_spending.WhatAnOrderCosts: 3 tests, ok (0.0 s)
+  [520/803] tests.test_speed.MouseSheetPagingTests: 3 tests, ok (2.6 s)
+  [521/803] tests.test_settings.SettingsWindowTests: 3 tests, ok (6.4 s)
+  [522/803] tests.test_topic_icons.Emoji: 3 tests, ok (0.0 s)
+  [523/803] tests.test_topic_icons.TopicIcons: 3 tests, ok (1.4 s)
+Upgrading the database: a copy of it as it was is C:\Users\steven\AppData\Local\Temp\tmpleb6jage\backups\before-upgrade-0001_baseline-to-chem_0007_inventory_item_version-20261230-053720.db
+Upgrading the database: a copy of it as it was is C:\Users\steven\AppData\Local\Temp\tmpleb6jage\backups\before-upgrade-0001_baseline-to-chem_0007_inventory_item_version-20261230-053720.db
+Upgrading the database: a copy of it as it was is C:\Users\steven\AppData\Local\Temp\tmpleb6jage\backups\before-upgrade-0001_baseline-to-chem_0007_inventory_item_version-20261230-053720.db
+Upgrading the database: a copy of it as it was is C:\Users\steven\AppData\Local\Temp\tmpleb6jage\backups\before-upgrade-0001_baseline-to-chem_0007_inventory_item_version-20261230-053720.db
+Upgrading the database: a copy of it as it was is C:\Users\steven\AppData\Local\Temp\tmpleb6jage\backups\before-upgrade-0001_baseline-to-chem_0007_inventory_item_version-20261230-053720.db
+Upgrading the database: a copy of it as it was is C:\Users\steven\AppData\Local\Temp\tmpleb6jage\backups\before-upgrade-0001_baseline-to-chem_0007_inventory_item_version-20261230-053721.db
+Upgrading the database: a copy of it as it was is C:\Users\steven\AppData\Local\Temp\tmpleb6jage\backups\before-upgrade-0001_baseline-to-chem_0007_inventory_item_version-20261230-053721.db
+Upgrading the database: a copy of it as it was is C:\Users\steven\AppData\Local\Temp\tmpleb6jage\backups\before-upgrade-0001_baseline-to-chem_0007_inventory_item_version-20261230-053721.db
+Upgrading the database: a copy of it as it was is C:\Users\steven\AppData\Local\Temp\tmpleb6jage\backups\before-upgrade-0001_baseline-to-chem_0007_inventory_item_version-20261230-053721.db
+Upgrading the database: a copy of it as it was is C:\Users\steven\AppData\Local\Temp\tmpleb6jage\backups\before-upgrade-0001_baseline-to-chem_0007_inventory_item_version-20261230-053721.db
+Upgrading the database: a copy of it as it was is C:\Users\steven\AppData\Local\Temp\tmpleb6jage\backups\before-upgrade-0001_baseline-to-chem_0007_inventory_item_version-20261230-053721.db
+Upgrading the database: a copy of it as it was is C:\Users\steven\AppData\Local\Temp\tmpleb6jage\backups\before-upgrade-0001_baseline-to-chem_0007_inventory_item_version-20261230-053721.db
+  [524/803] tests.test_task_board.ADayWrittenInACard: 3 tests, ok (2.1 s)
+  [525/803] tests.test_upgrade.Upgrade: 3 tests, FAILED 1 (1.6 s)
+  [526/803] tests.test_utilities.Rotors: 3 tests, ok (1.8 s)
+  [527/803] tests.test_viruses.VirusDatabaseTests: 3 tests, ok (3.0 s)
+  [528/803] tests.test_viruses.PlasmidTabsTests: 3 tests, ok (4.2 s)
+  [529/803] tests.test_viruses.VirusStockTests: 3 tests, ok (3.5 s)
+  [530/803] tests.test_sync.Snapshot: 3 tests, ok (13.8 s)
+  [531/803] tests.test_welfare.LosingWeight: 3 tests, ok (4.5 s)
+  [532/803] tests.test_zebrafish.ZebrafishPageTests: 3 tests, ok (2.6 s)
+  [533/803] modules.chem.tests.test_chemical_courses.TheUsage: 3 tests, FAILED 1 (2.0 s)
+  [534/803] modules.chem.tests.test_controlled.TheSeed: 3 tests, ok (0.0 s)
+  [535/803] tests.test_welfare.NotWeighed: 3 tests, ok (6.3 s)
+  [536/803] tests.test_access_hardening.CalendarColours: 2 tests, ok (0.2 s)
+  [537/803] tests.test_security.EntryPoints: 3 tests, ok (35.3 s)
+refused a request to rebind.example:5466 on the desktop's own server
+refused a request to 127.0.0.1.example:5466 on the desktop's own server
+refused a request to 192.168.1.20:5466 on the desktop's own server
+  [538/803] tests.test_access_hardening.TheDesktopsOwnServer: 2 tests, ok (0.2 s)
+  [539/803] tests.test_access_hardening.AModelOnTheServerItself: 2 tests, ok (1.1 s)
+  [540/803] tests.test_actions_pages.AttachingCaptures: 2 tests, ok (0.9 s)
+  [541/803] tests.test_actions.Applying: 2 tests, ok (1.3 s)
+  [542/803] tests.test_ai_attachments.TheFilesItReads: 2 tests, ok (0.4 s)
+  [543/803] tests.test_ai_panel.Auto: 2 tests, ok (0.0 s)
+  [544/803] tests.test_actions_pages.FollowingAProtocol: 2 tests, ok (0.7 s)
+  [545/803] tests.test_welfare.WordsInNotes: 3 tests, ok (7.8 s)
+  [546/803] tests.test_ai_scenarios.EveryKind: 2 tests, ok (0.0 s)
+  [547/803] tests.test_ai_panel.TheModel: 2 tests, ok (1.7 s)
+  [548/803] tests.test_ai_scenarios.test_actions__Applying: 2 tests, ok (1.9 s)
+  [549/803] tests.test_ai_proposals.AskingForChanges: 2 tests, ok (2.4 s)
+  [550/803] tests.test_ai_scenarios.test_actions_pages__AttachingCaptures: 2 tests, ok (1.3 s)
+  [551/803] tests.test_ai_scenarios.test_assistant_fixes_propose__BreedingPlanAfterTheSecondRun: 2 tests, ok (0.6 s)
+  [552/803] tests.test_ai_scenarios.test_derived__TheDeriveTool: 2 tests, ok (0.5 s)
+  [553/803] tests.test_ai_scenarios.test_actions_pages__FollowingAProtocol: 2 tests, ok (2.1 s)
+  [554/803] tests.test_ai_scenarios.test_experiments__Mice: 2 tests, ok (2.7 s)
+  [555/803] tests.test_ai_scenarios.test_experiments__Regimens: 2 tests, ok (1.9 s)
+  [556/803] tests.test_ai_scenarios.test_experiments__ReagentsAndSamples: 2 tests, ok (2.9 s)
+  [557/803] tests.test_ai_scenarios.test_experiments__StatsAndExport: 2 tests, ok (2.0 s)
+  [558/803] tests.test_ai_scenarios.test_measures__ChangingAMeasuresKind: 2 tests, ok (3.1 s)
+  [559/803] tests.test_ai_scenarios.test_measures__DeletingAMeasure: 2 tests, ok (3.0 s)
+  [560/803] tests.test_ai_scenarios.test_planned_experiments__Starting: 2 tests, ok (1.9 s)
+  [561/803] tests.test_ai_scenarios.test_second_litters__TheUpgrade: 2 tests, ok (1.0 s)
+  [562/803] tests.test_ai_scenarios.test_second_litters__OneLitterAsBefore: 2 tests, ok (2.5 s)
+  [563/803] tests.test_access_hardening.FilesSomeoneMayNotOpen: 2 tests, FAILED 1 (14.7 s)
+  [564/803] tests.test_already_in_lab.FromExcel: 2 tests, ok (2.2 s)
+  [565/803] tests.test_animals_retired.RetiringAnimals: 2 tests, ok (1.4 s)
+  [566/803] tests.test_api.Colony: 2 tests, ok (1.3 s)
+  [567/803] tests.test_api_compute.History: 2 tests, ok (1.2 s)
+  [568/803] tests.test_ai_scenarios.test_sample_numbering__OnePrefixAtATimeTest: 2 tests, ok (5.9 s)
+  [569/803] tests.test_api_compute.Lineage: 2 tests, ok (1.4 s)
+  [570/803] tests.test_api.Experiments: 2 tests, ok (2.7 s)
+  [571/803] tests.test_api_compute.PowerFromRecords: 2 tests, ok (1.7 s)
+  [572/803] tests.test_api_compute.ReorderForecast: 2 tests, ok (1.2 s)
+  [573/803] tests.test_appearance.IconRouteTests: 2 tests, ok (0.8 s)
+  [574/803] tests.test_api_compute.Search: 2 tests, ok (2.3 s)
+  [575/803] tests.test_assistant_compute.Arrive: 2 tests, ok (0.0 s)
+  [576/803] tests.test_assistant_compute.EnoughPups: 2 tests, ok (0.0 s)
+  [577/803] tests.test_api_compute.Randomize: 2 tests, ok (3.1 s)
+  [578/803] tests.test_assistant_fixes_propose.BreedingPlanAfterTheSecondRun: 2 tests, ok (0.5 s)
+  [579/803] tests.test_assistant_fixes_read.Checks: 2 tests, ok (2.0 s)
+  [580/803] tests.test_assistant_fixes_read.Records: 2 tests, ok (2.2 s)
+  [581/803] tests.test_batch_edit.RowSavesAsOneBatch: 2 tests, ok (0.5 s)
+  [582/803] tests.test_api_spending.SpendingAndVendors: 2 tests, ok (5.3 s)
+  [583/803] tests.test_colony_tabs.WeanDueTests: 2 tests, ok (0.4 s)
+  [584/803] tests.test_colony_tabs.BulkAddToExperimentTests: 2 tests, ok (1.8 s)
+  [585/803] tests.test_colony_tabs.AdminColonyOverviewTests: 2 tests, ok (3.4 s)
+  [586/803] tests.test_daily_log_plan.OpenOnTodaysLog: 2 tests, ok (3.5 s)
+  [587/803] tests.test_daily_log_plan.RecentFirst: 2 tests, ok (3.7 s)
+[2026-12-30 13:38:04,238] ERROR in app: health check could not reach the database
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\app\app.py", line 122, in healthz
+    import os as _os
+                 ^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\mock.py", line 1198, in _execute_mock_call
+    raise effect
+RuntimeError: down
+  [588/803] tests.test_deploy.HealthCheck: 2 tests, ok (0.1 s)
+  [589/803] tests.test_database_keys.RenameOthers: 2 tests, ok (3.0 s)
+  [590/803] tests.test_derived.TheDeriveTool: 2 tests, ok (0.3 s)
+  [591/803] tests.test_design.Gallery: 2 tests, ok (1.0 s)
+  [592/803] tests.test_design.TextColours: 2 tests, ok (0.0 s)
+  [593/803] tests.test_databases_page.DatabaseButtonsTests: 2 tests, ok (2.8 s)
+  [594/803] tests.test_appearance.LookTests: 2 tests, ok (11.0 s)
+  [595/803] tests.test_door.AskingTheAdmins: 2 tests, ok (2.4 s)
+  [596/803] tests.test_experiment_steps.Days: 2 tests, ok (0.1 s)
+  [597/803] tests.test_experiment_steps.Doses: 2 tests, ok (0.1 s)
+  [598/803] tests.test_experiments.Mice: 2 tests, ok (2.6 s)
+  [599/803] tests.test_experiments.ReagentsAndSamples: 2 tests, ok (2.6 s)
+  [600/803] tests.test_door.RememberingAnAccount: 2 tests, ok (7.7 s)
+  [601/803] tests.test_desktop_windows.ChineseWindows: 2 tests, FAILED 1 (8.5 s)
+  [602/803] tests.test_feature_library.CategoryTests: 2 tests, ok (0.1 s)
+  [603/803] tests.test_experiments.Regimens: 2 tests, ok (1.6 s)
+  [604/803] tests.test_feedback.Usage: 2 tests, FAILED 1 (1.0 s)
+  [605/803] tests.test_experiments.StatsAndExport: 2 tests, ok (1.8 s)
+  [606/803] tests.test_harmony_app.TheCiCompile: 2 tests, ok (0.0 s)
+  [607/803] tests.test_groups.CageSharingTests: 2 tests, ok (1.7 s)
+  [608/803] tests.test_i18n.LabelsThatArriveAsValues: 2 tests, ok (0.1 s)
+  [609/803] tests.test_groups.NotebookTests: 2 tests, ok (2.1 s)
+  [610/803] tests.test_i18n.Plurals: 2 tests, ok (0.2 s)
+  [611/803] tests.test_i18n.NotificationsInTheRecipientsLanguage: 2 tests, ok (2.1 s)
+  [612/803] tests.test_lab_calendar.PageTests: 2 tests, ok (1.0 s)
+  [613/803] tests.test_lab_devices.Pairing: 2 tests, ok (2.8 s)
+  [614/803] tests.test_home_layouts.FreezerTests: 2 tests, ok (7.5 s)
+  [615/803] tests.test_i18n.SigningIn: 2 tests, ok (7.1 s)
+  [616/803] tests.test_mac_calendar.AMomentIsKeptAsOne: 2 tests, ok (0.0 s)
+  [617/803] tests.test_lookup.Due: 2 tests, ok (1.7 s)
+  [618/803] tests.test_measures.ChangingAMeasuresKind: 2 tests, ok (2.2 s)
+  [619/803] tests.test_measures.DeletingAMeasure: 2 tests, ok (2.9 s)
+  [620/803] tests.test_mice.AddAnotherTests: 2 tests, ok (0.3 s)
+  [621/803] tests.test_mouse_changes.FromTheSheet: 2 tests, ok (0.3 s)
+  [622/803] tests.test_mentions.OrderRequests: 2 tests, ok (2.9 s)
+  [623/803] tests.test_natural_order.NaturalKey: 2 tests, ok (0.0 s)
+  [624/803] tests.test_paper_files.Tidy: 2 tests, ok (0.1 s)
+  [625/803] tests.test_mutagenesis.MakeIt: 2 tests, ok (1.7 s)
+  [626/803] tests.test_planned_experiments.Starting: 2 tests, ok (2.2 s)
+  [627/803] tests.test_phone_lab.ItsSheetsMoveToAComputer: 2 tests, ok (3.9 s)
+  [628/803] tests.test_plants.AgeBands: 2 tests, ok (4.4 s)
+  [629/803] tests.test_plants.ItsOwnWords: 2 tests, ok (5.2 s)
+  [630/803] tests.test_plasmids.PageTests: 2 tests, ok (3.9 s)
+  [631/803] tests.test_primer_scan.IndexMatchesBruteForce: 2 tests, ok (0.4 s)
+  [632/803] tests.test_plate_layouts.UndoingAPlate: 2 tests, ok (2.5 s)
+  [633/803] tests.test_rack_layout.PlacesWrittenAsText: 2 tests, ok (0.5 s)
+  [634/803] tests.test_rack_layout.OtherGrids: 2 tests, ok (2.1 s)
+  [635/803] tests.test_relay.CompressedTurns: 2 tests, ok (1.4 s)
+  [636/803] tests.test_reports.Protocols: 2 tests, ok (0.0 s)
+  [637/803] tests.test_reports.Reasons: 2 tests, ok (0.0 s)
+  [638/803] tests.test_reports.Tally: 2 tests, ok (0.0 s)
+  [639/803] tests.test_sample_numbering.OnePrefixAtATimeTest: 2 tests, ok (6.9 s)
+  [640/803] tests.test_lab_move.SavingTheWholeLab: 2 tests, FAILED 2 (27.7 s)
+  [641/803] tests.test_sample_types.MigrationTest: 2 tests, ok (3.4 s)
+  [642/803] tests.test_second_litters.OneLitterAsBefore: 2 tests, ok (3.4 s)
+  [643/803] tests.test_security.SetupCode: 2 tests, FAILED 1 (0.0 s)
+  [644/803] tests.test_sequence_fetch.WhatWasTyped: 2 tests, ok (0.0 s)
+  [645/803] tests.test_sequence_view.TheProtein: 2 tests, ok (0.0 s)
+?????
+  [646/803] tests.test_relay.Offline: 2 tests, ok (11.5 s)
+?????
+  [647/803] tests.test_second_litters.TheUpgrade: 2 tests, ok (1.1 s)
+?????
+  [648/803] tests.test_server_updates.DeployFilesTests: 2 tests, FAILED 3 (1.0 s)
+  [649/803] tests.test_sheet_layout.LayoutSwitches: 2 tests, ok (1.3 s)
+  [650/803] tests.test_sheet_views.PresenceTests: 2 tests, ok (0.4 s)
+  [651/803] tests.test_sheet_layout.MouseDots: 2 tests, ok (2.0 s)
+  [652/803] tests.test_speed.VersionedAssetsTests: 2 tests, ok (0.1 s)
+  [653/803] tests.test_spending.Limits: 2 tests, ok (0.0 s)
+  [654/803] tests.test_speed.FishTankChoicesTests: 2 tests, ok (1.1 s)
+  [655/803] tests.test_several_choices.MigrationTests: 2 tests, ok (3.5 s)
+  [656/803] tests.test_stewardship.FishRecordOwnerTests: 2 tests, ok (1.4 s)
+  [657/803] tests.test_storage_places.MigrationTests: 2 tests, ok (1.9 s)
+  [658/803] tests.test_uploads_access.Backfill: 2 tests, ok (1.6 s)
+  [659/803] tests.test_viruses.SequenceViewTests: 2 tests, ok (3.7 s)
+  [660/803] tests.test_welfare.StatusAndExperiment: 2 tests, ok (3.0 s)
+  [661/803] tests.test_whats_new.TheNotesAreWritten: 2 tests, ok (0.0 s)
+  [662/803] modules.chem.tests.test_chem_cache.Offline: 2 tests, ok (1.8 s)
+  [663/803] modules.chem.tests.test_chemical_courses.TheReport: 2 tests, ok (2.5 s)
+  [664/803] modules.chem.tests.test_chemical_experiments.TheChain: 2 tests, FAILED 2 (2.7 s)
+  [665/803] tests.test_welfare.OnHome: 2 tests, ok (14.1 s)
+  [666/803] modules.chem.tests.test_chemical_experiments.TheProduct: 2 tests, ok (2.6 s)
+  [667/803] modules.chem.tests.test_reagent_workflow.Pages: 2 tests, ok (1.6 s)
+  [668/803] tests.test_access_hardening.AStepsReagent: 1 tests, ok (0.6 s)
+  [669/803] tests.test_access_hardening.AGuestsFeed: 1 tests, ok (1.1 s)
+  [670/803] tests.test_upgrade.EmptiedDatabase: 2 tests, FAILED 1 (18.9 s)
+  [671/803] tests.test_actions_more.Resolving: 1 tests, ok (1.1 s)
+  [672/803] tests.test_actions_pages.ApprovingAttachments: 1 tests, ok (1.7 s)
+  [673/803] tests.test_ai_blocks.InChinese: 1 tests, ok (0.0 s)
+  [674/803] tests.test_access_hardening.HandOver: 1 tests, ok (2.4 s)
+  [675/803] tests.test_ai_blocks.OnlyInThePanel: 1 tests, ok (0.5 s)
+  [676/803] tests.test_actions_pages.ReadingAPage: 1 tests, ok (1.4 s)
+  [677/803] tests.test_ai_cli.OverMcp: 1 tests, ok (0.3 s)
+  [678/803] tests.test_ai_cloud_access.Reasons: 1 tests, ok (1.9 s)
+  [679/803] tests.test_ai_choice.TheSetup: 1 tests, ok (3.1 s)
+  [680/803] tests.test_ai_keys.ATurnOnAKey: 1 tests, ok (0.8 s)
+  [681/803] tests.test_ai_panel.AReplyOnThePage: 1 tests, ok (0.8 s)
+  [682/803] tests.test_ai_panel.TheToken: 1 tests, ok (1.5 s)
+  [683/803] tests.test_ai_relay.TheReport: 1 tests, ok (0.1 s)
+  [684/803] tests.test_ai_relay.TheDesktopsOwnWindow: 1 tests, ok (2.7 s)
+  [685/803] tests.test_ai_cell.ItsMotions: 1 tests, ok (7.4 s)
+  [686/803] tests.test_ai_scenarios.test_actions_more__Resolving: 1 tests, ok (1.2 s)
+  [687/803] tests.test_ai_scenarios.test_actions_pages__ApprovingAttachments: 1 tests, ok (1.6 s)
+  [688/803] tests.test_ai_scenarios.test_actions_pages__ReadingAPage: 1 tests, ok (1.4 s)
+  [689/803] tests.test_ai_scenarios.test_experiments__ClutchesAndCohorts: 1 tests, ok (3.7 s)
+E:\steven\Documents\zotlab\biomanager\app\services.py:81: SAWarning: Object of type <MouseRecord> not in session, add operation along 'LitterRecord.mice' will not proceed
+  session.flush()
+  [690/803] tests.test_ai_scenarios.test_followups__Litters: 1 tests, ok (1.0 s)
+  [691/803] tests.test_ai_scenarios.test_experiments__Notebook: 1 tests, ok (5.5 s)
+  [692/803] tests.test_ai_scenarios.test_measures__AtTheBench: 1 tests, ok (2.8 s)
+  [693/803] tests.test_ai_scenarios.test_measures__ForAnAssistant: 1 tests, ok (1.8 s)
+  [694/803] tests.test_ai_scenarios.AnOlderLab: 1 tests, FAILED 1 (11.8 s)
+  [695/803] tests.test_ai_scenarios.test_second_litters__TheAPI: 1 tests, ok (1.3 s)
+  [696/803] tests.test_already_in_lab.Papers: 1 tests, ok (0.3 s)
+  [697/803] tests.test_ai_scenarios.test_sample_numbering__ThePrefixesAreListedTest: 1 tests, ok (2.3 s)
+  [698/803] tests.test_ai_scenarios.test_planned_experiments__StartedBeforeThis: 1 tests, ok (3.3 s)
+  [699/803] tests.test_already_in_lab.ThroughTheApi: 1 tests, ok (2.5 s)
+  [700/803] tests.test_already_in_lab.Plasmids: 1 tests, ok (3.1 s)
+  [701/803] tests.test_api_compute.Availability: 1 tests, ok (1.4 s)
+  [702/803] tests.test_api.Stocks: 1 tests, ok (4.2 s)
+  [703/803] tests.test_api_compute.ExperimentSummary: 1 tests, ok (2.4 s)
+  [704/803] tests.test_assistant_compute.Interval: 1 tests, ok (0.0 s)
+  [705/803] tests.test_assistant_compute.Usage: 1 tests, ok (0.0 s)
+  [706/803] tests.test_assistant_fixes_read.Filters: 1 tests, ok (0.5 s)
+  [707/803] tests.test_assistant_fixes_read.Statuses: 1 tests, ok (1.0 s)
+  [708/803] tests.test_api_compute.Tools: 1 tests, ok (2.6 s)
+  [709/803] tests.test_api_compute.LabChecks: 1 tests, ok (4.3 s)
+  [710/803] tests.test_cages.CageCardQrTests: 1 tests, ok (3.2 s)
+  [711/803] tests.test_chemicals.ExperimentPages: 1 tests, ok (0.1 s)
+  [712/803] tests.test_clones.Naming: 1 tests, ok (0.0 s)
+  [713/803] tests.test_assistant_packages.OnTheReleaseRunner: 1 tests, ok (5.2 s)
+  [714/803] tests.test_cell_text.TheRowsAsWords: 1 tests, ok (3.6 s)
+  [715/803] tests.test_colony_tabs.BreedersTabTests: 1 tests, ok (1.4 s)
+  [716/803] tests.test_compare.ThroughThePages: 1 tests, ok (1.0 s)
+  [717/803] tests.test_databases_page.IconPickerTests: 1 tests, ok (1.1 s)
+  [718/803] tests.test_design.EveryDialog: 1 tests, ok (0.1 s)
+  [719/803] tests.test_design.AsksInItsOwnDialog: 1 tests, ok (0.5 s)
+  [720/803] tests.test_design.TextSizes: 1 tests, ok (0.2 s)
+  [721/803] tests.test_desktop_menu.Preferences: 1 tests, ok (0.1 s)
+  [722/803] tests.test_desktop_windows.Unblock: 1 tests, ok (0.1 s)
+  [723/803] tests.test_desktop_menu.Port: 1 tests, ok (0.4 s)
+  [724/803] tests.test_experiments.ClutchesAndCohorts: 1 tests, ok (4.0 s)
+  [725/803] tests.test_experiments.Notebook: 1 tests, ok (4.1 s)
+E:\steven\Documents\zotlab\biomanager\app\services.py:81: SAWarning: Object of type <MouseRecord> not in session, add operation along 'LitterRecord.mice' will not proceed
+  session.flush()
+  [726/803] tests.test_gateway.ThroughThePages: 1 tests, ok (0.3 s)
+  [727/803] tests.test_followups.Litters: 1 tests, ok (0.7 s)
+  [728/803] tests.test_group_access.ScopeSupersetTests: 1 tests, ok (1.8 s)
+  [729/803] tests.test_groups.ColonyScopeTests: 1 tests, ok (3.2 s)
+  [730/803] tests.test_groups.DeletingAGroupTests: 1 tests, ok (0.6 s)
+  [731/803] tests.test_groups.PersonalTodoTests: 1 tests, ok (2.5 s)
+  [732/803] tests.test_i18n.FiltersOnQuotedText: 1 tests, ok (0.1 s)
+  [733/803] tests.test_i18n.TheApiStaysEnglish: 1 tests, ok (0.1 s)
+  [734/803] tests.test_i18n.WhichLanguage: 1 tests, ok (0.0 s)
+  [735/803] tests.test_inventory.SampleMeasureTests: 1 tests, ok (4.8 s)
+  [736/803] tests.test_groups.CopyTests: 1 tests, ok (12.3 s)
+  [737/803] tests.test_deploy.UploadsOutsideTheCode: 1 tests, ok (19.8 s)
+  [738/803] tests.test_inventory.SwitchedOffTests: 1 tests, ok (4.0 s)
+  [739/803] tests.test_lab_calendar.EverythingWithADateTests: 1 tests, ok (1.5 s)
+  [740/803] tests.test_lab_copy.RestoreFromACopy: 1 tests, ok (0.0 s)
+  [741/803] tests.test_lab.WelcomeTour: 1 tests, ok (3.5 s)
+  [742/803] tests.test_lab_devices.Describing: 1 tests, ok (0.1 s)
+  [743/803] tests.test_lab_key.ForTheBackups: 1 tests, FAILED 1 (0.1 s)
+  [744/803] tests.test_lab_key.TheBackupScripts: 1 tests, ok (0.0 s)
+  [745/803] tests.test_lab_key.TheBackupScriptsAreWired: 1 tests, ok (0.0 s)
+  [746/803] tests.test_lookup.Actions: 1 tests, ok (0.2 s)
+  [747/803] tests.test_lookup.Vocabulary: 1 tests, ok (4.1 s)
+  [748/803] tests.test_low_stock.AmountTests: 1 tests, ok (0.1 s)
+  [749/803] tests.test_low_stock.MigrationTests: 1 tests, ok (0.1 s)
+  [750/803] tests.test_mac_calendar.NotOnAMac: 1 tests, ok (0.1 s)
+  [751/803] tests.test_mac_calendar.TheAccountsAsTheMacNamesThem: 1 tests, ok (0.1 s)
+  [752/803] tests.test_measures.AtTheBench: 1 tests, ok (1.8 s)
+  [753/803] tests.test_measures.ForAnAssistant: 1 tests, ok (2.0 s)
+  [754/803] tests.test_mice.OneCellSavesTests: 1 tests, ok (0.5 s)
+  [755/803] tests.test_natural_order.CageSheet: 1 tests, ok (1.4 s)
+  [756/803] tests.test_deploy.ServerBundle: 2 tests, FAILED 1 (142.1 s)
+  [757/803] tests.test_lab_devices.Copies: 1 tests, ok (15.1 s)
+  [758/803] tests.test_page_scripts.OneEscape: 1 tests, ok (0.0 s)
+  [759/803] tests.test_organisms.GroupModuleTests: 1 tests, ok (2.4 s)
+  [760/803] tests.test_phone_lab.ItsRules: 1 tests, ok (1.7 s)
+  [761/803] tests.test_planned_experiments.StartedBeforeThis: 1 tests, ok (3.0 s)
+  [762/803] tests.test_plants.Generations: 1 tests, ok (0.0 s)
+  [763/803] tests.test_plants.TheConstruct: 1 tests, ok (2.8 s)
+  [764/803] tests.test_plants.Descent: 1 tests, ok (4.6 s)
+  [765/803] tests.test_orders.StockRequiredTests: 1 tests, ok (11.0 s)
+  [766/803] tests.test_plasmids.AddressTests: 1 tests, ok (2.3 s)
+  [767/803] tests.test_plate_layouts.AFourPLPlate: 1 tests, ok (0.0 s)
+  [768/803] tests.test_plasmids.OnTheMapTests: 1 tests, ok (1.8 s)
+  [769/803] tests.test_plate_layouts.DeletingTheExperiment: 1 tests, ok (0.2 s)
+  [770/803] tests.test_primers.PrimerMaths: 1 tests, ok (0.1 s)
+  [771/803] tests.test_projects.Api: 1 tests, ok (0.6 s)
+  [772/803] tests.test_plants.TheSelectionPlateOnTheSheet: 1 tests, ok (3.7 s)
+  [773/803] tests.test_rack_layout.SharedPositions: 1 tests, ok (0.4 s)
+  [774/803] tests.test_rack_layout.TheApi: 1 tests, ok (0.4 s)
+  [775/803] tests.test_rack_layout.WhoMayAsk: 1 tests, ok (0.4 s)
+  [776/803] tests.test_primers.CellLines: 1 tests, ok (3.5 s)
+  [777/803] tests.test_reports.Strains: 1 tests, ok (0.0 s)
+  [778/803] tests.test_relay.OpenYourLab: 1 tests, ok (3.4 s)
+  [779/803] tests.test_sample_numbering.ThePrefixesAreListedTest: 1 tests, ok (3.5 s)
+  [780/803] tests.test_sample_types.GenotypeFromMouseTest: 1 tests, ok (4.0 s)
+  [781/803] tests.test_projects.Totals: 1 tests, ok (10.2 s)
+  [782/803] tests.test_sample_types.UsedForTest: 1 tests, ok (4.1 s)
+  [783/803] tests.test_second_litters.TheAPI: 1 tests, ok (2.0 s)
+  [784/803] tests.test_sheet_layout.ExpiredItemDot: 1 tests, ok (1.0 s)
+  [785/803] tests.test_site.ChineseLabelsAreSpaced: 1 tests, ok (0.1 s)
+  [786/803] tests.test_site.EveryPageIsStamped: 1 tests, ok (0.3 s)
+  [787/803] tests.test_sheet_layout.PlasmidSequenceButton: 1 tests, ok (1.5 s)
+  [788/803] tests.test_speed.LittersTabTests: 1 tests, ok (1.5 s)
+  [789/803] tests.test_server_setup.DesktopOnly: 1 tests, ok (3.8 s)
+  [790/803] tests.test_speed.InventoryGridLaterTests: 1 tests, ok (3.0 s)
+  [791/803] tests.test_upgrade.PackagedApp: 1 tests, ok (0.2 s)
+  [792/803] tests.test_stewardship.InventoryOwnerTests: 1 tests, ok (1.6 s)
+  [793/803] tests.test_url_map.TheRoutesTheAppAnswers: 1 tests, ok (0.0 s)
+  [794/803] tests.test_stewardship.OrganismOwnerTests: 1 tests, ok (3.7 s)
+  [795/803] tests.test_viruses.VirusImportTests: 1 tests, ok (3.5 s)
+  [796/803] tests.test_welfare.InLabChecks: 1 tests, ok (3.8 s)
+  [797/803] tests.test_whats_new.TheWebsiteNamesTheNewestVersion: 1 tests, ok (0.0 s)
+  [798/803] tests.test_welfare.MorningNotice: 1 tests, ok (3.1 s)
+  [799/803] unittest.loader._FailedTest.modules.chem.tests.test_chemlib: 1 tests, FAILED 1 (0.0 s)
+  [800/803] modules.chem.tests.test_chemical_experiments.Copies: 1 tests, ok (2.2 s)
+  [801/803] modules.chem.tests.test_reaction_block.AsATemplate: 1 tests, ok (1.8 s)
+  [802/803] tests.test_uploads_access.MembersCopy: 1 tests, FAILED 1 (11.8 s)
+  [803/803] tests.test_lab_calendar.AutoItemLinkTests: 1 tests, ok (76.9 s)
+======================================================================
+FAIL: tests.test_server_setup.Wizard.test_every_target_makes_a_valid_script
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_server_setup.py", line 69, in test_every_target_makes_a_valid_script
+    self.assertEqual(r.returncode, 0, (target, r.stderr))
+AssertionError: 1 != 0 : ('cloud-tailscale', '?????\n\n')
+
+======================================================================
+FAIL: tests.test_server_setup.Wizard.test_the_script_hands_sudo_the_password_through_a_helper
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_server_setup.py", line 114, in test_the_script_hands_sudo_the_password_through_a_helper
+    self.assertEqual(r.returncode, 0, r.stderr)
+AssertionError: 1 != 0 : ?????
+
+
+
+======================================================================
+FAIL: tests.test_ai_cli.TheOtherClis.test_their_command_lines_give_only_biomanager_and_no_token_in_them
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_ai_cli.py", line 455, in test_their_command_lines_give_only_biomanager_and_no_token_in_them
+    self.assertEqual(stat.S_IMODE(os.stat(folder / ".gemini" / "settings.json").st_mode), 0o600)
+AssertionError: 438 != 384
+
+======================================================================
+FAIL: tests.test_assistant_packages.AssistantPackages.test_the_downloads_hold_what_each_app_takes
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_assistant_packages.py", line 64, in test_the_downloads_hold_what_each_app_takes
+    self.assertTrue({"kimi.plugin.json", "skills/biomanager/SKILL.md", "commands/log-today.md"} <= names)
+AssertionError: False is not true
+
+======================================================================
+FAIL: tests.test_ai_cli.TheCommandLine.test_a_cli_that_fails_at_once_says_why
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_ai_cli.py", line 320, in test_a_cli_that_fails_at_once_says_why
+    self.assertEqual(str(e.exception), "Gemini CLI stopped (exit 1): "
+AssertionError: "Can't start C:\\Users\\steven\\AppData\\[70 chars]用程序。" != 'Gemini CLI stopped (exit 1): An unexpect[34 chars]gone'
+- Can't start C:\Users\steven\AppData\Local\Temp\tmp1mwoxchd\fake-gemini: [WinError 193] %1 不是有效的 Win32 应用程序。
++ Gemini CLI stopped (exit 1): An unexpected critical error occurred: quota gone
+
+
+======================================================================
+FAIL: tests.test_ai_cli.TheCommandLine.test_claude_code_gets_only_biomanagers_tools_and_the_token_stays_in_a_private_file
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_ai_cli.py", line 262, in test_claude_code_gets_only_biomanagers_tools_and_the_token_stays_in_a_private_file
+    self.assertEqual(stat.S_IMODE(os.stat(config).st_mode), 0o600)
+AssertionError: 438 != 384
+
+======================================================================
+FAIL: tests.test_lab_copy.DesktopTests.test_a_copy_is_due_once_a_day
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_lab_copy.py", line 498, in test_a_copy_is_due_once_a_day
+    self.assertFalse(lab_copy.due())
+AssertionError: True is not false
+
+======================================================================
+FAIL: tests.test_lab_copy.DesktopTests.test_a_damaged_copy_is_thrown_away
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_lab_copy.py", line 478, in test_a_damaged_copy_is_thrown_away
+    self.assertIn("damaged", result["error"])
+AssertionError: 'damaged' not found in 'A copy is already being made.'
+
+======================================================================
+FAIL: tests.test_lab_copy.DesktopTests.test_a_revoked_key_is_explained
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_lab_copy.py", line 486, in test_a_revoked_key_is_explained
+    self.assertIn("revoked", result["error"])
+AssertionError: 'revoked' not found in 'A copy is already being made.'
+
+======================================================================
+FAIL: tests.test_lab_copy.DesktopTests.test_only_the_newest_copies_are_kept
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_lab_copy.py", line 468, in test_only_the_newest_copies_are_kept
+    self.assertTrue(self.pull(tamper=stamp)["ok"])
+AssertionError: False is not true
+
+======================================================================
+FAIL: tests.test_devices.GiveBackTests.test_the_master_copy_comes_back_with_what_was_changed_on_the_desktop
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_devices.py", line 212, in test_the_master_copy_comes_back_with_what_was_changed_on_the_desktop
+    self.assertEqual(device_state(), {})
+AssertionError: {'phase': 'away', 'key_id': 15, 'label': '[274 chars]ed."} != {}
++ {}
+- {'error': 'Taking the master copy back failed: [WinError 32] '
+-           '另一个程序正在使用此文件，进程无法访问。: '
+-           "'C:\\\\Users\\\\steven\\\\AppData\\\\Local\\\\Temp\\\\biomanager-tests-bnyb2iix\\\\backups\\\\before-taking-back-20261230-053450.db'. "
+-           'Nothing here changed.',
+-  'key_id': 15,
+-  'label': 'Holder',
+-  'phase': 'away',
+-  'url': 'http://10.0.0.9:5870'}
+
+======================================================================
+FAIL: tests.test_lab_key.TheKey.test_the_backup_service_gets_the_files_it_needs
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_lab_key.py", line 71, in test_the_backup_service_gets_the_files_it_needs
+    self.assertEqual(stat.S_IMODE((folder / name).stat().st_mode), 0o600)
+AssertionError: 438 != 384
+
+======================================================================
+FAIL: tests.test_security.SecretKey.test_without_one_a_key_is_made_once_and_kept_owner_only
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_security.py", line 354, in test_without_one_a_key_is_made_once_and_kept_owner_only
+    self.assertEqual(stat.S_IMODE((self.tmp / "secret_key").stat().st_mode), 0o600)
+AssertionError: 438 != 384
+
+======================================================================
+FAIL: tests.test_desktop_menu.Installing.test_the_swap_waits_for_this_app_then_keeps_the_old_one
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_desktop_menu.py", line 308, in test_the_swap_waits_for_this_app_then_keeps_the_old_one
+    self.assertIn('mv "/Applications/BioManager.app" "/tmp/keep.app"', script)
+AssertionError: 'mv "/Applications/BioManager.app" "/tmp/keep.app"' not found in '#!/bin/sh\nwhile kill -0 4242 2>/dev/null; do sleep 0.5; done\nmv "\\Applications\\BioManager.app" "\\tmp\\keep.app" && mv "\\Applications\\.BioManager-0.9.0.app" "\\Applications\\BioManager.app" && open "\\Applications\\BioManager.app"\n'
+
+======================================================================
+FAIL: modules.chem.tests.test_chemical_courses.TheUsage.test_usage_adds_up_what_the_students_weighed
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\modules\chem\tests\test_chemical_courses.py", line 143, in test_usage_adds_up_what_the_students_weighed
+    self.assertFalse(rows[chem_tests.SALICYLIC]["in_stock"])
+AssertionError: True is not false
+
+======================================================================
+FAIL: tests.test_desktop_windows.ChineseWindows.test_every_text_file_names_its_encoding
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_desktop_windows.py", line 141, in test_every_text_file_names_its_encoding
+    self.assertEqual(unnamed, [], "open text files with encoding=\"utf-8\"")
+AssertionError: Lists differ: ['app\\static\\formlab\\fork\\tools\\upstr[11035 chars]:27'] != []
+
+First list contains 107 additional elements.
+First extra element 0:
+'app\\static\\formlab\\fork\\tools\\upstream_download\\tests\\test_changelog.py:45'
+
+Diff is 11408 characters long. Set self.maxDiff to None to see it. : open text files with encoding="utf-8"
+
+======================================================================
+FAIL: tests.test_security.SetupCode.test_the_code_is_kept_owner_only_and_matches_until_cleared
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_security.py", line 322, in test_the_code_is_kept_owner_only_and_matches_until_cleared
+    self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o600)
+AssertionError: 438 != 384
+
+======================================================================
+FAIL: tests.test_server_updates.DeployFilesTests.test_the_scripts_parse (name='update.sh')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_server_updates.py", line 336, in test_the_scripts_parse
+    self.assertEqual(subprocess.run(["bash", "-n", str(ROOT / "deploy/host" / name)]).returncode, 0)
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: tests.test_server_updates.DeployFilesTests.test_the_scripts_parse (name='install.sh')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_server_updates.py", line 336, in test_the_scripts_parse
+    self.assertEqual(subprocess.run(["bash", "-n", str(ROOT / "deploy/host" / name)]).returncode, 0)
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: tests.test_server_updates.DeployFilesTests.test_the_scripts_parse (name='maintenance.sh')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_server_updates.py", line 336, in test_the_scripts_parse
+    self.assertEqual(subprocess.run(["bash", "-n", str(ROOT / "deploy/host" / name)]).returncode, 0)
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: modules.chem.tests.test_chemical_experiments.TheChain.test_a_demand_is_made_for_what_the_lab_has_none_of
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\modules\chem\tests\test_chemical_experiments.py", line 137, in test_a_demand_is_made_for_what_the_lab_has_none_of
+    self.assertFlash(r, "已生成 1 条采购需求")
+  File "E:\steven\Documents\zotlab\biomanager\tests\base.py", line 312, in assertFlash
+    self.assertTrue(any(fragment in text and (kind is None or k == kind) for k, text in found),
+AssertionError: False is not true : no  flash containing '已生成 1 条采购需求'; got [('success', 'Created Chemicals 4x1984.'), ('success', 'Saved 醋酸酐 500 mL.'), ('info', '所需试剂都有库存，无需生成需求')]
+
+======================================================================
+FAIL: modules.chem.tests.test_chemical_experiments.TheChain.test_stock_check_finds_the_bottle_and_the_controlled_class
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\modules\chem\tests\test_chemical_experiments.py", line 127, in test_stock_check_finds_the_bottle_and_the_controlled_class
+    self.assertFalse(acid["in_stock"])                 # the lab has no salicylic acid
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: tests.test_lab_key.ForTheBackups.test_a_folder_it_cant_write_doesnt_stop_the_server
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_lab_key.py", line 162, in test_a_folder_it_cant_write_doesnt_stop_the_server
+    self.assertLogs("app.lab_key", "ERROR") as said:
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\unittest\_log.py", line 84, in __exit__
+    self._raiseFailure(
+AssertionError: no logs of level ERROR or higher triggered on app.lab_key
+
+======================================================================
+FAIL: tests.test_deploy.ServerBundle.test_the_bundle_runs_the_release_image_and_holds_no_secrets
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_deploy.py", line 216, in test_the_bundle_runs_the_release_image_and_holds_no_secrets
+    self.assertEqual(r.returncode, 0, r.stderr)
+AssertionError: 1 != 0 : ?????
+
+
+
+======================================================================
+ERROR: tests.test_server_setup.Wizard.test_bringing_records_exports_a_consistent_copy
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\tmpj131enwe\\lab.db'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_server_setup.py", line 236, in test_bringing_records_exports_a_consistent_copy
+    with tempfile.TemporaryDirectory() as tmp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 950, in __exit__
+    self.cleanup()
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\tmpj131enwe\\lab.db'
+
+======================================================================
+ERROR: tests.test_telemetry.Heartbeat.test_counts_without_names
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_telemetry.py", line 87, in test_counts_without_names
+    self.admin, self.member, "localhost", os.uname().nodename.split(".")[0]):
+                                          ^^^^^^^^
+AttributeError: module 'os' has no attribute 'uname'. Did you mean: 'name'?
+
+======================================================================
+ERROR: tests.test_ai_cli.TheCommandLine.test_a_real_process_is_read_and_stopped
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_ai_cli.py", line 298, in test_a_real_process_is_read_and_stopped
+    first = next(lines)
+            ^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\biomanager\app\ai_cli.py", line 216, in lines
+    raise ProviderError(f"Can't start {self.args[0]}: {e}") from None
+app.ai_providers.ProviderError: Can't start C:\Users\steven\AppData\Local\Temp\tmpeq1jtw5k\fake-cli: [WinError 193] %1 不是有效的 Win32 应用程序。
+
+======================================================================
+ERROR: tests.test_lab_copy.SnapshotTests.test_the_snapshot_is_the_whole_database_as_a_sqlite_file
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\tmp95usmkke\\copy.db'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_lab_copy.py", line 141, in test_the_snapshot_is_the_whole_database_as_a_sqlite_file
+    with tempfile.TemporaryDirectory() as tmp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 950, in __exit__
+    self.cleanup()
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\tmp95usmkke\\copy.db'
+
+======================================================================
+ERROR: tests.test_lab_copy.DesktopTests.test_a_copy_arrives_checked_with_its_uploaded_files
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_lab_copy.py", line 432, in test_a_copy_arrives_checked_with_its_uploaded_files
+    result = self.pull()
+             ^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_lab_copy.py", line 405, in pull
+    return lab_copy.pull()
+           ^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\biomanager\app\lab_copy.py", line 740, in pull
+    stray.unlink(missing_ok=True)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py", line 1342, in unlink
+    os.unlink(self)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\biomanager-tests-cz2mqpi_\\lab-copies\\lab752x1175.example.ts.net\\.incoming-zwxc9zi4.db'
+
+======================================================================
+ERROR: tests.test_lab_copy.KeyTests.test_members_need_lab_setup_to_allow_it
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\biomanager-files-15x1qf2q\\view.db'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_lab_copy.py", line 75, in test_members_need_lab_setup_to_allow_it
+    self.assertEqual(self.api("/api/lab-copy/files", key).status_code, 200)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_lab_copy.py", line 48, in api
+    return app.test_client().get(path, headers={"Authorization": f"Bearer {key}", **(headers or {})})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\werkzeug\test.py", line 1162, in get
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\testing.py", line 234, in open
+    response = super().open(
+               ^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\werkzeug\test.py", line 1116, in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\werkzeug\test.py", line 988, in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\werkzeug\test.py", line 1264, in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 1514, in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\biomanager\app\lab_copy.py", line 485, in files
+    allowed = _allowed_files(s)
+              ^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\biomanager\app\lab_copy.py", line 479, in _allowed_files
+    return member_files(user, ("device", k.id) if isinstance(k, LabDevice) else k.id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\biomanager\app\lab_copy.py", line 391, in member_files
+    with tempfile.TemporaryDirectory(prefix="biomanager-files-") as tmp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 950, in __exit__
+    self.cleanup()
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\biomanager-files-15x1qf2q\\view.db'
+
+======================================================================
+ERROR: setUpClass (tests.test_lab_move.ANewServerTakesALab)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_lab_move.py", line 334, in setUpClass
+    cls.result = json.loads(run(TAKE, "server", FILE=str(lab_file), BROKEN=str(tmp / "broken.biomanager"),
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_lab_move.py", line 330, in run
+    raise AssertionError(done.stderr[-3000:])
+AssertionError: uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\tmpk4597yyh\\server\\lab-import-x0816r2n\\lab.db'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\biomanager\app\door.py", line 545, in import_lab
+    result = take_in(source, admin=request.headers.get("X-BioManager-Admin", "")[:40],
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\biomanager\app\door.py", line 428, in take_in
+    with tempfile.TemporaryDirectory(prefix="lab-import-", dir=paths.data_dir()) as tmp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 950, in __exit__
+    self.cleanup()
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\tmpk4597yyh\\server\\lab-import-x0816r2n\\lab.db'
+Traceback (most recent call last):
+  File "<string>", line 16, in <module>
+TypeError: 'NoneType' object is not subscriptable
+
+
+======================================================================
+ERROR: tests.test_lab_move.TheLabFile.test_it_holds_the_lab_but_not_the_machines_own_settings
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\tmpcasy80gt\\open\\lab.db'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_lab_move.py", line 145, in test_it_holds_the_lab_but_not_the_machines_own_settings
+    with tempfile.TemporaryDirectory() as tmp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 950, in __exit__
+    self.cleanup()
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\tmpcasy80gt\\open\\lab.db'
+
+======================================================================
+ERROR: tests.test_lab_move.TheLabFile.test_it_is_locked_with_the_lab_s_key
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\tmp40kpsdn3\\work\\lab.db'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_lab_move.py", line 168, in test_it_is_locked_with_the_lab_s_key
+    with tempfile.TemporaryDirectory() as tmp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 950, in __exit__
+    self.cleanup()
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\tmp40kpsdn3\\work\\lab.db'
+
+======================================================================
+ERROR: tests.test_lab_move.TheLabFile.test_what_is_not_a_lab_file_is_refused_before_anything
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\tmp5f4eqn46\\work\\lab.db'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_lab_move.py", line 183, in test_what_is_not_a_lab_file_is_refused_before_anything
+    with tempfile.TemporaryDirectory() as tmp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 950, in __exit__
+    self.cleanup()
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\tmp5f4eqn46\\work\\lab.db'
+
+======================================================================
+ERROR: tests.test_lab_copy.MemberCopyTests.test_a_member_gets_only_the_files_their_copy_names
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\biomanager-files-2a92y28q\\view.db'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_lab_copy.py", line 335, in test_a_member_gets_only_the_files_their_copy_names
+    listing = {f["path"] for f in self.api("/api/lab-copy/files", self.key).get_json()["files"]}
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_lab_copy.py", line 48, in api
+    return app.test_client().get(path, headers={"Authorization": f"Bearer {key}", **(headers or {})})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\werkzeug\test.py", line 1162, in get
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\testing.py", line 234, in open
+    response = super().open(
+               ^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\werkzeug\test.py", line 1116, in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\werkzeug\test.py", line 988, in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\werkzeug\test.py", line 1264, in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 1514, in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\biomanager\app\lab_copy.py", line 485, in files
+    allowed = _allowed_files(s)
+              ^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\biomanager\app\lab_copy.py", line 479, in _allowed_files
+    return member_files(user, ("device", k.id) if isinstance(k, LabDevice) else k.id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\biomanager\app\lab_copy.py", line 391, in member_files
+    with tempfile.TemporaryDirectory(prefix="biomanager-files-") as tmp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 950, in __exit__
+    self.cleanup()
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\biomanager-files-2a92y28q\\view.db'
+
+======================================================================
+ERROR: tests.test_lab_copy.MemberCopyTests.test_a_member_s_copy_holds_what_they_see
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\tmp21hykdwz\\copy.db'
+
+======================================================================
+ERROR: tests.test_lab_copy.MemberCopyTests.test_an_admin_s_copy_is_the_whole_lab
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\tmpvt7qfbfn\\copy.db'
+
+======================================================================
+ERROR: tests.test_lab_move.BringingBackALabSetAside.test_a_lab_set_aside_comes_back_and_the_one_it_replaces_is_kept
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_lab_move.py", line 59, in test_a_lab_set_aside_comes_back_and_the_one_it_replaces_is_kept
+    tiny_lab(self.data, "Okafor Lab", 1)                       # the new lab, made since
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_lab_move.py", line 36, in tiny_lab
+    conn.execute("CREATE TABLE app_settings (key TEXT PRIMARY KEY, value TEXT)")
+sqlite3.OperationalError: table app_settings already exists
+
+======================================================================
+ERROR: tests.test_lab_move.BringingBackALabSetAside.test_the_page_is_the_computers_own_and_can_be_cancelled
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_lab_move.py", line 87, in test_the_page_is_the_computers_own_and_can_be_cancelled
+    c.post("/restore-lab", data={"folder": aside.name})
+                                           ^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'name'
+
+======================================================================
+ERROR: tests.test_upgrade.Upgrade.test_a_copy_is_taken_before_an_upgrade_and_only_ten_kept
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\tmpleb6jage\\backups\\before-upgrade-0001_baseline-to-chem_0007_inventory_item_version-20261230-053720.db'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_upgrade.py", line 33, in test_a_copy_is_taken_before_an_upgrade_and_only_ten_kept
+    with tempfile.TemporaryDirectory() as tmp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 950, in __exit__
+    self.cleanup()
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\tmpleb6jage\\backups\\before-upgrade-0001_baseline-to-chem_0007_inventory_item_version-20261230-053720.db'
+
+======================================================================
+ERROR: tests.test_access_hardening.FilesSomeoneMayNotOpen.test_a_copy_holds_only_files_its_member_may_open
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\biomanager-files-0e2pbm_1\\view.db'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_access_hardening.py", line 279, in test_a_copy_holds_only_files_its_member_may_open
+    listed = {f["path"] for f in app.test_client().get("/api/lab-copy/files", headers=headers).get_json()["files"]}
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\werkzeug\test.py", line 1162, in get
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\testing.py", line 234, in open
+    response = super().open(
+               ^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\werkzeug\test.py", line 1116, in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\werkzeug\test.py", line 988, in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\werkzeug\test.py", line 1264, in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 1514, in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\biomanager\app\lab_copy.py", line 485, in files
+    allowed = _allowed_files(s)
+              ^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\biomanager\app\lab_copy.py", line 479, in _allowed_files
+    return member_files(user, ("device", k.id) if isinstance(k, LabDevice) else k.id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\biomanager\app\lab_copy.py", line 391, in member_files
+    with tempfile.TemporaryDirectory(prefix="biomanager-files-") as tmp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 950, in __exit__
+    self.cleanup()
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\biomanager-files-0e2pbm_1\\view.db'
+
+======================================================================
+ERROR: tests.test_feedback.Usage.test_weeks_are_the_labs_own
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_feedback.py", line 174, in test_weeks_are_the_labs_own
+    time.tzset()
+    ^^^^^^^^^^
+AttributeError: module 'time' has no attribute 'tzset'
+
+======================================================================
+ERROR: tests.test_lab_move.SavingTheWholeLab.test_an_admin_on_a_server_downloads_it
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\biomanager-tests-cz2mqpi_\\lab-file-gilv_0ez\\work\\lab.db'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_lab_move.py", line 433, in test_an_admin_on_a_server_downloads_it
+    r = self.a.post("/settings/lab-file")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\werkzeug\test.py", line 1167, in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\testing.py", line 234, in open
+    response = super().open(
+               ^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\werkzeug\test.py", line 1116, in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\werkzeug\test.py", line 988, in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\werkzeug\test.py", line 1264, in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 1514, in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\biomanager\app\lab_move.py", line 59, in save
+    with tempfile.TemporaryDirectory(prefix="lab-file-", dir=paths.data_dir()) as tmp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 950, in __exit__
+    self.cleanup()
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\biomanager-tests-cz2mqpi_\\lab-file-gilv_0ez\\work\\lab.db'
+
+======================================================================
+ERROR: tests.test_lab_move.SavingTheWholeLab.test_on_the_desktop_it_goes_to_downloads
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\biomanager-tests-cz2mqpi_\\lab-file-kw37gs9z\\work\\lab.db'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_lab_move.py", line 441, in test_on_the_desktop_it_goes_to_downloads
+    r = self.a.post("/settings/lab-file")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\werkzeug\test.py", line 1167, in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\testing.py", line 234, in open
+    response = super().open(
+               ^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\werkzeug\test.py", line 1116, in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\werkzeug\test.py", line 988, in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\werkzeug\test.py", line 1264, in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 1536, in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 1514, in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\fl-dev\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\steven\Documents\zotlab\biomanager\app\lab_move.py", line 59, in save
+    with tempfile.TemporaryDirectory(prefix="lab-file-", dir=paths.data_dir()) as tmp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 950, in __exit__
+    self.cleanup()
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\biomanager-tests-cz2mqpi_\\lab-file-kw37gs9z\\work\\lab.db'
+
+======================================================================
+ERROR: tests.test_upgrade.EmptiedDatabase.test_a_database_from_a_newer_version_is_refused
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\tmpcqcn3agk\\biomanager.db'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_upgrade.py", line 95, in test_a_database_from_a_newer_version_is_refused
+    with tempfile.TemporaryDirectory() as tmp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 950, in __exit__
+    self.cleanup()
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\tmpcqcn3agk\\biomanager.db'
+
+======================================================================
+ERROR: tests.test_ai_scenarios.AnOlderLab.test_upgraded_to_the_panels_revisions_it_keeps_its_rows_and_the_panel_works
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\tmphb7_r0il\\biomanager.db'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_ai_scenarios.py", line 358, in test_upgraded_to_the_panels_revisions_it_keeps_its_rows_and_the_panel_works
+    with tempfile.TemporaryDirectory() as tmp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 950, in __exit__
+    self.cleanup()
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\tmphb7_r0il\\biomanager.db'
+
+======================================================================
+ERROR: unittest.loader._FailedTest.modules
+----------------------------------------------------------------------
+AttributeError: type object '_FailedTest' has no attribute 'modules'
+
+======================================================================
+ERROR: tests.test_uploads_access.MembersCopy.test_a_member_s_copy_keeps_only_what_names_their_files_or_their_records
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\tmph1xrdf_5\\copy.db'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\steven\Documents\zotlab\biomanager\tests\test_uploads_access.py", line 304, in test_a_member_s_copy_keeps_only_what_names_their_files_or_their_records
+    with tempfile.TemporaryDirectory() as tmp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 950, in __exit__
+    self.cleanup()
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 954, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 934, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\steven\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\tempfile.py", line 909, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\steven\\AppData\\Local\\Temp\\tmph1xrdf_5\\copy.db'
+
+----------------------------------------------------------------------
+Ran 3759 tests in 989.082s
+
+FAILED (failures=24, errors=24, skipped=25)

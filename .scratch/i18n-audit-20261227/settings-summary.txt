@@ -1,0 +1,224 @@
+[MIX] 设置/偏好设置 | USD $ — 美元 | ['USD']
+[MIX] 设置/偏好设置 | EUR € — 欧元 | ['EUR']
+[MIX] 设置/偏好设置 | GBP £ — 英镑 | ['GBP']
+[MIX] 设置/偏好设置 | AUD A$ — 澳元 | ['AUD']
+[MIX] 设置/偏好设置 | BRL R$ — 巴西雷亚尔 | ['BRL']
+[MIX] 设置/偏好设置 | CAD C$ — 加元 | ['CAD']
+[MIX] 设置/偏好设置 | CHF Fr — 瑞士法郎 | ['CHF', 'Fr']
+[MIX] 设置/偏好设置 | CNY ¥ — 人民币 | ['CNY']
+[MIX] 设置/偏好设置 | HKD HK$ — 港元 | ['HKD', 'HK']
+[MIX] 设置/偏好设置 | INR ₹ — 印度卢比 | ['INR']
+[MIX] 设置/偏好设置 | JPY ¥ — 日元 | ['JPY']
+[MIX] 设置/偏好设置 | KRW ₩ — 韩元 | ['KRW']
+[MIX] 设置/偏好设置 | MXN MX$ — 墨西哥比索 | ['MXN', 'MX']
+[MIX] 设置/偏好设置 | PKR ₨ — 巴基斯坦卢比 | ['PKR']
+[MIX] 设置/偏好设置 | SGD S$ — 新加坡元 | ['SGD']
+[NEW] 设置/偏好设置 | English
+[MIX] 设置/偏好设置 | formvix.com 与 TTLab 的使用情况：访问的页面、访客来源以及网站运行状况。 | ['com']
+[MIX] 设置/偏好设置 | 根据你对 TTLab 的使用情况发送邮件。开启“性能”后，你在 formvix.com 的访问也会关联到你的账号。 | ['com']
+[MIX] 设置/实验室默认值 | FEFO（先到期先出） | ['FEFO']
+[MIX] 设置/实验室默认值 | FIFO（先入库先出） | ['FIFO']
+[KNOWN ui.dat.lk_inci => INCI] 设置/实验室默认值 | INCI
+[MIX] 设置/实验室默认值 | 在保存的图表图像和打印件的角落显示一个小小的“Made with TTLab”。 | ['Made', 'with']
+[NEW] 设置/实验室默认值 | Made with TTLab
+[MIX] 设置/实验室默认值 | title=根据成分自动判断：食品显示营养成分表，化妆品显示 INCI | ['title', 'INCI']
+[NEW] 设置/数据 | Demo datasets
+[NEW] 设置/数据 | Showcase
+[NEW] 设置/数据 | Bread + Paint
+[KNOWN main.main.index.fa7a336597 => 测试报告] 设置/数据 | Test Reports
+[NEW] 设置/数据 | Nested + Actuals
+[KNOWN ui.bar.size_large => 大] 设置/数据 | Large
+[NEW] 设置/数据 | DOE
+[NEW] 设置/数据 | Measurement Types
+[NEW] 设置/数据 | Metrology
+[NEW] 设置/数据 | QC time series
+[NEW] 设置/数据 | ★ Showcase Demo
+[NEW] 设置/数据 | (the full product, nine industries)
+[NEW] 设置/数据 | One curated account spanning
+[NEW] 设置/数据 | Coatings, Cosmetics, Food, Pharma, Cleaning, Adhesives, Haircare & 2K Epoxy
+[NEW] 设置/数据 | — built to show off every major capability at once.
+[KNOWN main.main.index.4e2d1cf29d => 项目] 设置/数据 | projects
+[KNOWN main.main.index.a29b4dfee4 => 原料] 设置/数据 | ingredients
+[KNOWN main.main.index.8d2db8272c => 配方] 设置/数据 | formulas
+[KNOWN main.main.index.13d911ceb0 => 批次] 设置/数据 | batches
+[KNOWN main.main.index.6f0eada934 => 样品] 设置/数据 | samples
+[KNOWN main.main.index.fa7a336597 => 测试报告] 设置/数据 | test reports
+[NEW] 设置/数据 | inventory lots
+[NEW] 设置/数据 | Interior Matte Paint
+[NEW] 设置/数据 | Brightening Serum
+[NEW] 设置/数据 | Vanilla Protein Shake
+[NEW] 设置/数据 | IR Tablets
+[NEW] 设置/数据 | (250 / 400 mg) ·
+[NEW] 设置/数据 | Surfactant Cleaners
+[NEW] 设置/数据 | Waterborne PSAs
+[NEW] 设置/数据 | Shampoos
+[NEW] 设置/数据 | 2K Epoxy Floor
+[NEW] 设置/数据 | Citrus Bloom Fragrance
+[NEW] 设置/数据 | Real chemistry
+[NEW] 设置/数据 | — CAS, density, GHS safety and regulatory status
+[NEW] 设置/数据 | Inventory lots
+[NEW] 设置/数据 | with COA / SDS / PDS documents
+[KNOWN ui.audit.field.theoretical_parameters => 理论参数] 设置/数据 | Theoretical parameters
+[NEW] 设置/数据 | with cross-references and pinned chips
+[NEW] 设置/数据 | Nested sub-formula
+[NEW] 设置/数据 | , batch actuals and 3-level lineage
+[NEW] 设置/数据 | Reactive chemistry
+[NEW] 设置/数据 | : a 2K epoxy kit, index ladder 90–110, one batch off-ratio
+[NEW] 设置/数据 | Stability series
+[NEW] 设置/数据 | with out-of-spec points
+[KNOWN ui.docs.type_frag => 香精合规] 设置/数据 | Fragrance compliance
+[NEW] 设置/数据 | : IFRA limits and EU allergens on an oil and its lotion
+[NEW] 设置/数据 | Equipment library · composition overrides · audit history
+[NEW] 设置/数据 | Replace all with Showcase Demo
+[NEW] 设置/数据 | Showcase demo
+[NEW] 设置/数据 | My Data
+[KNOWN ui.find.export => 导出] 设置/数据 | Export
+[NEW] 设置/数据 | Everything on this device as one JSON file, attachments included.
+[NEW] 设置/数据 | Export JSON
+[NEW] 设置/数据 | Import bundle (add)
+[NEW] 设置/数据 | Adds a file's records to this browser; matching records are reused.
+[NEW] 设置/数据 | Import bundle (add)…
+[NEW] 设置/数据 | Storage & backups
+[MIX] 设置/数据 | 343 条记录 · 348 KB | ['KB']
+[KNOWN main.main.index.e0e6f8b157 => 本地存储] 设置/数据 | Local storage
+[MIX] 设置/数据 | — 此浏览器约 5 MB 的上限 | ['MB']
+[NEW] 设置/数据 | 635.8 KB
+[MIX] 设置/数据 | ／约 5.0 MB | ['MB']
+[MIX] 设置/数据 | 你的记录（配方、批次、样品、检测）保存在此浏览器独立的约 5 MB 空间中——它最先被填满，也是真正导致无法保存的原因。 | ['MB']
+[MIX] 设置/数据 | ——不受本地约 5 MB 上限限制，资料库在所有设备上都可用。 | ['MB']
+[MIX] 设置/数据 | 4.0 MB共 10 GB· 已用 0% | ['MB', 'GB']
+[NEW] 设置/数据 | 3.3 MB
+[NEW] 设置/数据 | projects ·
+[NEW] 设置/数据 | ingredients ·
+[NEW] 设置/数据 | formulas ·
+[NEW] 设置/数据 | batches ·
+[NEW] 设置/数据 | samples ·
+[NEW] 设置/数据 | test results ·
+[NEW] 设置/数据 | test panels ·
+[NEW] 设置/数据 | test methods ·
+[NEW] 设置/数据 | equipment ·
+[MIX] 设置/数据 | 343 条记录 · 348 KB 数据 · 3.3 MB 个文件 | ['KB', 'MB']
+[KNOWN ui.common.pro => Pro] 设置/数据 | Pro
+[NEW] 设置/数据 | title=Deletes everything in this workspace first. A restore point is saved.
+[MIX] 设置/数据 | title=文档与图片 — 3.3 MB | ['title', 'MB']
+[MIX] 设置/数据 | title=记录与活动 — 635.8 KB | ['title', 'KB']
+[KNOWN api.report_preview.style_formlab => TTLab] 设置/关于 | TTLab
+[NEW] 设置/关于 | v1.16.20 (build 47p)
+[NEW] 设置/关于 | © Zotlab.cn
+[NEW] 设置/关于 | OpenChemLib
+[NEW] 设置/关于 | BSD-3-Clause
+[MIX] 设置/关于 | 结构绘制与化学功能（结构编辑器）。修改版构建 — TTLab 对 JS 层打补丁以添加平移、缩放和透明画布；参见 vendor-src/openchemlib。 | ['JS', 'vendor-src', 'openchemlib']
+[NEW] 设置/关于 | Copyright (c) 1997 - 2016 Actelion Pharmaceuticals Ltd. Gewerbestrasse 16
+[NEW] 设置/关于 | https://github.com/cheminfo/openchemlib-js
+[NEW] 设置/关于 | Supabase JS
+[NEW] 设置/关于 | MIT
+[NEW] 设置/关于 | Copyright (c) 2020 Supabase
+[NEW] 设置/关于 | https://github.com/supabase/supabase-js
+[NEW] 设置/关于 | JsBarcode
+[MIX] 设置/关于 | Code 128 条形码渲染 | ['Code']
+[NEW] 设置/关于 | Copyright (c) 2016 Johan Lindell (johan@lindell.me)
+[NEW] 设置/关于 | https://github.com/lindell/JsBarcode
+[NEW] 设置/关于 | qrcode-generator
+[NEW] 设置/关于 | Copyright (c) 2009 Kazuhiko Arase
+[NEW] 设置/关于 | https://github.com/kazuhikoarase/qrcode-generator
+[NEW] 设置/关于 | marked
+[MIX] 设置/关于 | 文档查看器中的 Markdown 渲染 | ['Markdown']
+[NEW] 设置/关于 | Copyright (c) 2018+, MarkedJS (https://github.com/markedjs/)
+[NEW] 设置/关于 | https://github.com/markedjs/marked
+[NEW] 设置/关于 | RDKit
+[NEW] 设置/关于 | Copyright (c) 2006-2015, Rational Discovery LLC, Greg Landrum, and Julie Penzotti and others
+[NEW] 设置/关于 | https://www.rdkit.org/
+[MIX] 设置/关于 | 从 CDN 加载 | ['CDN']
+[NEW] 设置/关于 | Chart.js
+[NEW] 设置/关于 | Copyright (c) 2014-2022 Chart.js Contributors
+[NEW] 设置/关于 | https://www.chartjs.org/
+[NEW] 设置/关于 | html2canvas
+[NEW] 设置/关于 | Copyright (c) 2012 Niklas von Hertzen
+[NEW] 设置/关于 | https://html2canvas.hertzen.com/
+[NEW] 设置/关于 | Quill
+[NEW] 设置/关于 | Copyright (c) 2017-2024, Slab; Copyright (c) 2014, Jason Chen; Copyright (c) 2013, salesforce.com
+[NEW] 设置/关于 | https://quilljs.com/
+[NEW] 设置/关于 | SheetJS (xlsx)
+[NEW] 设置/关于 | Apache-2.0
+[MIX] 设置/关于 | XLSX 导出 | ['XLSX']
+[NEW] 设置/关于 | Copyright (c) SheetJS LLC
+[NEW] 设置/关于 | https://sheetjs.com/
+[KNOWN main.main.index.6a110b9761 => ] AI 助手抽屉 | TT
+[KNOWN main.main.index.9c14c354ee => 实验] AI 助手抽屉 | Lab
+[KNOWN main.admin.admin.index.f2b811b4cb => Free] AI 助手抽屉 | Free
+[KNOWN main.main.404.adbb8ad733 => ] AI 助手抽屉 | formvix.com
+[NEW] AI 助手抽屉 | DOE
+[KNOWN ui.toolbar.export => 导出 ▾] AI 助手抽屉 | Export ▾
+[NEW] AI 助手抽屉 | Missing SDS · 5% covered
+[NEW] AI 助手抽屉 | Notebook notes
+[NEW] AI 助手抽屉 | Added last 7 days
+[KNOWN ui.toolbar.table => 表格] AI 助手抽屉 | Table
+[KNOWN ui.toolbar.cards => 卡片] AI 助手抽屉 | Cards
+[NEW] AI 助手抽屉 | Libraries
+[NEW] AI 助手抽屉 | Attached Documents
+[KNOWN main.main.index.a29b4dfee4 => 原料] AI 助手抽屉 | Ingredients
+[NEW] AI 助手抽屉 | Phenoxyethanol_SDS.pdf
+[NEW] AI 助手抽屉 | SDS
+[NEW] AI 助手抽屉 | TiO2_R-706_CoA_lot-A47.pdf
+[KNOWN ui.audit.field.coa => CoA] AI 助手抽屉 | COA
+[NEW] AI 助手抽屉 | TiO2_R-706_SDS.pdf
+[NEW] AI 助手抽屉 | Rhoplex_acrylic_binder_PDS.pdf
+[NEW] AI 助手抽屉 | PDS
+[NEW] AI 助手抽屉 | BIT_preservative_SDS.pdf
+[NEW] AI 助手抽屉 | Niacinamide_PC_CoA.pdf
+[NEW] AI 助手抽屉 | Palmitoyl_Tripeptide-1_CoA.pdf
+[NEW] AI 助手抽屉 | WPC80_CoA_lot-WP331.pdf
+[NEW] AI 助手抽屉 | API-XR_CoA_lot-API2601.pdf
+[NEW] AI 助手抽屉 | API-XR_SDS.pdf
+[NEW] AI 助手抽屉 | Citrus-Bloom-Accord-CB-7_IFRA-Certificate-51.pdf
+[NEW] AI 助手抽屉 | FRAG
+[NEW] AI 助手抽屉 | Citrus-Bloom-Accord-CB-7_Allergen-Declaration.pdf
+[NEW] AI 助手抽屉 | Lavandin-Oil-Grosso_IFRA-Certificate-51.pdf
+[NEW] AI 助手抽屉 | Lavandin-Oil-Grosso_Allergen-Declaration.pdf
+[NEW] AI 助手抽屉 | Linalool_IFRA-Certificate-51.pdf
+[NEW] AI 助手抽屉 | White-Musk-Accord-WM-2_IFRA-Certificate-51.pdf
+[NEW] AI 助手抽屉 | White-Musk-Accord-WM-2_Allergen-Declaration.pdf
+[NEW] AI 助手抽屉 | Dipropylene-Glycol_IFRA-Certificate-51.pdf
+[NEW] AI 助手抽屉 | Dipropylene-Glycol_Allergen-Declaration.pdf
+[KNOWN api.report_preview.style_formlab => TTLab] AI 助手抽屉 | TTLab
+[NEW] AI 助手抽屉 | v1.16.20 (build 47p)
+[NEW] AI 助手抽屉 | © Zotlab.cn
+[NEW] AI 助手抽屉 | OpenChemLib
+[NEW] AI 助手抽屉 | BSD-3-Clause
+[MIX] AI 助手抽屉 | 结构绘制与化学功能（结构编辑器）。修改版构建 — TTLab 对 JS 层打补丁以添加平移、缩放和透明画布；参见 vendor-src/openchemlib。 | ['JS', 'vendor-src', 'openchemlib']
+[NEW] AI 助手抽屉 | Copyright (c) 1997 - 2016 Actelion Pharmaceuticals Ltd. Gewerbestrasse 16
+[NEW] AI 助手抽屉 | https://github.com/cheminfo/openchemlib-js
+[NEW] AI 助手抽屉 | Supabase JS
+[NEW] AI 助手抽屉 | MIT
+[NEW] AI 助手抽屉 | Copyright (c) 2020 Supabase
+[NEW] AI 助手抽屉 | https://github.com/supabase/supabase-js
+[NEW] AI 助手抽屉 | JsBarcode
+[MIX] AI 助手抽屉 | Code 128 条形码渲染 | ['Code']
+[NEW] AI 助手抽屉 | Copyright (c) 2016 Johan Lindell (johan@lindell.me)
+[NEW] AI 助手抽屉 | https://github.com/lindell/JsBarcode
+[NEW] AI 助手抽屉 | qrcode-generator
+[NEW] AI 助手抽屉 | Copyright (c) 2009 Kazuhiko Arase
+[NEW] AI 助手抽屉 | https://github.com/kazuhikoarase/qrcode-generator
+[NEW] AI 助手抽屉 | marked
+[MIX] AI 助手抽屉 | 文档查看器中的 Markdown 渲染 | ['Markdown']
+[NEW] AI 助手抽屉 | Copyright (c) 2018+, MarkedJS (https://github.com/markedjs/)
+[NEW] AI 助手抽屉 | https://github.com/markedjs/marked
+[NEW] AI 助手抽屉 | RDKit
+[NEW] AI 助手抽屉 | Copyright (c) 2006-2015, Rational Discovery LLC, Greg Landrum, and Julie Penzotti and others
+[NEW] AI 助手抽屉 | https://www.rdkit.org/
+[MIX] AI 助手抽屉 | 从 CDN 加载 | ['CDN']
+[NEW] AI 助手抽屉 | Chart.js
+[NEW] AI 助手抽屉 | Copyright (c) 2014-2022 Chart.js Contributors
+[NEW] AI 助手抽屉 | https://www.chartjs.org/
+[NEW] AI 助手抽屉 | html2canvas
+[NEW] AI 助手抽屉 | Copyright (c) 2012 Niklas von Hertzen
+[NEW] AI 助手抽屉 | https://html2canvas.hertzen.com/
+[NEW] AI 助手抽屉 | Quill
+[NEW] AI 助手抽屉 | Copyright (c) 2017-2024, Slab; Copyright (c) 2014, Jason Chen; Copyright (c) 2013, salesforce.com
+[NEW] AI 助手抽屉 | https://quilljs.com/
+[NEW] AI 助手抽屉 | SheetJS (xlsx)
+[NEW] AI 助手抽屉 | Apache-2.0
+[MIX] AI 助手抽屉 | XLSX 导出 | ['XLSX']
+[NEW] AI 助手抽屉 | Copyright (c) SheetJS LLC
+[NEW] AI 助手抽屉 | https://sheetjs.com/
+[NEW] AI 助手抽屉 | EN

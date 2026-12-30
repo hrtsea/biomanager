@@ -110,5 +110,23 @@ your own:
   (`tests/test_i18n.py`).
 - **Open text files with `encoding="utf-8"`** — `read_text`, `write_text`,
   `open`. A Chinese Windows machine defaults to GBK, where the app would
+
+## Agent skills
+
+### Issue tracker
+
+本地 Markdown issues 存于 `.scratch/<feature>/issues/NN-<slug>.md`，详见 `docs/agents/issue-tracker.md`。
+
+### Triage labels
+
+默认五个 canonical triage roles，详见 `docs/agents/triage-labels.md`。
+
+### Domain docs
+
+单上下文（根 `GLOSSARY.md` + `docs/adr/`），详见 `docs/agents/domain.md`。
+
+### 中文输出
+
+使用简体中文交流时，表达应自然、直接。普通叙述使用完整中文；专用概念首次出现时可附英文，后文沿用一致的中文称呼。产品名、命令、代码标识符和配置值保持原样。提问、任务和状态汇报应清楚说明实际行动与结果，不逐字直译英文，不堆砌术语。涉及状态、条件和操作时，保持含义准确。
   read its own files wrongly; `tests/test_desktop_windows.py` checks every
   call.

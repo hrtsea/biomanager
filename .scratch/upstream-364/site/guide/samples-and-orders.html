@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Samples, reagents, antibodies, viruses — BioManager user guide</title>
+  <meta name="description" content="Samples, orders, reagents, chemicals, antibodies, viruses, primers, glycerol stocks and cell lines.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfdfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1413" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://biomanager.org/guide/samples-and-orders">
+  <link rel="alternate" hreflang="en" href="https://biomanager.org/guide/samples-and-orders">
+  <link rel="alternate" hreflang="zh-CN" href="https://biomanager.org/zh/guide/samples-and-orders">
+  <link rel="alternate" hreflang="x-default" href="https://biomanager.org/guide/samples-and-orders">
+  <script>try{if(!localStorage.getItem('bm-lang')&&/^zh/i.test((navigator.languages&&navigator.languages[0])||navigator.language||''))location.replace('../zh/guide/samples-and-orders.html'+location.hash)}catch(e){}</script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BioManager">
+  <meta property="og:url" content="https://biomanager.org/guide/samples-and-orders">
+  <meta property="og:title" content="Samples, reagents, antibodies, viruses — BioManager user guide">
+  <meta property="og:description" content="Samples, orders, reagents, chemicals, antibodies, viruses, primers, glycerol stocks and cell lines.">
+  <meta property="og:image" content="https://biomanager.org/assets/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/Geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=71f7ef363d">
+</head>
+<body class="docs-page">
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../"><img src="../assets/icon.svg" alt="" width="28" height="28">BioManager</a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="../features.html">Features</a>
+      <a href="../server.html">Run it for your lab</a>
+      <a href="../guide.html" aria-current="page">User guide</a>
+      <a href="../bioanalyst.html">BioAnalyst</a>
+    </nav>
+    <a class="nav-gh" href="https://github.com/gaspolymerase/biomanager" aria-label="BioManager on GitHub"><svg aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#github"/></svg><span>GitHub</span></a>
+    <a class="lang-link" href="../zh/guide/samples-and-orders.html" hreflang="zh-CN" lang="zh-CN" data-lang="zh">中文</a>
+    <a class="btn btn-small btn-primary" href="../download.html">Download</a>
+  </div>
+</header>
+
+<div class="wrap docs">
+  <aside class="docs-nav" aria-label="Contents">
+    <button type="button" class="docs-search" data-search data-pagefind="../pagefind/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>Search the guide</span><kbd>/</kbd>
+    </button>
+    <details class="docs-toc" open>
+      <summary>Contents</summary>
+      <ol>
+        <li class="docs-group"><span>Get started</span>
+          <ol>
+            <li><a href="../guide.html">Guide home</a></li>
+            <li><a href="what-it-is.html">What BioManager is</a></li>
+            <li><a href="coming-from-excel.html">Coming from Excel</a></li>
+            <li><a href="install.html">Install and set up</a></li>
+            <li><a href="try-it-first.html">Try it first</a></li>
+            <li><a href="bring-your-lab-in.html">Bring your lab in</a></li>
+            <li><a href="import-from-excel.html">Import from Excel</a></li>
+            <li><a href="home-page.html">Home</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Everyday skills</span>
+          <ol>
+            <li><a href="sheets.html">Working in a sheet</a></li>
+            <li><a href="many-at-once.html">Many at once</a></li>
+            <li><a href="finding-things.html">Finding things</a></li>
+            <li><a href="undo-and-history.html">Undo and history</a></li>
+            <li><a href="notifications.html">Notifications</a></li>
+            <li><a href="keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Your mouse colony</span>
+          <ol>
+            <li><a href="mouse-colony.html">Mouse colony</a></li>
+            <li><a href="record-a-litter.html">Record a litter</a></li>
+            <li><a href="genotype-a-litter.html">Genotype a litter</a></li>
+            <li><a href="wean-a-litter.html">Wean a litter</a></li>
+            <li><a href="print-cage-cards.html">Print cage cards</a></li>
+            <li><a href="phones-and-cage-cards.html">At the bench: phones and cage cards</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Fish, flies, plants and more</span>
+          <ol>
+            <li><a href="zebrafish.html">Zebrafish</a></li>
+            <li><a href="flies-and-worms.html">Flies and worms</a></li>
+            <li><a href="plants.html">Plants and field crops</a></li>
+            <li><a href="any-organism.html">Any other organism</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Molecular biology</span>
+          <ol>
+            <li><a href="plasmids.html">Plasmids, primers and stocks</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Samples and ordering</span>
+          <ol>
+            <li><a href="samples-and-orders.html" aria-current="page">Samples, reagents, antibodies, viruses</a></li>
+            <li><a href="receive-an-order.html">Receive an order into stock</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Experiments and the notebook</span>
+          <ol>
+            <li><a href="experiments.html">Experiments</a></li>
+            <li><a href="notebook.html">Notebook and utilities</a></li>
+            <li><a href="sign-a-notebook-page.html">Sign a notebook page</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Planning the week</span>
+          <ol>
+            <li><a href="calendar.html">Calendar</a></li>
+            <li><a href="book-equipment.html">Book equipment</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Working as a lab</span>
+          <ol>
+            <li><a href="who-can-do-what.html">Who can do what</a></li>
+            <li><a href="project-groups.html">Project groups</a></li>
+            <li><a href="people-and-guests.html">People and guests</a></li>
+            <li><a href="invite-someone.html">Invite someone to the lab</a></li>
+            <li><a href="lab-setup.html">Lab setup</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Your data</span>
+          <ol>
+            <li><a href="your-data.html">Your data and backups</a></li>
+            <li><a href="restore-a-backup.html">Restore a backup</a></li>
+            <li><a href="scripts-and-api.html">Scripts and the API</a></li>
+          </ol></li>
+        <li class="docs-group"><span>AI assistants</span>
+          <ol>
+            <li><a href="ai-assistants.html">AI assistants</a></li>
+            <li><a href="ai-panel.html">The AI panel</a></li>
+            <li><a href="connect-an-ai-assistant.html">Connect an AI assistant</a></li>
+          </ol></li>
+        <li class="docs-group"><span>Help</span>
+          <ol>
+            <li><a href="troubleshooting.html">Troubleshooting</a></li>
+            <li><a href="feedback.html">Feedback</a></li>
+          </ol></li>
+      </ol>
+    </details>
+  </aside>
+  <main class="docs-main" data-pagefind-body>
+    <!-- page -->
+    <p class="eyebrow">Your databases</p>
+    <h1>Samples, orders, reagents, antibodies, viruses</h1>
+    <p class="summary">Samples, orders, reagents, chemicals, antibodies, viruses, primers, glycerol stocks and cell lines.</p>
+    <figure class="doc-clip"><div class="window"><video muted loop playsinline preload="none" width="1280" height="786" poster="../assets/clips/orders.webp" data-clip-src="../assets/clips/orders"></video></div></figure>
+      <h2 id="a-week">What this does for your week</h2>
+      <p>Buying something and finding it again are the same chain, and it usually breaks where one person orders and another
+        unpacks the box. BioManager keeps that chain in one place, so the shelf matches the record.</p>
+      <table class="gtable">
+        <tr><th>Someone needs something</th><td><b>New order</b> will not go out without item, vendor, catalogue number and
+          quantity, which is what makes a reorder possible months later.</td></tr>
+        <tr><th>While it is coming</th><td>Requested → Ordered → Received, one tap each, on a table or a board you drag cards
+          across. Everyone can see what is on its way instead of asking.</td></tr>
+        <tr><th>The box arrives</th><td>Mark it received and BioManager offers to put it on the shelf —
+          <a href="receive-an-order.html">Receive an order into stock</a> makes the reagent, antibody or virus record with the
+          vendor, catalogue number and lot already filled in.</td></tr>
+        <tr><th>Months later</th><td>Expiring soon and Expired chips, and both on <a href="home-page.html">Home</a>. On anything
+          running low, <b>Order again</b> opens a new order already filled in from the old one.</td></tr>
+      </table>
+      <p>What you stop doing: ordering a second one because nobody knew the first had arrived, retyping a catalogue number off a
+        box, and finding the antibody expired the morning you needed it.</p>
+
+      <p>One engine, ten starting points, each with its own columns and statuses. Viruses, Primers and Glycerol stocks each name
+        the plasmid they came from, so they sit with <a href="plasmids.html">Plasmids</a> as tabs of one area, <b>Molecular biology</b> in the sidebar, rather than on their own:</p>
+      <table class="gtable">
+        <tr><th>Samples</th><td>Tissue and material, linked to the animal it came from — pick the colony and type its ID in the
+          <b>Source</b> cell (clicking it lists the colony's first 200 IDs, and typing narrows them), or tick a whole harvest and set it on all of them at once. Beside it, <b>Custom tag</b> shows that mouse's
+          tag, straight from the colony, so re-tagging a mouse there updates every sample of it at once. If you hide
+          <b>Custom tag</b> under <b>Columns</b> on the Mice tab, it goes from Samples too. Rest the pointer on the ID, or the arrow
+          after it, for that mouse's sex, age, genotype, status, owner and cage, and the notebook pages that mention it, as the
+          notebook shows over <b>@mouse</b>, of the mouse whose ID is typed there now; click the arrow to open the mouse in the colony. A tab for each type, each with its own
+          columns (<a href="#samples-by-type">Samples by type</a>): a tissue's <i>Tissue</i>, <i>Fixation</i> and <i>Orientation</i>; a
+          DNA's or RNA's <i>Conc.</i> and its unit, <i>260/280</i>, <i>260/230</i> and <i>Volume (µL)</i>; and for every sample its
+          <i>Genotype</i> and <i>Condition</i>. Stored at RT, 4 °C, −20 °C, −80 °C or LN₂ in a freezer box position.
+          Available, in use, used up, discarded.</td></tr>
+        <tr><th>Orders</th><td>What the lab has asked for: vendor, catalogue number, quantity, price, grant account. Requested, ordered,
+          received, cancelled — on a table or a <b>Board</b> you drag cards across.</td></tr>
+        <tr><th>Reagents</th><td>Quantity, concentration, CAS number, storage temperature, hazards, lot and expiry. In stock, low, empty,
+          discarded.</td></tr>
+        <tr><th>Chemicals</th><td>The lab's chemical list, as you may keep it in Excel now: name, <i>Abbreviation</i>, <i>CAS</i>,
+          <i>MW (g/mol)</i>, <i>Purity (%)</i>, and in the record <i>Formula</i> and <i>Density (g/mL)</i>; with quantity, lot, expiry,
+          hazards and where each bottle is. <i>Hazard</i> takes several at once: flammable, toxic, corrosive and the rest, and the
+          controlled classes a safety office asks about (drug precursor, explosive precursor, highly toxic, narcotic or psychotropic);
+          <b>Configure</b> adds the lab's own. A <b>Formulation</b> in a <a href="notebook.html#data-and-calculators">notebook page</a> picks
+          chemicals from here by name, abbreviation or CAS number and works out the moles from what you weigh, and the
+          <a href="notebook.html#utilities">calculators</a> in Utilities know each molecular weight. In stock, low, empty, discarded.</td></tr>
+        <tr><th>Antibodies</th><td>Host, clonality, clone, conjugate, reactivity, applications, dilution, isotype, RRID, and where each vial is.</td></tr>
+        <tr><th>Viruses</th><td>AAV, lentivirus, rabies and other vectors: serotype, the plasmid it was made from (<b>Made from</b>), promoter,
+          payload, titer, biosafety level, the date made, and each aliquot's place in a −80 °C box. The DNA icon beside the plasmid
+          opens its sequence and map to read (editing stays on the plasmid's own page). In stock, low, used up, discarded.</td></tr>
+        <tr><th>Primers &amp; oligos</th><td>Sequence (5′→3′), direction, target, its pair, stock µM and modification. <i>Length</i>,
+          <i>GC %</i> and <i>Tm</i> are worked out from the sequence (nearest neighbour, 50 mM Na⁺, 250 nM). <b>Add primer pair</b> makes
+          <i>name</i>-F and <i>name</i>-R at once, each naming the other, side by side in a box. A primer drawn on a plasmid's map
+          comes here by itself, with the plasmid in its <b>Plasmid</b> column. Type or paste a sequence the lab already has and a
+          line under it says <i>Already in the lab</i>, naming that primer, whose it is, its state and its box, with a link: worth a
+          look before ordering another. Its reverse complement is named too, as binding the same site on the other strand. It never
+          stops you saving; a sequence changed in the sheet, <b>Add primer pair</b> and <b>Import from Excel</b> say the same (an
+          import also names a row that repeats an earlier one). Tick primers, then <b>Copy for ordering</b> or
+          <b>Export for ordering</b> for the supplier. To order, ordered, in stock, low, used up, discarded.</td></tr>
+        <tr><th>Glycerol stocks</th><td>Bacteria carrying a plasmid, frozen in glycerol: the plasmid (<b>Plasmid</b>), strain, colony,
+          resistance, how it was checked (digest, colony PCR, Sanger, whole plasmid), the date frozen, and its place in a −80 °C box.
+          Pick the plasmid and the strain and <b>Resistance</b> fills in with both: the plasmid's own, and the strain's
+          (Stbl3, TOP10 and DH10B resist streptomycin, XL1-Blue tetracycline). <b>Configure</b> sets what each strain resists.
+          Resistance you type yourself is kept.
+          The plasmid's <b>Storage</b> tab lists its glycerol stocks and the box each is in. In stock, low, used up, discarded.</td></tr>
+        <tr><th>Cell lines</th><td>A frozen vial of each line or clone: species, parent, passage, freeze date, cells per vial, medium,
+          selection, mycoplasma result and date, and its place in the LN₂ boxes. In stock, thawed, used up, discarded.</td></tr>
+        <tr><th>Custom list</th><td>Whatever you define.</td></tr>
+      </table>
+      <h2 id="samples-by-type">Samples by type</h2>
+      <p>Tissue blocks and tubes of DNA are kept differently and described differently, so Samples has a tab for each type above
+        the sheet: <b>All</b>, then one per type the lab keeps (<b>tissue</b>, <b>DNA</b>…), each with how many it holds.</p>
+      <p>A new Samples starts with no types. The first time it is opened it asks <b>Which samples does the lab keep?</b>: tick
+        the ones you need (tissue, blood, serum, DNA, RNA, protein, organoid, cells, other), add any of your own, and give each
+        a <b>Prefix</b>, then <b>Use these types</b>. Anyone who uses Samples can do it, once; afterwards <b>+</b> adds a type
+        and <b>Configure</b> changes them.</p>
+      <ul>
+        <li><b>Each type is numbered on its own.</b> A new sample left without a Sample ID is named after its type's prefix and
+          the next number of that type: tissue T1, T2, T3…, blood BL1, BL2…, whoever adds it and however (the dialog,
+          <b>Add many</b>, an import, an experiment's samples, a notebook page's <b>Samples</b>). The dialog says the name before you save. A Sample ID you type
+          is kept, and moves the count on (type T41 and the next tissue is T42); a deleted sample's name is never given again,
+          as its tube may still say it. A type with no prefix isn't numbered: you name its samples yourself. The <b>#</b>
+          column stays the number of each sample in Samples as a whole, which notebook links and labels go by.</li>
+        <li><b>Change a prefix</b> in <b>Configure</b>, under <i>Type choices</i>: the <b>Prefix</b> beside each type. A lab
+          that already named its tissue B1, B2… gives tissue the prefix B, and the next tissue sample is one past the highest
+          B number. Two types can't share a prefix, and a prefix can't end in a digit. An AI assistant can propose a prefix
+          too (<a href="ai-assistants.html#what-it-can-do">what it can propose</a>).</li>
+        <li><b>A tab shows only its own columns.</b> <b>tissue</b> has <i>Tissue</i> (the organ: lung, DRG…), <i>Fixation</i> (fresh
+          frozen, 4% PFA, formalin, RNAlater…) and <i>Orientation</i> (sagittal, coronal…), and no 260/280; <b>DNA</b> and
+          <b>RNA</b> have the concentration, its unit, 260/280, 260/230 and volume, and no fixation. <b>All</b> shows every column,
+          with a dash where one isn't used for that sample's type.</li>
+        <li><b>The boxes follow the tab.</b> In <b>tissue</b>, <b>Box grid</b> and the box buttons show the boxes holding tissue, and the
+          empty ones; a box still shows everything in it, so a cell another sample is in never looks free.</li>
+        <li><b>A new sample from a tab is of that type</b>, and its dialog asks only for that type's columns. Changing the
+          <b>Type</b> in the dialog changes the fields it shows.</li>
+        <li><b>Genotype</b> comes from the source mouse: left empty, it shows that mouse's genotype from the colony, in grey, and
+          follows it when the mouse is re-genotyped. Type one to give the sample its own. Search finds samples by either.</li>
+        <li><b>+</b> at the end of the tabs adds a type (slides, plasma, CSF…), with its prefix: anyone can, and it gets a tab of
+          its own with the columns every type has. Renaming or removing a type is in <b>Configure</b>, under <i>Type choices</i>.</li>
+        <li>Which columns a type has is each column's <b>Used for</b> in <b>Configure</b>: the types it is for, separated by commas,
+          or empty for every type. Any inventory can have tabs: tick <b>A tab for each type</b> under <i>What it tracks</i>.</li>
+      </ul>
+      <p>Brought your samples in from another database, with everything in the notes (<i>Tissue: Lung; Fixation: 4% PFA;
+        control 6OHDA 2w</i>)? Tick them (<b>All</b> under the page size shows every row at once), then <b>Split notes</b> in the
+        bar that appears. Each <i>Column: value</i> whose name is a column goes into it; the rest stays in the notes. A sample with
+        no type that gets a column of one type only (a fixation) becomes that type. A column already holding something else is
+        left as it is, and a name with no column is listed, so you can add it in Configure and split again. <b>Batch history</b>
+        undoes it.</p>
+      <h2 id="ordering-start-to-shelf">Ordering, start to shelf</h2>
+      <ol class="steps-list">
+        <li><b>New order.</b> Item, vendor, catalogue number and quantity are required (starred), so no order goes out half-filled.
+          Type an item or catalogue number the lab has used before and pick it: the vendor, price and grant fill in from last time.
+          The lab's admins are told of each new request.</li>
+        <li><b>Follow it.</b> The status chips — <i>Requested, Ordered, Received, Cancelled</i> — show each stage in one tap; the person who
+          requested it is notified as it moves.</li>
+        <li><b>It arrives.</b> Mark it received and BioManager asks <b>Add it to stock?</b>: a new reagent, chemical, antibody or virus, or an item in a list of
+          the lab's own (petri dishes go to a Consumables list made from <b>Custom list</b>), with its name,
+          vendor, catalogue number, lot, quantity and expiry already filled in, opened for you to add where it's kept. (Later, the
+          <b>To stock</b> button on the order does the same.) From then on the order shows <i>Reagents #8</i> and the reagent shows the
+          order it came from; each opens the other.</li>
+        <li><b>Running low?</b> On any reagent, chemical, antibody or virus, the cart button, <b>Order again</b>, opens a new order with its details and the
+          quantity, price and grant of the last time it was ordered. While it is already on order the button says <b>On order</b>, and
+          the new order opens with a note naming the open one and who asked for it.</li>
+      </ol>
+      <h2 id="spending">What the orders cost</h2>
+      <p>On the orders page, <b>Spending</b> (beside <b>Table</b> and <b>Board</b>) adds up what the lab asked for. Choose the months
+        (<b>Last 12 months</b>, <b>This year</b>, <b>Last 3 months</b>, <b>All</b>, or <b>Choose…</b> any two months) and how to
+        group them: <b>Person</b>, <b>Project group</b>, <b>Vendor</b> or <b>Category</b>.</p>
+      <ul>
+        <li>The figures at the top give the total, what was ordered or received, what is still waiting to be ordered, and how many
+          orders, saying how many have no price.</li>
+        <li><b>By month</b> stacks each month's orders by the five that cost most, the rest as <i>Other</i>. Point at a month (or
+          move to it with Tab) to see each one's share; point at a name in the legend or a row of the table to pick it out.</li>
+        <li>The table below lists every person, group, vendor or category with its total, what was ordered or received, what is
+          waiting, and its orders. <b>Download CSV</b> gives the same table, a column for each month, for a spreadsheet.</li>
+        <li>An order costs its <i>Price</i> times its <i>Quantity</i>. It counts in the month it was ordered (the day it left
+          <i>Requested</i>), and while it waits, in the month it was asked for. A cancelled order counts
+          nowhere. By project group, an order counts in every group its asker is in now, so the groups can add up to more than the lab.</li>
+      </ul>
+      <p>An admin opens <b>Limits and settings</b> to choose the currency, whether Price is for one or for the whole order, and the
+        limits: per year (from the month your year starts) or per month, for the lab, for each person and for each project group.
+        The <b>Limits</b> card shows how much of each is used, marked <i>Near the limit</i> from 80% and <i>Over the limit</i> past it.
+        When saving an order takes its asker, one of their groups or the lab past a limit, the message after saving says so, and
+        every admin is told once (under <i>Orders</i> in Settings → Notifications).</p>
+      <figure class="gshot"><a href="../assets/screenshots/orders-spending.webp" target="_blank" rel="noopener" title="Open full size"><img src="../assets/screenshots/orders-spending.webp" alt="The orders page's Spending view: a year of orders by month and by person, with the lab's limits" loading="lazy" width="2000" height="1250"></a><figcaption>Spending, by person, with the lab's limits</figcaption></figure>
+      <h2 id="vendors">Vendors</h2>
+      <p><b>Vendors</b>, at the top of the orders page and of every list with a vendor, lists every vendor your records name: its
+        orders and other records, what its orders cost in the last 12 months, and when it was last ordered from. <b>Edit</b> keeps its
+        website, contact, email, phone and your customer number, and <b>New vendor</b> adds one you haven't ordered from yet. A vendor
+        kept there is offered when you type a vendor, and a record's dialog shows its website, customer number and contact beside
+        <b>Vendor</b>, with <b>Open in Vendors</b>.</p>
+      <ul>
+        <li>Spellings that differ only in capitals or spaces are one vendor, and the page says how else it is written.</li>
+        <li>An admin or a facility manager can give a vendor a new name in its <b>Edit</b>, which renames it on every order and
+          record, or tick several spellings (<i>Sigma</i>, <i>Sigma-Aldrich</i>), choose the name to keep and <b>Merge</b>.
+          <b>Batch history</b> undoes either.</li>
+      </ul>
+      <figure class="gshot"><a href="../assets/screenshots/vendors.webp" target="_blank" rel="noopener" title="Open full size"><img src="../assets/screenshots/vendors.webp" alt="The Vendors page: every vendor with its orders, records, last 12 months and last order" loading="lazy" width="2000" height="1250"></a><figcaption>Vendors</figcaption></figure>
+      <h2 id="low-stock">Low stock, from the quantity</h2>
+      <p>Reagents, chemicals, antibodies, viruses and primers have a <b>Low at</b> column beside <b>Qty</b> and <b>Unit</b>, and
+        the same field in the record's dialog under <i>Supply</i>. Write the quantity as a number (<code>12</code>, <code>2.5</code>
+        or <code>2,5</code>) and set Low at in the same unit; from then on the status follows it:</p>
+      <ul>
+        <li>When the quantity falls to Low at or below, the status turns <i>low</i>; at 0, <i>empty</i> (<i>used up</i> in Viruses and
+          Primers). Topped up above Low at, it is <i>in stock</i> again.</li>
+        <li>Its owner is told when it runs low, once each time, in their own language (under <i>Orders</i> in Settings → Notifications;
+          not for a change they made themselves). Low reagents, chemicals, antibodies and viruses are listed on Home's
+          <b>Expiring &amp; low stock</b> with what is left, and <b>Order again</b> starts the new order.</li>
+        <li>A status chosen by hand stays as chosen. A quantity in words (<i>half a bottle</i>), a discarded item, or one with no
+          Low at is left alone.</li>
+        <li>In the sheet, a quantity or Low at is saved when you leave the cell or press Enter, so typing <code>12</code> doesn't
+          pass through <code>1</code> on the way.</li>
+        <li>Counted in ampoules, vials, tubes or bottles but used by the mL? Give the item a <b>Pack size</b>, what one of them
+          holds (<code>10 mL</code>), in its dialog beside <b>Unit</b> (or show the column in the sheet; for many at once, tick them and use <b>Set field →
+          Pack size</b>). An AI assistant told
+          <i>2 mL used</i> then takes 0.2 of an ampoule off the quantity, and so does an experiment day recorded with <b>Take
+          what they got off the inventory</b> (<a href="experiments.html#the-page">Experiments</a>).</li>
+      </ul>
+      <h2 id="every-inventory">Every inventory</h2>
+      <ul>
+        <li><b>Mine</b> and <b>Lab common</b> keep your own stock apart from the lab's shared shelf.</li>
+        <li><i>Expiring soon</i> (30 days) and <i>Expired</i> chips; expired and low stock also show on Home.</li>
+        <li><b>Box grid</b> places items in freezer boxes; the same boxes as everywhere else. A box's <i>Stored at</i> (−80 °C, LN₂…)
+          goes to what is put in it, and moving the box moves theirs. In a box with no position given, an item takes the next free
+          one. Marking a tube used up, empty or discarded frees its position; its location note keeps where it was. <b>New box</b> has
+          <b>How many</b>, for a whole tower at once.</li>
+        <li><b>Kept in</b>, in a box's dialog, says which fridge, freezer or cabinet the box, shelf or drawer is in:
+          <i>Fridge 2</i>, <i>Explosion-proof cabinet</i>. The <b>Box</b> column, labels and search then read
+          <i>Fridge 2 › Box A · B3</i>, and the <b>Box grid</b> picks the fridge or cabinet first, then the box. Type a cabinet's
+          name in the sheet's search to list everything in it, such as the solvents in the explosion-proof cabinet. A place typed
+          once is offered again in every inventory.</li>
+        <li><b>Also holds</b>, in a box's dialog, lets other databases use the box too: one box for reagents, antibodies and
+          chemicals together. Their entries pick it in <b>Box</b> like one of their own, and the <b>Box grid</b> shows every tube
+          in it, those of another database marked with its name; tap one to open it there. A tube of a database you don't see
+          shows only as <i>Taken</i>. The box is changed and deleted in the database it was made in, and lets go of a database
+          only once that database's tubes are out of it.</li>
+        <li><b>Used in notebook pages</b>, at the bottom of a record's dialog, lists the pages that link it
+          (<code>@antibodies 5</code>; see <a href="notebook.html">Notebook</a>).</li>
+        <li><b>Renumber</b>, under <b>•••</b> (its creator, or an admin): each record's <b>#</b> is given when it is made, so after
+          an import it follows the sheet's order. Renumber gives every record a new #, in the order of a column (B2 before B10),
+          or as the number in its name (<i>B12</i> becomes #12, when every name has one, none twice and none missing; it names
+          the records in the way). It lists each # now and new before anything changes. Links to them in the notebook
+          (<code>@samples 12</code>) and orders put into stock follow; labels already printed keep the old #, but their QR code
+          still opens the right record. <b>Settings → History</b> can undo it.</li>
+        <li><b>Configure</b> (its creator, or an admin): the name, what it tracks, the choices and statuses (renaming one relabels its items),
+          your own columns, and which fields are <b>needed for a new item</b>.</li>
+        <li><b>A plasmid column</b> (the Viruses' <b>Made from</b>, or one you add in Configure as <i>A plasmid</i>): type the plasmid's
+          number or name, or pick it from the list, and the cell opens that plasmid. The plasmid's <b>Storage</b> tab lists everything
+          made from it, under <i>Made from this plasmid</i>.</li>
+      </ul>
+      <figure class="gshot"><a href="../assets/screenshots/reagents.webp" target="_blank" rel="noopener" title="Open full size"><img src="../assets/screenshots/reagents.webp" alt="The reagents sheet" loading="lazy" width="2000" height="1250"></a><figcaption>The reagents sheet</figcaption></figure>
+      <figure class="gshot"><a href="../assets/screenshots/orders.webp" target="_blank" rel="noopener" title="Open full size"><img src="../assets/screenshots/orders.webp" alt="The orders board" loading="lazy" width="2000" height="1250"></a><figcaption>The orders board</figcaption></figure>
+    <!-- /page -->
+      <nav class="pager" aria-label="Previous / Next"><a class="prev" href="plasmids.html"><small>Previous</small>Plasmids, primers and stocks</a><a class="next" href="receive-an-order.html"><small>Next</small>Receive an order into stock</a></nav>
+      <div class="helpful" data-pagefind-ignore>
+        <span>Was this page helpful?</span>
+        <button type="button" data-helpful="yes" aria-pressed="false">Yes</button>
+        <a class="btn btn-small" data-helpful="no" href="https://github.com/gaspolymerase/biomanager/issues/new?title=Guide: Samples,%20reagents,%20antibodies,%20viruses&amp;body=Page: https://biomanager.org/guide/samples-and-orders%0A%0AWhat%20was%20unclear%20or%20missing:" target="_blank" rel="noopener">No</a>
+      </div>
+  </main>
+  <nav class="docs-rail" aria-label="On this page">
+      <p>On this page · 16 min read</p>
+      <ol>
+        <li class="lvl2"><a href="#a-week">What this does for your week</a></li>
+        <li class="lvl2"><a href="#samples-by-type">Samples by type</a></li>
+        <li class="lvl2"><a href="#ordering-start-to-shelf">Ordering, start to shelf</a></li>
+        <li class="lvl2"><a href="#spending">What the orders cost</a></li>
+        <li class="lvl2"><a href="#vendors">Vendors</a></li>
+        <li class="lvl2"><a href="#low-stock">Low stock, from the quantity</a></li>
+        <li class="lvl2"><a href="#every-inventory">Every inventory</a></li>
+      </ol>
+    </nav>
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-about">
+        <div class="brand"><img src="../assets/icon.svg" alt="" width="22" height="22">BioManager</div>
+        <p>BioManager is free and open source. If it helps your lab, a star on GitHub helps other labs find it; an issue there tells us what to fix or build next.</p>
+        <div class="footer-btns">
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager"><svg class="star" width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#star"/></svg>Star on GitHub</a>
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager/issues/new/choose"><svg width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#github"/></svg>Send feedback</a>
+        </div>
+      </div>
+      <nav class="footer-cols" aria-label="Site map">
+        <div>
+          <p class="footer-h">Product</p>
+          <ul>
+            <li><a href="../features.html">Features</a></li>
+            <li><a href="../download.html">Download</a></li>
+            <li><a href="../server.html">Run it for your lab</a></li>
+            <li><a href="../bioanalyst.html">BioAnalyst</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/releases">All releases</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">Learn</p>
+          <ul>
+            <li><a href="../guide.html">User guide</a></li>
+            <li><a href="../guide/try-it-first.html">Try it first</a></li>
+            <li><a href="../guide/coming-from-excel.html">Coming from Excel</a></li>
+            <li><a href="../guide/troubleshooting.html">Troubleshooting</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">Project</p>
+          <ul>
+            <li><a href="https://github.com/gaspolymerase/biomanager">Source on GitHub</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 licence</a></li>
+            <li><a href="../privacy.html">Privacy</a></li>
+            <li><a href="../terms.html">Terms</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <p class="footer-legal">Released under the <a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 licence</a>. Icons from <a href="https://lucide.dev">Lucide</a> (ISC licence), with the lab's own drawn for BioManager. Text in <a href="https://vercel.com/font">Geist</a> (SIL Open Font Licence). The people and records in the screenshots and clips are made up.</p>
+  </div>
+</footer>
+<script src="../site.js?v=e2f2c57af9"></script>
+</body>
+</html>

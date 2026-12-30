@@ -1,0 +1,330 @@
+{% extends "base.html" %}
+
+{% block page_title %}{{ _('Add mice in bulk') }}{% endblock %}
+{% block page_heading %}{{ _('Add mice in bulk') }}{% endblock %}
+{% block page_subtitle %}
+  {%- if stage == 'preview' -%}
+    {{ _('Check the rows, edit anything that differs, then create them') }}
+  {%- else -%}
+    {{ _('Describe one mouse and say how many — or load a CSV') }}
+  {%- endif -%}
+{% endblock %}
+{% block page_shell_class %}shell-page-wide workbench{% endblock %}
+
+{% block page_actions %}
+  <a class="btn" href="{{ url_for('colony', view='mice') }}">
+    {{ icon('back') }} {{ _('Back to colony') }}
+  </a>
+{% endblock %}
+
+{% block content %}
+
+{% for warning in warnings %}
+  <div class="flash-message flash-warning mb-3">
+    {{ icon('warning', 'size-4 shrink-0') }}{{ warning }}
+  </div>
+{% endfor %}
+
+{# ===================== SETUP ===================== #}
+{% if stage == 'setup' %}
+  <div class="grid grid-cols-1 gap-3 xl:grid-cols-[minmax(0,1fr)_minmax(0,360px)]">
+
+    <form method="post" action="{{ url_for('batch_mice_preview') }}" class="card">
+      <header class="card-head">
+        <h2>{{ icon('duplicate') }} {{ _('One prototype, many mice') }}</h2>
+        <span class="badge badge-quiet">{{ _('next ID #%(id)s', id=next_id) }}</span>
+      </header>
+
+      <div class="p-4">
+        <p class="mb-3.5 text-[13px] leading-snug text-muted">
+          {% trans trimmed %}Everything here is copied to every mouse. You can change individual
+          rows in the next step — nothing is written until you confirm.{% endtrans %}
+        </p>
+
+        <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+          <label class="field-label">{{ _('Sex') }}
+            <select name="gender">
+              <option value="">{{ _('mixed / set per row') }}</option>
+              <option value="F">F</option>
+              <option value="M">M</option>
+            </select>
+          </label>
+          <label class="field-label">{{ _('Strain') }}
+            <input name="strain" list="options-strain" placeholder="{{ _('e.g. C57BL/6J') }}">
+          </label>
+          <label class="field-label">{{ _('Status') }}
+            <input name="status" value="{{ prototype.status }}" list="options-status">
+          </label>
+          <label class="field-label">{{ _('Owner') }}
+            <select name="owner">
+              {% for username in usernames %}
+                <option value="{{ username }}" {% if username == prototype.owner %}selected{% endif %}>{{ username }}</option>
+              {% endfor %}
+            </select>
+          </label>
+
+          <label class="field-label">{{ _('Transgene 1') }}
+            <input name="transgene_1" list="strain-name-options">
+          </label>
+          <label class="field-label">{{ _('Transgene 2') }}
+            <input name="transgene_2" list="strain-name-options">
+          </label>
+          <label class="field-label">{{ _('Transgene 3') }}
+            <input name="transgene_3" list="strain-name-options">
+          </label>
+          <label class="field-label">{{ _('Transgene 4') }}
+            <input name="transgene_4" list="strain-name-options">
+          </label>
+          <label class="field-label">{{ _('Cage') }}
+            <input name="cage_id" placeholder="{{ _("number, or 'new'") }}">
+            <span class="field-hint normal-case tracking-normal">
+              {% trans trimmed %}<code class="ident">new</code> puts the batch in one fresh cage;
+              with females and males, each sex gets its own. In the preview,
+              <code class="ident">new-2</code>, <code class="ident">new-3</code>… are further new cages.{% endtrans %}
+            </span>
+          </label>
+          <label class="field-label">{{ _('Cage location') }}
+            <input name="cage_location" list="options-cage_location">
+          </label>
+          <label class="field-label">{{ _('Litter') }}
+            <input name="litter_id">
+          </label>
+          <label class="field-label">{{ _('Date of birth') }}
+            <input type="date" name="date_of_birth">
+          </label>
+          <label class="field-label sm:col-span-2 lg:col-span-3">{{ _('Note') }}
+            <input name="note">
+          </label>
+        </div>
+
+        <h4>{{ _('How many?') }}</h4>
+        <div class="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
+          <label class="field-label">{{ _('Count') }}
+            <input type="number" name="count" min="1" max="{{ max_batch }}" value="6">
+          </label>
+          <div class="sm:col-span-3 flex items-end">
+            <p class="text-[12px] leading-snug text-muted">
+              {{ _('Or split by sex below — that wins over the plain count.') }}
+            </p>
+          </div>
+          <label class="field-label">{{ _('Females') }}
+            <input type="number" name="count_female" min="0" max="{{ max_batch }}" placeholder="0">
+          </label>
+          <label class="field-label">{{ _('Males') }}
+            <input type="number" name="count_male" min="0" max="{{ max_batch }}" placeholder="0">
+          </label>
+          <label class="inline-check sm:col-span-2 self-end text-[13px]" title="{{ _('With Cage set to new, females and males otherwise go into two new cages') }}">
+            <input type="checkbox" name="one_new_cage" value="1">
+            {{ _('Keep both sexes in one new cage (to breed)') }}
+          </label>
+        </div>
+      </div>
+
+      <footer class="flex items-center justify-between gap-3 border-t border-sand-100 bg-sand-50/60 px-4 py-3">
+        <span class="text-[12px] text-muted">{{ _('Up to %(n)s at a time.', n=max_batch) }}</span>
+        <button type="submit" class="btn btn-primary btn-lg">
+          {{ icon('eye') }} {{ _('Preview') }}
+        </button>
+      </footer>
+    </form>
+
+    <form method="post" action="{{ url_for('batch_mice_preview') }}"
+          enctype="multipart/form-data" class="card self-start">
+      <header class="card-head">
+        <h2>{{ icon('upload') }} {{ _('Or load a CSV') }}</h2>
+      </header>
+      <div class="flex flex-col gap-3 p-4">
+        <p class="text-[13px] leading-snug text-muted">
+          {{ _('Lands in the same preview, so you can fix anything before it is written.') }}
+        </p>
+        <label class="field-label">{{ _('CSV file') }}
+          <input type="file" name="file" accept=".csv,text/csv" required>
+        </label>
+
+        <div class="inset">
+          <p class="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.07em] text-sand-400">
+            {{ _('Columns it understands') }}
+          </p>
+          <p class="font-mono text-[12px] leading-relaxed text-ink-soft">
+            {{ template_headers | join(' · ') }}
+          </p>
+          <p class="mt-2 text-[12px] leading-snug text-muted">
+            {% trans trimmed %}Easiest: download the template, fill it in Excel or Sheets and save
+            it as CSV. Dates may be written as in Excel (3/14/2026 or
+            14/03/2026). A <code class="ident">genotype</code> column with no
+            transgene columns goes into Transgene 1; other columns are ignored.
+            <strong class="font-semibold text-ink-soft">Leave out mouse IDs</strong>: they are
+            assigned in order from #{{ next_id }}.{% endtrans %}
+          </p>
+        </div>
+
+        <a class="btn" href="{{ url_for('batch_mice_template') }}" download>
+          {{ icon('download') }} {{ _('Download a template') }}
+        </a>
+
+        <button type="submit" class="btn btn-primary">
+          {{ icon('eye') }} {{ _('Preview file') }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+{# ===================== PREVIEW ===================== #}
+{% else %}
+  <form method="post" action="{{ url_for('batch_mice_create') }}" class="data-table-card">
+    <div class="dt-toolbar">
+      <span class="badge badge-brand">{{ _('%(n)s mice', n=rows|length) }}</span>
+      {% if proposed_ids %}
+        <span class="badge">{{ _('IDs #%(first)s – #%(last)s', first=proposed_ids[0], last=proposed_ids[-1]) }}</span>
+      {% endif %}
+      <span class="text-[12px] text-muted">{{ _('assigned in order when you save') }}</span>
+      <span class="text-[12px] text-ok-700" data-fill-note aria-live="polite"></span>
+      <div class="dt-toolbar-spacer"></div>
+      <button type="button" class="dt-toolbar-btn" data-on-click="batchFill"
+              title="{{ _('Copies the cell you were in to every row below it (Ctrl+D). With no cell chosen, fills empty cells from the first row.') }}">
+        {{ icon('arrow-down') }} {{ _('Fill down') }}
+      </button>
+      <a class="dt-toolbar-btn" href="{{ url_for('batch_mice') }}">
+        {{ icon('undo') }} {{ _('Start over') }}
+      </a>
+    </div>
+
+    <div class="dt-scroll">
+      <table class="dense-table fit-table" style="min-width: 1280px;">
+        <thead>
+          <tr>
+            <th style="width: 70px;">{{ _('ID') }}</th>
+            {% for key, label, width in columns %}
+              <th style="width: {{ width }}px;">{{ label|tr }}</th>
+            {% endfor %}
+            <th style="width: 48px;" title="{{ _('Leave out of this batch') }}">{{ _('Skip') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+            {% set r = loop.index0 %}
+            <tr>
+              <td>
+                <span class="ident">#{{ proposed_ids[r] if proposed_ids and r < proposed_ids|length else '—' }}</span>
+              </td>
+              {% for key, label, width in columns %}
+                <td>
+                  {% if key == 'date_of_birth' %}
+                    <input type="date" name="rows-{{ r }}-{{ key }}" value="{{ row[key] }}" data-col="{{ key }}">
+                  {% elif key in ('gender', 'strain') %}
+                    <input name="rows-{{ r }}-{{ key }}" value="{{ row[key] }}"
+                           list="options-{{ key }}" data-col="{{ key }}">
+                  {% elif key in ('transgene_1', 'transgene_2', 'transgene_3', 'transgene_4') %}
+                    <input name="rows-{{ r }}-{{ key }}" value="{{ row[key] }}"
+                           list="strain-name-options" data-col="{{ key }}">
+                  {% elif key == 'owner' %}
+                    <input name="rows-{{ r }}-{{ key }}" value="{{ row[key] }}"
+                           list="owner-name-options" data-col="{{ key }}">
+                  {% else %}
+                    <input name="rows-{{ r }}-{{ key }}" value="{{ row[key] }}"
+                           data-col="{{ key }}">
+                  {% endif %}
+                </td>
+              {% endfor %}
+              <td>
+                <input type="checkbox" name="rows-{{ r }}-drop" value="1"
+                       aria-label="{{ _('Skip this row') }}">
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="dt-bottom-bar">
+      <span class="dt-bottom-count">
+        {{ _('Nothing is written until you press Create.') }}
+      </span>
+      <div class="dt-bottom-spacer"></div>
+      <button type="submit" class="btn btn-primary btn-lg">
+        {{ icon('check') }} {{ _('Create %(n)s mice', n=rows|length) }}
+      </button>
+    </div>
+  </form>
+
+  {# Datalists so the grid offers the same suggestions as the colony table. #}
+  {% for field_name, values in dropdowns.items() %}
+    <datalist id="options-{{ field_name }}">
+      {% for value in values %}<option value="{{ value }}"></option>{% endfor %}
+    </datalist>
+  {% endfor %}
+  <datalist id="strain-name-options">
+    {% for strain in strain_rows %}<option value="{{ strain.strain_name }}"></option>{% endfor %}
+  </datalist>
+  <datalist id="owner-name-options">
+    {% for username in usernames %}<option value="{{ username }}"></option>{% endfor %}
+  </datalist>
+
+  <script nonce="{{ csp_nonce() }}">
+    /* Fill down, as in a spreadsheet: the cell you were last in is copied
+       to every row below it in its column (the button, or Ctrl+D / ⌘D).
+       With no cell chosen yet, the first row's values go into every empty
+       cell below: the usual fix after a CSV that only filled the first line. */
+    let lastCell = null;
+    document.addEventListener('focusin', (event) => {
+      if (event.target.matches && event.target.matches('[data-col]')) lastCell = event.target;
+    });
+    const note = document.querySelector('[data-fill-note]');
+    function tell(text) {
+      if (!note) return;
+      note.textContent = text;
+      clearTimeout(tell.timer);
+      tell.timer = setTimeout(() => { note.textContent = ''; }, 3500);
+    }
+    function batchFill() {
+      if (lastCell && document.contains(lastCell)) {
+        const col = lastCell.dataset.col;
+        const cells = [...document.querySelectorAll(`[data-col="${col}"]`)];
+        const below = cells.slice(cells.indexOf(lastCell) + 1);
+        below.forEach((cell) => { cell.value = lastCell.value; });
+        const label = lastCell.closest('table').tHead.rows[0].cells[lastCell.closest('td').cellIndex].textContent.trim();
+        tell(below.length
+          ? t(below.length === 1 ? '%(label)s: “%(value)s” copied to %(n)s row below' : '%(label)s: “%(value)s” copied to %(n)s rows below',
+              { label, value: lastCell.value || t('blank'), n: below.length })
+          : t('That is the last row: nothing below to fill'));
+        lastCell.focus();
+        return;
+      }
+      let filled = 0;
+      const columns = new Set(
+        [...document.querySelectorAll('[data-col]')].map((el) => el.dataset.col));
+      columns.forEach((col) => {
+        const cells = [...document.querySelectorAll(`[data-col="${col}"]`)];
+        if (!cells.length) return;
+        const source = cells[0].value.trim();
+        if (!source) return;
+        cells.slice(1).forEach((cell) => {
+          if (!cell.value.trim()) { cell.value = source; filled += 1; }
+        });
+      });
+      tell(filled ? t(filled === 1 ? 'Filled %(n)s empty cell from the first row' : 'Filled %(n)s empty cells from the first row', { n: filled })
+                  : t('Nothing empty to fill. Click a cell first to copy it down.'));
+    }
+    document.addEventListener('keydown', (event) => {
+      if ((event.ctrlKey || event.metaKey) && !event.shiftKey && !event.altKey
+          && event.key.toLowerCase() === 'd' && event.target.matches && event.target.matches('[data-col]')) {
+        event.preventDefault();
+        lastCell = event.target;
+        batchFill();
+      }
+    });
+    BioActions.register({ batchFill: batchFill });
+  </script>
+{% endif %}
+
+{% if stage == 'setup' %}
+  {% for field_name, values in dropdowns.items() %}
+    <datalist id="options-{{ field_name }}">
+      {% for value in values %}<option value="{{ value }}"></option>{% endfor %}
+    </datalist>
+  {% endfor %}
+  <datalist id="strain-name-options">
+    {% for strain in strain_rows %}<option value="{{ strain.strain_name }}"></option>{% endfor %}
+  </datalist>
+{% endif %}
+{% endblock %}

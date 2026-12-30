@@ -1,0 +1,169 @@
+{#
+  Rendering for module-defined fields.
+
+  A module's custom fields are rows in organism_module_fields; their values
+  live in the entity's `attrs` JSON. These macros are the only place that
+  knows how each field type turns into an input or a cell, so adding a type
+  means touching one file.
+
+  Inputs are named `attr_<key>` so they cannot collide with fixed columns —
+  organism_service.read_attrs() reads them back out.
+#}
+
+{% macro field_input(field, attrs, lines=[], usernames=[]) %}
+  {% set value = attrs.get(field.key) %}
+  {% set name = 'attr_' ~ field.key %}
+  <label class="field-label">
+    {{ field.label|tr('field') }}{% if field.required %} <span class="text-danger-600">*</span>{% endif %}
+
+    {% if field.field_type == 'textarea' %}
+      <textarea name="{{ name }}" rows="2" {% if field.required %}required{% endif %}>{{ value or '' }}</textarea>
+
+    {% elif field.field_type == 'select' %}
+      <select name="{{ name }}" {% if field.required %}required{% endif %}>
+        <option value="">—</option>
+        {% for option in field.options_list %}
+          <option value="{{ option }}" {% if value|string == option %}selected{% endif %}>{{ option }}</option>
+        {% endfor %}
+      </select>
+
+    {% elif field.field_type == 'checkbox' %}
+      <span class="mt-1 inline-flex h-8.5 items-center">
+        <input type="checkbox" name="{{ name }}" value="1" {% if value %}checked{% endif %}>
+      </span>
+
+    {% elif field.field_type == 'number' %}
+      <input type="number" step="any" name="{{ name }}" value="{{ '' if value is none else value }}"
+             {% if field.required %}required{% endif %}>
+
+    {% elif field.field_type == 'date' %}
+      <input type="date" name="{{ name }}" value="{{ value or '' }}" {% if field.required %}required{% endif %}>
+
+    {% elif field.field_type == 'url' %}
+      <input type="url" name="{{ name }}" value="{{ value or '' }}" placeholder="https://" {% if field.required %}required{% endif %}>
+
+    {% elif field.field_type == 'user' %}
+      <select name="{{ name }}" {% if field.required %}required{% endif %}>
+        <option value="">—</option>
+        {% for username in usernames %}
+          <option value="{{ username }}" {% if value == username %}selected{% endif %}>{{ username }}</option>
+        {% endfor %}
+      </select>
+
+    {% elif field.field_type == 'line' %}
+      <select name="{{ name }}" {% if field.required %}required{% endif %}>
+        <option value="">—</option>
+        {% for line in lines %}
+          <option value="{{ line.code }}" {% if value == line.code %}selected{% endif %}>{{ line.code }}{% if line.name %} · {{ line.name }}{% endif %}</option>
+        {% endfor %}
+      </select>
+
+    {% elif field.field_type == 'mono' %}
+      <input name="{{ name }}" value="{{ value or '' }}" class="font-mono text-[12px]"
+             {% if field.required %}required{% endif %}>
+
+    {% elif field.field_type == 'plasmid' %}
+      {# Its number in the Plasmids database (the page lists them, org-plasmid-options). #}
+      <input name="{{ name }}" value="{{ value or '' }}" class="ident" list="org-plasmid-options" autocomplete="off"
+             placeholder="{{ _('Plasmid # or name') }}" {% if field.required %}required{% endif %}>
+
+    {% else %}
+      <input name="{{ name }}" value="{{ value or '' }}" {% if field.required %}required{% endif %}>
+    {% endif %}
+
+    {% if field.help_text %}
+      <span class="field-hint normal-case tracking-normal">{{ field.help_text|tr('field') }}</span>
+    {% endif %}
+  </label>
+{% endmacro %}
+
+
+{% macro field_cell(field, attrs) %}
+  {% set value = attrs.get(field.key) %}
+  {% if field.field_type == 'checkbox' %}
+    {% if value %}<svg class="icon size-3.5 text-ok-600" aria-hidden="true"><use href="/static/icons.svg#check"></use></svg>{% endif %}
+  {% elif value is none or value == '' %}
+    <span class="text-sand-300">—</span>
+  {% elif field.field_type == 'mono' %}
+    <span class="ident">{{ value }}</span>
+  {% elif field.field_type == 'url' %}
+    <a href="{{ value }}" target="_blank" rel="noopener">{{ _('link') }}</a>
+  {% elif field.field_type == 'plasmid' %}
+    {% set plasmid = (plasmid_links or {}).get(value|string|replace('#', '')|trim) %}
+    {% if plasmid %}<a class="ident" href="{{ url_for('plasmid_page', number=plasmid.number) }}"
+       title="{{ _('Open plasmid #%(number)s', number=plasmid.number) }}">#{{ plasmid.number }}{% if plasmid.name %} {{ plasmid.name }}{% endif %}</a>
+    {% else %}<span class="ident">{{ value }}</span>{% endif %}
+  {% else %}
+    {{ value }}
+  {% endif %}
+{% endmacro %}
+
+
+{# What a custom field sorts by: numbers as numbers, dates as ISO text,
+   yes/no as 1 or nothing (so the ticked ones gather), choices and text as
+   shown. data-table.js reads it from td[data-sort-for]. #}
+{% macro sort_value(field, attrs) -%}
+  {%- set value = attrs.get(field.key) -%}
+  {%- if field.field_type == 'checkbox' -%}{{ '1' if value else '' }}
+  {%- elif value is none -%}
+  {%- else -%}{{ value }}{%- endif -%}
+{%- endmacro %}
+
+{# Fields flagged show_in_table, for the list header and rows. Sortable like
+   the built-in columns: th.dt-sortable[data-sort-key="attr_<key>"]. #}
+{% macro table_headers(fields) %}
+  {% for field in fields if field.show_in_table %}
+    <th class="dt-sortable" data-sort-key="attr_{{ field.key }}" data-sort-type="{{ {'number': 'number', 'date': 'date', 'checkbox': 'number'}.get(field.field_type, 'text') }}" style="width: 112px;">
+      <span class="dt-col-head">{{ icon(field_icon(field), 'dt-col-icon') }}{{ field.label|tr('field')|head }}<span class="dt-sort-indicator"></span></span>
+    </th>
+  {% endfor %}
+{% endmacro %}
+
+{# With a row form (`form`) and the row not locked, a custom column is
+   edited in the cell like the built-in ones (it autosaves), with a _was
+   copy so a stale row leaves a colleague's change alone. Yes/no, person
+   and line fields stay as shown: change them in the dialog. #}
+{% set INLINE_TYPES = ('text', 'mono', 'url', 'textarea', 'number', 'date', 'select') %}
+{% macro table_cells(fields, attrs, form='', locked=true) %}
+  {% for field in fields if field.show_in_table %}
+    {% set value = attrs.get(field.key) %}
+    {% set name = 'attr_' ~ field.key %}
+    <td data-sort-for="{{ name }}" data-sort-value="{{ sort_value(field, attrs) | trim }}">
+      {%- if form and not locked and field.field_type in INLINE_TYPES -%}
+        {%- set shown = '' if value is none else value -%}
+        {%- if field.field_type == 'select' -%}
+          <select name="{{ name }}" form="{{ form }}" data-autosave="1" aria-label="{{ field.label|tr('field') }}">
+            <option value="">–</option>
+            {%- for option in field.options_list %}<option value="{{ option }}"{% if shown|string == option %} selected{% endif %}>{{ option }}</option>{% endfor -%}
+          </select>
+        {%- else -%}
+          <input name="{{ name }}" form="{{ form }}" value="{{ shown }}" data-autosave="1" aria-label="{{ field.label|tr('field') }}"
+                 {%- if field.field_type == 'number' %} type="number" step="any" class="sheet-num"
+                 {%- elif field.field_type == 'date' %} type="date" data-empty="{{ '0' if shown else '1' }}"
+                 {%- elif field.field_type == 'mono' %} class="ident"{% endif %} title="{{ shown }}">
+        {%- endif -%}
+        <input type="hidden" name="{{ name }}_was" form="{{ form }}" value="{{ shown }}">
+      {%- else -%}
+        {{ field_cell(field, attrs) }}
+      {%- endif -%}
+    </td>
+  {% endfor %}
+{% endmacro %}
+
+
+{# The bulk bar's "Set field" for this entity's custom fields (the ones a
+   single value can set: not yes/no, person or line). #}
+{% macro bulk_set_field(fields, action_url) %}
+  {% set settable = fields | selectattr('field_type', 'in', INLINE_TYPES) | list %}
+  {% if settable %}
+    <form method="post" action="{{ action_url }}" class="selbar-group" data-selection-form>
+      <input type="hidden" name="action" value="set">
+      <select name="field" aria-label="{{ _('Field to set') }}" data-bulk-field>
+        {% for field in settable %}<option value="attr_{{ field.key }}" data-type="{{ field.field_type }}"{% if field.options_list %} data-options="{{ field.options_list|join('\n') }}"{% endif %}>{{ field.label|tr('field') }}</option>{% endfor %}
+      </select>
+      <input name="value" aria-label="{{ _('Value') }}" placeholder="{{ _('value') }}" list="org-bulk-field-options-{{ action_url|replace('/', '-') }}" data-bulk-value class="w-[110px]">
+      <datalist id="org-bulk-field-options-{{ action_url|replace('/', '-') }}"></datalist>
+      <button type="submit" class="btn btn-sm">{{ _('Set field') }}</button>
+    </form>
+  {% endif %}
+{% endmacro %}

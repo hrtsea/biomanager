@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download — BioManager</title>
+  <meta name="description" content="Download BioManager free for macOS, Windows, Linux and Android: what to do the first time you open it, and answers to common questions.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfdfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1413" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://biomanager.org/download">
+  <link rel="alternate" hreflang="en" href="https://biomanager.org/download">
+  <link rel="alternate" hreflang="zh-CN" href="https://biomanager.org/zh/download">
+  <link rel="alternate" hreflang="x-default" href="https://biomanager.org/download">
+  <!-- Someone whose browser asks for Chinese first, and who has not picked a language on this site,
+       gets the Chinese page. Search engines index both: each page names the other below. -->
+  <script>try{if(!localStorage.getItem('bm-lang')&&/^zh/i.test((navigator.languages&&navigator.languages[0])||navigator.language||''))location.replace('zh/'+location.pathname.split('/').pop()+location.hash)}catch(e){}</script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BioManager">
+  <meta property="og:url" content="https://biomanager.org/download">
+  <meta property="og:title" content="Download BioManager">
+  <meta property="og:description" content="Download BioManager free for macOS, Windows, Linux and Android: what to do the first time you open it, and answers to common questions.">
+  <meta property="og:image" content="https://biomanager.org/assets/social-card.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="The BioManager icon, a white double helix on teal, beside its name">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/Geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=71f7ef363d">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="28" height="28">BioManager</a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="features.html">Features</a>
+      <a href="server.html">Run it for your lab</a>
+      <a href="guide.html">User guide</a>
+      <a href="bioanalyst.html">BioAnalyst</a>
+    </nav>
+    <a class="nav-gh" href="https://github.com/gaspolymerase/biomanager" aria-label="BioManager on GitHub"><svg aria-hidden="true"><use href="assets/icons.svg?v=0b14603361#github"/></svg><span>GitHub</span></a>
+    <a class="lang-link" href="zh/download.html" hreflang="zh-CN" lang="zh-CN" data-lang="zh">中文</a>
+    <a class="btn btn-small btn-primary" href="download.html" aria-current="page">Download</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ============================================================ download -->
+  <section id="download" class="dl-page">
+    <div class="wrap">
+      <div class="dl-head">
+        <h1>Download BioManager</h1>
+        <p class="lede">Free, with no account and no subscription.</p>
+        <p class="dl-version" data-latest>Version <b data-version>3.6.4</b><span data-date></span> &nbsp;·&nbsp; <a data-notes href="https://github.com/gaspolymerase/biomanager/releases/tag/v3.6.4">What's new in this version</a></p>
+      </div>
+      <div class="dl-pick">
+        <div class="dl-tabs" role="tablist" aria-label="Choose a system" hidden>
+          <button type="button" role="tab" data-os="mac" aria-controls="dl-mac"><svg aria-hidden="true"><use href="assets/icons.svg?v=0b14603361#os-apple"/></svg>macOS</button>
+          <button type="button" role="tab" data-os="win" aria-controls="dl-win"><svg aria-hidden="true"><use href="assets/icons.svg?v=0b14603361#os-windows"/></svg>Windows</button>
+          <button type="button" role="tab" data-os="linux" aria-controls="dl-linux"><svg aria-hidden="true"><use href="assets/icons.svg?v=0b14603361#os-linux"/></svg>Linux</button>
+          <button type="button" role="tab" data-os="android" aria-controls="dl-android"><svg aria-hidden="true"><use href="assets/icons.svg?v=0b14603361#os-android"/></svg>Android</button>
+          <button type="button" role="tab" data-os="harmony" aria-controls="dl-harmony"><svg aria-hidden="true"><use href="assets/icons.svg?v=0b14603361#os-harmony"/></svg>HarmonyOS</button>
+          <button type="button" role="tab" data-os="ios" aria-controls="dl-ios"><svg aria-hidden="true"><use href="assets/icons.svg?v=0b14603361#os-apple"/></svg>iPhone and iPad</button>
+        </div>
+        <div class="dl-panels">
+          <section class="dl-panel" id="dl-mac" data-os="mac">
+            <div class="dl-get">
+              <svg class="dl-os" aria-hidden="true"><use href="assets/icons.svg?v=0b14603361#os-apple"/></svg>
+              <h2>macOS</h2>
+              <p>Apple silicon is every Mac from the M1 on.</p>
+              <div class="dl-btns">
+              <a class="btn btn-primary btn-large" data-file="mac-arm" href="https://github.com/gaspolymerase/biomanager/releases/latest/download/BioManager-macOS-AppleSilicon.zip">Download for Apple silicon</a>
+              <a class="btn btn-large" data-file="mac-intel" href="https://github.com/gaspolymerase/biomanager/releases/latest/download/BioManager-macOS-Intel.zip">Download for Intel</a>
+              </div>
+            </div>
+            <ol class="dl-steps">
+              <li><b>Unzip and move it</b><span>Drag <b>BioManager</b> into Applications.</span></li>
+              <li><b>Open it the first time</b><span><b>System Settings → Privacy &amp; Security → Open Anyway</b>.</span></li>
+              <li><b>Set up your lab</b><span>Create your account and tick what your lab keeps.</span></li>
+            </ol>
+          </section>
+          <section class="dl-panel" id="dl-win" data-os="win">
+            <div class="dl-get">
+              <svg class="dl-os" aria-hidden="true"><use href="assets/icons.svg?v=0b14603361#os-windows"/></svg>
+              <h2>Windows</h2>
+              <p>Windows 10 and 11, 64-bit.</p>
+              <div class="dl-btns">
+              <a class="btn btn-primary btn-large" data-file="win" href="https://github.com/gaspolymerase/biomanager/releases/latest/download/BioManager-Windows.zip">Download for Windows</a>
+              </div>
+            </div>
+            <ol class="dl-steps">
+              <li id="windows-unzip"><b>Extract the zip first</b><span>Right-click → <b>Extract All</b>. Don't run it from inside the zip.</span></li>
+              <li><b>Open BioManager.exe</b><span>When asked, <b>More info → Run anyway</b>.</span></li>
+              <li><b>Set up your lab</b><span>Create your account and tick what your lab keeps.</span></li>
+            </ol>
+          </section>
+          <section class="dl-panel" id="dl-linux" data-os="linux">
+            <div class="dl-get">
+              <svg class="dl-os" aria-hidden="true"><use href="assets/icons.svg?v=0b14603361#os-linux"/></svg>
+              <h2>Linux</h2>
+              <p>x86-64.</p>
+              <div class="dl-btns">
+              <a class="btn btn-primary btn-large" data-file="linux" href="https://github.com/gaspolymerase/biomanager/releases/latest/download/BioManager-Linux.AppImage">Download the AppImage</a>
+              <a class="btn btn-large" href="https://github.com/gaspolymerase/biomanager/releases/latest/download/BioManager-Linux.tar.gz">.tar.gz</a>
+              </div>
+            </div>
+            <ol class="dl-steps">
+              <li><b>Mark it executable</b><span><code>chmod +x BioManager-Linux.AppImage</code></span></li>
+              <li><b>Open it</b><span>If it won't open, use the .tar.gz.</span></li>
+              <li><b>Set up your lab</b><span>Create your account and tick what your lab keeps.</span></li>
+            </ol>
+          </section>
+          <section class="dl-panel" id="dl-android" data-os="android">
+            <div class="dl-get">
+              <svg class="dl-os" aria-hidden="true"><use href="assets/icons.svg?v=0b14603361#os-android"/></svg>
+              <h2>Android</h2>
+              <p>Android 7 and later, for your lab's server.</p>
+              <div class="dl-btns">
+              <a class="btn btn-primary btn-large" data-file="android" href="https://github.com/gaspolymerase/biomanager/releases/latest/download/BioManager-Android.apk">Download the Android app</a>
+              </div>
+            </div>
+            <ol class="dl-steps">
+              <li><b>Install it</b><span>Allow your browser to install the .apk.</span></li>
+              <li><b>Enter the server's address</b><span>Ask your lab's admin for it.</span></li>
+              <li><b>Scan a cage card</b><span>Tap <b>Scan</b>.</span></li>
+            </ol>
+          </section>
+          <section class="dl-panel" id="dl-harmony" data-os="harmony">
+            <div class="dl-get">
+              <svg class="dl-os" aria-hidden="true"><use href="assets/icons.svg?v=0b14603361#os-harmony"/></svg>
+              <h2>HarmonyOS</h2>
+              <p>HarmonyOS 4 and earlier run the Android app.</p>
+              <div class="dl-btns">
+              <a class="btn btn-primary btn-large" data-file="harmony-next" href="guide/phones-and-cage-cards.html#harmonyos">Steps for HarmonyOS 5</a>
+              <a class="btn btn-large" data-file="harmony-apk" href="https://github.com/gaspolymerase/biomanager/releases/latest/download/BioManager-Android.apk">Android app (.apk)</a>
+              </div>
+            </div>
+            <ol class="dl-steps">
+              <li><b>Open the server</b><span>Open your lab's server in the phone's browser.</span></li>
+              <li><b>Add it to the home screen</b><span>From the browser's menu.</span></li>
+              <li><b>Scan a cage card</b><span>Point the camera at it.</span></li>
+            </ol>
+          </section>
+          <section class="dl-panel" id="dl-ios" data-os="ios">
+            <div class="dl-get">
+              <svg class="dl-os" aria-hidden="true"><use href="assets/icons.svg?v=0b14603361#os-apple"/></svg>
+              <h2>iPhone and iPad</h2>
+              <p>Nothing to download, for your lab's server.</p>
+              <div class="dl-btns">
+              <a class="btn btn-primary btn-large" data-file="ios" href="guide/phones-and-cage-cards.html">See the steps in full</a>
+              </div>
+            </div>
+            <ol class="dl-steps">
+              <li><b>Open the server</b><span>Open your lab's server in <b>Safari</b>.</span></li>
+              <li><b>Add it to your Home Screen</b><span><b>Share → Add to Home Screen</b>.</span></li>
+              <li><b>Use it like an app</b><span>Its own icon, full screen.</span></li>
+            </ol>
+          </section>
+        </div>
+        <div class="dl-extras">
+          <div class="dl-extra" id="ai-plugin">
+            <span class="ic ic-purple"><svg aria-hidden="true"><use href="assets/icons.svg?v=0b14603361#sparkle"/></svg></span>
+            <div><h3>Plugin for your AI assistant</h3><p>Claude or ChatGPT writes the records, for you to approve. <a href="guide/connect-an-ai-assistant.html">How to connect</a></p></div>
+            <div class="dl-extra-btns"><a class="btn btn-small" href="https://github.com/gaspolymerase/biomanager/releases/latest/download/BioManager-plugin-Claude.zip">Claude</a><a class="btn btn-small" href="https://github.com/gaspolymerase/biomanager/releases/latest/download/BioManager-plugin-ChatGPT.zip">ChatGPT</a></div>
+          </div>
+          <div class="dl-extra dl-star">
+            <span class="ic"><svg aria-hidden="true"><use href="assets/icons.svg?v=0b14603361#star"/></svg></span>
+            <div><h3>Like BioManager? Give it a star</h3><p>It helps other labs find it.</p></div>
+            <div class="dl-extra-btns"><a class="btn" href="https://github.com/gaspolymerase/biomanager"><svg aria-hidden="true"><use href="assets/icons.svg?v=0b14603361#star"/></svg>Star on GitHub</a><a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager/issues/new/choose"><svg aria-hidden="true"><use href="assets/icons.svg?v=0b14603361#github"/></svg>Send feedback</a></div>
+          </div>
+        </div>
+        <p class="dl-links-more"><a href="guide.html">User guide</a> &nbsp;·&nbsp; <a href="https://github.com/gaspolymerase/biomanager/releases">All releases and what changed</a> &nbsp;·&nbsp; <a href="bioanalyst.html">Download BioAnalyst</a></p>
+      </div>
+      <ul class="promises promises-row">
+      <li><b>Your data stays yours.</b>Your records never leave your computer or your lab's server unless you
+      connect a calendar or email. Once a day BioManager sends its makers <a href="guide/your-data.html#counts">anonymous counts</a>,
+      never names, which an admin can switch off.</li>
+      <li><b>Nothing is locked in.</b><strong>Settings → Export my data</strong> downloads every record you
+      keep, whenever you like.</li>
+      <li><b>Free, for good.</b>Released under the MITNC-1.0 licence: use it, share it, change it. It is the MITNC-1.0 licence for everyone except Anthropic.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================ faq -->
+  <section id="faq" class="section band">
+    <div class="wrap narrow">
+      <p class="eyebrow">FAQ</p>
+      <h2>Good to know.</h2>
+      <details><summary>Where is my data kept?</summary>
+        <p>On your computer, outside the app, so updating or reinstalling never touches it:
+          <code>~/Library/Application Support/Biomanager/</code> on macOS, <code>%APPDATA%\Biomanager\</code>
+          on Windows and <code>~/.local/share/Biomanager/</code> on Linux. Settings → Export my data
+          downloads your records as a zip at any time.</p></details>
+      <details><summary>Can I keep the database in Dropbox, OneDrive or iCloud?</summary>
+        <p>Please don't. Sync services corrupt database files mid-write. BioManager warns you if it finds
+          itself in a synced folder. For a lab, run it on a server instead, which everyone can use at once.</p></details>
+      <details><summary>Can the whole lab use it?</summary>
+        <p>Yes, on a lab server: a lab computer on your network, a university VM, or a free cloud VM with Tailscale.
+          New sign-ups wait for an admin's approval; you edit what you own, shared cages belong to
+          everyone in them, and every change is recorded. <a href="server.html">Every option, its cost and the steps.</a></p></details>
+      <details><summary>How safe is our data?</summary>
+        <p>A server backs up every night, restores the newest backup every week to prove it works, and can keep
+          encrypted copies off-site and on your own computers. Bulk changes can be undone, and every edit is in the
+          history. <a href="server.html#safe">How the copies are kept.</a></p></details>
+      <details><summary>Is there a phone app?</summary>
+        <p>Yes, for a lab server: the Android app opens your lab's server full screen and scans cage cards. On an
+          iPhone or iPad, open the server in Safari and tap <b>Share → Add to Home Screen</b>: it gets its own icon and
+          opens full screen like an app. A Huawei phone on HarmonyOS 4 or earlier runs the Android app; on HarmonyOS 5,
+          add the server to the home screen from the browser's menu. The desktop app on one computer is private to that computer, so phones can't
+          reach it.</p></details>
+      <details><summary>Linux: the AppImage doesn't open.</summary>
+        <p>Mark it executable first (right-click → Properties → Allow executing, or <code>chmod +x BioManager-Linux.AppImage</code>).
+          If it still won't start, your system may lack FUSE: install <code>libfuse2</code>, or use the .tar.gz and run
+          <code>BioManager/BioManager</code>.</p></details>
+      <details><summary>Windows: an error appears instead of BioManager.</summary>
+        <p>Messages such as <i>Unhandled exception in script</i>, <i>Failed to load Python DLL</i> or <i>'gbk' codec can't
+          decode</i> mean one of these:</p>
+        <ul>
+          <li><b>It was opened from inside the zip.</b> Close it, right-click the zip → <b>Extract All</b>, and open
+            <b>BioManager.exe</b> in the extracted folder.</li>
+          <li><b>It is version 1.0.5 or older on a Windows set to Chinese, Japanese or Korean.</b> Those versions don't
+            start there. Download the latest version above: an old copy that never opened can't offer the update itself.</li>
+          <li><b>Antivirus removed some of its files</b> (360, Huorong and others sometimes do, because the app isn't
+            signed). Allow BioManager in the antivirus, then extract the zip again.</li>
+        </ul>
+        <p>Still stuck? <a href="https://github.com/gaspolymerase/biomanager/issues">Open an issue</a> with a screenshot
+          of the message.</p></details>
+      <details><summary>Windows 10: BioManager opened in my web browser.</summary>
+        <p>Its window needs Microsoft Edge WebView2, a free part of Windows that Windows 11 includes and some Windows 10 PCs
+          lack. BioManager offers to download it from Microsoft (choose Yes) and works in your browser meanwhile; leave its
+          message open while you use it. Once WebView2 is installed, open BioManager again and it has its own window.</p></details>
+      <details><summary>Why does my computer warn me when I first open it?</summary>
+        <p>BioManager isn't signed with an Apple or Microsoft developer certificate, so the system asks you to
+          confirm once. On a Mac, choose Done at the warning, then System Settings → Privacy &amp; Security → Open Anyway
+          (before macOS 15, right-click the app and choose Open); on Windows, choose More info, then Run anyway.</p></details>
+      <details><summary>Does it work for organisms other than mice?</summary>
+        <p>Zebrafish, Drosophila and C. elegans have their own modules. For anything else, <b>Add database</b>
+          lets you describe the organism — its words, how it's counted, what it needs — without any programming.</p></details>
+      <details><summary>Is it related to BiocManager, the R package?</summary>
+        <p>No. BiocManager is Bioconductor's installer for R packages. BioManager is a separate app for running a
+          lab: its animals, stocks, supplies, calendar and notebook. You don't need R to use it.</p></details>
+      <details><summary>Is it really free?</summary>
+        <p>Yes. BioManager is released under the MITNC-1.0 licence: use it, share it, change it. It is the MITNC-1.0 licence for everyone except Anthropic.</p></details>
+      <details><summary>I found a bug or want a feature.</summary>
+        <p><a href="https://github.com/gaspolymerase/biomanager/issues">Open an issue on GitHub</a> —
+          please say which system you're on and what you expected to happen.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-about">
+        <div class="brand"><img src="assets/icon.svg" alt="" width="22" height="22">BioManager</div>
+        <p>BioManager is free and open source. If it helps your lab, a star on GitHub helps other labs find it; an issue there tells us what to fix or build next.</p>
+        <div class="footer-btns">
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager"><svg class="star" width="16" height="16" aria-hidden="true"><use href="assets/icons.svg?v=0b14603361#star"/></svg>Star on GitHub</a>
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager/issues/new/choose"><svg width="16" height="16" aria-hidden="true"><use href="assets/icons.svg?v=0b14603361#github"/></svg>Send feedback</a>
+        </div>
+      </div>
+      <nav class="footer-cols" aria-label="Site map">
+        <div>
+          <p class="footer-h">Product</p>
+          <ul>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="download.html">Download</a></li>
+            <li><a href="server.html">Run it for your lab</a></li>
+            <li><a href="bioanalyst.html">BioAnalyst</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/releases">All releases</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">Learn</p>
+          <ul>
+            <li><a href="guide.html">User guide</a></li>
+            <li><a href="guide/try-it-first.html">Try it first</a></li>
+            <li><a href="guide/coming-from-excel.html">Coming from Excel</a></li>
+            <li><a href="guide/troubleshooting.html">Troubleshooting</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">Project</p>
+          <ul>
+            <li><a href="https://github.com/gaspolymerase/biomanager">Source on GitHub</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 licence</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="terms.html">Terms</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <p class="footer-legal">Released under the <a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 licence</a>. Icons from <a href="https://lucide.dev">Lucide</a> (ISC licence), with the lab's own drawn for BioManager. Text in <a href="https://vercel.com/font">Geist</a> (SIL Open Font Licence). The people and records in the screenshots and clips are made up.</p>
+  </div>
+</footer>
+
+<script src="site.js?v=e2f2c57af9"></script>
+</body>
+</html>

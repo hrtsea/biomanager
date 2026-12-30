@@ -1,0 +1,225 @@
+{% extends "base.html" %}
+{% from "_icon_picker.html" import icon_picker with context %}
+
+{% set m = module %}
+{% set mlabel = m.label|tr %}
+{% set noun = m.item_noun|tr('inventory') %}
+{% set nouns = m.item_noun_plural|tr('inventory') %}
+
+{% block page_title %}{{ _('%(name)s · Configure', name=mlabel) }}{% endblock %}
+{% block page_heading %}{{ _('Configure %(name)s', name=mlabel) }}{% endblock %}
+{% block page_subtitle %}{{ _('Rename it, choose what it tracks and edit its columns. Nothing already entered is lost when a column is hidden or removed.') }}{% endblock %}
+{% block page_shell_class %}shell-page workbench{% endblock %}
+
+{% block page_actions %}
+  <a class="btn" href="{{ url_for('inventory.module', key=m.key) }}">{{ icon('back') }} {{ _('Back to %(name)s', name=mlabel) }}</a>
+  <a class="btn" href="{{ url_for('organisms.index') }}">{{ icon('database') }} {{ _('All databases') }}</a>
+{% endblock %}
+
+{% macro field_row(i, f) %}
+  <tr data-field-row>
+    <td class="whitespace-nowrap">
+      <button type="button" class="row-icon-btn" data-field-move="-1" title="{{ _('Move up') }}" aria-label="{{ _('Move up') }}">{{ icon('arrow-up') }}</button>
+      <button type="button" class="row-icon-btn" data-field-move="1" title="{{ _('Move down') }}" aria-label="{{ _('Move down') }}">{{ icon('arrow-down') }}</button>
+    </td>
+    <td>
+      <input type="hidden" name="field_{{ i }}_key" value="{{ f.key or '' }}">
+      <input type="text" name="field_{{ i }}_label" value="{{ f.label or '' }}" placeholder="{{ _('Column name') }}" aria-label="{{ _('Column name') }}">
+    </td>
+    <td>
+      <select name="field_{{ i }}_type" aria-label="{{ _('Type') }}">
+        {% for ft in field_types %}<option value="{{ ft }}" {% if (f.type or 'text') == ft %}selected{% endif %}>{{ {'text': 'Text', 'textarea': 'Long text', 'number': 'Number', 'date': 'Date', 'select': 'Choice', 'multiselect': 'Several choices', 'user': 'Person', 'url': 'Link', 'source': 'Source animal', 'plasmid': 'A plasmid'}[ft]|tr('field type') }}</option>{% endfor %}
+      </select>
+    </td>
+    <td><input type="text" name="field_{{ i }}_options" value="{{ (f.options or []) | join(', ') }}" placeholder="{{ _('For Choice: a, b, c') }}" aria-label="{{ _('Choices') }}"></td>
+    {% if m.categories %}
+      {# The types it is used for: their tabs show it, the dialog asks for it. #}
+      <td><input type="text" name="field_{{ i }}_types" value="{{ (f.types or []) | join(', ') }}" placeholder="{{ _('Every type') }}"
+                 list="configure-type-options" aria-label="{{ _('Used for') }}"
+                 title="{{ _('The %(label)s choices this column is used for, separated by commas; empty: all of them', label=m.category_label|tr('inventory')) }}"></td>
+    {% endif %}
+    <td><input type="text" name="field_{{ i }}_icon" value="{{ f.icon or '' }}" placeholder="{{ _('icon') }}" class="w-24" aria-label="{{ _('Icon') }}"></td>
+    <td><input type="number" name="field_{{ i }}_width" value="{{ f.width or 130 }}" min="60" max="400" step="1" class="w-20" aria-label="{{ _('Width') }}"></td>
+    <td class="text-center"><input type="checkbox" name="field_{{ i }}_in_table" value="1" {% if f.in_table is not defined or f.in_table %}checked{% endif %} aria-label="{{ _('Show in table') }}"></td>
+    <td class="text-center"><input type="checkbox" name="field_{{ i }}_remove" value="1" aria-label="{{ _('Remove') }}" data-remove-toggle></td>
+  </tr>
+{% endmacro %}
+
+{% macro choice_row(name, i, value, n, prefixes=none, resistances=none) %}
+  <tr data-choice-row data-count="{{ n }}">
+    <td>
+      <input type="hidden" name="{{ name }}_{{ i }}_was" value="{{ value }}" data-choice-was>
+      <input type="text" name="{{ name }}_{{ i }}_value" value="{{ value }}" maxlength="{{ 40 if name == 'statuses' else 80 }}"
+             aria-label="{{ _('Name') }}" data-choice-value {% if not value %}placeholder="{{ _('New…') }}"{% endif %}>
+    </td>
+    {% if prefixes is not none %}
+      <td><input type="text" name="{{ name }}_{{ i }}_prefix" value="{{ prefixes.get(value, '') }}" maxlength="12" class="field w-24 font-mono"
+                 aria-label="{{ _('Prefix') }}" autocomplete="off"></td>
+    {% endif %}
+    {% if resistances is not none %}
+      <td><input type="text" name="{{ name }}_{{ i }}_resistance" value="{{ resistances.get(value, '') }}" maxlength="80" class="field w-24"
+                 aria-label="{{ _('Resistance') }}" placeholder="{{ _('none') }}" autocomplete="off"></td>
+    {% endif %}
+    <td class="choice-usage">{% if n %}{{ _('%(n)s %(noun)s', n=n, noun=m.item_noun|tr('inventory') if n == 1 else m.item_noun_plural|tr('inventory')) }}{% elif value %}<span class="text-sand-400">{{ _('unused') }}</span>{% endif %}</td>
+    <td class="text-center">{% if value %}<input type="checkbox" name="{{ name }}_{{ i }}_remove" value="1" aria-label="{{ _('Remove %(value)s', value=value|tr('inventory')) }}" data-choice-remove>{% endif %}</td>
+    <td class="choice-replace">
+      {% if n %}
+        <label data-choice-replace hidden>{{ _('they become') if n != 1 else _('it becomes') }}
+          <select name="{{ name }}_{{ i }}_replace" aria-label="{{ _('What the %(nouns)s on %(value)s become', nouns=m.item_noun_plural|tr('inventory'), value=value|tr('inventory')) }}"><option value="">{{ _('Pick…') }}</option></select>
+        </label>
+      {% endif %}
+    </td>
+  </tr>
+{% endmacro %}
+
+{% macro choice_editor(name, values, counts, title, add_label, hint, prefixes=none, resistances=none) %}
+  {% set orphans = counts.keys() | reject('in', values) | reject('equalto', '') | list %}
+  <div class="field-label" data-choice-editor="{{ name }}"{% if prefixes is not none %} data-choice-prefixes{% endif %}{% if resistances is not none %} data-choice-resistances{% endif %}>
+    <span>{{ title }}</span>
+    <table class="field-editor choice-editor">
+      <thead><tr><th>{{ _('Name') }}</th>{% if prefixes is not none %}<th title="{{ _('New entries of this type left without a name are numbered after it: T1, T2…') }}">{{ _('Prefix') }}</th>{% endif %}{% if resistances is not none %}<th title="{{ _('What the strain itself resists. A glycerol stock’s Resistance fills with its plasmid’s and its strain’s.') }}">{{ _('Resistance') }}</th>{% endif %}<th>{{ _('Used by') }}</th><th>{{ _('Remove') }}</th><th></th></tr></thead>
+      <tbody data-choice-body>
+        {% for v in values %}{{ choice_row(name, loop.index0, v, counts.get(v, 0), prefixes, resistances) }}{% endfor %}
+        {{ choice_row(name, values|length, '', 0, prefixes, resistances) }}
+      </tbody>
+    </table>
+    <input type="hidden" name="{{ name }}_count" value="{{ values|length + 1 }}" data-choice-count>
+    <div class="flex flex-wrap items-center gap-2">
+      <button type="button" class="btn btn-sm" data-choice-add>{{ icon('plus') }} {{ add_label }}</button>
+      {% if orphans %}
+        <span class="field-hint normal-case tracking-normal">{{ _('Also held by %(nouns)s but not listed: %(values)s.', nouns=m.item_noun_plural|tr('inventory'), values=orphans | join(', ')) }}</span>
+      {% endif %}
+    </div>
+    <span class="field-hint normal-case tracking-normal">{{ hint }}</span>
+  </div>
+{% endmacro %}
+
+{% block content %}
+<div class="grid max-w-[1000px] grid-cols-1 gap-3">
+  <form method="post" class="flex flex-col gap-3" id="configure-form">
+    <section class="card">
+      <header class="card-head">
+        <h2>{{ icon('type') }} {{ _('Name') }}</h2>
+        <span class="badge badge-quiet">{{ _('%(n)s %(noun)s', n=item_count, noun=noun if item_count == 1 else nouns) }}</span>
+      </header>
+      <div class="grid grid-cols-1 gap-3.5 p-4 sm:grid-cols-2 lg:grid-cols-3">
+        <label class="field-label">{{ _('Name') }} <input name="label" value="{{ m.label }}" required></label>
+        <label class="field-label">{{ _('One entry is a…') }} <input name="item_noun" value="{{ m.item_noun }}"></label>
+        <label class="field-label">{{ _('Many are…') }} <input name="item_noun_plural" value="{{ m.item_noun_plural }}"></label>
+        <label class="field-label sm:col-span-2">{{ _('Description') }} <input name="blurb" value="{{ m.blurb }}"></label>
+        <div class="sm:col-span-2 lg:col-span-3">{{ icon_picker('icon', m.icon, choices=icons) }}</div>
+        <label class="flex items-center gap-2 text-[13px] sm:col-span-2 lg:col-span-3">
+          <input type="hidden" name="enabled" value="0">
+          <input type="checkbox" name="enabled" value="1" {% if m.enabled %}checked{% endif %}>
+          {{ _('Show in the sidebar (unticked hides it without deleting anything)') }}
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <header class="card-head"><h2>{{ icon('sliders') }} {{ _('What it tracks') }}</h2></header>
+      <div class="grid grid-cols-1 gap-2 p-4 sm:grid-cols-2">
+        {% for key, blurb in features.items() %}
+          <label class="flex cursor-pointer gap-2.5 rounded-xl border border-hairline bg-sand-50 px-3 py-2.5
+                        transition-colors hover:border-sand-300 has-checked:border-brand-300 has-checked:bg-brand-50/50">
+            <input type="checkbox" name="features" value="{{ key }}" class="mt-0.5" {% if m.has(key) %}checked{% endif %}>
+            <span class="min-w-0">
+              <span class="block text-[13px] font-semibold text-ink">{{ {'storage': _('Boxes and positions'), 'board': _('Status board'), 'sharing': _('Mine / lab common'), 'quantity': _('Quantity'), 'supplier': _('Supplier'), 'expiry': _('Expiry'), 'received': _('Received date'), 'tabs': _('A tab for each type')}[key] }}</span>
+              <span class="block text-[12px] leading-snug text-muted">{{ blurb|tr }}</span>
+            </span>
+          </label>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="card">
+      <header class="card-head"><h2>{{ icon('tag') }} {{ _('Choices') }}</h2></header>
+      <div class="grid grid-cols-1 gap-4 p-4 lg:grid-cols-2">
+        <label class="field-label lg:col-span-2 lg:max-w-[320px]">{{ _('Category column is called') }} <input name="category_label" value="{{ m.category_label }}"></label>
+        {% if m.has('tabs') %}
+          {{ choice_editor('categories', m.categories, category_counts, _('%(label)s choices', label=m.category_label|tr('inventory')), _('Add a choice'),
+                           _('No choices means free text. Rename one and every %(noun)s with it follows.', noun=noun) ~ ' ' ~
+                           _('A new %(noun)s left without a name is numbered after its prefix, each type on its own (T1, T2…; BL1…); without a prefix it is not.', noun=noun),
+                           prefixes=m.prefixes) }}
+        {% elif m.fills_resistance %}
+          {{ choice_editor('categories', m.categories, category_counts, _('%(label)s choices', label=m.category_label|tr('inventory')), _('Add a choice'),
+                           _('No choices means free text. Rename one and every %(noun)s with it follows.', noun=noun) ~ ' ' ~
+                           _('A %(noun)s’s Resistance fills with its plasmid’s and its %(label)s’s, when either is picked and Resistance is empty or was filled this way.', noun=noun, label=m.category_label|tr('inventory')|lower),
+                           resistances=m.resistances) }}
+        {% else %}
+          {{ choice_editor('categories', m.categories, category_counts, _('%(label)s choices', label=m.category_label|tr('inventory')), _('Add a choice'),
+                           _('No choices means free text. Rename one and every %(noun)s with it follows.', noun=noun)) }}
+        {% endif %}
+        {{ choice_editor('statuses', m.statuses, status_counts, _('Statuses'), _('Add a status'),
+                         _('In workflow order; the first is given to new entries, and these are the board’s columns. Rename one and every %(noun)s on it follows (no dates are stamped). None means no status.', noun=noun)) }}
+      </div>
+    </section>
+
+    <section class="card">
+      <header class="card-head"><h2>{{ icon('columns') }} {{ _('Columns') }}</h2></header>
+      <div class="overflow-x-auto p-4">
+        <p class="mb-3 text-[13px] leading-snug text-muted">
+          {% trans trimmed category=m.category_label|tr('inventory')|lower %}Name, owner, {{ category }}, status and the tracked features above are built in.
+          Add anything else here. Removing a column only takes it off the page: the values already entered stay stored in each record.{% endtrans %}
+          {{ _('The arrows set the order these columns take on the sheet for the whole lab; anyone can still drag the columns of their own sheet into another order.') }}
+          {% if m.categories %}{{ _('Used for names the %(label)s choices a column is for (a 260/280 for DNA and RNA): with A tab for each type ticked, each tab shows only its own columns, and a new entry is asked only for those.', label=m.category_label|tr('inventory')) }}{% endif %}
+        </p>
+        <table class="field-editor">
+          <thead><tr><th><span class="sr-only">{{ _('Move up') }} / {{ _('Move down') }}</span></th><th>{{ _('Column') }}</th><th>{{ _('Type') }}</th><th>{{ _('Choices') }}</th>{% if m.categories %}<th>{{ _('Used for') }}</th>{% endif %}<th>{{ _('Icon') }}</th><th>{{ _('Width') }}</th><th>{{ _('In table') }}</th><th>{{ _('Remove') }}</th></tr></thead>
+          <tbody data-field-body>
+            {% for f in m.fields %}{{ field_row(loop.index0, f) }}{% endfor %}
+            {{ field_row(m.fields|length, {}) }}
+          </tbody>
+        </table>
+        <input type="hidden" name="field_count" value="{{ m.fields|length + 1 }}" data-field-count>
+        {% if m.categories %}<datalist id="configure-type-options">{% for c in m.categories %}<option value="{{ c }}"></option>{% endfor %}</datalist>{% endif %}
+        <button type="button" class="btn btn-sm mt-2" data-add-field>{{ icon('plus') }} {{ _('Add column') }}</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <header class="card-head"><h2>{{ icon('check') }} {{ _('Needed for a new %(noun)s', noun=noun) }}</h2></header>
+      <div class="p-4">
+        <p class="mb-3 text-[13px] leading-snug text-muted">
+          {% if m.item_noun[:1] in 'aeiou' %}{{ _('Nobody can add an %(noun)s until these are filled in, and they can’t be emptied later.', noun=noun) }}{% else %}{{ _('Nobody can add a %(noun)s until these are filled in, and they can’t be emptied later.', noun=noun) }}{% endif %}
+          {{ _('%(nouns)s added before keep working as they are.', nouns=nouns|capitalize) }}
+        </p>
+        <input type="hidden" name="required_sent" value="1">
+        <div class="flex flex-wrap gap-2">
+          {% for key, label in m.requirable %}
+            {% set always = key == 'name' and m.kind == 'orders' %}
+            <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-hairline bg-sand-50 px-2.5 py-1.5 text-[13px]
+                          has-checked:border-brand-300 has-checked:bg-brand-50/50" {% if always %}title="{{ _('An order always needs to say what it is') }}"{% endif %}>
+              <input type="checkbox" name="required" value="{{ key }}" {% if key in m.required %}checked{% endif %} {% if always %}disabled{% endif %}>
+              {{ label|tr('inventory') }}
+            </label>
+          {% endfor %}
+        </div>
+        <span class="field-hint mt-2 block normal-case tracking-normal">{{ _('A column added above can be ticked here once it is saved.') }}</span>
+      </div>
+    </section>
+
+    <div class="flex justify-end gap-2">
+      <a class="btn" href="{{ url_for('inventory.module', key=m.key) }}">{{ _('Cancel') }}</a>
+      <button type="submit" class="btn btn-primary">{{ _('Save') }}</button>
+    </div>
+  </form>
+
+  <form method="post" action="{{ url_for('inventory.delete_module', key=m.key) }}" class="card border-danger-200">
+    <header class="card-head"><h2 class="text-danger-700">{{ icon('trash') }} {{ _('Delete this inventory') }}</h2></header>
+    <div class="flex flex-wrap items-end gap-3 p-4">
+      <p class="basis-full text-[13px] leading-snug text-muted">
+        {% trans trimmed name=mlabel, n=item_count, nouns=noun if item_count == 1 else nouns %}Deletes {{ name }}, its {{ n }} {{ nouns }} and its boxes.
+        The audit log keeps a record. Only an admin or whoever created it can do this. To keep the data but hide the list, untick “Show in the sidebar” instead.{% endtrans %}
+      </p>
+      <label class="field-label grow">{{ _('Type “%(name)s” to confirm', name=m.label) }} <input name="confirm" autocomplete="off"></label>
+      <button type="submit" class="btn btn-danger">{{ _('Delete') }}</button>
+    </div>
+  </form>
+</div>
+{% endblock %}
+
+{% block body_end %}
+<script type="application/json" id="inventory-configure-data">{{ {"noun": noun, "nouns": nouns}|tojson }}</script>
+<script src="{{ url_for('static', filename='inventory-configure.js') }}?v={{ asset_version('inventory-configure.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,10206 @@
+[
+ {
+  "s": "AI 助手",
+  "views": [
+   "DOE 矩阵",
+   "仪表板（首页）",
+   "原料",
+   "反馈",
+   "回收站",
+   "对比结果",
+   "工作流",
+   "库存",
+   "按结果查找",
+   "文档",
+   "步骤预设",
+   "活动日志",
+   "测试分析",
+   "测试方法",
+   "测试面板",
+   "稳定性与趋势",
+   "设备",
+   "配方",
+   "项目"
+  ],
+  "how": [
+   "aria-label",
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "DOE",
+  "views": [
+   "DOE 矩阵",
+   "仪表板（首页）",
+   "原料",
+   "反馈",
+   "回收站",
+   "对比结果",
+   "工作流",
+   "库存",
+   "按结果查找",
+   "文档",
+   "步骤预设",
+   "活动日志",
+   "测试分析",
+   "测试方法",
+   "测试面板",
+   "稳定性与趋势",
+   "设备",
+   "配方",
+   "项目"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EN",
+  "views": [
+   "DOE 矩阵",
+   "仪表板（首页）",
+   "原料",
+   "反馈",
+   "回收站",
+   "对比结果",
+   "工作流",
+   "库存",
+   "按结果查找",
+   "文档",
+   "步骤预设",
+   "活动日志",
+   "测试分析",
+   "测试方法",
+   "测试面板",
+   "稳定性与趋势",
+   "设备",
+   "配方",
+   "项目"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Free",
+  "views": [
+   "DOE 矩阵",
+   "仪表板（首页）",
+   "原料",
+   "反馈",
+   "回收站",
+   "对比结果",
+   "工作流",
+   "库存",
+   "按结果查找",
+   "文档",
+   "步骤预设",
+   "活动日志",
+   "测试分析",
+   "测试方法",
+   "测试面板",
+   "稳定性与趋势",
+   "设备",
+   "配方",
+   "项目"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Lab",
+  "views": [
+   "DOE 矩阵",
+   "仪表板（首页）",
+   "原料",
+   "反馈",
+   "回收站",
+   "对比结果",
+   "工作流",
+   "库存",
+   "按结果查找",
+   "文档",
+   "步骤预设",
+   "活动日志",
+   "测试分析",
+   "测试方法",
+   "测试面板",
+   "稳定性与趋势",
+   "设备",
+   "配方",
+   "项目"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Pro",
+  "views": [
+   "DOE 矩阵",
+   "仪表板（首页）",
+   "原料",
+   "反馈",
+   "回收站",
+   "对比结果",
+   "工作流",
+   "库存",
+   "按结果查找",
+   "文档",
+   "步骤预设",
+   "活动日志",
+   "测试分析",
+   "测试方法",
+   "测试面板",
+   "稳定性与趋势",
+   "设备",
+   "配方",
+   "项目"
+  ],
+  "how": [
+   "aria-label"
+  ],
+  "zh": false
+ },
+ {
+  "s": "TT",
+  "views": [
+   "DOE 矩阵",
+   "仪表板（首页）",
+   "原料",
+   "反馈",
+   "回收站",
+   "对比结果",
+   "工作流",
+   "库存",
+   "按结果查找",
+   "文档",
+   "步骤预设",
+   "活动日志",
+   "测试分析",
+   "测试方法",
+   "测试面板",
+   "稳定性与趋势",
+   "设备",
+   "配方",
+   "项目"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "TTLab Free",
+  "views": [
+   "DOE 矩阵",
+   "仪表板（首页）",
+   "原料",
+   "反馈",
+   "回收站",
+   "对比结果",
+   "工作流",
+   "库存",
+   "按结果查找",
+   "文档",
+   "步骤预设",
+   "活动日志",
+   "测试分析",
+   "测试方法",
+   "测试面板",
+   "稳定性与趋势",
+   "设备",
+   "配方",
+   "项目"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "TTLab v1.16.20 (build 47p)",
+  "views": [
+   "DOE 矩阵",
+   "仪表板（首页）",
+   "原料",
+   "反馈",
+   "回收站",
+   "对比结果",
+   "工作流",
+   "库存",
+   "按结果查找",
+   "文档",
+   "步骤预设",
+   "活动日志",
+   "测试分析",
+   "测试方法",
+   "测试面板",
+   "稳定性与趋势",
+   "设备",
+   "配方",
+   "项目"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "formvix.com",
+  "views": [
+   "DOE 矩阵",
+   "仪表板（首页）",
+   "原料",
+   "反馈",
+   "回收站",
+   "对比结果",
+   "工作流",
+   "库存",
+   "按结果查找",
+   "文档",
+   "步骤预设",
+   "活动日志",
+   "测试分析",
+   "测试方法",
+   "测试面板",
+   "稳定性与趋势",
+   "设备",
+   "配方",
+   "项目"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "此处只读：TTLab 正在另一个标签页中编辑。",
+  "views": [
+   "DOE 矩阵",
+   "仪表板（首页）",
+   "原料",
+   "反馈",
+   "回收站",
+   "对比结果",
+   "工作流",
+   "库存",
+   "按结果查找",
+   "文档",
+   "步骤预设",
+   "活动日志",
+   "测试分析",
+   "测试方法",
+   "测试面板",
+   "稳定性与趋势",
+   "设备",
+   "配方",
+   "项目"
+  ],
+  "how": [
+   "aria-label",
+   "text"
+  ],
+  "zh": true
+ },
+ {
+  "s": "账户（TTLab Free）",
+  "views": [
+   "DOE 矩阵",
+   "仪表板（首页）",
+   "原料",
+   "反馈",
+   "回收站",
+   "对比结果",
+   "工作流",
+   "库存",
+   "按结果查找",
+   "文档",
+   "步骤预设",
+   "活动日志",
+   "测试分析",
+   "测试方法",
+   "测试面板",
+   "稳定性与趋势",
+   "设备",
+   "配方",
+   "项目"
+  ],
+  "how": [
+   "aria-label"
+  ],
+  "zh": true
+ },
+ {
+  "s": "未保存：另一个 TTLab 标签页正在编辑。点击“在此标签页编辑”可在此处接管编辑。",
+  "views": [
+   "DOE 矩阵",
+   "原料",
+   "对比结果",
+   "工作流",
+   "按结果查找",
+   "文档",
+   "步骤预设",
+   "测试分析",
+   "测试方法",
+   "测试面板",
+   "稳定性与趋势",
+   "设备",
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": true
+ },
+ {
+  "s": "ID",
+  "views": [
+   "仪表板（首页）",
+   "按结果查找",
+   "测试方法",
+   "测试面板",
+   "设备",
+   "项目"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Select all",
+  "views": [
+   "步骤预设",
+   "测试方法",
+   "测试面板",
+   "设备",
+   "项目"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Daily Clarifying Shampoo",
+  "views": [
+   "DOE 矩阵",
+   "活动日志",
+   "稳定性与趋势",
+   "配方"
+  ],
+  "how": [
+   "text",
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Row actions",
+  "views": [
+   "测试方法",
+   "测试面板",
+   "设备",
+   "项目"
+  ],
+  "how": [
+   "aria-label",
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Appearance",
+  "views": [
+   "DOE 矩阵",
+   "测试分析",
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Clear",
+  "views": [
+   "DOE 矩阵",
+   "测试分析",
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Columns",
+  "views": [
+   "DOE 矩阵",
+   "对比结果",
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Contrast ratio",
+  "views": [
+   "DOE 矩阵",
+   "测试分析",
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Moisturizing Shampoo",
+  "views": [
+   "DOE 矩阵",
+   "稳定性与趋势",
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Samples",
+  "views": [
+   "对比结果",
+   "稳定性与趋势",
+   "配方"
+  ],
+  "how": [
+   "text",
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Sensory (vanilla)",
+  "views": [
+   "DOE 矩阵",
+   "测试分析",
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Viscosity",
+  "views": [
+   "测试分析",
+   "测试方法",
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Viscosity (KU)",
+  "views": [
+   "DOE 矩阵",
+   "测试分析",
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "White Mill Base (grind)",
+  "views": [
+   "DOE 矩阵",
+   "仪表板（首页）",
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "pH",
+  "views": [
+   "DOE 矩阵",
+   "测试分析",
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "询问 AI",
+  "views": [
+   "对比结果",
+   "按结果查找",
+   "测试分析"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": true
+ },
+ {
+  "s": "1 year",
+  "views": [
+   "按结果查找",
+   "测试分析"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "30 days",
+  "views": [
+   "按结果查找",
+   "测试分析"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "90 days",
+  "views": [
+   "按结果查找",
+   "测试分析"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "API assay",
+  "views": [
+   "测试分析",
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Active matter",
+  "views": [
+   "测试分析",
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Aerobic plate count",
+  "views": [
+   "测试分析",
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "All dates",
+  "views": [
+   "按结果查找",
+   "测试分析"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Approved",
+  "views": [
+   "仪表板（首页）",
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "BYK",
+  "views": [
+   "原料",
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Batches",
+  "views": [
+   "对比结果",
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Binder",
+  "views": [
+   "原料",
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Brix",
+  "views": [
+   "测试分析",
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Brookfield Viscometer (bench 3)",
+  "views": [
+   "活动日志",
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "CSV",
+  "views": [
+   "DOE 矩阵",
+   "活动日志"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Cards",
+  "views": [
+   "文档",
+   "步骤预设"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Citrus Bloom Body Lotion",
+  "views": [
+   "DOE 矩阵",
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Citrus Bloom Fragrance Oil",
+  "views": [
+   "DOE 矩阵",
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Coating",
+  "views": [
+   "设备",
+   "配方"
+  ],
+  "how": [
+   "text",
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Density",
+  "views": [
+   "测试分析",
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Disintegration",
+  "views": [
+   "测试分析",
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Dissolution (30 min)",
+  "views": [
+   "测试分析",
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Dry-to-touch",
+  "views": [
+   "测试分析",
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Filter",
+  "views": [
+   "文档",
+   "步骤预设"
+  ],
+  "how": [
+   "aria-label"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Foam height (Ross–Miles)",
+  "views": [
+   "测试分析",
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Foam height (cylinder)",
+  "views": [
+   "测试分析",
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Formula",
+  "views": [
+   "DOE 矩阵",
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Formulas",
+  "views": [
+   "DOE 矩阵",
+   "对比结果"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Fragrance",
+  "views": [
+   "原料",
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Friability",
+  "views": [
+   "测试分析",
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Glass transition (Tg, DSC)",
+  "views": [
+   "测试分析",
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Gloss (60°)",
+  "views": [
+   "测试分析",
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Hardness",
+  "views": [
+   "测试分析",
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Heavy-Duty Degreaser",
+  "views": [
+   "DOE 矩阵",
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "In-Can Preservative (BIT 20%)",
+  "views": [
+   "原料",
+   "活动日志"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "In-house",
+  "views": [
+   "原料",
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Last…",
+  "views": [
+   "按结果查找",
+   "测试分析"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Loop tack",
+  "views": [
+   "测试分析",
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Mechanical",
+  "views": [
+   "测试方法",
+   "设备"
+  ],
+  "how": [
+   "text",
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Microbial (TVC)",
+  "views": [
+   "测试分析",
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Niacinamide assay",
+  "views": [
+   "测试分析",
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PNG",
+  "views": [
+   "对比结果",
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Pearly",
+  "views": [
+   "DOE 矩阵",
+   "测试分析"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Peel (180°, paper)",
+  "views": [
+   "测试分析",
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Phenoxyethanol",
+  "views": [
+   "原料",
+   "活动日志"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Pot life (100 g, 23 °C)",
+  "views": [
+   "测试分析",
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Protein assay",
+  "views": [
+   "测试分析",
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Quick range",
+  "views": [
+   "按结果查找",
+   "测试分析"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Rows",
+  "views": [
+   "DOE 矩阵",
+   "对比结果"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Sample",
+  "views": [
+   "测试分析",
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Scrub resistance",
+  "views": [
+   "测试分析",
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Search & filter",
+  "views": [
+   "文档",
+   "步骤预设"
+  ],
+  "how": [
+   "placeholder"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Search and filter help",
+  "views": [
+   "文档",
+   "步骤预设"
+  ],
+  "how": [
+   "aria-label"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Shampoo",
+  "views": [
+   "稳定性与趋势",
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Shear (hold)",
+  "views": [
+   "测试分析",
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Shore D hardness",
+  "views": [
+   "测试分析",
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Solids (NV)",
+  "views": [
+   "测试分析",
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "TTLab",
+  "views": [
+   "仪表板（首页）",
+   "反馈"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Taber abrasion (CS-17)",
+  "views": [
+   "测试分析",
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Table",
+  "views": [
+   "文档",
+   "步骤预设"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Thermal",
+  "views": [
+   "测试方法",
+   "设备"
+  ],
+  "how": [
+   "text",
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Yellow",
+  "views": [
+   "DOE 矩阵",
+   "测试分析"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "\"Rows by:\" sets a row: formula, sample, test report, or",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "\"View:\" presets add columns in bulk;",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "% change",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "+ Factor",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "+54.8 cP/month",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "1 info",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "1 ingredient",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "1260 Infinity II",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "18 pts",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "2 ingredients",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "2-EHA / BA / AA",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "3 ingredients",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "4 ingredients",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "5 ingredients",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "6 ingredients",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "60° Glossmeter",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "708-DS",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "83.4 mL weight-per-gallon cup",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "9 ingredients",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "916 Ti-Touch",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "95% CI band",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": ">= Good",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "ADH-ANL-01",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "ADH-COA-01",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "ADH-MEC-01",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "ADH-MIX-01",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "ADH-THM-01",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "ADM",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "AMETEK",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "AN",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "AOAC 990.12",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "API assay (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "API-XR (active pharmaceutical ingredient)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "API-XR (active pharmaceutical ingredient) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "API-XR_CoA_lot-API2601.pdf",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "API-XR_SDS.pdf",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "ASE Thickener (30%)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "ASE Thickener (30%) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "ASTM D1173",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "ASTM D1475",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "ASTM D1640",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "ASTM D2240",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "ASTM D2471",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "ASTM D2486",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "ASTM D2805",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "ASTM D4060",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "ASTM D523",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "ASTM D562",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "ASTM E1356 (DSC)",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "About",
+  "views": [
+   "库存"
+  ],
+  "how": [
+   "aria-label"
+  ],
+  "zh": false
+ },
+ {
+  "s": "About Stability & Trends",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "aria-label"
+  ],
+  "zh": false
+ },
+ {
+  "s": "About 库存",
+  "views": [
+   "库存"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "Accelerator",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Acrylic Emulsion (PSA base, 55%)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Acrylic Emulsion (PSA base, 55%) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Acrylic Latex Binder (50% NV)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Acrylic Latex Binder (50% NV) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Actions",
+  "views": [
+   "步骤预设"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Active",
+  "views": [
+   "项目"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Active Ingredient",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Active matter (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Added last 7 days",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Adhesive",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Aerobic plate count (CFU/mL)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Agilent",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Aisha Karim",
+  "views": [
+   "项目"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "All",
+  "views": [
+   "测试分析"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Ammonia Solution (25%)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Ammonia Solution (25%) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Analytical",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text",
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Analyze",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Antioxidant",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Appearance measured under Storage 25 °C / 60% RH 每个运行条件对应一列；它们是不同的响应，不会合并求平均",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "Appearance measured under Storage 40 °C / 75% RH 每个运行条件对应一列；它们是不同的响应，不会合并求平均",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "Appearance measured under Storage 50 °C 每个运行条件对应一列；它们是不同的响应，不会合并求平均",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "Appearance 未记录运行条件。带运行条件的读数在此列旁各有独立列。",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "Ashland",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Atago",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Attached Documents",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Aurum Pharma Chem",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Automatic Titrator",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "BASF",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "BIT_preservative_SDS.pdf",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "BYK-Gardner spectro-guide",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Barium Sulfate (blanc fixe)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Barium Sulfate (blanc fixe) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Batch",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Batches: 请先选择一项",
+  "views": [
+   "对比结果"
+  ],
+  "how": [
+   "aria-label"
+  ],
+  "zh": true
+ },
+ {
+  "s": "Bench Coater / Drawdown",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Benchtop pH Meter",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Benzalkonium Chloride (50%)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Benzalkonium Chloride (50%) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Benzisothiazolinone (preservative)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Benzisothiazolinone (preservative) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Benzyl Alcohol (plasticizer)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Benzyl Alcohol (plasticizer) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Beverage",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Beverage QC",
+  "views": [
+   "测试面板"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Biocide",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Blending",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text",
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Bloomage",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Brenntag",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Brix (°Bx)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Brookfield",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Brookfield DV2T",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Brookfield Viscometer",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Brookfield Viscometer (bench 2)",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Builder",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Bulking Agent",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Bunge",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Butyl Glycol (2-butoxyethanol)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Butyl Glycol (2-butoxyethanol) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Büchi",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "C12–C14 Alkyl Glycidyl Ether",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "C12–C14 Alkyl Glycidyl Ether (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "CFU/g",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "CFU/mL",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "CLN-ANL-01",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "CLN-MIX-01",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "CLN-SRF-01",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "COA",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "COS-ANL-01",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "COS-ANL-02",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "COS-MIC-01",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "COS-MIX-01",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "COS-STB-01",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "COS-STB-02",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "COS-VIS-01",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "CP Kelco",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Calcium Carbonate (ground, 3µm)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Calcium Carbonate (ground, 3µm) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Cane Sugar (sucrose)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Cane Sugar (sucrose) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Cargill",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Carrageenan (kappa)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Carrageenan (kappa) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Cellulose ether",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Centella Asiatica Extract",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Centella Asiatica Extract (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Change",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Chelating Agent",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Chemours",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Chromium Oxide Green",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Chromium Oxide Green (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Citric Acid",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Citric Acid (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Citric Acid (anhydrous)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Citric Acid (anhydrous) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Citric Acid (food)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Citric Acid (food) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Citrus Bloom Accord CB-7",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Citrus Bloom Accord CB-7 (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Citrus Fragrance",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Citrus Fragrance (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Citrus-Bloom-Accord-CB-7_Allergen-Declaration.pdf",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Citrus-Bloom-Accord-CB-7_IFRA-Certificate-51.pdf",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Clariant",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Cleaner",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Cleaner QC",
+  "views": [
+   "测试面板"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Clear, pale yellow",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Clear, pale y…",
+  "views": [
+   "测试分析"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Close",
+  "views": [
+   "反馈"
+  ],
+  "how": [
+   "aria-label",
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Coalescent (Texanol)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Coalescent (Texanol) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Coalescing Aid",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Coatings",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Cocamide MEA",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Cocamide MEA (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Cocamidopropyl Betaine (30%)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Cocamidopropyl Betaine (30%) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Collapse libraries",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "aria-label"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Colorant",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Completed",
+  "views": [
+   "仪表板（首页）"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Composition (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Compression",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text",
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Conditioning Agent",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Confirmed GHS + REACH listed",
+  "views": [
+   "活动日志"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Convection Oven",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Cosmetic",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Cost / kg (CNY)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Cowles Disperser",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Created Brightening Serum 5%",
+  "views": [
+   "活动日志"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Created Daily Clarifying Shampoo",
+  "views": [
+   "活动日志"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Created IR Tablet 250 mg",
+  "views": [
+   "活动日志"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Croda",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Croscarmellose Sodium",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Croscarmellose Sodium (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Cured film properties after 7 days at 23 °C / 50 % RH.",
+  "views": [
+   "测试面板"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "DFE Pharma",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "DMP-30 Accelerator",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "DMP-30 Accelerator (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "DOE Matrix",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "aria-label"
+  ],
+  "zh": false
+ },
+ {
+  "s": "DOE 矩阵",
+  "views": [
+   "仪表板（首页）"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": true
+ },
+ {
+  "s": "DRS 2000",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "DSC 250",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "DT3",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "DV-E",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "DV2T",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Daily Clarifying",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Daily Clarifying Shampoo 上的全部 5 份检测报告。",
+  "views": [
+   "对比结果"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "Daily Clarifying Shampoo:",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Dana Okafor",
+  "views": [
+   "项目"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Date",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Defoamer",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Demo User",
+  "views": [
+   "活动日志"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Density (g/mL)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Density Cup (ASTM D1475)",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Differential Scanning Calorimeter (DSC)",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Digital Refractometer",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Dipotassium Phosphate",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Dipotassium Phosphate (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Dipropylene Glycol (fragrance grade)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Dipropylene Glycol (fragrance grade) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Dipropylene-Glycol_Allergen-Declaration.pdf",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Dipropylene-Glycol_IFRA-Certificate-51.pdf",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Disintegrant",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Disintegration (min)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Disintegration Tester",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Disodium EDTA",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Disodium EDTA (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Dispermat LC",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Dispersant",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Display",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Dissolution",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text",
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Dissolution (30 min) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Dissolution Apparatus II",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Dow",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Dr. Sarah Chen",
+  "views": [
+   "项目"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Draft",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Drag to resize the picker",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Dry-to-touch (min)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "DuPont",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EPX-MEC-01",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EPX-MEC-02",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EPX-THM-01",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0001",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0002",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0003",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0004",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0005",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0006",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0007",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0008",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0009",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0010",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0011",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0012",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0013",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0014",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0015",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0016",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0017",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0018",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0019",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0020",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0021",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0022",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0023",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0024",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0025",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0026",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0027",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0028",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0029",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0030",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0031",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0032",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0033",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0034",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0035",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0036",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0037",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0038",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0039",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0040",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "EQP-0041",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Eastman",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Elapsed",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Emulsifier",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Epoxy hardener",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Epoxy resin",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Epoxy resin|Binder",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Ethylhexylglycerin",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Ethylhexylglycerin (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Evonik",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Excellent",
+  "views": [
+   "测试分析"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Export",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Export the document register",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Export ▾",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "FB-ANL-01",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "FB-ANL-02",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "FB-MIX-01",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "FB-PRC-01",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "FINAT FTM 1",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "FINAT FTM 8",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "FINAT FTM 9",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "FRAG",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "FT2",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Fair",
+  "views": [
+   "测试分析"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Fat source",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Fetch structure from PubChem",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Filler",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Film Former",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Film Former|Binder",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Filter by type / format / expiry",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Fine Fragrance: Citrus Bloom",
+  "views": [
+   "项目"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Firmenich",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "FiveEasy",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Flavor",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Foam height (Ross–Miles) (mm)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Foam height (cylinder) (mm)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Food",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Formulas: 请先选择一项",
+  "views": [
+   "对比结果"
+  ],
+  "how": [
+   "aria-label"
+  ],
+  "zh": true
+ },
+ {
+  "s": "Fragrance (cosmetic)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Fragrance (cosmetic) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Free-text or smart query over name / industry / description / steps.",
+  "views": [
+   "步骤预设"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Friability (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Friability Tester",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Function",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "GT-5",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "GU",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Gardco",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Gel Timer",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Generate",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Givaudan",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Glanbia",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Glass transition (Tg, DSC) (°C)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Gloss (60°) (GU)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Glycerin",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Glycerin (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Glycosaminoglycan",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Grid lines",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "HC-ANL-01",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "HC-ANL-02",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "HC-MIX-01",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "HC-VIS-01",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "HC-VIS-02",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "HC-VIS-03",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "HD3000",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "HLB",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "HLB 12",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "HLB 13",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "HLB 14",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "HLB 40",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "HPLC",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "HPLC (USP <621>)",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "HPLC (assay)",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "HV-5 (5 HP, VFD)",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Hardness (kp)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Hexion",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "High-Oleic Sunflower Oil",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "High-Oleic Sunflower Oil (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "High-Shear Inline Mixer",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Hildebrand",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Hockmeyer",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Humectant",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Hydroxyethyl Cellulose (thickener)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Hydroxyethyl Cellulose (thickener) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "ICL",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "IKA",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "IN160",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "IOI",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "IOI Oleo",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Imerys",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "In service",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "In-Can Preservative (BIT 20%) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "In-house shake test",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Include 0",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Ingredients",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Insights",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Interior Paint QC",
+  "views": [
+   "测试面板"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Iron Oxide Yellow (synthetic)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Iron Oxide Yellow (synthetic) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Isophorone Diamine (IPDA)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Isophorone Diamine (IPDA) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Items",
+  "views": [
+   "对比结果"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "JSON",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Jungbunzlauer",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "K-Control 626",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "KBF-720",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "KU",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "KU-3",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "KjelMaster K-375",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Kjeldahl (AOAC 991.20)",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Kjeldahl Protein Analyzer",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Kraton",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Krebs Viscometer",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Lab Dissolver",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Lab Homogeniser",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Labels",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Lactose Monohydrate (spray-dried)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Lactose Monohydrate (spray-dried) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Lanxess",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Lavandin Oil Grosso",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Lavandin Oil Grosso (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Lavandin-Oil-Grosso_Allergen-Declaration.pdf",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Lavandin-Oil-Grosso_IFRA-Certificate-51.pdf",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Lena Vogt",
+  "views": [
+   "项目"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Libraries",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "aria-label",
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Lightnin XJ",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Linalool",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Linalool (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Linalool_IFRA-Certificate-51.pdf",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Linear",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Liquid",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Liquid Epoxy Resin (BPA, EEW 187)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Liquid Epoxy Resin (BPA, EEW 187) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Log",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Lonza",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Loop tack (N)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Lotion",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Lubricant",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "MA-3",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "MA-5",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "MIX",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "MX",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Magnesium Stearate",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Magnesium Stearate (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Maltodextrin DE12",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Maltodextrin DE12 (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Marco Rossi",
+  "views": [
+   "项目"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Memmert",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Meridian Aroma Works",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Metadata",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Method",
+  "views": [
+   "对比结果"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Metrohm",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Mettler Toledo",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Microbial (TVC) measured under Storage 25 °C / 60% RH 每个运行条件对应一列；它们是不同的响应，不会合并求平均",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "Microbial (TVC) measured under Storage 40 °C / 75% RH 每个运行条件对应一列；它们是不同的响应，不会合并求平均",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "Microbial (TVC) measured under Storage 50 °C 每个运行条件对应一列；它们是不同的响应，不会合并求平均",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "Microbiological",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Microbiological Incubator",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Microbiology",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text",
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Microcrystalline Cellulose (PH-102)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Microcrystalline Cellulose (PH-102) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Mineral-Oil Defoamer",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Mineral-Oil Defoamer (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Mixed pilot batch paint-w1",
+  "views": [
+   "活动日志"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Mixed pilot batch paint-w2",
+  "views": [
+   "活动日志"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Mixing & dispersion",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text",
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Mixture",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "More actions",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "aria-label",
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "More: chemistry tools and (on phones) columns / import / export",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Morton",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "MultiTest 50",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Münzing",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "N/25mm",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "NF",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Natural Vanilla Flavor",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Natural Vanilla Flavor (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Newest",
+  "views": [
+   "对比结果"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Niacinamide (Vitamin B3)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Niacinamide (Vitamin B3) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Niacinamide assay measured under Storage 25 °C / 60% RH 每个运行条件对应一列；它们是不同的响应，不会合并求平均",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "Niacinamide assay measured under Storage 40 °C / 75% RH 每个运行条件对应一列；它们是不同的响应，不会合并求平均",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "Niacinamide assay measured under Storage 50 °C 每个运行条件对应一列；它们是不同的响应，不会合并求平均",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "Niacinamide_PC_CoA.pdf",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "None",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Notebook notes",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Nouryon",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Olin",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Opacifier",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Opacity Meter",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Optical",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text",
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Optical & color",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Out of service",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Oven 1 h / 105°C",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Overlays:",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Owen Brooks",
+  "views": [
+   "项目"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PAL-3",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PARAM-0001",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PARAM-0002",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PARAM-0003",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PARAM-0004",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PARAM-0005",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PARAM-0006",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PARAM-0007",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PARAM-0008",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PARAM-0009",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PARAM-0010",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PARAM-0011",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PARAM-0012",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PARAM-0013",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PARAM-0014",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PARAM-0015",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PARAM-0016",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PARAM-0017",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PARAM-0018",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PARAM-0019",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PARAM-0020",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PARAM-0021",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PARAM-0022",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PARAM-0023",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PARAM-0024",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PARAM-0025",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PARAM-0026",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PARAM-0027",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PARAM-0028",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PARAM-0029",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PARAM-0030",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PARAM-0031",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PCA 主成分图",
+  "views": [
+   "对比结果"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": true
+ },
+ {
+  "s": "PDS",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PK 8-qt",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PNT-ANL-01",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PNT-MEC-01",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PNT-MIX-01",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PNT-OPT-01",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PNT-OPT-02",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PNT-VIS-01",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PNT-WTH-01",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PSA QC",
+  "views": [
+   "测试面板"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Paint",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Pal-GHK",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Palmitoyl Tripeptide-1 (5% sol.)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Palmitoyl Tripeptide-1 (5% sol.) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Palmitoyl_Tripeptide-1_CoA.pdf",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Parameter",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Paste any table",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Patterson-Kelley",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Peel (180°, paper) (N/25mm)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Peel/Tack Tester",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Pentylene Glycol",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Pentylene Glycol (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Performance & aging",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Peter Greven",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "PharmaCosmetic",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Phenoxyethanol (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Phenoxyethanol + Ethylhexylglycerin",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Phenoxyethanol + Ethylhexylglycerin (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Phenoxyethanol_SDS.pdf",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Phipps & Bird",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Physical & composition",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Piccola B",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Pick tests (",
+  "views": [
+   "对比结果"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Pigment",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Pigment|Filler",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Pigment|Opacifier",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Pinned NV, P:B ratio, Cost/kg to summary",
+  "views": [
+   "活动日志"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Planned",
+  "views": [
+   "仪表板（首页）"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Plasticizer",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Plasticizer|Accelerator",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Plot, add fx computed columns, and keep the setup in",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Points",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Polyquaternium-10",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Polyquaternium-10 (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Polysaccharide",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Pot life (100 g, 23 °C) (min)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Powder",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Preservative",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Priya Nair",
+  "views": [
+   "项目"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Priya Natarajan",
+  "views": [
+   "项目"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Processing",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text",
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Project: any",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "placeholder"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Propeller Mixer",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Protein",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Protein assay (g/100g)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Provital",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Purified",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Q-Lab",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "QUV Accelerated Weathering",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "QUV/spray",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "RK PrintCoat",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "RM-100",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "RX-BLD-01",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "RX-CMP-01",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "RX-DIS-01",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "RX-DIS-02",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "RX-MEC-01",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "RX-MEC-02",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Reactive diluent",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Refractometer",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Release + 25/40 °C stability panel for leave-on serum.",
+  "views": [
+   "测试面板"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Release + ICH stability panel for IR tablets.",
+  "views": [
+   "测试面板"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Release + aging panel for waterborne PSAs.",
+  "views": [
+   "测试面板"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Release + ambient shelf-life panel for RTD protein shake.",
+  "views": [
+   "测试面板"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Release + stability panel for interior latex paint.",
+  "views": [
+   "测试面板"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Release + stability panel for rinse-off shampoo.",
+  "views": [
+   "测试面板"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Release + storage-stability panel for liquid cleaners.",
+  "views": [
+   "测试面板"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Rheology",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text",
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Rheology Modifier",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Rhoplex_acrylic_binder_PDS.pdf",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Riva",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Rosin ester",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Ross–Miles Foam Column",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Rotary Tablet Press",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Rotational Rheometer",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "SDS",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "SPX",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Sachtleben",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Sage tint QC",
+  "views": [
+   "对比结果"
+  ],
+  "how": [
+   "text",
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Salt (NaCl)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Salt (NaCl) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Samples: 请先选择一项",
+  "views": [
+   "对比结果"
+  ],
+  "how": [
+   "aria-label"
+  ],
+  "zh": true
+ },
+ {
+  "s": "Schülke",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Scrub Abrasion Tester",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Scrub resistance (cycles)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Search, or a query: type == COA AND expires_in < 60",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Select 1+ tests to render the plot.",
+  "views": [
+   "对比结果"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Sensory",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Sensory panel",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Serum",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Set range",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "SevenCompact",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Shampoo QC",
+  "views": [
+   "测试面板"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Shear (hold) (min)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Shore D Durometer",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Shore D hardness (D)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Show filters",
+  "views": [
+   "步骤预设"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Show one project",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "aria-label"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Show only favorited step presets",
+  "views": [
+   "步骤预设"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Showcase 演示已加载。接下来想做什么：",
+  "views": [
+   "仪表板（首页）"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": true
+ },
+ {
+  "s": "Silverson",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Silverson AX5",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Skincare Serum QC",
+  "views": [
+   "测试面板"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Slight yellow…",
+  "views": [
+   "测试分析"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Slightly hazy",
+  "views": [
+   "测试分析"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Smoothing",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "aria-label"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Sodium Chloride",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Sodium Chloride (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Sodium Citrate",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Sodium Citrate (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Sodium Hyaluronate (LMW)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Sodium Hyaluronate (LMW) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Sodium Laureth Sulfate (70%)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Sodium Laureth Sulfate (70%) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Sodium Polyacrylate Dispersant",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Sodium Polyacrylate Dispersant (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Solid",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Solids (NV) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Solvay",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Solvent",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Sotax",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Soy Lecithin",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Soy Lecithin (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Stability",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text",
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Stability Chamber 25°C/60%RH",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Stability Chamber 40°C/75%RH",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Stabilizer",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Stable Micro Systems",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Stepan",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Styrene-acrylic",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Sub-formula",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Sucralose",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Sucralose (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Surface",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text",
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Surfactant",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Sweep/Anchor Mixer",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Sweetener",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Symrise",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "TA Instruments",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "TA.XTplus",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "TMPL-0001",
+  "views": [
+   "测试面板"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "TMPL-0002",
+  "views": [
+   "测试面板"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "TMPL-0003",
+  "views": [
+   "测试面板"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "TMPL-0004",
+  "views": [
+   "测试面板"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "TMPL-0005",
+  "views": [
+   "测试面板"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "TMPL-0006",
+  "views": [
+   "测试面板"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "TMPL-0007",
+  "views": [
+   "测试面板"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "TMPL-0008",
+  "views": [
+   "测试面板"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "TMPL-0009",
+  "views": [
+   "测试面板"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Taber Abraser",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Taber Industries",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Taber abrasion (CS-17) (mg / 1000 cycles)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Tablet",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Tablet Hardness Tester",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Tablet QC",
+  "views": [
+   "测试面板"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Tackifier",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Tackifier Dispersion (rosin ester, 50%)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Tackifier Dispersion (rosin ester, 50%) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Tagged allergens (milk, soy); pinned protein + energy",
+  "views": [
+   "活动日志"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Tate & Lyle",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Tech",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Techne",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Technical",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Test Parameter",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Tests",
+  "views": [
+   "对比结果"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Tetra Pak",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Thickener",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Thor",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "TiO2_R-706_CoA_lot-A47.pdf",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "TiO2_R-706_SDS.pdf",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Titanium Dioxide (rutile, R-706)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Titanium Dioxide (rutile, R-706) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Titration",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Tocopherol (Vitamin E)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Tocopherol (Vitamin E) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "UF110",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "UHT / Aseptic Unit",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$0.01 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$0.02 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$0.22 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$0.30 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$0.60 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$0.80 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$0.90 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$1.10 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$1.20 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$1.40 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$1.50 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$1.60 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$1.70 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$1.80 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$1.90 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$11.00 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$12.00 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$14.00 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$140.00 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$2.00 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$2.10 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$2.20 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$2.30 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$2.40 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$2.50 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$2.80 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$2.90 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$22.00 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$240.00 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$25.00 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$28.00 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$3.10 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$3.40 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$3.50 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$3.60 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$3.85 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$320.00 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$38.00 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$4.00 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$4.10 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$4.20 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$480.00 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$5.00 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$54.00 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$6.00 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$6.20 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$6.80 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$60.00 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$65.00 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$7.50 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$8.00 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$8.50 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$9.00 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$9.50 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$95.00 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "US$96.00 / kg",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "USP",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "USP <1216>",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "USP <1217>",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "USP <61>",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "USP <701>",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "USP <711> App. II",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Updated GHS + REACH restricted status",
+  "views": [
+   "活动日志"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "V-Blender",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "VMA-Getzmann",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "VTIS pilot",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Value",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Value tier QC",
+  "views": [
+   "对比结果"
+  ],
+  "how": [
+   "text",
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "View",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "aria-label"
+  ],
+  "zh": false
+ },
+ {
+  "s": "View mode",
+  "views": [
+   "步骤预设"
+  ],
+  "how": [
+   "aria-label"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Views",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Viscosity (cP)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Viscosity Reference Check",
+  "views": [
+   "测试面板"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Viscosity measured under Storage 25 °C / 60% RH 每个运行条件对应一列；它们是不同的响应，不会合并求平均",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "Viscosity measured under Storage 40 °C / 75% RH 每个运行条件对应一列；它们是不同的响应，不会合并求平均",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "Viscosity measured under Storage 50 °C 每个运行条件对应一列；它们是不同的响应，不会合并求平均",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "Viscosity 未记录运行条件。带运行条件的读数在此列旁各有独立列。",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "Visual inspection vs. retain",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "WPC80_CoA_lot-WP331.pdf",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Water",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Water (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Water (Aqua)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Water (Aqua) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Water (DI)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Water (DI) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Weathering",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text",
+   "title"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Wetting Agent (nonionic)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Wetting Agent (nonionic) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Whey Protein Concentrate (WPC80)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Whey Protein Concentrate (WPC80) (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "White Musk Accord WM-2",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "White Musk Accord WM-2 (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "White-Musk-Accord-WM-2_Allergen-Declaration.pdf",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "White-Musk-Accord-WM-2_IFRA-Certificate-51.pdf",
+  "views": [
+   "文档"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "X axis",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Xanthan Gum",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Xanthan Gum (%)",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Y axis",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Zoom the table",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "aria-label"
+  ],
+  "zh": false
+ },
+ {
+  "s": "Zotlab.cn",
+  "views": [
+   "反馈"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "adds a process input (cure temp, RPM).",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "cP",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "cycles",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "date",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "drift",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "first",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "for your own data.",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "formula rows",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "formulation ×",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "g/mL",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "kp",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "lg",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "md",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "mean",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "mg / 1000 cycles",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "micro-TRI-gloss",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "min",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "mm",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "name@example.com",
+  "views": [
+   "反馈"
+  ],
+  "how": [
+   "placeholder"
+  ],
+  "zh": false
+ },
+ {
+  "s": "off",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "pH Adjuster",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "pH Meter",
+  "views": [
+   "设备"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "pH measured under Storage 25 °C / 60% RH 每个运行条件对应一列；它们是不同的响应，不会合并求平均",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "pH measured under Storage 40 °C / 75% RH 每个运行条件对应一列；它们是不同的响应，不会合并求平均",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "pH measured under Storage 50 °C 每个运行条件对应一列；它们是不同的响应，不会合并求平均",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "pH 未记录运行条件。带运行条件的读数在此列旁各有独立列。",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "parameter ·",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "sm",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "support@",
+  "views": [
+   "反馈"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "tests",
+  "views": [
+   "对比结果"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "value",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "¥0.654 / kg",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "¥10.38 / kg",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "¥10.88 / kg",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "¥11.94 / kg",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "¥118.21 / kg",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "¥12.38 / kg",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "¥13.90 / kg",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "¥14.53 / kg",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "¥2.09 / kg",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "¥20.59 / kg",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "¥23.55 / kg",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "¥23.68 / kg",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "¥23.81 / kg",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "¥23.94 / kg",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "¥24.06 / kg",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "¥3.30 / kg",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "¥36.96 / kg",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "¥419.41 / kg",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "¥463.26 / kg",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "¥5.78 / kg",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "¥5.83 / kg",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "¥6.55 / kg",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "¥657.01 / kg",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "¥8.17 / kg",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "°Bx",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "·rank",
+  "views": [
+   "DOE 矩阵"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "▣ Fine Fragrance: Citrus Bloom",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "✦ What's in Pro?",
+  "views": [
+   "库存"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": false
+ },
+ {
+  "s": "从精选清单导入常见原料。Pro：起始套装与 ✦ 建议会为你的产品挑选它们。",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "健康危害 (GHS08)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "全部事项，包括在探索（DOE）运行中暂缓的提醒",
+  "views": [
+   "仪表板（首页）"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "全部用于 Daily Clarifying … (5)",
+  "views": [
+   "对比结果"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": true
+ },
+ {
+  "s": "共享参数 / SOP 定义",
+  "views": [
+   "仪表板（首页）"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": true
+ },
+ {
+  "s": "分组依据：Class",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": true
+ },
+ {
+  "s": "分组依据：Function",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": true
+ },
+ {
+  "s": "分组依据：Grade",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": true
+ },
+ {
+  "s": "分组依据：Physical State",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": true
+ },
+ {
+  "s": "分组依据：Supplier",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": true
+ },
+ {
+  "s": "列顺序： Fewest items first",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": true
+ },
+ {
+  "s": "列顺序： Follow item sort",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": true
+ },
+ {
+  "s": "列顺序： Most items first",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": true
+ },
+ {
+  "s": "刺激 / 有害 (GHS07)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "合格，但接近lower限值：0.966 ，限值 0.95。点击打开报告。",
+  "views": [
+   "仪表板（首页）"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "合格，但接近upper限值：1.42 g/mL，限值 1.45。点击打开报告。",
+  "views": [
+   "仪表板（首页）"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "合格，但接近upper限值：104 KU，限值 105。点击打开报告。",
+  "views": [
+   "仪表板（首页）"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "在稳定性中打开这 3 项 pH 研究",
+  "views": [
+   "仪表板（首页）"
+  ],
+  "how": [
+   "aria-label",
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "失败的tests (5)",
+  "views": [
+   "对比结果"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": true
+ },
+ {
+  "s": "对比当前筛选池中最近的 3 个 tests。",
+  "views": [
+   "对比结果"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "导入数据（表格、价格、ERP 源）或导出当前视图（CSV、Excel、PDF）",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "将筛选后的活动导出为 CSV（当前筛选条件）",
+  "views": [
+   "活动日志"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "库存 is a Pro feature",
+  "views": [
+   "库存"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": true
+ },
+ {
+  "s": "所选formulations下的每 batch 一条线（共 1 个），以查看哪个发生漂移。",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "aria-label"
+  ],
+  "zh": true
+ },
+ {
+  "s": "所选formulations下的每 sample 一条线（共 2 个），以查看哪个发生漂移。",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "aria-label"
+  ],
+  "zh": true
+ },
+ {
+  "s": "打印 PDF",
+  "views": [
+   "仪表板（首页）"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": true
+ },
+ {
+  "s": "按名称 / CAS / 供应商 / 危害 / 批号自由文本搜索，或使用智能查询。",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "按类别浏览示例测试方法（黏度、光泽、pH、硬度、DSC Tg 等）。导入后可编辑。",
+  "views": [
+   "测试方法"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "搜索formulations",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "aria-label"
+  ],
+  "zh": true
+ },
+ {
+  "s": "搜索formulations…",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "placeholder"
+  ],
+  "zh": true
+ },
+ {
+  "s": "搜索tests",
+  "views": [
+   "对比结果"
+  ],
+  "how": [
+   "aria-label"
+  ],
+  "zh": true
+ },
+ {
+  "s": "搜索tests…",
+  "views": [
+   "对比结果"
+  ],
+  "how": [
+   "placeholder"
+  ],
+  "zh": true
+ },
+ {
+  "s": "搜索，或输入查询式：status == Active AND priority == High。字段：name、status、phase、lead、client、dates、自定义字段。",
+  "views": [
+   "项目"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "搜索，或输入查询条件：status == Active AND cost < 5。字段：name、uid、status、type、cost、测试结果。",
+  "views": [
+   "配方"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "显示最近记录。点击 \"Load older\" 或导出 CSV 查看完整历史。",
+  "views": [
+   "活动日志"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": true
+ },
+ {
+  "s": "最近 3 个 tests",
+  "views": [
+   "对比结果"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": true
+ },
+ {
+  "s": "查看帮助主题，或向 AI 助手提问。",
+  "views": [
+   "仪表板（首页）"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": true
+ },
+ {
+  "s": "涂料、化妆品、聚合物、制药、食品等示例测试面板。用于 QA 前请先核验。",
+  "views": [
+   "测试面板"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "环境危害 (GHS09)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "移除 Daily Clarifying Shampoo",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "aria-label"
+  ],
+  "zh": true
+ },
+ {
+  "s": "腐蚀性 (GHS05)",
+  "views": [
+   "原料"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "过程能力 (Cpk)",
+  "views": [
+   "对比结果"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": true
+ },
+ {
+  "s": "还没有步骤预设。点击 \"+ Preset\" 创建，或点击 \"Examples\" 导入精选预设。",
+  "views": [
+   "步骤预设"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": true
+ },
+ {
+  "s": "这些目标的配方。Pro 会按你的目标对所有匹配项排序，并反向推算：指定想要的属性，反向设计即给出可实现这些属性的原料配方。",
+  "views": [
+   "按结果查找"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": true
+ },
+ {
+  "s": "选择 5 个最近的存在超标测量值的 tests。",
+  "views": [
+   "对比结果"
+  ],
+  "how": [
+   "title"
+  ],
+  "zh": true
+ },
+ {
+  "s": "选择formulations (",
+  "views": [
+   "稳定性与趋势"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": true
+ },
+ {
+  "s": "项目：Fine Fragrance: Citrus Bloom",
+  "views": [
+   "对比结果"
+  ],
+  "how": [
+   "text"
+  ],
+  "zh": true
+ }
+]

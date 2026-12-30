@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Language" content="zh-CN">
+  <title>实验记录本与工具 — BioManager 用户指南</title>
+  <meta name="description" content="实验记录页、论文笔记、实验流程、数据表、签名，以及实验计算器。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfdfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1413" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://biomanager.org/zh/guide/notebook">
+  <link rel="alternate" hreflang="en" href="https://biomanager.org/guide/notebook">
+  <link rel="alternate" hreflang="zh-CN" href="https://biomanager.org/zh/guide/notebook">
+  <link rel="alternate" hreflang="x-default" href="https://biomanager.org/guide/notebook">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BioManager">
+  <meta property="og:url" content="https://biomanager.org/zh/guide/notebook">
+  <meta property="og:title" content="实验记录本与工具 — BioManager 用户指南">
+  <meta property="og:description" content="实验记录页、论文笔记、实验流程、数据表、签名，以及实验计算器。">
+  <meta property="og:image" content="https://biomanager.org/assets/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="preload" href="../../assets/fonts/Geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../style.css?v=71f7ef363d">
+</head>
+<body class="docs-page">
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../"><img src="../../assets/icon.svg" alt="" width="28" height="28">BioManager</a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="../features.html">功能</a>
+      <a href="../server.html">为实验室部署</a>
+      <a href="../guide.html" aria-current="page">用户指南</a>
+      <a href="../bioanalyst.html">BioAnalyst</a>
+    </nav>
+    <a class="nav-gh" href="https://github.com/gaspolymerase/biomanager" aria-label="BioManager 的 GitHub 仓库"><svg aria-hidden="true"><use href="../../assets/icons.svg?v=0b14603361#github"/></svg><span>GitHub</span></a>
+    <a class="lang-link" href="../../guide/notebook.html" hreflang="en" lang="en" data-lang="en">English</a>
+    <a class="btn btn-small btn-primary" href="../download.html">下载</a>
+  </div>
+</header>
+
+<div class="wrap docs">
+  <aside class="docs-nav" aria-label="目录">
+    <button type="button" class="docs-search" data-search data-pagefind="../../pagefind/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>搜索用户指南</span><kbd>/</kbd>
+    </button>
+    <details class="docs-toc" open>
+      <summary>目录</summary>
+      <ol>
+        <li class="docs-group"><span>入门</span>
+          <ol>
+            <li><a href="../guide.html">指南首页</a></li>
+            <li><a href="what-it-is.html">BioManager 是什么</a></li>
+            <li><a href="coming-from-excel.html">从 Excel 过来</a></li>
+            <li><a href="install.html">安装与设置</a></li>
+            <li><a href="try-it-first.html">先试一遍</a></li>
+            <li><a href="bring-your-lab-in.html">把实验室搬进来</a></li>
+            <li><a href="import-from-excel.html">从 Excel 导入</a></li>
+            <li><a href="home-page.html">首页</a></li>
+          </ol></li>
+        <li class="docs-group"><span>日常操作</span>
+          <ol>
+            <li><a href="sheets.html">在表格里工作</a></li>
+            <li><a href="many-at-once.html">批量操作</a></li>
+            <li><a href="finding-things.html">查找</a></li>
+            <li><a href="undo-and-history.html">撤销与历史</a></li>
+            <li><a href="notifications.html">通知</a></li>
+            <li><a href="keyboard-shortcuts.html">快捷键</a></li>
+          </ol></li>
+        <li class="docs-group"><span>小鼠鼠群</span>
+          <ol>
+            <li><a href="mouse-colony.html">小鼠鼠群</a></li>
+            <li><a href="record-a-litter.html">记录产仔</a></li>
+            <li><a href="genotype-a-litter.html">鉴定一窝的基因型</a></li>
+            <li><a href="wean-a-litter.html">断奶分笼</a></li>
+            <li><a href="print-cage-cards.html">打印笼卡</a></li>
+            <li><a href="phones-and-cage-cards.html">在实验台：手机与笼卡</a></li>
+          </ol></li>
+        <li class="docs-group"><span>鱼、果蝇、植物及其他</span>
+          <ol>
+            <li><a href="zebrafish.html">斑马鱼</a></li>
+            <li><a href="flies-and-worms.html">果蝇和线虫</a></li>
+            <li><a href="plants.html">植物与大田作物</a></li>
+            <li><a href="any-organism.html">其他任意物种</a></li>
+          </ol></li>
+        <li class="docs-group"><span>分子生物学</span>
+          <ol>
+            <li><a href="plasmids.html">质粒、引物与菌种</a></li>
+          </ol></li>
+        <li class="docs-group"><span>样本与采购</span>
+          <ol>
+            <li><a href="samples-and-orders.html">样本、试剂、抗体、病毒</a></li>
+            <li><a href="receive-an-order.html">订单到货入库</a></li>
+          </ol></li>
+        <li class="docs-group"><span>实验与记录本</span>
+          <ol>
+            <li><a href="experiments.html">实验</a></li>
+            <li><a href="notebook.html" aria-current="page">实验记录本与工具</a></li>
+            <li><a href="sign-a-notebook-page.html">签名实验记录</a></li>
+          </ol></li>
+        <li class="docs-group"><span>日程安排</span>
+          <ol>
+            <li><a href="calendar.html">日历</a></li>
+            <li><a href="book-equipment.html">预约仪器</a></li>
+          </ol></li>
+        <li class="docs-group"><span>实验室协作</span>
+          <ol>
+            <li><a href="who-can-do-what.html">谁能做什么</a></li>
+            <li><a href="project-groups.html">项目组</a></li>
+            <li><a href="people-and-guests.html">成员与访客</a></li>
+            <li><a href="invite-someone.html">邀请成员</a></li>
+            <li><a href="lab-setup.html">实验室设置</a></li>
+          </ol></li>
+        <li class="docs-group"><span>你的数据</span>
+          <ol>
+            <li><a href="your-data.html">数据与备份</a></li>
+            <li><a href="restore-a-backup.html">从备份恢复</a></li>
+            <li><a href="scripts-and-api.html">脚本与 API</a></li>
+          </ol></li>
+        <li class="docs-group"><span>AI 助手</span>
+          <ol>
+            <li><a href="ai-assistants.html">AI 助手</a></li>
+            <li><a href="ai-panel.html">AI 面板</a></li>
+            <li><a href="connect-an-ai-assistant.html">连接 AI 助手</a></li>
+          </ol></li>
+        <li class="docs-group"><span>帮助</span>
+          <ol>
+            <li><a href="troubleshooting.html">疑难解答</a></li>
+            <li><a href="feedback.html">反馈</a></li>
+          </ol></li>
+      </ol>
+    </details>
+  </aside>
+  <main class="docs-main" data-pagefind-body>
+    <!-- page -->
+    <p class="eyebrow">数据库</p>
+    <h1>实验记录本与工具</h1>
+    <p class="summary">实验记录页、论文笔记、实验流程、数据表、签名，以及实验计算器。</p>
+    <figure class="doc-clip"><div class="window"><video muted loop playsinline preload="none" width="1280" height="786" poster="../../assets/clips/protocol.webp" data-clip-src="../../assets/clips/protocol"></video></div></figure>
+
+      <h2 id="pages">页面</h2>
+      <ul>
+        <li>实验记录本有自己的侧边栏，在 BioManager 的侧边栏旁边；BioManager 的侧边栏保持你选的样子：收成一列图标（点它顶部的 <b>»</b> 展开），或者一直展开。
+          记录本侧边栏的顶部，你的记录本名称打开它的 <b>首页</b> （Home），旁边的 <b>+</b> 新建页面（放进你当前所在的主题），
+          下面的 <b>查找页面…</b> （Find a page…）边输入边筛选列出的页面；按 <b>回车</b> 则在所有页面的内容和标签里搜索。
+          侧边栏底部固定着 <b>今天</b>、<b>实验流程</b>、<b>配方</b>、<b>会议</b> （打开日历，会议在那里管理）和 <b>文献</b>。</li>
+        <li>页面放在 <b>主题</b> （Topics）里，像写文档一样写，以 Markdown 格式保存。主题就是文件夹，列在实验记录本的侧边栏里；
+          主题里还可以再放主题，想分几层都行（<i>项目</i> 里放 <i>肺部神经元</i>，再在里面放 <i>流式</i>）。<i>主题</i> 旁边的 <b>+</b> 新建一个主题。
+          主题自己的 <b>+</b> 在其中新建页面，它的 <b>•••</b> 可以 <b>在里面新建主题</b> （New topic inside）、修改 <b>名称和图标</b>
+          （Name and icon）、<b>移到…</b> （Move to…）另一个主题里，或者连同其中的页面一起删除（里面的主题会保留，上移一层）。
+          主题旁边的箭头可以展开或收起它，记录本会记住你展开了哪些。侧边栏顶部的按钮（或 <kbd>Ctrl</kbd>+<kbd>\</kbd>，Mac 上是 <kbd>⌘</kbd>+<kbd>\</kbd>）
+          可以把侧边栏收起，让页面占满窗口；这时页面上方那一行的开头有一个小胶囊，里面是把它显示出来的按钮和新建页面的 <b>+</b>。
+          页面工具里的 <b>铺满窗口</b> （Fit the window）让页面使用整个窗口的宽度，而不是一张纸的宽度；<b>页面宽度</b> （Page width）恢复原样。
+          这两项都由浏览器记住。</li>
+        <li>主题的图标可以自己选，在 <b>名称和图标</b> （Name and icon）里（或者点主题页面上的图标）：<b>图标</b> （Icons）是 BioManager 自带的；
+          在 <b>表情</b> （Emoji）里有实验室常用的几十个，在 <b>其他表情</b> （Any emoji）里输入什么就用什么，
+          所以电脑自带的表情面板里的都能用（Mac 上是 <kbd>Control</kbd>+<kbd>⌘</kbd>+<kbd>空格</kbd>，Windows 上是 Windows 键 + <kbd>.</kbd>）；
+          在 <b>SVG</b> 里可以 <b>上传 SVG…</b> （Upload an SVG…）一张自己的图，最大 100 KB，比如实验室的标志或模式动物的简笔画。
+          SVG 里的脚本和链接会被去掉，它和实验室的其他文件一起保存，也在备份里。</li>
+        <li>在侧边栏里拖动来整理：把页面拖到某个主题上，就移到那个主题里；拖到两个页面之间，就放在那里，和它们并列（在它们所在的页面下面）。
+          把主题拖到另一个主题上，就放进它里面；拖到某个主题的上沿或下沿，就放在它的上面或下面。页面里的子页面会一起移动。</li>
+        <li>点主题的名字，打开它自己的页面：先是里面的主题，再是它的页面，每页一张卡片，显示第一行内容、最近修改时间和状态。可以按 <b>编辑时间</b>
+          （Last edited）、<b>名称</b> （Name）或 <b>自定顺序</b> （Your order，即侧边栏里的顺序，拖动卡片即可调整）排序，
+          以卡片或列表显示；用卡片上的文件夹按钮把页面移到另一个主题，或者把卡片拖到某个主题上。</li>
+        <li><b>收藏夹</b> （Favorites）在你收藏了页面之后出现在侧边栏顶部：点页面顶部或卡片上的星标，就把页面放进收藏夹。凡是你能打开的页面都可以收藏，
+          包括同事共享给你的。把页面拖进收藏夹也会收藏它，收藏夹里的页面可以拖动排序；再点一次星标就取消收藏。</li>
+        <li><b>首页</b> （Home，即侧边栏顶部你的记录本名称）是打开记录本时看到的页面。右上角用来新建页面：<b>新建页面</b> （New page）、<b>今天的日志</b> （Today's log），或直接新建 <b>实验流程</b>
+          （Protocol）、<b>论文</b> （Paper）或 <b>会议</b> （Meeting）记录。下面是你的收藏、最近编辑过的页面（你自己的和共享给你的，可显示为 <b>页面</b> 或 <b>列表</b>
+         ），以及你的主题。每个页面是一张卡片，上面是它的缩略图（封面，或标题加上表格的行、列表的步骤），然后是类型、
+          所在主题的图标和修改时间；鼠标停在上面会显示开头几句话。</li>
+        <li><b>收件箱</b> （Inbox）里是还没有放进任何主题的页面。实验流程、论文和报告，以及例会系列的记录，各有自己的位置（下面的 <b>实验流程</b>、<b>文献</b>，
+          会议则在日历里），所以不放在收件箱里。</li>
+        <li><b>新建页面</b> （New page）问四件事，每项都有标签：<b>标题</b> （Title）、放在哪个 <b>主题</b> （Topic）、<b>类型</b> （Kind），
+          以及从什么 <b>起始内容</b> （Start from）开始。每种类型都写明它多了什么：
+          <ul>
+            <li><b>笔记</b> （Note）：只有页面本身。</li>
+            <li><b>实验</b> （Experiment）：状态、开始和结束时间，以及所遵循的实验流程。</li>
+            <li><b>实验流程</b> （Protocol）：带编号的版本，可以逐步 <b>运行</b> （Run），也可以由它开始实验。</li>
+            <li><b>文献</b> （Reading）：一篇论文，带作者、DOI、Zotero 链接、封面和 PDF，列在 <b>文献</b> 里（见下文）。</li>
+            <li><b>会议</b> （Meeting）：报告人轮值，写了 <code>@某人</code> 的任务会发到他们的日历。</li>
+            <li><b>讲座</b> （Seminar）：报告人和单位，与论文一起列在 <b>文献</b> 里。</li>
+            <li><b>每日日志</b> （Daily log）就是 <i>Today</i>，每天一页，放在收件箱里。在这里选它就不用再填别的：<b>创建页面</b>
+              （Create page）打开今天的日志，第一次打开时新建。</li>
+          </ul> <b>起始内容</b> 列出这种类型的内置模板（实验可以从 <i>克隆</i>、<i>蛋白印迹</i> 或 <i>qPCR</i> 开始）、空白页面，以及你自己这种类型的模板。
+          底部的 <b>导入 .md</b> 则导入一个 Markdown 文件。在行首输入 <b>/</b> 会弹出模块菜单：表格、图表、实验流程、计算器以及下面介绍的其他模块。</li>
+        <li><b>模板</b> （Templates）：⋯ → <b>另存为模板</b> （Save as template）会问名称和 <b>谁可以使用</b> （Who can use it：只有我、全实验室，
+          或某个项目组）；与已有模板重名时，会先询问是否替换。模板保留页面类型（实验模板建出来的是实验页面），并列在这种类型的 <b>起始内容</b> 里。<b>仅结构</b> （Structure only）保留标题、步骤和表头，去掉结果、勾选、读数、图片，以及写在 Results、
+          Observations 或 Conclusion 下的内容。<a href="ai-assistants.html">AI 助手</a> 也可以建模板，你批准后才会建好。</li>
+        <li>窗口顶部那一行像文件路径一样显示页面所在的位置：先是它的主题所在的主题，然后是它的主题，再是它所在的页面。点那里的星标可以收藏它。点主题可以移动页面：搜索你的主题，或者输入新名字新建一个，
+          页面里的子页面会一起移过去。标题上方是页面类型：点它可以更改类型，更改类型不会移动页面。鼠标移到那里会出现 <b>添加封面</b>
+          （Add cover），在页面顶部放一张图片（上传，或从本页的图片中选）；封面上有 <b>更换封面</b> 和 <b>移除</b>。标题再长也会换行完整显示。
+          标题下面是日期、状态和标签；有其他页面链接到它时，<b>被 N 个页面链接</b> （Linked from）会列出这些页面。</li>
+        <li>像在 Notion 里一样写：输入 <b>/</b> 和想要的东西的几个字母（<code>/h2</code>、<code>/toggle</code>；中文也可以，比如 <code>/分栏</code>）。
+          <ul>
+            <li><b>标题 1–3</b> （Heading 1–3）、<b>无序列表</b> （Bulleted list）、<b>编号列表</b> （Numbered list）、<b>清单</b> （Checklist）、<b>引用</b> （Quote）和 <b>分割线</b> （Divider）。</li>
+            <li><b>标注</b> （Callout）：一个带颜色的框，放谁都不能错过的内容。点它的图标选择类型：说明、提示、重要、警告或注意。<b>警告</b> （Warning）一插入就是警告类型。</li>
+            <li><b>折叠</b> （Toggle）：点开才显示下面内容的一行，比如原始计数或方法的完整版本。点箭头展开或收起；
+              这只对你自己有效，不会替别人展开。</li>
+            <li><b>两栏</b> （2 columns）或 <b>三栏</b> （3 columns）：比如把胶图和它的说明并排放。光标在栏里时，工具栏上方的一行可以加一栏、
+              删掉当前这一栏，或者把它们恢复成上下排列。在手机上会上下排列。</li>
+            <li><b>颜色和高亮</b> （Colour and highlight，也是工具栏上的 <b>A</b>）：给选中的文字上色；没有选中文字时，给整行上色。
+              输入 <code>==文字==</code> 会用黄色高亮。</li>
+            <li><b>页面</b> （Page）：在本页里新建一个页面，放在同一个主题里，并在 BioManager 标签页中打开供你书写。在侧边栏里它排在本页下面；
+              页面旁边的箭头可以显示或隐藏其中的页面。<b>链接到页面</b> （Link to page），或者输入 <code>[[</code>，可以找到已有的页面，
+              或者用你输入的名字新建一个。<b>转为页面</b> （Turn into page）把这一行变成一个新页面，这行文字就是它的标题。
+              指向页面的链接总是显示那个页面现在的标题。点它，或者点任何指向本应用页面的链接，都会在 BioManager 标签页中打开；
+              指向网页的链接在浏览器中打开。附加的文件在浏览器的新标签页中打开（图片和 PDF 直接显示，其他文件会下载）；
+              在桌面应用里则保存下来，由你选择保存的位置。</li>
+            <li><b>目录</b> （Table of contents）：列出本页的标题并随时更新，每个标题都可以点击跳转。</li>
+            <li><b>日期…</b> （Date…）插入你选的日期。<b>提醒</b> （Reminder）会在你选的日期和时间往你的日历里加一条待办，
+              并在页面里写下指向它的链接（⏰ 和日期）。</li>
+          </ul>
+          格式工具栏浮在窗口底部，只有一行：
+          <ul>
+            <li>文字样式（正文、标题、引用、代码块）和列表；</li>
+            <li>加粗、斜体、删除线、颜色和链接；</li>
+            <li><b>图片或文件</b> （Picture or file）、计时器、<b>插入</b> （Insert）、撤销、重做和 <b>运行</b> （Run）。</li>
+          </ul>
+          屏幕窄时可以左右滑动。
+          这些都仍然是可读的 Markdown：标注是 GitHub 的 <code>&gt; [!WARNING]</code>，折叠是 <code>&lt;details&gt;</code>，
+          分栏是 Pandoc 的 <code>::: column</code>，所以导出的页面在哪里都能读。</li>
+        <li>输入 <code>@</code> 可以链接小鼠、质粒、订购或任何库存记录——抗体、样本、引物
+          （<code>@antibodies 5</code>），按名称、货号或批号查找（完整输入的批号或货号，如
+          <code>@0012</code>，排在最前；<i>anti-β-actin</i> 或 <i>Waf1/Cip1</i> 这样的名字按原样就能找到），也可以按名称链接一个数据库
+          （<code>@antib</code> 会提示 <i>Antibodies</i>，选中后列出其中的记录），或者提到同事（<code>@jordan</code>）。只输入 <code>@</code> 时，先列出你最近 30 天新建或修改的记录，引用今天用到的样本和试剂只要一两下。同事的名字会显示成他们的颜色，鼠标悬停可以看到这个人的基本信息：姓名、职位、
+          是管理员、成员还是访客、邮箱、所在的项目组，以及加入实验室多久了。被提到的人会收到通知，待办事项也会写上他们的名字。之后页面和记录互相链接，
+          记录会在 <b>引用此记录的实验记录本页面</b> （Used in notebook pages）下列出这个页面；<a href="ai-assistants.html">AI 助手</a>
+          写的页面也会这样链接它提到的记录。名称就是所输入内容的质粒排在以它为骨架的质粒前面；某个数据库匹配很多时，它们会填满列表。链接标签只显示记录名称
+          （<i>anti-p53</i>；小鼠显示编号），在表格里会在格子内换行；把光标移到标签上，就能看到原来输入的内容
+          （<i>@antibodies 5 · anti-p53</i>）并修改。鼠标悬停可以看到
+          详细信息；点击打开记录，<b>↗</b> （或 <kbd>⌘</kbd>/<kbd>Ctrl</kbd>+点击）在新的 BioManager 标签页里打开。</li>
+        <li><b>每日日志</b> （Daily log，<i>Today</i>）：每天第一次打开时新建。它的 <b>Plan</b> （计划）里先列出你当天日历上的事：你的日程和待办、
+          实验和实验流程的步骤、预约的仪器（实验步骤链接到它的实验），再加上上一篇日志里没勾掉的事项。
+          勾选页面顶部“记一行”框下面的 <b>每天打开记录本时先进入当天的日志</b> （Open the notebook on each day’s log），
+          每天第一次打开记录本时就会建好当天的日志并打开它；之后打开记录本，仍然是首页。</li>
+        <li>会议记录：会议系列和报告人轮值在 <a href="calendar.html">日历</a> 里管理（<b>新建日程 → 会议</b>）；
+          在那里点 <b>下次会议的记录</b> （Notes for the next meeting）会在这里新建这次会议的页面，共享给会议里的每个人。任何页面里的待办事项
+          （<code>- [ ] @name …, due …</code>）会发到那个人的待办里——用 ⋯ → <b>把 @name 的事项发为待办</b> （Send @name tasks as to-dos）。</li>
+        <li>你连接的 AI 助手可以在今天每日记录的 <b>日志</b> （Log）里加几行，前提是你批准了
+          （见<a href="ai-assistants.html">AI 助手</a>）。如果页面正开着，几秒钟内就会出现。</li>
+      </ul>
+      <h2 id="reading">论文笔记和文献</h2>
+      <ul>
+        <li><b>文献</b> （Reading）页面（用 <b>论文笔记</b> 开始一页）在标题下面按行保存论文的 <b>作者</b>、<b>期刊</b>、<b>年份</b>、<b>DOI</b>、<b>链接</b> 和 <b>Zotero</b> 链接；点一行即可输入。DOI、链接或 Zotero 链接旁边的 ↗ 会打开它，Zotero 链接会在你电脑上的
+          Zotero 里打开这个条目。</li>
+        <li><b>填写</b> （Fill in）：粘贴 DOI、doi.org 链接，或从 Zotero 复制的条目，按 <kbd>Enter</kbd>，各行和空着的标题就会填好。
+          在 Zotero 里把 <b>设置 → 导出 → 条目格式</b>（快速复制）设为 BibTeX、RIS 或 CSL JSON，选中论文，按
+          <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>（Mac 上是 <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>）。CSL JSON 还会带上 Zotero 链接。
+          只有 DOI 时会到 Crossref 查找，这需要联网；从 Zotero 粘贴则不需要。新建页面里的 <b>论文</b> （Paper）在建页面之前做同样的事，
+          并用论文的题目命名页面。如果这个 DOI 已经在你的“文献”里（你的论文笔记和别人分享给你的），会有一行写明是哪篇，
+          并附链接；<b>创建页面</b> 会先停一下让你看清，再按一次就会另建一页。<b>填写</b> 也会这样提示。</li>
+        <li>给论文笔记加一张 <b>封面</b>：它的关键图表，上传，或者从页面里的图片中选。</li>
+        <li>把论文本身和笔记放在一起：在 <b>PDF</b> 这一行点 <b>添加 PDF</b> （Add PDF），或者把 PDF 拖到这一行上。之后点它的文件名，
+          会在新的标签页里打开（在桌面应用里则保存到你选的位置）；旁边有 <b>替换</b> 和 <b>移除</b>。能打开这篇笔记的人才能打开它的 PDF。
+          这里只收 PDF，大小不超过服务器的上传上限。</li>
+        <li>实验记录本侧边栏里的 <b>文献</b> 列出你能打开的每一篇论文和每一场讲座（你的，以及与你共享的），以带封面的卡片显示，标题旁是篇数，每次先显示一百多张（下面的 <b>显示更多</b> 显示其余的）。附有 PDF 的论文，卡片上有 <b>PDF</b> 标记。<b>论文</b> 和 <b>讲座</b> 可以只看其中一种，<b>有 PDF</b> 和 <b>没有 PDF</b> 也可以筛选，图片按钮则改为显示其中所有的图片，这样你可以凭记得的一张图找到论文；点图片打开它所在的页面。还没有图片的论文（比如刚从 Zotero 导入的）仍会以卡片列在下面。
+          搜索会查标题、作者、期刊、DOI、标签和图片说明，也会查论文 PDF 里的文字：在 PDF 里找到的论文，卡片下方会显示那句话和所在页码，点它就在那一页打开 PDF。
+          输入的每个词会匹配以它开头的词（输入 <i>perfus</i> 能找到 perfused 和 perfusion），所有词须在同一页上。实验记录本自己的搜索也能按作者、DOI 和 PDF 里的文字找到论文。
+          PDF 一放进来就会读取，从 Zotero 带来的也一样；扫描的 PDF（页面图片）没有可搜的文字，笔记上会注明。扫描页面里的文字不会被识别。</li>
+        <li>PDF 文件名旁的 <b>问这篇文献</b> （Ask this paper）会打开 AI 面板，问关于它的问题（<i>他们怎么灌流的，流速多少？</i>）：它读这篇论文的 Methods 或需要的那几页，给出的每个数字都附上原文和页码。
+          旁边的 <b>起草实验流程</b> （Draft a protocol）让 AI 把论文的 Methods 写成一份待你批准的实验流程，每一步下面附它依据的原句。
+          在任何页面，AI 也能搜你所有的论文：见 <a href="ai-assistants.html#papers">你的文献</a>。</li>
+        <li><b>来自 Zotero 的论文笔记</b>：你添加到 Zotero 的每篇论文都可以自动变成一篇论文笔记。在 zotero.org 打开 <b>Settings → Security → Create new private key</b>，勾选 <b>Allow library access</b>（要用实验室的群组文献库，再给群组只读权限），保存。
+          在 BioManager 的文献页面点 <b>Zotero</b>：粘贴密钥，点 <b>连接</b>，再选择 <b>文献库</b>、一个 <b>分类</b>（比如叫 <i>BioManager</i>
+          的分类，这样只有你放进去的论文才生成笔记）和笔记要放进的 <b>主题</b>。之后，在那里添加的论文会在你下次打开实验记录本时变成笔记，
+          作者、期刊、摘要和标签等都已填好；<b>立即检查</b> 马上查看。勾选 <b>也包括已有的论文</b> 会为已有的论文也生成笔记。
+          每篇论文只生成一篇笔记，即使你在 Zotero 里修改它或删掉它的笔记。
+          论文的 PDF 也会一起放进笔记的 <b>论文</b> （Paper）一栏，只有 Zotero 里这份 PDF 换了新文件时才会再取一次；你自己放上或拿掉的 PDF 保持原样。
+          只有 Zotero 存在 zotero.org 上的 PDF 才能带过来（通过 WebDAV 同步的文件和链接文件不行）；不想占实验室服务器的空间，取消勾选 <b>带上 PDF</b>。
+          你在 Zotero 的 PDF 阅读器里做的高亮、下划线和批注会加到笔记的 <b>高亮</b> 一节：引用原文并注明页码，你的批注写在下面。
+          新的高亮做了就会加进来；你在这一节里写的内容会保留，高亮之后在 Zotero 里再改，不会重新带过来。其他阅读器存在 PDF 文件里的高亮不会带过来。
+          Zotero 需要同步到 zotero.org，运行 BioManager
+          的电脑或服务器也需要能访问它。<b>断开</b> 会忘掉密钥，已生成的笔记保留。</li>
+        <li>在任意页面里 <b>引用文献</b>：输入 <code>[@</code> 或 <code>/cite</code>，再输入标题、作者、年份或 DOI 的几个字，选中那篇论文。
+          插入的是 <i>(Schultz et al., 1997)</i> 这样的引用，由论文笔记的 <b>作者</b> 和 <b>年份</b> 生成（一位作者：<i>Smith, 2024</i>；两位：<i>Smith &amp; Lee, 2024</i>；中文名写全名：<i>王小明 等, 2024</i>；没有年份：<i>n.d.</i>），
+          所以改正笔记就会改正它的每一处引用。鼠标指向引用可以看到完整的参考文献，点击则打开论文笔记，笔记标题下方的 <b>被 N 个页面链接</b> 会列出引用它的页面。
+          <code>/references</code> 会加入一个 <b>参考文献</b> 块，按首次引用的顺序列出本页引用的所有论文，随着书写自动更新。</li>
+      </ul>
+      <h2 id="experiments-and-protocols">实验和实验流程</h2>
+      <ul>
+        <li><b>实验</b> （Experiments）：目的、实验设计、样本和批号、步骤、结果和小结。状态旁边的 <b>开始实验</b> （Start experiment）和 <b>完成</b> （Finished）会记下时间；
+          进行中的实验列在侧边栏顶部。（鼠群里的 <b>实验</b> 标签页管理的是动物分组。）</li>
+        <li><b>鼠群实验</b> （Colony experiment，<code>/experiment</code>）在页面里显示你任何动物上的一个实验：每天的处理、
+          所用的试剂和批号（批号当天已过期时标出<i>（已过期）</i>）、完成时间和操作人、每只小鼠的给药量，以及体重的表格和图表（克数或相对第一次
+          体重的百分比，并标出处理日）。实验在主要观测指标之外还有其他指标（比如酶标板填入的 ELISA）时，每个指标有一个按钮，
+          点一下表格和图表就换成它，页面会记住你选的那个。它会保持更新；<b>冻结副本</b> （Freeze a copy）把当前显示的内容固定在页面里，
+          这样之后实验再改，也不会改动你的记录。在实验本身的页面上，<b>添加到实验记录本</b> （Add to notebook）会为它新建一页
+          你的记录，里面已经放好这个模块。</li>
+        <li><b>实验流程</b> （Protocols）有版本编号。流程栏里的 <b>开始实验</b> （Start experiment）把步骤复制为检查清单，并记录
+          所用版本；<b>执行模式</b> （Run mode）在实验台前一步一步带你完成。<b>对比文献</b> （Compare with a paper）让 AI
+          把步骤和这个流程引用的论文的 Methods 逐步对照，每处不同都附论文原文。为某一步写的内容会和这一步一起显示，
+          和页面里看到的一样：它下面的小点和备注，以及写在它下面的表格、图片、提示框或计算器（比如这一步的反应体系）。
+          把它们放在这一步之后、下一步之前即可；遇到标题（或分隔线 <code>---</code>）就停止，所以结果表和备注不会被带进来。
+          要修改请回到页面里改。
+          <a href="ai-assistants.html#captures">AI 助手</a> 也能照这样，从你的笔记或速记写好一次实验。</li>
+        <li>侧边栏里的 <b>实验流程</b> 把实验室的流程作为一个页面打开，排得和记录本首页一样：每个流程一张卡片，画着它的步骤，
+          写着版本（或 <i>草稿</i>）、谁保存的、最后改动的时间。可以搜索，打开一个阅读或修改，或用 <b>新建实验流程</b> 新建一个。
+          不管从哪里开始写，实验流程都放在这里：在主题里用 <b>新建页面 → 实验流程</b>，或在记录本首页点 <b>P</b>，也都会放进实验流程。
+          以前放在主题里的流程页面，以及带 <i>#protocol</i> 标签的页面，列在 <b>在你的主题里</b> 下面，写着在哪个主题，点 <b>移到实验流程</b>
+          就和其他流程放在一起。<b>日历上的时间线</b> 列出日历里的流程（从第 0 天开始按天数排的步骤）：可以 <b>开始</b> 一个、打开一个修改，或新建一条 <b>新时间线</b>。可以把流程放进文件夹：点 <b>新建文件夹</b>，再把流程拖到文件夹上，或者用卡片上、
+          流程自己那一栏里的文件夹按钮选择。新建文件夹时可以选一个图标，进入文件夹后用 <b>编辑文件夹</b> 修改名称或图标。文件夹全实验室共享；你可以归档自己能编辑的流程。下方是十几个内置的常用流程：
+          打开即可阅读，点 <b>复制</b> 就成为你自己的。在页面里输入 <code>/protocol</code>，会在旁边按文件夹列出这些流程，以便插入。你的流程放在这里，
+          不出现在 <i>收件箱</i> 里。</li>
+      </ul>
+      <h2 id="data-and-calculators">数据和计算器</h2>
+      <ul>
+        <li><b>数据表</b> （Data sheets）：从 Excel 或 CSV 粘贴，添加公式列，然后作图（柱状图、点图、箱线图、散点图、折线图），带误差
+          线、拟合线，以及 t 检验、Mann–Whitney 检验或方差分析。连同表头粘贴一份记录（第一列是时间，旁边是温度、压力等读数），
+          会画成随时间变化的折线；用 <b>Y</b> 选择要看的读数。<b>酶标仪</b> （Plate reader）和 <b>qPCR</b> 模块根据
+          标准曲线算出浓度，或算出 ΔΔCt 倍数变化。列的类型（<i>Aa</i> 文本、<i>123</i> 数字、<i>ƒx</i> 公式）是列名末尾的小标记，
+          数字的单位紧挨着列名（<i>dF/F %</i>）；鼠标指向这一列时会完整显示。</li>
+        <li><b>配方称量</b> （Formulation，<code>/formulation</code>）：一次反应或一批料里加了什么，按质量记录。在 <b>组分</b> 里
+          输入化学品的名称、缩写或 CAS 号，从实验室的<a href="samples-and-orders.html">化学品</a>数据库中选取：分子量、纯度、
+          密度和批号随之带入，该化学品的 <b>引用此记录的实验记录本页面</b> （Used in notebook pages）也会列出这一页。
+          在 <b>质量</b> 里填称量的质量，<b>摩尔数</b> 一栏给出摩尔数。把某一行设为基准（<b>当量</b> 旁边的圆形按钮），
+          其他行填当量：要称的质量随之算出，基准变化时也跟着变。每行显示 <b>wt %</b>（质量分数），液体显示体积，下方是总质量。
+          反应放出的副产物（比如缩聚放出的水）填负的质量：仍会显示它的摩尔数，下方的总量就是净重，也就是这一批料的重量，
+          旁边写着投料和副产物各多少。顶上的 <b>配制</b> 把每一行按比例换算到新的总量（填 <i>1 kg</i>），<b>½×</b>、<b>2×</b>、<b>10×</b>
+          也一样；按当量填写的行随之变化。<b>从配方库载入</b> 载入实验室在 <b>配方</b> 里存的配方称量，也可以在顶上的名称框输入名称后选取。
+          载入的是一份副本：可以在这里改用量、增减物料，配方库里的那一份不变。这时会显示 <i>基于 PET</i>，改过之后再加上
+          <i>（已修改）</i>，只是按比例多配或少配不算。<b>存入配方库</b> 把这一份存进去。</li>
+        <li><b>样本</b> （Samples，<code>/samples</code>）：把这次实验得到的样本存进实验室的某个<a href="samples-and-orders.html">样本</a>数据库。
+          在 <b>存入</b> 里选数据库，在 <b>名称存到</b> 里选样本的名称存到哪一列（没有专门的列就存到备注）。每一行是样本编号、名称和类型；
+          编号留空时，样本按类型命名，比如 <i>T3</i>。点 <b>入库</b> 就会添加这些样本，来源是这一页，采集日期是今天：
+          之后每一行都链接到它的记录，样本的 <b>引用此记录的实验记录本页面</b> 里也会列出这一页。数据库不接受的行会写明原因，其余照常入库。
+          把页面做成模板时，保留数据库以及每一行的名称和类型，不保留已入库的样本。</li>
+        <li><b>缓冲液配方</b> （Buffer recipes）随体积缩放；内置常用缓冲液，实验室自己的配方全组共享。侧边栏里的 <b>配方</b>
+          打开配方库，每个配方一张卡片，写着体积、pH 和里面的成分：打开一个即可修改，用 <b>新建配方</b> 新建，像流程一样放进文件夹，或把内置配方 <b>另存一份</b>。
+          新建时选 <b>按体积</b>（缓冲液或培养基）或 <b>按质量</b>（化学品的配方称量）；按质量的配方像配方称量一样打开，卡片上写着它配出的总质量。
+          缓冲液配方模块里的 <b>Load from library</b>（从配方库载入）按文件夹列出缓冲液配方。<b>计算器</b> （Calculators）
+          包括稀释、摩尔浓度、预混液、梯度稀释、连接、细胞、凝胶、DNA/RNA 和 <b>蛋白（A₂₈₀）</b> （Protein (A₂₈₀)）：粘贴
+          序列（或给出 ε 和分子量）和读数，就能得到 µM 和 mg/mL。步骤里的时长会带一个 <b>⏱</b> 计时器，以步骤自己的文字命名；时间点（<i>6, 24, 48 h</i>、<i>at 24 h</i>、<i>the 48 h samples</i>）不会。页面上的时间（<i>started
+          16:00</i>）按实验室的时区计算，不管你电脑设的是哪个时区。</li>
+      </ul>
+      <h2 id="signing">给页面签名</h2>
+      <p>当某一页应当作为你工作的正式记录时，就 <b>签名</b> （Sign）——签不签由你决定，一页一页来；不会有任何东西强制你签。你要确认
+        自己的身份（输入密码；如果用 Google 或微软账号登录，则输入用户名），并确认签名的含义。页面的确切文本会
+        生成指纹并保存为一个版本，其中实时显示的实验会冻结为当时的状态，页面随即锁定：谁都不能修改
+        或删除。实验室同事可以 <b>见证</b> （Witness）。要修改，页面负责人需填写理由进行 <b>修订</b> （Amends）；理由和每个
+        签名都会保留在页面上，并分别显示页面现在是否仍与签名时一致。</p>
+      <h2 id="working-together">协作</h2>
+      <p>可以把页面共享给他人阅读或编辑，对象可以是个人、全实验室或某个<a href="project-groups.html">项目组</a>；有编辑权限的人可以
+        同时在里面输入。页面里的图片和文件跟着页面走：只有能打开这个页面的人才能打开它们。可以对某一段加评论，用 <code>@name</code> 通知
+        那个人（在 <b>设置 → 通知</b> （Settings → Notifications）里可以关掉这类通知）。<b>版本历史</b> （Version history）保存每一次编辑，可以
+        比较或恢复。<b>共享</b> （Share）、<b>评论</b> （Comments）、<b>签署</b> （Sign）和 <b>历史</b> （History）在页面顶部那一行；
+        每一个都在右边打开，打开时页面列表会收起来。<b>标签和搜索</b> （Tags and search）覆盖你能打开的所有页面。</p>
+      <p>也可以用同样的方式 <b>共享整个主题</b>：在主题页面上点 <b>共享</b>，或在它的 <b>•••</b> 里选 <b>共享给实验室同事……</b>。
+        共享对象可以打开这个主题里的页面和其中的子主题，包括你之后新加的页面；设为 <i>可编辑</i> 时，他们还能在里面写内容、新建页面，
+        这些页面仍然属于你。他们会在侧边栏顶部的 <b>与我共享</b> 里看到它，旁边写着你的名字，共享时也会收到通知。只有你能重命名、移动或删除它。</p>
+      <h2 id="utilities">工具</h2>
+      <p>侧边栏里实验记录本下的 <b>工具</b> （Utilities）收录了实验计算器和参考表。在顶部的搜索框里用实验台上的说法输入你要做的事：
+        <i>c1v1</i>、<i>nanodrop</i>、<i>× g</i>、<i>MOI</i>、<i>稀释</i>；拼错或用复数也能找到，输入化学品名称（<i>MgCl2</i>）会打开 <b>配溶液</b> （Make a solution）并自动填好。也可以直接输入算式：<i>10 mM to 50 µM in 1 mL</i>
+        或 <i>1:1000 in 5 mL</i> 不用打开工具，搜索框下面就显示结果；<i>4000 rpm</i> 或 <i>12000 x g</i> 会打开 <b>rpm ↔ × g</b> 并填好。搜索框下面每个工具是一块卡片，写着它算什么；
+        上面的按钮（<b>溶液</b>、<b>DNA 和克隆</b>、<b>PCR 和 qPCR</b>……）一次只显示一类。<b>固定</b> （Pin）的工具会连同上次的结果留在顶部，最近打开的在 <b>最近</b> （Recent）里。</p>
+      <p>每个工具打开时都带着一个算好的示例，结果显示在输入旁边，随输入即时变化。一个工具能求不止一个值时，<b>求</b> （Work out）
+        标明求哪一个（母液体积，或终浓度）；相关的计算在顶部分成几种模式。每个工具都会在这台电脑上记住你上次输入的值，最近几次算过的在 <b>最近算过</b> （Recent sums）里，点一下就能找回；<b>重置</b> （Reset）恢复示例，<b>复制</b> （Copy）复制结果（包括表格），可以粘贴到实验记录页或表格里。</p>
+      <dl class="gdl">
+        <dt>溶液</dt><dd><b>配溶液</b>：按摩尔浓度、百分比、从浓溶液（37 % 盐酸、冰醋酸、50 % 氢氧化钠）配，或换成另一种水合物或盐时
+          要称多少；<b>稀释 (C₁V₁)</b>，填写分子量后也能在 mg/mL 和 µM 之间换算，也接受 × 倍母液；<b>梯度稀释</b>，按固定转移量
+          （10 µL 加入 90 µL）或每步倍数；<b>配指定 pH 的缓冲液</b>：要称多少、用多少浓酸或浓碱滴定，或两种磷酸盐各多少，
+          按使用温度计算。输入化学品名称或分子式即可填入分子量（<i>MgCl2·6H2O</i> 和
+          <i>magnesium chloride hexahydrate</i> 是同一种）。实验室自己的优先：它的<a href="samples-and-orders.html">化学品</a>数据库，
+          按名称或缩写都能找到。不认识的化学品会留空，由你自己填分子量。</dd>
+        <dt>DNA 和克隆</dt><dd>由 A₂₆₀ 算 DNA / RNA 浓度和纯度；ng ↔ pmol ↔ 拷贝数（以及 ng/µL 换算 nM）；引物 Tm、Taq 或
+          Q5/Phusion 的退火温度和延伸时间，以及溶解用水量；酶切；连接，含整个反应体系；HiFi/Gibson 组装；琼脂糖凝胶。</dd>
+        <dt>PCR 和 qPCR</dt><dd>预混液；由粘贴的 Ct 值表（样本、基因、Ct；复孔取平均，倍数变化 ± SD）或四个数值算 ΔΔCt；
+          由标准曲线算 qPCR 扩增效率；逆转录前让各样本 RNA 或 DNA 投入量相同。</dd>
+        <dt>蛋白</dt><dd>由 A₂₈₀ 算浓度，可由序列算 ε 和分子量（半胱氨酸成对或还原态）；BCA、Bradford 或 ELISA 标准曲线读出
+          样本浓度，复孔取平均；等量上样；SDS-PAGE 配胶，可用常用母液，也可在 <b>自定义配方</b> 里填你们自己的（40 % 丙烯酰胺、别的 Tris、4 % 浓缩胶），下次打开还在；
+          浓缩和透析。</dd>
+        <dt>细胞培养</dt><dd>细胞计数；铺板；传代，让培养瓶在需要的那天正好可用，以及倍增时间；加药和溶剂，单一剂量或每孔 DMSO
+          相同的剂量梯度；转染，按器皿放大或用于慢病毒包装；按 MOI 算病毒量，由稀释梯度算滴度；冻存；筛选用抗生素。</dd>
+        <dt>细菌和酵母</dt><dd>OD₆₀₀ 换算细胞数、稀释菌液，以及长到某个 OD 的时间；培养基中的抗生素，以及倒板所需的 LB、琼脂和
+          抗生素。</dd>
+        <dt>实验台和动物</dt><dd>rpm ↔ × g，可选 <b>实验室的转子</b>（实验室里任何人添加一次，填好半径和最高转速）；<b>给药表</b>，把动物和体重列表换算成每只的 µL 和要配的溶液；每组样本量。</dd>
+      </dl>
+      <p><b>实验室自建</b> （The lab's own）：这里没有、但你们实验室常做的计算，可以做成自己的工具。在那张卡片上点 <b>新建工具</b> （Make a tool），
+        填写名称、输入（公式中用的简短名称、标签、单位和示例值）和结果，每个结果是用这些名称写的公式：<i>culture * want / (stock - want)</i>。
+        公式可用数字、+ − * / ^、括号、<i>pi</i>，以及 sqrt、ln、log10、log2、exp、abs、round、min、max 和 pow；起了名称的结果可以被后面的结果使用。
+        预览会随输入即时计算，并标出读不懂的公式。实验室里每个人都能在搜索和卡片里找到它；创建者或管理员可以 <b>编辑</b> （Edit）或删除。
+        单位只是标签，数值请按你写的单位填写。</p>
+      <p><b>参考</b> （Reference）表：培养板和培养瓶、缓冲液 pKa、母液和抗生素（用什么溶解、怎么保存）、按片段大小选琼脂糖 %、
+        DNA 分子量标准、浓试剂和分子量。指向某个工具的链接（<code>…/utilities#dilute</code>）会直接打开它。</p>
+      <figure class="gshot"><a href="../../assets/screenshots/utilities.webp" target="_blank" rel="noopener" title="查看原图"><img src="../../assets/screenshots/utilities.webp" alt="工具：搜索框、带上次结果的固定工具，以及按类别排列的各个计算器" loading="lazy" width="2000" height="1250"></a><figcaption>工具</figcaption></figure>
+    <!-- /page -->
+      <nav class="pager" aria-label="上一页 / 下一页"><a class="prev" href="experiments.html"><small>上一页</small>实验</a><a class="next" href="sign-a-notebook-page.html"><small>下一页</small>签名实验记录</a></nav>
+      <div class="helpful" data-pagefind-ignore>
+        <span>这一页对你有帮助吗？</span>
+        <button type="button" data-helpful="yes" aria-pressed="false">有</button>
+        <a class="btn btn-small" data-helpful="no" href="https://github.com/gaspolymerase/biomanager/issues/new?title=用户指南：实验记录本与工具&amp;body=页面：https://biomanager.org/zh/guide/notebook%0A%0A哪里不清楚或缺了什么：" target="_blank" rel="noopener">没有</a>
+      </div>
+  </main>
+  <nav class="docs-rail" aria-label="本页内容">
+      <p>本页内容 · 阅读约 21 分钟</p>
+      <ol>
+        <li class="lvl2"><a href="#pages">页面</a></li>
+        <li class="lvl2"><a href="#reading">论文笔记和文献</a></li>
+        <li class="lvl2"><a href="#experiments-and-protocols">实验和实验流程</a></li>
+        <li class="lvl2"><a href="#data-and-calculators">数据和计算器</a></li>
+        <li class="lvl2"><a href="#signing">给页面签名</a></li>
+        <li class="lvl2"><a href="#working-together">协作</a></li>
+        <li class="lvl2"><a href="#utilities">工具</a></li>
+      </ol>
+    </nav>
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-about">
+        <div class="brand"><img src="../../assets/icon.svg" alt="" width="22" height="22">BioManager</div>
+        <p>BioManager 免费开源。如果它帮到了你的实验室，欢迎在 GitHub 上点个星标，让更多实验室找到它；遇到问题或有想法，也欢迎在 GitHub 上提给我们。</p>
+        <div class="footer-btns">
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager"><svg class="star" width="16" height="16" aria-hidden="true"><use href="../../assets/icons.svg?v=0b14603361#star"/></svg>在 GitHub 上标星</a>
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager/issues/new/choose"><svg width="16" height="16" aria-hidden="true"><use href="../../assets/icons.svg?v=0b14603361#github"/></svg>提交反馈</a>
+        </div>
+      </div>
+      <nav class="footer-cols" aria-label="网站地图">
+        <div>
+          <p class="footer-h">产品</p>
+          <ul>
+            <li><a href="../features.html">功能</a></li>
+            <li><a href="../download.html">下载</a></li>
+            <li><a href="../server.html">为实验室部署</a></li>
+            <li><a href="../bioanalyst.html">BioAnalyst</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/releases">所有版本</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">上手</p>
+          <ul>
+            <li><a href="../guide.html">用户指南</a></li>
+            <li><a href="../guide/try-it-first.html">先试一遍</a></li>
+            <li><a href="../guide/coming-from-excel.html">从 Excel 过来</a></li>
+            <li><a href="../guide/troubleshooting.html">常见问题排查</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">项目</p>
+          <ul>
+            <li><a href="https://github.com/gaspolymerase/biomanager">GitHub 源代码</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 许可证</a></li>
+            <li><a href="../privacy.html">隐私</a></li>
+            <li><a href="../terms.html">使用条款</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <p class="footer-legal">以 <a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 许可证</a>发布。图标来自 <a href="https://lucide.dev">Lucide</a>（ISC 许可证），实验室用的图标为 BioManager 自绘。文字字体为 <a href="https://vercel.com/font">Geist</a>（SIL 开源字体许可证）。截图和视频中的人员和记录均为虚构。</p>
+  </div>
+</footer>
+<script src="../../site.js?v=e2f2c57af9"></script>
+</body>
+</html>

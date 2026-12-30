@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BioManager</string>
+    <string name="setup_title">Connect to your lab</string>
+    <string name="setup_body">BioManager on your phone opens your lab\'s BioManager server. Ask your lab\'s BioManager admin for its address.</string>
+    <string name="setup_hint">biomanager.example.edu</string>
+    <string name="setup_connect">Connect</string>
+    <string name="setup_checking">Checking…</string>
+    <string name="setup_footnote">Using the BioManager desktop app on your own computer? That copy only works on that computer. To share one lab between a computer and phones, your lab needs a BioManager server.</string>
+    <string name="err_empty">Type your lab server\'s address.</string>
+    <string name="err_not_biomanager">That address answered, but it isn\'t a BioManager server.</string>
+    <string name="err_unreachable">Couldn\'t reach %1$s. Check the address, and that your phone is on the lab\'s network or VPN.</string>
+    <string name="err_certificate">The server\'s certificate isn\'t trusted by this phone. If your lab uses its own certificate, install it in Settings → Security → Encryption &amp; credentials, then try again.</string>
+    <string name="warn_http">This address isn\'t https, so passwords are sent unencrypted. Use it only on a network you trust.</string>
+    <string name="offline_title">Can\'t reach the lab server</string>
+    <string name="retry">Try again</string>
+    <string name="change_server">Change server</string>
+    <plurals name="leaving_title">
+        <item quantity="one">%d change made offline hasn\'t reached the lab</item>
+        <item quantity="other">%d changes made offline haven\'t reached the lab</item>
+    </plurals>
+    <string name="leaving_body">%1$s doesn\'t know this phone, so they can\'t go there. They stay on this phone, and go to %2$s if you change back to it.</string>
+    <string name="scan">Scan a cage card</string>
+    <string name="scan_unavailable">The QR scanner needs Google Play services, which this phone doesn\'t have. Your camera app can scan cage cards instead.</string>
+    <string name="scan_other_server">That code is for a different server: %1$s</string>
+    <string name="scan_not_link">That code isn\'t a BioManager link.</string>
+    <string name="downloading">Downloading %1$s…</string>
+    <string name="get_ready">Get ready for the facility</string>
+    <string name="work_offline">Work offline</string>
+    <string name="ready">Ready: this phone has a fresh copy of the lab to work on without a signal.</string>
+    <string name="no_copy">This phone has no copy of the lab yet. Open BioManager once with a signal, signed in, and it keeps one.</string>
+    <string name="setup_local">Start a lab on this phone</string>
+    <string name="setup_local_open">Open this phone\'s lab</string>
+    <string name="setup_local_body">No server? Keep your lab on this phone instead: its cages, mice, fish and vials stay here and are sent nowhere. Export sheets moves it to a computer or server later.</string>
+    <string name="connect_server">Connect to a lab server</string>
+    <string name="share_unavailable">No app on this phone can take these files.</string>
+</resources>

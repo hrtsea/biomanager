@@ -1,0 +1,8 @@
+[2026-12-29 13:15:08,605] WARNING in security: No accounts yet. Create the first admin at /register with setup code a121-bd61-e829 (also saved in C:\Users\steven\AppData\Local\Temp\biomanager-tests-s55wy34y\setup-code).
+1 test classes in 1 processes
+[2026-12-29 13:15:28,116] WARNING in security: No accounts yet. Create the first admin at /register with setup code d22e-86f6-0bdb (also saved in C:\Users\steven\AppData\Local\Temp\biomanager-tests-93d1wi51\setup-code).
+  [1/1] tests.test_chemical_experiments.TheChain: 2 tests, ok (1.4 s)
+----------------------------------------------------------------------
+Ran 2 tests in 20.641s
+
+OK

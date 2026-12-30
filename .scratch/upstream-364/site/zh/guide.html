@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Language" content="zh-CN">
+  <title>用户指南 — BioManager</title>
+  <meta name="description" content="BioManager 的全部功能，以及怎样把实验室搬进来：从第一次打开，到全实验室共用一台服务器。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfdfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1413" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://biomanager.org/zh/guide">
+  <link rel="alternate" hreflang="en" href="https://biomanager.org/guide">
+  <link rel="alternate" hreflang="zh-CN" href="https://biomanager.org/zh/guide">
+  <link rel="alternate" hreflang="x-default" href="https://biomanager.org/guide">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BioManager">
+  <meta property="og:url" content="https://biomanager.org/zh/guide">
+  <meta property="og:title" content="用户指南 — BioManager">
+  <meta property="og:description" content="BioManager 的全部功能，以及怎样把实验室搬进来：从第一次打开，到全实验室共用一台服务器。">
+  <meta property="og:image" content="https://biomanager.org/assets/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/Geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css?v=71f7ef363d">
+</head>
+<body class="docs-page">
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="./"><img src="../assets/icon.svg" alt="" width="28" height="28">BioManager</a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="features.html">功能</a>
+      <a href="server.html">为实验室部署</a>
+      <a href="guide.html" aria-current="page">用户指南</a>
+      <a href="bioanalyst.html">BioAnalyst</a>
+    </nav>
+    <a class="nav-gh" href="https://github.com/gaspolymerase/biomanager" aria-label="BioManager 的 GitHub 仓库"><svg aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#github"/></svg><span>GitHub</span></a>
+    <a class="lang-link" href="../guide.html" hreflang="en" lang="en" data-lang="en">English</a>
+    <a class="btn btn-small btn-primary" href="download.html">下载</a>
+  </div>
+</header>
+
+<div class="wrap docs">
+  <aside class="docs-nav" aria-label="目录">
+    <button type="button" class="docs-search" data-search data-pagefind="../pagefind/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>搜索用户指南</span><kbd>/</kbd>
+    </button>
+    <details class="docs-toc" open>
+      <summary>目录</summary>
+      <ol>
+        <li class="docs-group"><span>入门</span>
+          <ol>
+            <li><a href="guide.html" aria-current="page">指南首页</a></li>
+            <li><a href="guide/what-it-is.html">BioManager 是什么</a></li>
+            <li><a href="guide/coming-from-excel.html">从 Excel 过来</a></li>
+            <li><a href="guide/install.html">安装与设置</a></li>
+            <li><a href="guide/try-it-first.html">先试一遍</a></li>
+            <li><a href="guide/bring-your-lab-in.html">把实验室搬进来</a></li>
+            <li><a href="guide/import-from-excel.html">从 Excel 导入</a></li>
+            <li><a href="guide/home-page.html">首页</a></li>
+          </ol></li>
+        <li class="docs-group"><span>日常操作</span>
+          <ol>
+            <li><a href="guide/sheets.html">在表格里工作</a></li>
+            <li><a href="guide/many-at-once.html">批量操作</a></li>
+            <li><a href="guide/finding-things.html">查找</a></li>
+            <li><a href="guide/undo-and-history.html">撤销与历史</a></li>
+            <li><a href="guide/notifications.html">通知</a></li>
+            <li><a href="guide/keyboard-shortcuts.html">快捷键</a></li>
+          </ol></li>
+        <li class="docs-group"><span>小鼠鼠群</span>
+          <ol>
+            <li><a href="guide/mouse-colony.html">小鼠鼠群</a></li>
+            <li><a href="guide/record-a-litter.html">记录产仔</a></li>
+            <li><a href="guide/genotype-a-litter.html">鉴定一窝的基因型</a></li>
+            <li><a href="guide/wean-a-litter.html">断奶分笼</a></li>
+            <li><a href="guide/print-cage-cards.html">打印笼卡</a></li>
+            <li><a href="guide/phones-and-cage-cards.html">在实验台：手机与笼卡</a></li>
+          </ol></li>
+        <li class="docs-group"><span>鱼、果蝇、植物及其他</span>
+          <ol>
+            <li><a href="guide/zebrafish.html">斑马鱼</a></li>
+            <li><a href="guide/flies-and-worms.html">果蝇和线虫</a></li>
+            <li><a href="guide/plants.html">植物与大田作物</a></li>
+            <li><a href="guide/any-organism.html">其他任意物种</a></li>
+          </ol></li>
+        <li class="docs-group"><span>分子生物学</span>
+          <ol>
+            <li><a href="guide/plasmids.html">质粒、引物与菌种</a></li>
+          </ol></li>
+        <li class="docs-group"><span>样本与采购</span>
+          <ol>
+            <li><a href="guide/samples-and-orders.html">样本、试剂、抗体、病毒</a></li>
+            <li><a href="guide/receive-an-order.html">订单到货入库</a></li>
+          </ol></li>
+        <li class="docs-group"><span>实验与记录本</span>
+          <ol>
+            <li><a href="guide/experiments.html">实验</a></li>
+            <li><a href="guide/notebook.html">实验记录本与工具</a></li>
+            <li><a href="guide/sign-a-notebook-page.html">签名实验记录</a></li>
+          </ol></li>
+        <li class="docs-group"><span>日程安排</span>
+          <ol>
+            <li><a href="guide/calendar.html">日历</a></li>
+            <li><a href="guide/book-equipment.html">预约仪器</a></li>
+          </ol></li>
+        <li class="docs-group"><span>实验室协作</span>
+          <ol>
+            <li><a href="guide/who-can-do-what.html">谁能做什么</a></li>
+            <li><a href="guide/project-groups.html">项目组</a></li>
+            <li><a href="guide/people-and-guests.html">成员与访客</a></li>
+            <li><a href="guide/invite-someone.html">邀请成员</a></li>
+            <li><a href="guide/lab-setup.html">实验室设置</a></li>
+          </ol></li>
+        <li class="docs-group"><span>你的数据</span>
+          <ol>
+            <li><a href="guide/your-data.html">数据与备份</a></li>
+            <li><a href="guide/restore-a-backup.html">从备份恢复</a></li>
+            <li><a href="guide/scripts-and-api.html">脚本与 API</a></li>
+          </ol></li>
+        <li class="docs-group"><span>AI 助手</span>
+          <ol>
+            <li><a href="guide/ai-assistants.html">AI 助手</a></li>
+            <li><a href="guide/ai-panel.html">AI 面板</a></li>
+            <li><a href="guide/connect-an-ai-assistant.html">连接 AI 助手</a></li>
+          </ol></li>
+        <li class="docs-group"><span>帮助</span>
+          <ol>
+            <li><a href="guide/troubleshooting.html">疑难解答</a></li>
+            <li><a href="guide/feedback.html">反馈</a></li>
+          </ol></li>
+      </ol>
+    </details>
+  </aside>
+  <main class="docs-main" data-pagefind-body>
+    <!-- page -->
+    <p class="eyebrow">用户指南</p>
+    <h1>使用 BioManager</h1>
+    <p class="summary">BioManager 的全部功能，以及怎样把实验室搬进来：从第一次打开，到全实验室共用一台服务器。</p>
+    <h2 id="first-day">第一天</h2>
+    <p>按顺序做完这六步。刚开始用，或者之前一直用 Excel？先读<a href="guide/coming-from-excel.html">从 Excel 过来</a>：十分钟，省下好几天。</p>
+    <ol class="path">
+      <li><a href="guide/install.html"><span><b>安装 BioManager</b><small>下载、解压、打开。Mac 上第一次打开：系统设置 → 隐私与安全性 → 仍要打开。</small></span><span class="min">2 分钟</span></a></li>
+      <li><a href="guide/install.html#first-run"><span><b>设置你的实验室</b><small>创建第一个账号（它就是管理员），勾选实验室要管理的内容。</small></span><span class="min">3 分钟</span></a></li>
+      <li><a href="guide/import-from-excel.html"><span><b>从 Excel 搬进来</b><small>导入一张表，保存之前先看预览。</small></span><span class="min">10 分钟</span></a></li>
+      <li><a href="guide/sheets.html"><span><b>在表格里工作</b><small>直接编辑、向下填充、排序和筛选。</small></span><span class="min">5 分钟</span></a></li>
+      <li><a href="guide/finding-things.html"><span><b>查找任何东西</b><small>按 <kbd>⌘</kbd> <kbd>K</kbd> 搜索所有内容。</small></span><span class="min">2 分钟</span></a></li>
+      <li><a href="guide/invite-someone.html"><span><b>邀请实验室成员</b><small>在「设置 → 人员与权限」里审批注册，或给访客发通行码。</small></span><span class="min">5 分钟</span></a></li>
+    </ol>
+    <h2 id="areas">按主题查找</h2>
+    <p>也可以搜索整个指南：按 <kbd>/</kbd> 或 <kbd>⌘</kbd> <kbd>K</kbd>。</p>
+    <div class="areas">
+      <div class="area"><h3>入门</h3><ul><li><a href="guide/what-it-is.html">BioManager 是什么</a></li><li><a href="guide/coming-from-excel.html">从 Excel 过来</a></li><li><a href="guide/install.html">安装与设置</a></li><li><a href="guide/bring-your-lab-in.html">把实验室搬进来</a></li><li><a href="guide/home-page.html">首页</a></li></ul></div>
+      <div class="area"><h3>日常操作</h3><ul><li><a href="guide/sheets.html">在表格里工作</a></li><li><a href="guide/many-at-once.html">批量操作</a></li><li><a href="guide/finding-things.html">查找</a></li><li><a href="guide/undo-and-history.html">撤销与历史</a></li><li><a href="guide/notifications.html">通知</a></li><li><a href="guide/keyboard-shortcuts.html">快捷键</a></li></ul></div>
+      <div class="area"><h3>怎么做</h3><ul><li><a href="guide/record-a-litter.html">记录产仔</a></li><li><a href="guide/genotype-a-litter.html">鉴定一窝的基因型</a></li><li><a href="guide/wean-a-litter.html">断奶分笼</a></li><li><a href="guide/print-cage-cards.html">打印笼卡</a></li><li><a href="guide/import-from-excel.html">从 Excel 导入</a></li><li><a href="guide/receive-an-order.html">订单到货入库</a></li><li><a href="guide/book-equipment.html">预约仪器</a></li><li><a href="guide/sign-a-notebook-page.html">签名实验记录</a></li><li><a href="guide/invite-someone.html">邀请成员</a></li><li><a href="guide/restore-a-backup.html">从备份恢复</a></li></ul></div>
+      <div class="area"><h3>数据库</h3><ul><li><a href="guide/mouse-colony.html">小鼠鼠群</a></li><li><a href="guide/zebrafish.html">斑马鱼</a></li><li><a href="guide/flies-and-worms.html">果蝇和线虫</a></li><li><a href="guide/any-organism.html">其他任意物种</a></li><li><a href="guide/experiments.html">实验</a></li><li><a href="guide/plasmids.html">质粒</a></li><li><a href="guide/samples-and-orders.html">样本、采购、试剂、抗体、病毒</a></li><li><a href="guide/calendar.html">日历</a></li><li><a href="guide/notebook.html">实验记录本与工具</a></li></ul></div>
+      <div class="area"><h3>实验室协作</h3><ul><li><a href="guide/who-can-do-what.html">谁能做什么</a></li><li><a href="guide/project-groups.html">项目组</a></li><li><a href="guide/people-and-guests.html">成员与访客</a></li><li><a href="guide/lab-setup.html">实验室设置</a></li><li><a href="guide/phones-and-cage-cards.html">手机与笼卡</a></li></ul></div>
+      <div class="area"><h3>数据与帮助</h3><ul><li><a href="guide/your-data.html">数据与备份</a></li><li><a href="guide/scripts-and-api.html">脚本、仪器和其他工具</a></li><li><a href="guide/ai-assistants.html">AI 助手</a></li><li><a href="guide/connect-an-ai-assistant.html">连接 AI 助手</a></li><li><a href="guide/troubleshooting.html">故障排除</a></li><li><a href="guide/feedback.html">反馈</a></li></ul></div>
+    </div>
+    <!-- /page -->
+      <nav class="pager" aria-label="上一页 / 下一页"><a class="next" href="guide/what-it-is.html"><small>下一页</small>BioManager 是什么</a></nav>
+      <div class="helpful" data-pagefind-ignore>
+        <span>这一页对你有帮助吗？</span>
+        <button type="button" data-helpful="yes" aria-pressed="false">有</button>
+        <a class="btn btn-small" data-helpful="no" href="https://github.com/gaspolymerase/biomanager/issues/new?title=用户指南：用户指南&amp;body=页面：https://biomanager.org/zh/guide%0A%0A哪里不清楚或缺了什么：" target="_blank" rel="noopener">没有</a>
+      </div>
+  </main>
+  <nav class="docs-rail" aria-label="本页内容">
+      <p>本页内容 · 阅读约 1 分钟</p>
+      <ol>
+        <li class="lvl2"><a href="#first-day">第一天</a></li>
+        <li class="lvl2"><a href="#areas">按主题查找</a></li>
+      </ol>
+    </nav>
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-about">
+        <div class="brand"><img src="../assets/icon.svg" alt="" width="22" height="22">BioManager</div>
+        <p>BioManager 免费开源。如果它帮到了你的实验室，欢迎在 GitHub 上点个星标，让更多实验室找到它；遇到问题或有想法，也欢迎在 GitHub 上提给我们。</p>
+        <div class="footer-btns">
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager"><svg class="star" width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#star"/></svg>在 GitHub 上标星</a>
+          <a class="btn btn-quiet" href="https://github.com/gaspolymerase/biomanager/issues/new/choose"><svg width="16" height="16" aria-hidden="true"><use href="../assets/icons.svg?v=0b14603361#github"/></svg>提交反馈</a>
+        </div>
+      </div>
+      <nav class="footer-cols" aria-label="网站地图">
+        <div>
+          <p class="footer-h">产品</p>
+          <ul>
+            <li><a href="features.html">功能</a></li>
+            <li><a href="download.html">下载</a></li>
+            <li><a href="server.html">为实验室部署</a></li>
+            <li><a href="bioanalyst.html">BioAnalyst</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/releases">所有版本</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">上手</p>
+          <ul>
+            <li><a href="guide.html">用户指南</a></li>
+            <li><a href="guide/try-it-first.html">先试一遍</a></li>
+            <li><a href="guide/coming-from-excel.html">从 Excel 过来</a></li>
+            <li><a href="guide/troubleshooting.html">常见问题排查</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">项目</p>
+          <ul>
+            <li><a href="https://github.com/gaspolymerase/biomanager">GitHub 源代码</a></li>
+            <li><a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 许可证</a></li>
+            <li><a href="privacy.html">隐私</a></li>
+            <li><a href="terms.html">使用条款</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <p class="footer-legal">以 <a href="https://github.com/gaspolymerase/biomanager/blob/master/LICENSE">MITNC-1.0 许可证</a>发布。图标来自 <a href="https://lucide.dev">Lucide</a>（ISC 许可证），实验室用的图标为 BioManager 自绘。文字字体为 <a href="https://vercel.com/font">Geist</a>（SIL 开源字体许可证）。截图和视频中的人员和记录均为虚构。</p>
+  </div>
+</footer>
+<script src="../site.js?v=e2f2c57af9"></script>
+<!-- keep -->
+<script>/* Links to a section of the one-page guide that came before (guide.html#mice) go on to that section's page now. */
+(function(){var m={"what":"what-it-is.html","start":"what-it-is.html","lab-server":"install.html","excel":"coming-from-excel.html","install":"install.html","first-run":"install.html#first-run","move-in":"bring-your-lab-in.html","home":"home-page.html","sheets":"sheets.html","basics":"sheets.html#basics","many":"many-at-once.html","finding":"finding-things.html","history":"undo-and-history.html","notifications":"notifications.html","mice":"mouse-colony.html","fish":"zebrafish.html","flies":"flies-and-worms.html","custom":"any-organism.html","experiments":"experiments.html","plasmids":"plasmids.html","inventory":"samples-and-orders.html","calendar":"calendar.html","notebook":"notebook.html","signing":"notebook.html#signing","utilities":"notebook.html#utilities","lab":"who-can-do-what.html","groups":"project-groups.html","people":"people-and-guests.html","guests":"people-and-guests.html#guests","setup":"lab-setup.html","phones":"phones-and-cage-cards.html","cards":"phones-and-cage-cards.html","label-printers":"phones-and-cage-cards.html#label-printers","data":"your-data.html","copies":"your-data.html#copies","devices":"your-data.html#devices","counts":"your-data.html#counts","api":"scripts-and-api.html","keys":"keyboard-shortcuts.html","trouble":"troubleshooting.html","feedback":"feedback.html"},h=location.hash.slice(1);if(m[h])location.replace('guide/'+m[h])})();</script>
+<!-- /keep -->
+</body>
+</html>

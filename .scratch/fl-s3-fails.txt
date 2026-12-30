@@ -1,0 +1,77 @@
+  [120/803] tests.test_lab_copy.SnapshotTests: 9 tests, FAILED 1 
+  [124/803] tests.test_lab_copy.DesktopTests: 8 tests, FAILED 5 
+  [135/803] tests.test_lab_copy.KeyTests: 8 tests, FAILED 1 
+  [194/803] tests.test_lab_move.ANewServerTakesALab: 0 tests, FAILED 1 
+  [298/803] tests.test_lab_move.TheLabFile: 5 tests, FAILED 3 
+  [30/803] tests.test_telemetry.Heartbeat: 14 tests, FAILED 1 
+  [359/803] tests.test_devices.GiveBackTests: 4 tests, FAILED 1 
+  [366/803] tests.test_lab_key.TheKey: 4 tests, FAILED 1 
+  [386/803] tests.test_lab_copy.MemberCopyTests: 4 tests, FAILED 3 
+  [389/803] tests.test_security.SecretKey: 4 tests, FAILED 1 
+  [4/803] tests.test_server_setup.Wizard: 20 tests, FAILED 3 
+  [451/803] tests.test_desktop_menu.Installing: 3 tests, FAILED 1 
+  [479/803] tests.test_lab_move.BringingBackALabSetAside: 3 tests, FAILED 2 
+  [525/803] tests.test_upgrade.Upgrade: 3 tests, FAILED 1 
+  [533/803] modules.chem.tests.test_chemical_courses.TheUsage: 3 tests, FAILED 1 
+  [563/803] tests.test_access_hardening.FilesSomeoneMayNotOpen: 2 tests, FAILED 1 
+  [601/803] tests.test_desktop_windows.ChineseWindows: 2 tests, FAILED 1 
+  [604/803] tests.test_feedback.Usage: 2 tests, FAILED 1 
+  [640/803] tests.test_lab_move.SavingTheWholeLab: 2 tests, FAILED 2 
+  [643/803] tests.test_security.SetupCode: 2 tests, FAILED 1 
+  [648/803] tests.test_server_updates.DeployFilesTests: 2 tests, FAILED 3 
+  [664/803] modules.chem.tests.test_chemical_experiments.TheChain: 2 tests, FAILED 2 
+  [67/803] tests.test_ai_cli.TheOtherClis: 10 tests, FAILED 1 
+  [670/803] tests.test_upgrade.EmptiedDatabase: 2 tests, FAILED 1 
+  [694/803] tests.test_ai_scenarios.AnOlderLab: 1 tests, FAILED 1 
+  [743/803] tests.test_lab_key.ForTheBackups: 1 tests, FAILED 1 
+  [756/803] tests.test_deploy.ServerBundle: 2 tests, FAILED 1 
+  [799/803] unittest.loader._FailedTest.modules.chem.tests.test_chemlib: 1 tests, FAILED 1 
+  [802/803] tests.test_uploads_access.MembersCopy: 1 tests, FAILED 1 
+  [87/803] tests.test_assistant_packages.AssistantPackages: 9 tests, FAILED 1 
+  [99/803] tests.test_ai_cli.TheCommandLine: 8 tests, FAILED 3 
+ERROR: setUpClass 
+ERROR: tests.test_access_hardening.FilesSomeoneMayNotOpen.test_a_copy_holds_only_files_its_member_may_open
+ERROR: tests.test_ai_cli.TheCommandLine.test_a_real_process_is_read_and_stopped
+ERROR: tests.test_ai_scenarios.AnOlderLab.test_upgraded_to_the_panels_revisions_it_keeps_its_rows_and_the_panel_works
+ERROR: tests.test_feedback.Usage.test_weeks_are_the_labs_own
+ERROR: tests.test_lab_copy.DesktopTests.test_a_copy_arrives_checked_with_its_uploaded_files
+ERROR: tests.test_lab_copy.KeyTests.test_members_need_lab_setup_to_allow_it
+ERROR: tests.test_lab_copy.MemberCopyTests.test_a_member_gets_only_the_files_their_copy_names
+ERROR: tests.test_lab_copy.MemberCopyTests.test_a_member_s_copy_holds_what_they_see
+ERROR: tests.test_lab_copy.MemberCopyTests.test_an_admin_s_copy_is_the_whole_lab
+ERROR: tests.test_lab_copy.SnapshotTests.test_the_snapshot_is_the_whole_database_as_a_sqlite_file
+ERROR: tests.test_lab_move.BringingBackALabSetAside.test_a_lab_set_aside_comes_back_and_the_one_it_replaces_is_kept
+ERROR: tests.test_lab_move.BringingBackALabSetAside.test_the_page_is_the_computers_own_and_can_be_cancelled
+ERROR: tests.test_lab_move.SavingTheWholeLab.test_an_admin_on_a_server_downloads_it
+ERROR: tests.test_lab_move.SavingTheWholeLab.test_on_the_desktop_it_goes_to_downloads
+ERROR: tests.test_lab_move.TheLabFile.test_it_holds_the_lab_but_not_the_machines_own_settings
+ERROR: tests.test_lab_move.TheLabFile.test_it_is_locked_with_the_lab_s_key
+ERROR: tests.test_lab_move.TheLabFile.test_what_is_not_a_lab_file_is_refused_before_anything
+ERROR: tests.test_server_setup.Wizard.test_bringing_records_exports_a_consistent_copy
+ERROR: tests.test_telemetry.Heartbeat.test_counts_without_names
+ERROR: tests.test_upgrade.EmptiedDatabase.test_a_database_from_a_newer_version_is_refused
+ERROR: tests.test_upgrade.Upgrade.test_a_copy_is_taken_before_an_upgrade_and_only_ten_kept
+ERROR: tests.test_uploads_access.MembersCopy.test_a_member_s_copy_keeps_only_what_names_their_files_or_their_records
+ERROR: unittest.loader._FailedTest.modules
+FAIL: modules.chem.tests.test_chemical_courses.TheUsage.test_usage_adds_up_what_the_students_weighed
+FAIL: modules.chem.tests.test_chemical_experiments.TheChain.test_a_demand_is_made_for_what_the_lab_has_none_of
+FAIL: modules.chem.tests.test_chemical_experiments.TheChain.test_stock_check_finds_the_bottle_and_the_controlled_class
+FAIL: tests.test_ai_cli.TheCommandLine.test_a_cli_that_fails_at_once_says_why
+FAIL: tests.test_ai_cli.TheCommandLine.test_claude_code_gets_only_biomanagers_tools_and_the_token_stays_in_a_private_file
+FAIL: tests.test_ai_cli.TheOtherClis.test_their_command_lines_give_only_biomanager_and_no_token_in_them
+FAIL: tests.test_assistant_packages.AssistantPackages.test_the_downloads_hold_what_each_app_takes
+FAIL: tests.test_deploy.ServerBundle.test_the_bundle_runs_the_release_image_and_holds_no_secrets
+FAIL: tests.test_desktop_menu.Installing.test_the_swap_waits_for_this_app_then_keeps_the_old_one
+FAIL: tests.test_desktop_windows.ChineseWindows.test_every_text_file_names_its_encoding
+FAIL: tests.test_devices.GiveBackTests.test_the_master_copy_comes_back_with_what_was_changed_on_the_desktop
+FAIL: tests.test_lab_copy.DesktopTests.test_a_copy_is_due_once_a_day
+FAIL: tests.test_lab_copy.DesktopTests.test_a_damaged_copy_is_thrown_away
+FAIL: tests.test_lab_copy.DesktopTests.test_a_revoked_key_is_explained
+FAIL: tests.test_lab_copy.DesktopTests.test_only_the_newest_copies_are_kept
+FAIL: tests.test_lab_key.ForTheBackups.test_a_folder_it_cant_write_doesnt_stop_the_server
+FAIL: tests.test_lab_key.TheKey.test_the_backup_service_gets_the_files_it_needs
+FAIL: tests.test_security.SecretKey.test_without_one_a_key_is_made_once_and_kept_owner_only
+FAIL: tests.test_security.SetupCode.test_the_code_is_kept_owner_only_and_matches_until_cleared
+FAIL: tests.test_server_setup.Wizard.test_every_target_makes_a_valid_script
+FAIL: tests.test_server_setup.Wizard.test_the_script_hands_sudo_the_password_through_a_helper
+FAIL: tests.test_server_updates.DeployFilesTests.test_the_scripts_parse 

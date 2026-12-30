@@ -1,0 +1,451 @@
+(1 active)	菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方; 菜单:项目		
+(250 / 400 mg) ·	弹窗:设置/数据	js/views/data.js	
+(any library’s	弹窗:帮助与提示	js/modals.js	js/modals.js
+(keep my data)	弹窗:设置/数据	js/gemini.js, js/views/data.js	js/gemini.js, js/views/data.js
+(or	弹窗:帮助与提示		
+(the full product, nine industries)	弹窗:设置/数据	js/views/data.js	js/views/data.js
+(the ✦ icon in the bottom-left menu) answers questions about your data in plain language. It runs on your own API key from a provider.	弹窗:帮助与提示	js/modals.js	js/modals.js
+) lets an AI model read your	弹窗:帮助与提示	js/modals.js	js/modals.js
+) reloads it from the cloud. Otherwise every committed edit uploads on its own.	弹窗:帮助与提示	js/modals.js	js/modals.js
+) to explore what	弹窗:帮助与提示	js/modals.js	js/modals.js, js/views/assembler-designer.js
+), or mail	弹窗:帮助与提示		
++ Add sort column	菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方; 菜单:项目	js/sorting.js	js/sorting.js
+, and record	弹窗:帮助与提示	js/modals.js	
+, batch actuals and 3-level lineage	弹窗:设置/数据	js/views/data.js	js/views/data.js
+, craft	弹窗:帮助与提示	js/modals.js	
+, make	弹窗:帮助与提示	admin/index.html, js/modals.js, js/review.js, js/tour-steps.js, js/pro/index.js, js/views/batch-stock.js	
+, or a test parameter such as	弹窗:帮助与提示	js/modals.js	js/modals.js
+, pull	弹窗:帮助与提示	admin/index.html, js/gemini.js, js/modals.js, js/properties.js, js/pro/index.js, js/views/assembler.js	
+. Press	弹窗:帮助与提示	js/modals.js, js/tour-engine.js, js/tour-steps.js	
+1 year	视图:测试分析	js/inventory-lots.js, js/utils.js, js/views/stability.js	
+10+ characters, with a letter and a number	弹窗:设置/安全	js/pro/index.js	js/pro/index.js, signin/index.html, welcome/index.html
+14 天内耗尽 — click to filter	视图:库存		js/views/inventory-engine.js
+2K Epoxy Floor	弹窗:设置/数据	js/views/data.js, js/views/dataShowcase.js	js/views/data.js, js/views/dataShowcase.js
+30 days	视图:测试分析	admin/i18n-messages.js, js/ai-tools.js, js/backup.js, js/equipment-calibration.js, js/gemini.js, js/instruments.js	
+30 天内到期 — click to filter	视图:库存		js/views/inventory-engine.js
+60 minutes	弹窗:设置/安全	js/gemini.js, js/pro/index.js, team/portal.js	
+8 大类 · SDS/CoA · 法规	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 菜单:仪表板; 视图:仪表板（首页）		
+90 days	视图:测试分析	js/gemini.js, js/inventory.js, js/utils.js, js/pro/merge.js, js/views/data.js, js/views/inventory.js	
+: IFRA limits and EU allergens on an oil and its lotion	弹窗:设置/数据	js/views/data.js	js/views/data.js
+: a 2K epoxy kit, index ladder 90–110, one batch off-ratio	弹窗:设置/数据	js/views/data.js	js/views/data.js
+AI 助手	弹窗:AI 助手; 弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:扫描条形码; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 视图:DOE 矩阵; 视图:仪表板（首页）; 视图:原料; 视图:反馈; 视图:回收站; 视图:对比结果; 视图:工作流; 视图:库存; 视图:批次; 视图:按结果查找; 视图:文档; 视图:样品; 视图:步骤预设; 视图:活动日志; 视图:测试分析; 视图:测试报告; 视图:测试方法; 视图:测试面板; 视图:稳定性与趋势; 视图:设备; 视图:配方; 视图:项目		
+AI 助手与 MCP 令牌	弹窗:设置/安全		
+AI 助手与 MCP 可读取	弹窗:设置/安全		
+AI 助手与 MCP 可读取讨论与申请	弹窗:设置/安全		
+AI 助手在执行操作前会先确认。 密钥保存在此浏览器中直至退出登录，绝不会发送到 Zotlab.cn。	弹窗:AI 助手; 弹窗:AI 助手抽屉; 弹窗:扫描条形码		
+API 密钥	弹窗:AI 助手; 弹窗:AI 助手抽屉; 弹窗:扫描条形码		
+About	视图:库存	index.html, admin/i18n-messages.js, js/gemini.js, js/licenses.js, js/onboarding.js, js/talk.js	
+About Stability & Trends	视图:稳定性与趋势	js/views/stability.js	
+About 库存	视图:库存		
+Account	弹窗:帮助与提示	index.html, admin/i18n-messages.js, admin/index.html, js/backup.js, js/db.js, js/edit-watch.js	
+Accounts	弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据	index.html, admin/index.html, js/pro/index.js, js/views/appearance-screen.js	
+Actions	视图:库存; 视图:步骤预设	admin/index.html, js/db.js, js/gemini.js, js/inventory.js, js/saved-views.js, js/topbar-overflow.js	
+Add	弹窗:设置/安全		
+Add Showcase Demo	弹窗:设置/数据	js/gemini.js, js/views/data.js	
+Added to the staff of Atlas barrier coating	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 菜单:仪表板		
+Added to the staff of Nova hand cream (client B)	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 菜单:仪表板		
+Added to the staff of Sunscreen SPF50 (client A)	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 菜单:仪表板		
+Adds a file's records to this workspace; matching records are reused.	弹窗:设置/数据		js/views/data.js
+Adds the same dataset on top of your existing data instead of replacing it	弹窗:设置/数据	js/views/data.js	
+After 30 days	视图:反馈; 视图:回收站		
+After 365 days	视图:反馈; 视图:回收站		
+After 90 days	视图:反馈; 视图:回收站		
+All dates	视图:测试分析	js/utils.js, js/views/find-results.js, js/views/stability.js, js/views/test-analytics.js	
+Ana Ruiz	视图:活动日志	js/utils.js	
+Analyze 散点图 · 热力图 · 3D · 设计器	视图:DOE 矩阵		
+Analyze 查看、筛选并分析已有运行	视图:DOE 矩阵		
+Apache-2.0	弹窗:设置/关于	js/licenses.js	
+Approvals	弹窗:设置/安全	js/gemini.js, js/utils.js, js/pro/index.js, js/views/spec-change.js	
+Asc	菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方; 菜单:项目		
+Atlas barrier coating	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 菜单:仪表板; 菜单:项目		
+Automatically delete trashed items older than this (owner only)	视图:反馈; 视图:回收站	js/views/trash.js	
+Ava Novak	视图:活动日志		
+BSD-3-Clause	弹窗:设置/关于	js/licenses.js, js/sketcher.js	
+Backups save periodically as you work, and rolling one back is an option in Settings.	弹窗:帮助与提示	js/modals.js	js/modals.js
+Batch	菜单:DOE 矩阵	index.html, js/ai-context.js, js/ai-tools.js, js/charts.js, js/columns.js, js/cost.js	
+Bread + Paint	弹窗:设置/数据	js/db.js, js/views/data.js, js/views/dataDemo.js	
+Brightening Serum	弹窗:设置/数据	js/utils.js, js/views/appearance-screen.js, js/views/data.js, js/views/dataDemo.js, js/views/dataShowcase.js, js/views/formulations.js	
+Bring a physical count in (Stocktake), or take the current view out (CSV, Excel, PDF)	视图:库存	js/views/inventory.js	js/views/inventory.js
+Build	弹窗:帮助与提示	admin/index.html, admin/vendor/supabase-js-2.45.0.js, js/audit-pack.js, js/cell-popovers.js, js/compare-export.js, js/cost.js	
+CAS 号	菜单:原料		
+CSV	视图:DOE 矩阵; 视图:活动日志		
+CSV (.csv)	菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方	js/compare-export.js, js/list-shell.js, js/views/documents-library.js, js/views/ingredients.js	
+Cards	视图:步骤预设	index.html, js/columns.js, js/gemini.js, js/list-shell.js, js/router.js, js/utils.js	
+Change email	弹窗:设置/安全	js/gemini.js, js/team-trial.js, js/pro/index.js	
+Change password	弹窗:设置/安全	js/pro/index.js, team/portal.js	
+Chart.js	弹窗:设置/关于	index.html, js/charts.js, js/licenses.js, js/readings-menu.js, js/utils.js, js/vendor/chartjs-4.4.0/chart.umd.min.js	
+Check now	弹窗:设置/安全	js/gemini.js, js/pro/index.js	
+Citrus Bloom Fragrance	弹窗:设置/数据	js/views/data.js, js/views/dataShowcase.js	
+Clear all	菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方; 菜单:项目	admin/index.html, js/gemini.js, js/sorting.js, js/views/assembler-designer.js, js/views/assembler.js, js/views/audit.js	
+Close	弹窗:Team入口/Close; 弹窗:帮助与提示; 弹窗:扫描条形码; 菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方; 菜单:项目; 视图:反馈	index.html, admin/fl-toast.js, admin/i18n-messages.js, admin/index.html, admin/vendor/supabase-js-2.45.0.js, js/attachments.js	
+Close filters	菜单:项目	js/list-shell.js, js/utils.js, js/views/formulations.js, js/views/ingredients.js, js/views/procedureTemplates.js, js/views/templates.js	
+Close the currently open dialog	弹窗:帮助与提示	js/modals.js	
+Cloud storage	弹窗:设置/数据	js/pro/index.js, js/views/data.js	
+Coatings, Cosmetics, Food, Pharma, Cleaning, Adhesives, Haircare & 2K Epoxy	弹窗:设置/数据		
+Code 128 条形码渲染	弹窗:设置/关于		
+Columns	菜单:原料; 菜单:样品; 菜单:测试报告; 菜单:配方; 视图:配方	admin/index.html, js/ai-tools.js, js/columns.js, js/gemini.js, js/instrument-serial.js, js/list-shell.js	
+Common	菜单:DOE 矩阵	js/attachments.js, js/cost.js, js/instrument-serial.js, js/inventory.js, js/vendor/openchemlib-9.25.0-formlab.js, js/views/assembler-designer.js	
+Composition + ƒx	菜单:DOE 矩阵	js/views/assembler.js	js/views/assembler.js, js/views/dataShowcase.js
+Connect to MCP	弹窗:帮助与提示	js/modals.js, js/pro/index.js, mcp/cloud.js, mcp/index.js	
+Context	弹窗:AI 助手; 弹窗:AI 助手抽屉; 弹窗:扫描条形码	js/ai-context.js, js/ai-tools.js, js/features.js, js/gemini.js, js/quick-calc.js, js/report-engine.js	
+Copyright (c) 1997 - 2016 Actelion Pharmaceuticals Ltd. Gewerbestrasse 16	弹窗:设置/关于	js/licenses.js	
+Copyright (c) 2006-2015, Rational Discovery LLC, Greg Landrum, and Julie Penzotti and others	弹窗:设置/关于	js/licenses.js	js/licenses.js
+Copyright (c) 2009 Kazuhiko Arase	弹窗:设置/关于	js/licenses.js, js/vendor/qrcode-generator.js, kiosk/vendor/qrcode-generator.js	
+Copyright (c) 2012 Niklas von Hertzen	弹窗:设置/关于	js/licenses.js	
+Copyright (c) 2014-2022 Chart.js Contributors	弹窗:设置/关于	js/licenses.js	
+Copyright (c) 2016 Johan Lindell (johan@lindell.me)	弹窗:设置/关于	js/licenses.js	js/licenses.js
+Copyright (c) 2017-2024, Slab; Copyright (c) 2014, Jason Chen; Copyright (c) 2013, salesforce.com	弹窗:设置/关于	js/licenses.js	js/licenses.js
+Copyright (c) 2018+, MarkedJS (https://github.com/markedjs/)	弹窗:设置/关于	js/licenses.js	js/licenses.js
+Copyright (c) 2020 Supabase	弹窗:设置/关于	js/licenses.js	
+Copyright (c) SheetJS LLC	弹窗:设置/关于	js/licenses.js	
+Created Sunscreen SPF50 (client A)	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 菜单:仪表板		
+Custom (manual edit)	菜单:DOE 矩阵	js/views/assembler.js	
+DOE	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）		
+DOE Matrix	视图:DOE 矩阵	index.html, js/cost.js, js/db.js, js/gemini.js, js/list-shell.js, js/readings-menu.js	
+DOE 矩阵	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 菜单:仪表板; 视图:DOE 矩阵; 视图:仪表板（首页）; 视图:原料; 视图:反馈; 视图:回收站; 视图:对比结果; 视图:工作流; 视图:库存; 视图:批次; 视图:按结果查找; 视图:文档; 视图:样品; 视图:步骤预设; 视图:活动日志; 视图:测试分析; 视图:测试报告; 视图:测试方法; 视图:测试面板; 视图:稳定性与趋势; 视图:设备; 视图:配方; 视图:项目	js/report-engine.js	
+DOE 矩阵 组成 × 参数透视	视图:仪表板（首页）		
+Danger zone	弹窗:设置/安全	admin/index.html, js/entity-clipboard.js, js/gemini.js, js/pro/index.js, js/views/data.js	
+Data	弹窗:帮助与提示		
+Delete	菜单:项目	admin/index.html, dbg/index.html, js/attachments.js, js/backups.js, js/db.js, js/doc-blobs.js	
+Delete Now	菜单:项目	js/list-shell.js, js/utils.js	
+Delete account	弹窗:设置/安全	admin/index.html, js/pro/index.js	
+Deletes everything in this workspace first. A restore point is saved.	弹窗:设置/数据	js/views/data.js	
+Deletes your account, data, and subscription. Cannot be undone after 30 day confirmation. Data export recommended.	弹窗:设置/安全	js/pro/index.js	js/pro/index.js
+Demo datasets	弹窗:设置/数据	js/tour-steps.js, js/views/data.js	
+Demos	弹窗:帮助与提示	js/db.js, js/modals.js, privacy/index.html, terms/index.html	
+Desc	菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方; 菜单:项目		
+Discuss this view with the workspace: it is shared first, under a name, so everyone can open what you're talking about	视图:DOE 矩阵; 视图:对比结果; 视图:按结果查找; 视图:测试分析; 视图:稳定性与趋势	js/talk.js	js/talk.js
+Don't show this again	视图:DOE 矩阵; 视图:对比结果; 视图:按结果查找; 视图:稳定性与趋势	js/tour.js	
+Drag to resize	弹窗:AI 助手; 弹窗:AI 助手抽屉; 弹窗:扫描条形码	js/fl-pane.js, js/views/assembler-plots.js, js/views/assembler.js, js/views/batches-compare.js, js/views/dashboard.js, js/views/find-results.js	
+EN	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 视图:DOE 矩阵; 视图:仪表板（首页）; 视图:原料; 视图:反馈; 视图:回收站; 视图:对比结果; 视图:工作流; 视图:库存; 视图:批次; 视图:按结果查找; 视图:文档; 视图:样品; 视图:步骤预设; 视图:活动日志; 视图:测试分析; 视图:测试报告; 视图:测试方法; 视图:测试面板; 视图:稳定性与趋势; 视图:设备; 视图:配方; 视图:项目		
+ERP 价格同步…	菜单:原料		
+Equipment library · composition overrides · audit history	弹窗:设置/数据	js/views/data.js	js/views/data.js
+Esc	弹窗:帮助与提示		
+Everything in this workspace as one JSON file, attachments included.	弹窗:设置/数据		js/views/data.js
+Everything you delete goes to	弹窗:帮助与提示	js/modals.js	
+Excel (.xlsx)	菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方	js/compare-export.js, js/list-shell.js, js/views/ingredients.js	
+Export	弹窗:帮助与提示; 弹窗:设置/数据; 视图:DOE 矩阵	index.html, admin/i18n-messages.js, admin/index.html, js/attachments.js, js/audit-pack.js, js/backup.js	
+Export JSON	弹窗:设置/数据	js/attachments.js, js/backups.js, js/gemini.js, js/utils.js, js/views/data.js, mcp/index.js	
+External	菜单:DOE 矩阵	index.html, admin/index.html, js/charts.js, js/db.js, js/utils.js, js/views/assembler-paste.js	
+FEFO（先到期先出）	弹窗:设置/实验室默认值		
+FIFO（先入库先出）	弹窗:设置/实验室默认值		
+Fast delete a row without confirmation	弹窗:帮助与提示	js/modals.js	
+Filter	菜单:项目; 视图:步骤预设	admin/index.html, admin/vendor/supabase-js-2.45.0.js, js/dropdown.js, js/fragrance.js, js/gemini.js, js/glass-lens.js	
+FormLab (server)	视图:活动日志		
+Formula	菜单:DOE 矩阵; 视图:DOE 矩阵	index.html, admin/free-emails.js, admin/i18n-messages.js, admin/index.html, js/ai-tools.js, js/attachments.js	
+Formulas	菜单:DOE 矩阵; 视图:DOE 矩阵	index.html, admin/free-emails.js, admin/i18n-messages.js, js/charts.js, js/columns.js, js/db.js	
+Fragrance compliance	弹窗:设置/数据	js/features.js, js/fragrance.js, js/gemini.js, js/views/data-stress.js, js/views/data.js, mcp/theoretical.js	
+Free-text or smart query over name / industry / description / steps.	视图:步骤预设	js/views/procedureTemplates.js	
+Generate 设计一批新的运行	视图:DOE 矩阵		
+Guides & resources	弹窗:帮助与提示		
+ID	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 菜单:仪表板; 菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方; 菜单:项目; 视图:仪表板（首页）; 视图:库存; 视图:批次; 视图:测试方法; 视图:测试面板; 视图:设备; 视图:项目		
+IDs only	菜单:DOE 矩阵	js/views/assembler.js	
+INCI	弹窗:设置/实验室默认值		
+IR Tablets	弹窗:设置/数据	js/views/data.js	
+IT 管理员已加入	视图:活动日志		
+If data looks out of sync,	弹窗:帮助与提示	js/modals.js	js/modals.js
+If your cloud or local storage is full,	弹窗:帮助与提示	js/modals.js	js/modals.js
+Import	弹窗:帮助与提示	index.html, admin/free-emails.js, admin/i18n-messages.js, js/backup.js, js/cost.js, js/db.js	
+Import bundle (add)	弹窗:设置/数据	js/entity-clipboard.js, js/gemini.js, js/views/data.js	
+Import bundle (add)…	弹窗:设置/数据	js/gemini.js, js/views/data.js	js/entity-clipboard.js, js/gemini.js, js/views/data.js
+Ingredients 全部	菜单:配方		js/cell-popovers.js, js/columns.js, js/db.js, js/fragrance.js, js/gemini.js, js/inventory.js
+Interior Matte Paint	弹窗:设置/数据	js/views/data.js	
+Inventory lots	弹窗:设置/数据	js/views/data.js, mcp/tools/ingredients.js	
+Invite members	弹窗:帮助与提示	js/modals.js	
+Ivy Tran	视图:活动日志		
+JL	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 视图:DOE 矩阵; 视图:仪表板（首页）; 视图:原料; 视图:反馈; 视图:回收站; 视图:对比结果; 视图:工作流; 视图:库存; 视图:批次; 视图:按结果查找; 视图:文档; 视图:样品; 视图:步骤预设; 视图:活动日志; 视图:测试分析; 视图:测试报告; 视图:测试方法; 视图:测试面板; 视图:稳定性与趋势; 视图:设备; 视图:配方; 视图:项目		
+JLJL	视图:DOE 矩阵; 视图:仪表板（首页）; 视图:原料; 视图:反馈; 视图:回收站; 视图:对比结果; 视图:工作流; 视图:库存; 视图:批次; 视图:按结果查找; 视图:文档; 视图:样品; 视图:步骤预设; 视图:活动日志; 视图:测试分析; 视图:测试报告; 视图:测试方法; 视图:测试面板; 视图:稳定性与趋势; 视图:设备; 视图:配方; 视图:项目		
+JSON	视图:DOE 矩阵		
+JsBarcode	弹窗:设置/关于	index.html, js/barcode.js, js/licenses.js, js/vendor/JsBarcode.code128.min.js, kiosk/vendor/JsBarcode.code128.min.js	
+Jump to the search box	弹窗:帮助与提示	js/modals.js	
+Jun Liu	视图:活动日志	admin/free-emails.js, admin/i18n-messages.js	
+Lab	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）		
+Large	弹窗:设置/数据	admin/index.html, js/analytics.js, js/barcode.js, js/db.js, js/gemini.js, js/tour-steps.js	
+Last…	视图:测试分析	js/utils.js, js/views/find-results.js, js/views/test-analytics.js	
+Leo Park	视图:活动日志		
+Load a demo dataset	弹窗:帮助与提示	js/modals.js	
+Loading storage usage…	弹窗:设置/数据	js/views/data.js	js/views/data.js
+Local storage data is reachable from the	弹窗:帮助与提示	js/modals.js	
+MIT	弹窗:设置/关于		
+MW (g/mol)	菜单:原料	js/columns.js, js/views/ingredients-csv-import.js, js/views/ingredients.js	
+Made with TTLab	弹窗:设置/实验室默认值	js/features.js, js/gemini.js, js/utils.js, js/pro/index.js, js/views/data.js	
+Maria Chen	视图:活动日志	js/views/audit.js, team/portal.js	
+Measurement Types	弹窗:设置/数据	js/views/data.js	
+Members can export	弹窗:设置/安全	js/pro/index.js	
+Metrology	弹窗:设置/数据	js/views/data.js	
+Move down	菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方; 菜单:项目	js/sorting.js	
+Move up	菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方; 菜单:项目	js/sorting.js	
+My Data	弹窗:设置/数据	js/tour-steps.js, js/views/data.js	
+Nested + Actuals	弹窗:设置/数据	js/views/data.js	
+Nested sub-formula	弹窗:设置/数据	js/views/data.js	
+Never	视图:反馈; 视图:回收站	index.html, admin/free-emails.js, admin/index.html, js/analytics.js, js/charts.js, js/db.js	
+New entry in the current window	弹窗:帮助与提示	js/modals.js	
+None	弹窗:设置/安全		
+Nova hand cream (client B)	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 菜单:仪表板; 菜单:项目	js/utils.js	
+Off	弹窗:设置/安全		
+Olu Ade	视图:活动日志	js/review.js	
+On	弹窗:设置/安全		
+One curated account spanning	弹窗:设置/数据	js/views/data.js	
+One device at a time per account — another device on the same account times this one out.	弹窗:帮助与提示	js/modals.js	js/modals.js
+Open the hotkeys menu	弹窗:帮助与提示	js/modals.js	
+Open this workspace’s settings	弹窗:设置/工作区		
+OpenChemLib	弹窗:设置/关于	js/licenses.js, js/sketcher.js, js/structure.js, js/views/ingredients.js	
+Optional	弹窗:设置/安全	js/ai-tools.js, js/db.js, js/inventory.js, js/modals.js, js/talk.js, js/tour-steps.js	
+Options	弹窗:设置/工作区	admin/index.html, js/audit-pack.js, js/combo.js, js/cost.js, js/fragrance.js, js/gemini.js	
+Part 11 controls	弹窗:设置/安全	index.html, js/audit-pack.js, js/gemini.js, js/review.js, js/workflows.js, js/pro/index.js	
+Password	弹窗:设置/安全	admin/email-shell.js, admin/fl-turnstile.js, admin/index.html, admin/vendor/supabase-js-2.45.0.js, js/gemini.js, js/review.js	
+Pop out (float)	弹窗:AI 助手; 弹窗:AI 助手抽屉; 弹窗:扫描条形码	js/fl-pane.js	
+Print a barcode	弹窗:帮助与提示	js/inventory.js, js/modals.js, js/views/batches.js, js/views/equipment.js, js/views/ingredients.js, js/views/samples.js	
+QC time series	弹窗:设置/数据	js/views/data.js, js/views/dataQcSeries.js	
+QR	弹窗:扫描条形码		
+Questions or comments?	弹窗:帮助与提示	js/modals.js	js/modals.js
+Quick range	视图:测试分析	js/utils.js	
+Quill	弹窗:设置/关于	index.html, js/hotkeys.js, js/licenses.js, js/notebook.js, js/utils.js, js/vendor/quill-2.0.2/quill.js	
+RDKit	弹窗:设置/关于	js/licenses.js, js/peptide-compute.js, js/rdkit.js, js/sketcher.js, js/structure.js, js/utils.js	
+Raj Patel	视图:活动日志		
+Reactive chemistry	弹窗:设置/数据	js/gemini.js, js/tour-steps.js, js/views/data.js	
+Real chemistry	弹窗:设置/数据	js/views/data.js	
+Remove	弹窗:设置/安全	index.html, admin/index.html, js/attachments.js, js/backups.js, js/barcode.js, js/cost.js	
+Remove this sort key	菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方; 菜单:项目	js/sorting.js	
+Replace all with Showcase Demo	弹窗:设置/数据	js/gemini.js, js/views/data.js, js/views/dataShowcase.js	
+Reset	菜单:原料; 菜单:样品; 菜单:测试报告; 菜单:配方	admin/i18n-messages.js, admin/index.html, js/attachments.js, js/auth-link.js, js/charts.js, js/columns.js	
+Row actions	菜单:项目; 视图:项目	js/list-shell.js	
+SBX-ATLAS	菜单:项目		
+SBX-NOVA	菜单:项目		
+SBX-SUNSCREEN	菜单:项目		
+SMILES	菜单:原料	js/columns.js, js/peptide-compute.js, js/rdkit.js, js/router.js, js/sketcher.js, js/struct-cache.js	
+Sample	菜单:DOE 矩阵	index.html, js/ai-context.js, js/ai-tools.js, js/attachments.js, js/columns.js, js/cost.js	
+Scan a barcode or enter an ID	弹窗:帮助与提示	js/modals.js	
+Search & filter	视图:步骤预设	js/gemini.js, js/views/batches.js, js/views/documents-library.js, js/views/equipment.js, js/views/formulations.js, js/views/ingredients.js	
+Search and filter help	视图:批次; 视图:步骤预设	js/views/batches.js, js/views/documents-library.js, js/views/equipment.js, js/views/formulations.js, js/views/ingredients.js, js/views/inventory-engine.js	
+See it in the Tour	视图:DOE 矩阵; 视图:对比结果; 视图:按结果查找; 视图:稳定性与趋势	js/tour.js	
+Select all	菜单:项目; 视图:库存; 视图:批次; 视图:步骤预设; 视图:测试方法; 视图:测试面板; 视图:设备; 视图:项目	js/inventory.js, js/utils.js, js/views/assembler.js, js/views/batches.js, js/views/documents-library.js, js/views/formulations-analyze.js	
+Selected	菜单:项目	js/columns.js, js/entity-clipboard.js, js/gemini.js, js/instruments.js, js/sketcher.js, js/utils.js	
+Send feedback to the developer	弹窗:帮助与提示	js/modals.js	
+Settings	弹窗:帮助与提示	index.html, admin/free-emails.js, admin/i18n-messages.js, admin/index.html, js/analytics.js, js/auth-link.js	
+Shampoos	弹窗:设置/数据	js/views/data.js	
+Share as file	弹窗:帮助与提示	js/entity-clipboard.js, js/features.js, js/gemini.js, js/modals.js, js/talk.js, js/views/formulations.js	
+SheetJS (xlsx)	弹窗:设置/关于	js/licenses.js	
+Show devices	弹窗:设置/安全	js/pro/index.js	
+Show filters	视图:步骤预设	js/utils.js, js/views/batches.js, js/views/formulations.js, js/views/ingredients.js, js/views/procedureTemplates.js, js/views/projects.js	
+Show it again	弹窗:帮助与提示	js/modals.js, js/onboarding.js	
+Show only favorited step presets	视图:步骤预设	js/views/procedureTemplates.js	
+Showcase	弹窗:设置/数据	index.html, js/analytics.js, js/db.js, js/gemini.js, js/init.js, js/onboarding.js	
+Sign-in	弹窗:设置/安全	sw.js, admin/index.html, js/gemini.js, js/review.js, js/pro/index.js, js/views/audit.js	
+Single focus	菜单:DOE 矩阵	js/views/assembler.js	
+Sort by	菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方; 菜单:项目	js/gemini.js, js/inventory.js, js/list-shell.js, js/sorting.js, js/views/batch-stock.js, js/views/stability.js	
+Stability series	弹窗:设置/数据	js/views/data.js	
+Storage & backups	弹窗:设置/数据	js/views/data.js	
+Sunscreen SPF50 (client A)	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 菜单:仪表板; 菜单:项目		
+Supabase JS	弹窗:设置/关于	js/licenses.js	
+Surfactant Cleaners	弹窗:设置/数据	js/views/data.js	
+Sync to cloud	弹窗:帮助与提示	js/gemini.js, js/modals.js, js/pro/index.js	
+TT	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）		
+TTLab	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:帮助与提示; 弹窗:扫描条形码; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 菜单:仪表板	404.html, index.html, sw.js, admin/email-shell.js, admin/fl-config.js, admin/free-emails.js	
+TTLab Free	视图:DOE 矩阵; 视图:仪表板（首页）; 视图:原料; 视图:反馈; 视图:回收站; 视图:对比结果; 视图:工作流; 视图:库存; 视图:批次; 视图:按结果查找; 视图:文档; 视图:样品; 视图:步骤预设; 视图:活动日志; 视图:测试分析; 视图:测试报告; 视图:测试方法; 视图:测试面板; 视图:稳定性与趋势; 视图:设备; 视图:配方; 视图:项目	index.html, admin/free-emails.js, admin/i18n-messages.js, admin/index.html, free/index.html, js/backup.js	
+TTLab data	菜单:DOE 矩阵	js/backup.js, js/barcode.js, js/db.js, js/gemini.js, js/pro/index.js, js/views/assembler-paste.js	
+TTLab v1.16.20 (build 47p)	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 视图:DOE 矩阵; 视图:仪表板（首页）; 视图:原料; 视图:反馈; 视图:回收站; 视图:对比结果; 视图:工作流; 视图:库存; 视图:批次; 视图:按结果查找; 视图:文档; 视图:样品; 视图:步骤预设; 视图:活动日志; 视图:测试分析; 视图:测试报告; 视图:测试方法; 视图:测试面板; 视图:稳定性与趋势; 视图:设备; 视图:配方; 视图:项目		
+TTLab 基于以下成果构建。每个库均按其各自的许可证使用，版权与许可声明在此完整转载。	弹窗:设置/关于		
+TTLab 每天在云端为此工作区保存快照，所以意外清空不会造成永久丢失。	弹窗:设置/数据		
+Table	视图:步骤预设	index.html, admin/index.html, admin/vendor/supabase-js-2.45.0.js, js/cell-popovers.js, js/columns.js, js/compare-export.js	
+Team	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）		
+Team 工作区	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 视图:DOE 矩阵; 视图:仪表板（首页）; 视图:原料; 视图:反馈; 视图:回收站; 视图:对比结果; 视图:工作流; 视图:库存; 视图:批次; 视图:按结果查找; 视图:文档; 视图:样品; 视图:步骤预设; 视图:活动日志; 视图:测试分析; 视图:测试报告; 视图:测试方法; 视图:测试面板; 视图:稳定性与趋势; 视图:设备; 视图:配方; 视图:项目	admin/i18n-messages.js	
+Test Reports	弹窗:设置/数据	index.html, js/attachments.js, js/columns.js, js/db.js, js/equipment-calibration.js, js/features.js	
+Tg (°C)	菜单:原料	js/columns.js, js/views/ingredients.js	
+The	弹窗:帮助与提示		
+The Dashboard’s	弹窗:帮助与提示	js/modals.js	
+The search box on every list takes free text	弹窗:帮助与提示	js/modals.js	
+Theoretical parameters	弹窗:设置/数据	js/db.js, js/gemini.js, js/views/assembler.js, js/views/audit.js, js/views/batches-print.js, js/views/data.js	
+This workspace · My Workspace	弹窗:设置/安全		admin/i18n-messages.js, js/db.js, js/pro/index.js, js/views/data.js, js/views/formulations.js
+Tour	弹窗:帮助与提示		
+Trash	弹窗:帮助与提示	index.html, js/attachments.js, js/backups.js, js/clients.js, js/combo.js, js/cost.js	
+Use the resources above,	弹窗:帮助与提示	js/modals.js	js/modals.js
+Vanilla Protein Shake	弹窗:设置/数据	js/tour-steps.js, js/views/appearance-screen.js, js/views/data.js, js/views/dataShowcase.js	
+View mode	视图:步骤预设	js/list-shell.js, js/views/equipment.js, js/views/inventory-engine.js, js/views/parameters.js, js/views/procedureTemplates.js, js/views/templates.js	
+Want the welcome screen back?	弹窗:帮助与提示	js/modals.js	js/modals.js
+Watch	弹窗:帮助与提示	admin/index.html, js/edit-watch.js, js/fl-pane.js, js/gemini.js, js/list-shell.js, js/modals.js	
+Waterborne PSAs	弹窗:设置/数据	js/views/data.js	
+Who can export restricted projects	弹窗:设置/安全	js/pro/index.js	
+Wipe all data	弹窗:帮助与提示	js/modals.js, js/pro/index.js, js/views/data.js	
+Workspaces	弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据	index.html, js/gemini.js, js/modals.js, js/tour-steps.js, js/pro/index.js	
+Workspaces.	弹窗:帮助与提示	js/modals.js	
+XLSX 导出	弹窗:设置/关于		
+You (you)	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 视图:DOE 矩阵; 视图:仪表板（首页）; 视图:原料; 视图:反馈; 视图:回收站; 视图:对比结果; 视图:工作流; 视图:库存; 视图:批次; 视图:按结果查找; 视图:文档; 视图:样品; 视图:步骤预设; 视图:活动日志; 视图:测试分析; 视图:测试报告; 视图:测试方法; 视图:测试面板; 视图:稳定性与趋势; 视图:设备; 视图:配方; 视图:项目		
+You, click to manage people	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 视图:DOE 矩阵; 视图:仪表板（首页）; 视图:原料; 视图:反馈; 视图:回收站; 视图:对比结果; 视图:工作流; 视图:库存; 视图:批次; 视图:按结果查找; 视图:文档; 视图:样品; 视图:步骤预设; 视图:活动日志; 视图:测试分析; 视图:测试报告; 视图:测试方法; 视图:测试面板; 视图:稳定性与趋势; 视图:设备; 视图:配方; 视图:项目		js/pro/index.js
+Your account	弹窗:设置/安全	index.html, admin/i18n-messages.js, js/backup.js, js/mfa-recovery.js, js/pro/index.js, privacy/index.html	
+Zoe Kim	视图:活动日志		
+Zoom the table	视图:DOE 矩阵	js/views/assembler.js	
+Zotlab.cn	弹窗:帮助与提示	admin/email-shell.js, admin/fl-config.js, admin/free-emails.js, admin/i18n-messages.js, admin/index.html, js/backup.js	
+a query —	弹窗:帮助与提示	js/modals.js	
+and the	弹窗:帮助与提示	index.html, sw.js, admin/email-shell.js, admin/fl-turnstile.js, admin/free-emails.js, admin/i18n-messages.js	
+at the top of the sidebar, or in Settings	弹窗:帮助与提示	js/modals.js	js/modals.js
+bar	菜单:项目		
+batches	弹窗:帮助与提示; 弹窗:设置/数据	index.html, js/ai-context.js, js/ai-tools.js, js/attachments.js, js/backup.js, js/barcode.js	
+button runs the analysis straight from the data window you have open.	弹窗:帮助与提示	js/modals.js	
+directly.	弹窗:帮助与提示	index.html, admin/i18n-messages.js, admin/index.html, js/barcode.js, js/columns.js, js/cost.js	
+does with real data.	弹窗:帮助与提示	js/modals.js	
+donut	菜单:项目	js/charts.js, js/views/appearance-screen.js, js/views/appearance.js, js/views/batches-compare.js, js/views/formulations.js, js/views/projects-pivot.js	
+downloads a backup file of this workspace’s data to your local disk.	弹窗:帮助与提示	js/modals.js	
+erases your whole cloud storage and moves it to Trash, saving a backup in case it was accidental.	弹窗:帮助与提示	js/modals.js	js/modals.js
+fits together”	弹窗:帮助与提示	js/modals.js	js/gemini.js, js/modals.js, js/views/dashboard.js
+formulas	弹窗:帮助与提示; 弹窗:设置/数据	index.html, js/ai-context.js, js/ai-tools.js, js/charts.js, js/columns.js, js/cost.js	
+formvix.com	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:帮助与提示; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）	404.html, index.html, admin/email-shell.js, admin/fl-config.js, admin/free-emails.js, admin/i18n-messages.js	
+formvix.com 与 TTLab 的使用情况：访问的页面、访客来源以及网站运行状况。	弹窗:设置/偏好设置		index.html, admin/i18n-messages.js, admin/index.html, js/analytics.js, js/gemini.js, js/router.js
+guided first formula	弹窗:帮助与提示	js/modals.js, js/nudges.js, js/onboarding.js, js/tour.js, js/workflow-strip.js	
+hbar	菜单:项目		
+html2canvas	弹窗:设置/关于	index.html, js/licenses.js, js/readings-menu.js, js/xlsx-export.js, js/vendor/html2canvas-1.4.1/html2canvas.min.js, js/views/assembler-plots.js	
+https://github.com/cheminfo/openchemlib-js	弹窗:设置/关于	js/licenses.js	js/licenses.js
+https://github.com/kazuhikoarase/qrcode-generator	弹窗:设置/关于	js/licenses.js	js/licenses.js
+https://github.com/lindell/JsBarcode	弹窗:设置/关于	js/licenses.js	js/licenses.js
+https://github.com/markedjs/marked	弹窗:设置/关于	js/licenses.js	js/licenses.js
+https://github.com/supabase/supabase-js	弹窗:设置/关于	js/licenses.js	js/licenses.js
+https://html2canvas.hertzen.com/	弹窗:设置/关于	js/licenses.js	js/licenses.js
+https://quilljs.com/	弹窗:设置/关于	js/licenses.js	js/licenses.js
+https://sheetjs.com/	弹窗:设置/关于	js/licenses.js	js/licenses.js
+https://www.chartjs.org/	弹窗:设置/关于	js/licenses.js	js/licenses.js
+https://www.rdkit.org/	弹窗:设置/关于	js/licenses.js	js/licenses.js
+in Code128 or QR for any entry, to reach it with a scanner. Bring up the scan box with	弹窗:帮助与提示	js/modals.js	js/modals.js
+in action.	弹窗:帮助与提示	js/modals.js, js/pro/index.js	
+in the search bar to learn more.	弹窗:帮助与提示	js/modals.js	
+ingredients	弹窗:帮助与提示; 弹窗:设置/数据	index.html, admin/free-emails.js, admin/i18n-messages.js, js/ai-context.js, js/ai-tools.js, js/attachments.js	
+inventory lots	弹窗:设置/数据	js/db.js, js/gemini.js, js/views/data.js, mcp/tools/ingredients.js	
+is a map to every section of the process.	弹窗:帮助与提示	js/modals.js	
+key	弹窗:AI 助手; 弹窗:AI 助手抽屉; 弹窗:扫描条形码		
+line	菜单:项目		
+marked	弹窗:设置/关于	admin/index.html, js/analytics.js, js/clients.js, js/columns.js, js/cost.js, js/db.js	
+menu) downloads the selected record(s) to your local disk.	弹窗:帮助与提示	js/modals.js	
+name@example.com	视图:反馈	admin/index.html, js/pro/index.js, js/views/feedback.js	
+or	弹窗:帮助与提示		
+pH >= 3	弹窗:帮助与提示		
+pie	菜单:项目		
+projects	弹窗:设置/数据	index.html, admin/fl-toast.js, admin/fl-turnstile.js, admin/free-emails.js, admin/i18n-messages.js, js/ai-context.js	
+qrcode-generator	弹窗:设置/关于	index.html, js/barcode.js, js/licenses.js	
+refuses further writes and edits (	弹窗:帮助与提示	js/modals.js	
+replaces the data in place from a restore file, and downloads an automatic backup first.	弹窗:帮助与提示	js/modals.js	js/modals.js
+samples	弹窗:帮助与提示; 弹窗:设置/数据	index.html, js/ai-context.js, js/ai-tools.js, js/analytics.js, js/attachments.js, js/backup.js	
+send feedback	弹窗:帮助与提示	js/modals.js, js/views/feedback.js	
+short demos	弹窗:帮助与提示	js/modals.js, js/onboarding.js	
+status == ‘Approved’ AND cost < 5	弹窗:帮助与提示		js/modals.js
+support@	弹窗:帮助与提示	admin/email-shell.js, admin/fl-config.js, admin/i18n-messages.js, admin/index.html, js/backup.js, js/fl-config.js	
+synctest-sandbox+team-ana@example.com	视图:活动日志		
+synctest-sandbox+team-auditor@example.com	视图:活动日志		
+synctest-sandbox+team-author@example.com	视图:活动日志	js/notebook.js	js/notebook.js
+synctest-sandbox+team-it@example.com	视图:活动日志		
+synctest-sandbox+team-leo@example.com	视图:活动日志		js/inventory.js
+synctest-sandbox+team-maria@example.com	视图:活动日志		
+synctest-sandbox+team-olu@example.com	视图:活动日志		
+synctest-sandbox+team-owner@example.com	弹窗:设置/安全; 视图:活动日志		
+synctest-sandbox+team-raj@example.com	视图:活动日志		
+synctest-sandbox+team-technician@example.com	视图:活动日志		
+synctest-sandbox+team-viewer@example.com	视图:活动日志		
+synctest-sandbox+team-zoe@example.com	视图:活动日志		
+test reports	弹窗:帮助与提示; 弹窗:设置/数据	js/ai-context.js, js/ai-tools.js, js/columns.js, js/db.js, js/features.js, js/gemini.js	
+to collaborate in your workspace — as read-only, or read & write.	弹窗:帮助与提示		js/modals.js
+to see	弹窗:帮助与提示	index.html, admin/i18n-messages.js, admin/index.html, dbg/index.html, js/cost.js, js/db.js	
+v1.16.20 (build 47p)	弹窗:设置/关于	index.html	
+walk the whole loop.	弹窗:帮助与提示	js/modals.js	
+with COA / SDS / PDS documents	弹窗:设置/数据	js/views/data.js	
+with cross-references and pinned chips	弹窗:设置/数据	js/views/data.js	
+with out-of-spec points	弹窗:设置/数据	js/views/data.js	
+workspace button	弹窗:帮助与提示	js/modals.js	
+workspace. Treat the token like a password.	弹窗:帮助与提示	js/modals.js	
+© Zotlab.cn	弹窗:设置/关于	js/modals.js	
+· since 2026年12月21日	弹窗:设置/安全		
+ƒx (theoretical) only	菜单:DOE 矩阵	js/views/assembler.js	js/views/assembler.js
+— CAS, density, GHS safety and regulatory status	弹窗:设置/数据	js/views/data.js	js/views/data.js
+— all in	弹窗:帮助与提示	js/modals.js	
+— built to show off every major capability at once.	弹窗:设置/数据	js/views/data.js	js/views/data.js
+— in the sidebar nav.	弹窗:帮助与提示	js/modals.js	js/modals.js
+“How	弹窗:帮助与提示		
+⇧ + click	弹窗:帮助与提示	js/modals.js	
+★ Showcase Demo	弹窗:设置/数据	js/views/data.js	js/gemini.js, js/views/data.js, js/views/dataShowcase.js
+✦ AI assistant	弹窗:帮助与提示	js/modals.js	index.html, js/ai-tools.js, js/doc-extract.js, js/features.js, js/fl-pane.js, js/gemini.js
+✦ Ask AI	弹窗:帮助与提示	js/ai-context.js, js/gemini.js, js/list-shell.js, js/modals.js, js/views/assembler-doegen.js, js/views/assembler.js	
+从 CDN 加载	弹窗:设置/关于		
+从 CSV / TSV 表格批量导入原料，自动映射列并在提交前提供试运行预览。	菜单:原料		
+从 CSV 文件批量更新原料价格：粘贴或上传，自动识别分隔符、欧式小数、前置说明行与列名。	菜单:原料		
+从已配置的 ERP JSON 源拉取原料价格（在对话框中配置 URL）。	菜单:原料		
+从精选清单导入常见原料。Pro：起始套装与 ✦ 建议会为你的产品挑选它们。	视图:原料		
+会用备份文件替换在此工作区中的全部内容, for everyone in it。	弹窗:设置/数据		js/db.js, js/views/data.js
+低库存 — click to filter	视图:库存		js/views/inventory-engine.js
+使用了哪些 TTLab 功能以及使用进度。你的实验室数据仅对你可见。	弹窗:设置/偏好设置		
+例如：SAMP-001	弹窗:扫描条形码		
+全部事项，包括在探索（DOE）运行中暂缓的提醒	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 菜单:仪表板; 视图:仪表板（首页）		
+共享参数 / SOP 定义	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 菜单:仪表板; 视图:仪表板（首页）		
+共享给 11 people · 你拥有所有权	弹窗:设置/工作区		
+分组依据：Class	视图:原料		
+分组依据：Function	视图:原料		
+分组依据：Grade	视图:原料		
+分组依据：Physical State	视图:原料		js/views/ingredients-csv-import.js, js/views/ingredients-form.js, js/views/ingredients.js
+分组依据：Supplier	视图:原料		
+列顺序： Fewest items first	视图:原料; 视图:样品; 视图:测试报告		js/list-shell.js
+列顺序： Follow item sort	视图:原料; 视图:样品; 视图:测试报告		js/list-shell.js
+列顺序： Most items first	视图:原料; 视图:样品; 视图:测试报告		js/list-shell.js
+原料 8 大类 · SDS/CoA · 法规	视图:仪表板（首页）		
+在 Team 管理后台更改 ↗	弹窗:设置/安全		
+在保存的图表图像和打印件的角落显示一个小小的“Made with TTLab”。	弹窗:设置/实验室默认值		js/features.js, js/gemini.js, js/utils.js, js/pro/index.js, js/views/data.js
+实验室: All	视图:测试分析		
+导入 JSON	弹窗:设置/数据		
+导入价格（CSV）…	菜单:原料		
+导入原料（CSV）…	菜单:原料		
+导入数据（表格、价格、ERP 源）或导出当前视图（CSV、Excel、PDF）	视图:原料		
+导出为 Excel (.xlsx)：Pro · 应用当前筛选、排序与可见列	菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方		js/compare-export.js, js/list-shell.js, js/views/ingredients.js
+导出件上的 TTLab 标记	弹窗:设置/实验室默认值		
+将当前可见数据导出为 CSV（应用当前筛选、排序与可见列）	菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方		
+将筛选后的活动导出为 CSV（当前筛选条件）	视图:活动日志		
+尚未设置 API 密钥。请点击	弹窗:AI 助手; 弹窗:AI 助手抽屉; 弹窗:扫描条形码		
+已冻结 — click to filter	视图:库存		js/views/inventory-engine.js
+已跟踪 — click to filter	视图:库存		js/views/inventory-engine.js
+已过期 — click to filter	视图:库存		js/views/inventory-engine.js
+已邀请 IT 管理员	视图:活动日志		
+成员可在此使用 AI	弹窗:设置/安全		
+我是 TTLab 新手——应该先设置什么？	弹窗:AI 助手; 弹窗:AI 助手抽屉; 弹窗:扫描条形码		
+打印 / PDF…	菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方		
+打印 / 另存为 PDF，按当前视图（表格、卡片或分组）输出	菜单:原料; 菜单:库存; 菜单:批次; 菜单:样品; 菜单:步骤预设; 菜单:测试报告; 菜单:测试方法; 菜单:测试面板; 菜单:设备; 菜单:配方		
+打印 PDF	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:帮助与提示; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 视图:仪表板（首页）		
+执行人: All	视图:测试分析		
+扫描条形码或输入 UID 以查找记录。	弹窗:扫描条形码		
+按你的时间 7:00（Asia/Shanghai）发送，仅在有待你审核或退回给你的内容时发送。	弹窗:设置/偏好设置		admin/index.html
+按名称 / CAS / 供应商 / 危害 / 批号自由文本搜索，或使用智能查询。	视图:原料		
+按实盘数量核对在库数量（粘贴或 CSV）	菜单:库存		
+按类别浏览示例测试方法（黏度、光泽、pH、硬度、DSC Tg 等）。导入后可编辑。	视图:测试方法		
+搜索与 AI 助手	弹窗:帮助与提示		
+搜索或输入查询：status == Completed AND Viscosity > 100。检测结果为字段，并有 _mean / _min / _max / _n。	视图:批次		js/views/batches.js, js/views/samples.js
+搜索，或输入查询式：status == Active AND priority == High。字段：name、status、phase、lead、client、dates、自定义字段。	菜单:项目; 视图:项目		js/views/projects.js
+搜索，或输入查询条件：status == Active AND cost < 5。字段：name、uid、status、type、cost、测试结果。	视图:配方		js/views/formulations.js
+搜索，或输入查询条件：status == Completed AND Viscosity > 100。检测结果为字段，另有 _mean / _min / _max / _n。	视图:样品		js/views/batches.js, js/views/samples.js
+搜索，或输入查询：Viscosity > 100 AND lab == QC。字段：reportName、performedBy、lab、sampleUid、batchUid。	视图:测试报告		
+文档查看器中的 Markdown 渲染	弹窗:设置/关于		
+新建批次>+<span class=	视图:批次		
+显示最近记录。点击 "Load older" 或导出 CSV 查看完整历史。	视图:活动日志		
+暂无formulas。	视图:配方		
+暂无ingredients。	视图:原料		
+暂无samples。	视图:样品		
+暂无符合条件的formulations	视图:稳定性与趋势		index.html, js/ai-context.js, js/ai-tools.js, js/analytics.js, js/attachments.js, js/backup.js
+未跟踪 — click to filter	视图:库存		js/views/inventory-engine.js
+标签页附加 SDS / PDS / CoA / 其他 PDF，为检测结果或记录本条目附加文件，或使用任意记录的	视图:文档		js/doc-blobs.js, js/gemini.js, js/views/documents-library.js, mcp/tools/documents.js
+根据你对 TTLab 的使用情况发送邮件。开启“性能”后，你在 formvix.com 的访问也会关联到你的账号。	弹窗:设置/偏好设置		index.html, admin/i18n-messages.js, admin/index.html, js/analytics.js, js/gemini.js, js/router.js
+根据成分自动判断：食品显示营养成分表，化妆品显示 INCI	弹窗:设置/实验室默认值		
+欢迎使用 TTLab! 我可以引导你完成初始设置、解释各项功能，并随着数据增长回答关于你的数据的问题。	弹窗:AI 助手; 弹窗:AI 助手抽屉; 弹窗:扫描条形码		
+每个问题携带多少工作区数据。Tools：助手只查找所需内容（提示词最小）。Focused 与 Full 正在弃用。	弹窗:AI 助手; 弹窗:AI 助手抽屉; 弹窗:扫描条形码		
+测试方法 共享参数 / SOP 定义	视图:仪表板（首页）		
+测试面板: All	视图:测试分析		
+涂料、化妆品、聚合物、制药、食品等示例测试面板。用于 QA 前请先核验。	视图:测试面板		
+添加 Gemini 密钥。	弹窗:AI 助手; 弹窗:AI 助手抽屉; 弹窗:扫描条形码		
+登录 TTLab 账户（云同步）。你的本地实验室数据保留在此设备上。	弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单		
+结构绘制与化学功能（结构编辑器）。修改版构建 — TTLab 对 JS 层打补丁以添加平移、缩放和透明画布；参见 vendor-src/openchemlib。	弹窗:设置/关于		js/licenses.js, js/sketcher.js
+至少需要一份有 2 次以上检测的formulation才能建立稳定性视图。请先记录几次检测。	视图:稳定性与趋势		
+设置 API 密钥	弹窗:AI 助手; 弹窗:AI 助手抽屉; 弹窗:扫描条形码		
+询问 AI	视图:对比结果; 视图:按结果查找		
+账户（TTLab Free）	弹窗:AI 助手抽屉; 弹窗:Team入口/Close; 弹窗:设置/偏好设置; 弹窗:设置/关于; 弹窗:设置/安全; 弹窗:设置/实验室默认值; 弹窗:设置/工作区; 弹窗:设置/数据; 弹窗:账户弹出菜单; 弹窗:顶栏与仪表板（回滚顶部）; 视图:DOE 矩阵; 视图:仪表板（首页）; 视图:原料; 视图:反馈; 视图:回收站; 视图:对比结果; 视图:工作流; 视图:库存; 视图:批次; 视图:按结果查找; 视图:文档; 视图:样品; 视图:步骤预设; 视图:活动日志; 视图:测试分析; 视图:测试报告; 视图:测试方法; 视图:测试面板; 视图:稳定性与趋势; 视图:设备; 视图:配方; 视图:项目		
+还没有批次。点击 "+ Batch" 开始。	视图:批次		
+还没有步骤预设。点击 "+ Preset" 创建，或点击 "Examples" 导入精选预设。	视图:步骤预设		
+还没有测试方法。点击 "+ Method"——或点击 "Examples" 导入精选预设——或在测试面板上保存参数后它会自动出现在这里。	视图:测试方法		
+还没有设备。点击 "+ Equipment"——或点击 "Examples" 导入精选预设——或在测试面板 / 步骤预设上添加仪器后它会自动出现在这里。	视图:设备		
+还没有配方。请添加一个，或用上方的 Generate 设计运行。	视图:DOE 矩阵		
+还没有面板。点击 "+ Panel" 创建一个。	视图:测试面板		
+配方: All	视图:测试分析		
+随 TTLab 打包	弹窗:设置/关于		
+项目: All	视图:测试分析		
+：在每次替换或清除之前，TTLab 都会保存一份快照，可通过蓝色	弹窗:设置/数据		
+：将在此工作区中的所有内容导出为一份 JSON 副本，并内嵌所有附件。	弹窗:设置/数据		

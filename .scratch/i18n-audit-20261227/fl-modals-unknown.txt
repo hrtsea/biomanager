@@ -1,0 +1,76 @@
+Build | modal/text | 弹窗/帮助与提示
+, craft | modal/text | 弹窗/帮助与提示
+, make | modal/text | 弹窗/帮助与提示
+, pull | modal/text | 弹窗/帮助与提示
+, and record | modal/text | 弹窗/帮助与提示
+— all in | modal/text | 弹窗/帮助与提示
+Load a demo dataset | modal/text | 弹窗/帮助与提示
+) to explore what | modal/text | 弹窗/帮助与提示
+does with real data. | modal/text | 弹窗/帮助与提示
+short demos | modal/text | 弹窗/帮助与提示
+to see | modal/text | 弹窗/帮助与提示
+in action. | modal/text | 弹窗/帮助与提示
+The Dashboard’s | modal/text | 弹窗/帮助与提示
+“How | modal/text | 弹窗/帮助与提示
+fits together” | modal/text | 弹窗/帮助与提示
+is a map to every section of the process. | modal/text | 弹窗/帮助与提示
+and the | modal/text | 弹窗/帮助与提示
+walk the whole loop. | modal/text | 弹窗/帮助与提示
+Want the welcome screen back? | modal/text | 弹窗/帮助与提示
+Show it again | modal/text | 弹窗/帮助与提示
+The search box on every list takes free text | modal/text | 弹窗/帮助与提示
+a query — | modal/text | 弹窗/帮助与提示
+status == ‘Approved’ AND cost < 5 | modal/text | 弹窗/帮助与提示
+, or a test parameter such as | modal/text | 弹窗/帮助与提示
+pH >= 3 | modal/text | 弹窗/帮助与提示
+. Press | modal/text | 弹窗/帮助与提示
+in the search bar to learn more. | modal/text | 弹窗/帮助与提示
+✦ AI assistant | modal/text | 弹窗/帮助与提示
+(the ✦ icon in the bottom-left menu) answers questions about your data in plain language. It runs on your own API key from a provider. | modal/text | 弹窗/帮助与提示
+button runs the analysis straight from the data window you have open. | modal/text | 弹窗/帮助与提示
+downloads a backup file of this workspace’s data to your local disk. | modal/text | 弹窗/帮助与提示
+replaces the data in place from a restore file, and downloads an automatic backup first. | modal/text | 弹窗/帮助与提示
+(any library’s | modal/text | 弹窗/帮助与提示
+menu) downloads the selected record(s) to your local disk. | modal/text | 弹窗/帮助与提示
+clears this device, saving a backup in case it was accidental. | modal/text | 弹窗/帮助与提示
+Backups save periodically as you work, and rolling one back is an option in Settings. | modal/text | 弹窗/帮助与提示
+Everything you delete goes to | modal/text | 弹窗/帮助与提示
+— in the sidebar nav. | modal/text | 弹窗/帮助与提示
+you can | modal/text | 弹窗/帮助与提示
+invite members | modal/text | 弹窗/帮助与提示
+to collaborate in your workspace, as read-only or read & write. | modal/text | 弹窗/帮助与提示
+If data looks out of sync, | modal/text | 弹窗/帮助与提示
+) reloads it from the cloud. Otherwise every committed edit uploads on its own. | modal/text | 弹窗/帮助与提示
+Local storage data is reachable from the | modal/text | 弹窗/帮助与提示
+workspace button | modal/text | 弹窗/帮助与提示
+at the top of the sidebar, or in Settings | modal/text | 弹窗/帮助与提示
+Workspaces. | modal/text | 弹窗/帮助与提示
+If your cloud or local storage is full, | modal/text | 弹窗/帮助与提示
+refuses further writes and edits ( | modal/text | 弹窗/帮助与提示
+One device at a time per account — another device on the same account times this one out. | modal/text | 弹窗/帮助与提示
+) lets an AI model read your | modal/text | 弹窗/帮助与提示
+workspace. Treat the token like a password. | modal/text | 弹窗/帮助与提示
+Print a barcode | modal/text | 弹窗/帮助与提示
+in Code128 or QR for any entry, to reach it with a scanner. Bring up the scan box with | modal/text | 弹窗/帮助与提示
+keeps everything on this device. | modal/text | 弹窗/帮助与提示
+adds cloud sync and multi-device access, a shared workspace, inventory with lot tracking, a rolling backup history, AI inside your workflows, and MCP access. | modal/text | 弹窗/帮助与提示
+Upgrade from the account menu | modal/text | 弹窗/帮助与提示
+To bring Free data into Pro: | modal/text | 弹窗/帮助与提示
+here, then | modal/text | 弹窗/帮助与提示
+after signing in. | modal/text | 弹窗/帮助与提示
+New entry in the current window | modal/text | 弹窗/帮助与提示
+Jump to the search box | modal/text | 弹窗/帮助与提示
+Scan a barcode or enter an ID | modal/text | 弹窗/帮助与提示
+Send feedback to the developer | modal/text | 弹窗/帮助与提示
+Close the currently open dialog | modal/text | 弹窗/帮助与提示
+Open the hotkeys menu | modal/text | 弹窗/帮助与提示
+Fast delete a row without confirmation | modal/text | 弹窗/帮助与提示
+Questions or comments? | modal/text | 弹窗/帮助与提示
+Use the resources above, | modal/text | 弹窗/帮助与提示
+(or | modal/text | 弹窗/帮助与提示
+), or mail | modal/text | 弹窗/帮助与提示
+support@ | modal/text | 弹窗/帮助与提示
+directly. | modal/text | 弹窗/帮助与提示
+Guides & resources | modal/text | 弹窗/帮助与提示
+title=Close | modal/attr | 弹窗/帮助与提示,弹窗/扫描条形码
+aria-label=Close | modal/attr | 弹窗/帮助与提示,弹窗/扫描条形码
