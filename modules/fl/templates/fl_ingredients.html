@@ -13,6 +13,7 @@
 {% endblock %}
 
 {% block content %}
+  <div id="fl-ingredients-filters" class="mb-4"></div>
   <div id="fl-ingredients-root" class="space-y-4"></div>
   <script type="application/json" id="fl-ingredients-data">{{ ingredients|tojson }}</script>
   <script src="{{ url_for('fl.static', filename='ingredient-classes.js') }}"></script>

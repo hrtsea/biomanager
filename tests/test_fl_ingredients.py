@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -43,7 +44,29 @@ class TheIngredientUiModule(AppTestCase):
         with app.test_request_context("/fl/ingredients"), i18n.using("zh"):
             self.assertEqual(i18n.js_catalog().get("Unassigned"), "未分配")
 
-    def test_an_anonymous_visitor_is_sent_to_sign_in(self):
+    def test_filter_chips_and_class_panels_cover_the_port(self):
+        body = self.m.get("/fl/ingredients").get_data(as_text=True)
+        self.assertIn('id="fl-ingredients-filters"', body)
+        self.assertNotIn("onclick=", body)
+
+        ui = (ROOT / "modules/fl/frontend/ingredients-ui.js").read_text(encoding="utf-8")
+        canonical = {v.strip() for v in re.search(r"ING_CLASS_VALUES = \[(.*?)\];", ui, re.S)
+                     .group(1).replace("'", "").split(",") if v.strip()}
+        from modules.fl.routes import DEMO_INGREDIENTS
+        self.assertEqual({i["ing_class"] for i in DEMO_INGREDIENTS}, canonical)
+
+        fl = json.loads((ROOT / "modules/fl/translations/zh/js-fl.json").read_text(encoding="utf-8"))
+        app_zh: dict[str, str] = {}
+        for path in sorted((ROOT / "app/translations/zh").glob("*.json")):
+            app_zh.update(json.loads(path.read_text(encoding="utf-8")))
+        words = set(app_zh) | set(fl)
+        literals = set(re.findall(r"\btr\('([^']+)'\)", ui))
+        literals.update(re.findall(r"_\('([^']+)'\)",
+                                   (ROOT / "modules/fl/templates/fl_ingredients.html").read_text(encoding="utf-8")))
+        self.assertTrue(literals)
+        self.assertEqual(sorted(literals - words), [], "untranslated English literals")
+
+
         r = app.test_client().get("/fl/ingredients")
         self.assertEqual(r.status_code, 302)
         self.assertIn("/login", r.headers["Location"])

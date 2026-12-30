@@ -17,14 +17,15 @@ const ui = require(path.join(root, 'modules/fl/frontend/ingredients-ui.js'));
 
 const INGREDIENTS = [
   { id: 1, name: 'Glycerin', cas: '56-81-5', ing_class: 'small-molecule',
-    grade: 'USP', function: 'Humectant', supplier: 'Acme', pictograms: ['GHS07'],
-    allergens: [], extra: { smiles: 'OCC(O)CO' } },
+    grade: 'USP', function: 'Humectant|Solvent', supplier: 'Acme', pictograms: ['GHS07'],
+    allergens: [], used_in_formulas: true, extra: { smiles: 'OCC(O)CO' } },
   { id: 2, name: 'Aloe <extract>', cas: '', ing_class: 'extract',
     grade: 'Cosmetic', function: 'Soothing', supplier: 'Botanica', pictograms: [],
-    allergens: ['fragrance'], extra: { source_type: 'leaf', botanical_name: 'Aloe barbadensis' } },
+    allergens: ['fragrance'], used_in_formulas: true,
+    extra: { source_type: 'leaf', botanical_name: 'Aloe barbadensis' } },
   { id: 3, name: 'Iron oxide red', cas: '1309-37-1', ing_class: 'pigment',
     grade: 'CI 77491', function: 'Colorant', supplier: 'Pigment Co', pictograms: [],
-    allergens: [], extra: { hex: '#b91c1c', ci: '77491' } },
+    allergens: [], used_in_formulas: false, extra: { hex: '#b91c1c', ci: '77491' } },
 ];
 
 // Nine canonical classes from formlab/js/views/ingredients.js:7.
@@ -54,7 +55,46 @@ assert.ok(grouped.includes('3'), 'the group count is shown');
 const table = ui.renderIngredients(INGREDIENTS, { view: 'table' });
 assert.equal((table.match(/<tr/g) || []).length, 4);
 
-// The two pilot class panels, and nothing for an unimplemented class.
-assert.ok(ui.classPanelHtml('extract', INGREDIENTS[1]).includes('Aloe barbadensis'));
+// Every class panel follows formlab's _ING_CLASS_RELEVANT_ROWS mapping.
+assert.equal([...ui.ING_CLASS_RELEVANT_ROWS.polymer].join(','), 'smiles,polymer');
+assert.equal([...ui.ING_CLASS_RELEVANT_ROWS['']].join(','), 'smiles');
 assert.ok(ui.classPanelHtml('small-molecule', INGREDIENTS[0]).includes('OCC(O)CO'));
-assert.equal(ui.classPanelHtml('polymer', INGREDIENTS[0]), '');
+assert.ok(ui.classPanelHtml('extract', INGREDIENTS[1]).includes('Aloe barbadensis'));
+assert.ok(ui.classPanelHtml('polymer', { extra: { mn: 400, backbone: 'Polyethylene' } })
+  .includes('Polyethylene'));
+assert.ok(ui.classPanelHtml('surfactant', { extra: { hlb: 15.0 } }).includes('15'));
+assert.ok(ui.classPanelHtml('pigment', { extra: { color_index: 'PR 101' } }).includes('PR 101'));
+assert.ok(ui.classPanelHtml('fragrance', { extra: { olfactive_family: 'Floral' } }).includes('Floral'));
+assert.ok(ui.classPanelHtml('sequence', { extra: { purity: 95.0, salt_form: 'TFA' } }).includes('TFA'));
+assert.ok(ui.classPanelHtml('mixture', { extra: { components: [{ name: 'Water', pct: 30 }] } })
+  .includes('Water'));
+assert.ok(ui.classPanelHtml('packaging', { extra: { kind: 'Container' } }).includes('Container'));
+assert.equal(ui.classPanelHtml('unknown-class', {}), '');
+
+// Filter chips: no inline handlers, canonical class enum and tri-states.
+const chips = ui.filterChipsHtml(INGREDIENTS);
+assert.ok(!chips.includes('onclick='), 'chips use data-on-click, not inline handlers');
+assert.ok(chips.includes('data-on-click="flFilter"'));
+assert.ok(chips.includes('data-on-click="flClearFilters"'));
+assert.ok(chips.includes('data-field="class" data-val="packaging"'));
+assert.ok(chips.includes('data-field="used" data-val="unused"'));
+assert.ok(!chips.includes('data-field="hasSequence"'), 'hidden when no record has a sequence');
+assert.ok(ui.filterChipsHtml(INGREDIENTS, { ...ui.emptyFilters(), class: ['pigment'] })
+  .includes('aria-pressed="true"'), 'active chip state is reflected');
+
+// Filtering matches formlab: OR inside a group, AND across groups,
+// pipe-separated function values, and tri-state used/sequence/taxon.
+const library = [
+  ...INGREDIENTS,
+  { id: 4, name: 'PEG-400', ing_class: 'polymer', grade: 'Technical',
+    function: 'Humectant|Solvent', supplier: 'PolyLab', pictograms: ['GHS07'],
+    allergens: [], used_in_formulas: false, extra: { sequence: 'MKWVTF' } },
+];
+assert.equal(ui.applyFilters(library, { ...ui.emptyFilters(), class: ['extract', 'pigment'] }).length, 2);
+assert.equal(ui.applyFilters(library, { ...ui.emptyFilters(), function: ['Solvent'] }).length, 2);
+assert.equal(ui.applyFilters(library, { ...ui.emptyFilters(), class: ['pigment'], grade: ['USP'] }).length, 0);
+assert.equal(ui.applyFilters(library, { ...ui.emptyFilters(), pictograms: ['GHS07'] }).length, 2);
+assert.equal(ui.applyFilters(library, { ...ui.emptyFilters(), used: 'used' }).length, 2);
+assert.equal(ui.applyFilters(library, { ...ui.emptyFilters(), hasSequence: 'yes' }).length, 1);
+assert.equal(ui.applyFilters(library, { ...ui.emptyFilters(), hasTaxon: 'yes' }).length, 1);
+assert.equal(ui.applyFilters(library, ui.emptyFilters()).length, 4);

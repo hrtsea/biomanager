@@ -47,3 +47,7 @@ const _ING_CLASS_THEME = {
   packaging:  { bg: 'var(--dk-amber-bg, #fffbeb)', border: 'var(--dk-amber-line, #fde68a)', accent: 'var(--dk-amber-fg, #b45309)', chipOn: '#d97706', chipOnBorder: '#b45309' },
   mixture:    { bg: 'var(--dk-subtle, #f8fafc)', border: 'var(--dk-line, #cbd5e1)', accent: 'var(--dk-text-3, #475569)', chipOn: '#64748b', chipOnBorder: '#475569' },
 };
+
+// BioManager's module scripts read this through globalThis; a top-level `const`
+// in a classic browser script does not become a window property.
+globalThis._ING_CLASS_THEME = _ING_CLASS_THEME;
