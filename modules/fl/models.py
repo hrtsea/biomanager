@@ -347,10 +347,54 @@ class FlProcedureTemplateStep(FlCommon, Base):
     description: Mapped[str] = mapped_column(Text, default="")
 
 
+class FlTestResult(FlCommon, Base):
+    """One test of a sample or a batch, against one test method. The verdict
+    of the result as a whole comes from its measurements."""
+    __tablename__ = "fl_test_result"
+
+    sample_id_fk: Mapped[int | None] = mapped_column(ForeignKey("fl_sample.id"), nullable=True, index=True)
+    batch_id_fk: Mapped[int | None] = mapped_column(ForeignKey("fl_batch.id"), nullable=True, index=True)
+    method_id_fk: Mapped[int] = mapped_column(ForeignKey("fl_test_method.id"), index=True)
+    equipment_id_fk: Mapped[int | None] = mapped_column(ForeignKey("fl_equipment.id"), nullable=True, index=True)
+    template_id_fk: Mapped[int | None] = mapped_column(ForeignKey("fl_procedure_template.id"), nullable=True, index=True)
+    result_number: Mapped[str] = mapped_column(String(80), default="")
+    tested_date: Mapped[Date | None] = mapped_column(Date, nullable=True)
+    tested_by: Mapped[str] = mapped_column(String(80), default="")
+    status: Mapped[str] = mapped_column(String(40), default="")
+    overall: Mapped[str] = mapped_column(String(20), default="no_criteria")
+    notes: Mapped[str] = mapped_column(Text, default="")
+
+class FlMeasurement(FlCommon, Base):
+    """One reading of a test result: the value, its unit, the spec it was
+    judged by, and the pass/fail verdict the server worked out."""
+    __tablename__ = "fl_measurement"
+
+    result_id_fk: Mapped[int] = mapped_column(ForeignKey("fl_test_result.id"), index=True)
+    param_name: Mapped[str] = mapped_column(String(200))
+    value: Mapped[str] = mapped_column(String(120))
+    unit: Mapped[str] = mapped_column(String(40), default="")
+    spec: Mapped[str] = mapped_column(String(400), default="")
+    judgement: Mapped[str] = mapped_column(String(20), default="no_criteria")
+    notes: Mapped[str] = mapped_column(Text, default="")
+
+class FlTestResultDoc(FlCommon, Base):
+    """A file kept with a test result: the bytes under the lab's data
+    directory, the metadata and checksum here."""
+    __tablename__ = "fl_test_result_doc"
+
+    result_id_fk: Mapped[int] = mapped_column(ForeignKey("fl_test_result.id"), index=True)
+    kind: Mapped[str] = mapped_column(String(40), default="other")
+    original_name: Mapped[str] = mapped_column(String(300))
+    stored_path: Mapped[str] = mapped_column(String(500))
+    size_bytes: Mapped[int] = mapped_column(Integer, default=0)
+    sha256: Mapped[str] = mapped_column(String(64), default="")
+    note: Mapped[str] = mapped_column(Text, default="")
+
 __all__ = [
     "FlClient", "FlProject", "FlIngredient", "FlIngredientDoc", "FlFormulation",
     "FlComposition", "FlProcessStep", "FlTheoreticalParam", "FlCustomField",
     "FlFormulaVersion", "FlBatch", "FlLot", "FlStockMovement", "FlSample",
     "FlTestMethod", "FlTestMethodParam", "FlEquipment",
     "FlProcedureTemplate", "FlProcedureTemplateParam", "FlProcedureTemplateStep",
+    "FlTestResult", "FlMeasurement", "FlTestResultDoc",
 ]

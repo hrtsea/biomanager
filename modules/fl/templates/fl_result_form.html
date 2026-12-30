@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block page_title %}{{ _('New test result') }}{% endblock %}
+{% block page_heading %}{{ _('New test result') }}{% endblock %}
+{% block page_subtitle %}{{ _('One test of a sample or a batch; each reading is judged by the method’s acceptance spec.') }}{% endblock %}
+
+{% block content %}
+<form method="post" action="{{ url_for('fl.result_create') }}" class="max-w-3xl flex flex-col gap-4">
+  <section class="rounded-lg border border-hairline p-4">
+    <div class="grid gap-3 md:grid-cols-2">
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Result number') }}</span>
+        <input name="result_number" maxlength="80"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Tested date') }}</span>
+        <input name="tested_date" type="date"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Sample') }}</span>
+        <select name="sample_id"><option value="">{{ _('None') }}</option>
+          {% for s in samples %}<option value="{{ s.id }}">{{ s.label }}</option>{% endfor %}
+        </select></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Batch') }}</span>
+        <select name="batch_id"><option value="">{{ _('None') }}</option>
+          {% for b in batches %}<option value="{{ b.id }}">{{ b.label }}</option>{% endfor %}
+        </select></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Test method') }} *</span>
+        <select name="method_id" required><option value="">{{ _('None') }}</option>
+          {% for m in methods %}<option value="{{ m.id }}">{{ m.name }}</option>{% endfor %}
+        </select></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Equipment') }}</span>
+        <select name="equipment_id"><option value="">{{ _('None') }}</option>
+          {% for e in equipment %}<option value="{{ e.id }}">{{ e.name }}</option>{% endfor %}
+        </select></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Procedure template') }}</span>
+        <select name="template_id"><option value="">{{ _('None') }}</option>
+          {% for t in templates %}<option value="{{ t.id }}" {% if chosen_template == t.id %}selected{% endif %}>{{ t.name }}</option>{% endfor %}
+        </select></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Tested by') }}</span>
+        <input name="tested_by" maxlength="80"></label>
+      <label class="flex flex-col text-sm"><span class="text-muted">{{ _('Status') }}</span>
+        <select name="status"><option value="">{{ _('None') }}</option>
+          {% for s in result_statuses %}<option value="{{ s }}">{{ s|tr }}</option>{% endfor %}
+        </select></label>
+      <label class="flex flex-col text-sm md:col-span-2"><span class="text-muted">{{ _('Notes') }}</span>
+        <textarea name="notes" rows="2"></textarea></label>
+    </div>
+
+    <h2 class="text-ink font-semibold mt-4 mb-2">{{ _('Readings') }}</h2>
+    {% if preset_steps %}
+    <p class="text-muted text-sm mb-2">{{ _('Steps laid down by the template') }}:
+      {{ preset_steps|map(attribute='description')|join(' · ') }}</p>
+    {% endif %}
+    <p class="text-muted text-sm mb-2">{{ _('Blank the parameter name to skip a row. The spec defaults to the method’s; leave it blank to use the method’s rule.') }}</p>
+    {% for row in preset_rows or [{}, {}, {}] %}
+    <div class="flex flex-wrap gap-2 items-end text-sm mb-2">
+      <label class="flex flex-col"><span class="text-muted">{{ _('Parameter') }}</span>
+        <input name="param_name" value="{{ row.name or '' }}" maxlength="200"></label>
+      <label class="flex flex-col"><span class="text-muted">{{ _('Value') }} *</span>
+        <input name="param_value" maxlength="120" class="w-32"></label>
+      <label class="flex flex-col"><span class="text-muted">{{ _('Unit') }}</span>
+        <input name="param_unit" value="{{ row.unit or '' }}" maxlength="40" class="w-24"></label>
+      <label class="flex flex-col"><span class="text-muted">{{ _('Spec') }}</span>
+        <input name="param_spec" maxlength="400"></label>
+    </div>
+    {% endfor %}
+  </section>
+  <div class="flex gap-2">
+    <button type="submit" class="btn btn-primary">{{ _('Save') }}</button>
+    <a class="btn" href="{{ url_for('fl.results') }}">{{ _('Cancel') }}</a>
+  </div>
+</form>
+{% endblock %}

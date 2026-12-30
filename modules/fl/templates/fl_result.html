@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block page_title %}{{ row.result_number or row.uid }}{% endblock %}
+{% block page_heading %}{{ _('Test result') }} {{ row.result_number or row.uid }}{% endblock %}
+{% block page_subtitle %}<a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.results') }}">{{ _('All test results') }}</a>{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl flex flex-col gap-4">
+  <section class="rounded-lg border border-hairline p-4">
+    <dl class="text-sm grid grid-cols-[10rem_1fr] gap-y-1">
+      <dt class="text-muted">{{ _('Verdict') }}</dt><dd class="text-ink">{{ row.overall|tr }}</dd>
+      <dt class="text-muted">{{ _('Status') }}</dt><dd class="text-ink">{{ row.status|tr }}</dd>
+      {% if sample %}<dt class="text-muted">{{ _('Sample') }}</dt><dd class="text-ink"><a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.sample', sample_id=sample.id) }}">{{ sample.sample_number or sample.uid }}</a></dd>{% endif %}
+      {% if batch %}<dt class="text-muted">{{ _('Batch') }}</dt><dd class="text-ink"><a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.batch', batch_id=batch.id) }}">{{ batch.batch_number }}</a></dd>{% endif %}
+      <dt class="text-muted">{{ _('Test method') }}</dt><dd class="text-ink"><a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.method', method_id=method.id) }}">{{ method.name }}</a></dd>
+      {% if equipment %}<dt class="text-muted">{{ _('Equipment') }}</dt><dd class="text-ink"><a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.equipment_item', equipment_id=equipment.id) }}">{{ equipment.name }}</a></dd>{% endif %}
+      {% if template %}<dt class="text-muted">{{ _('Procedure template') }}</dt><dd class="text-ink"><a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.template', template_id=template.id) }}">{{ template.name }}</a></dd>{% endif %}
+      <dt class="text-muted">{{ _('Tested date') }}</dt><dd class="text-ink tabular-nums">{{ row.tested_date or '' }}</dd>
+      <dt class="text-muted">{{ _('Tested by') }}</dt><dd class="text-ink">{{ row.tested_by }}</dd>
+      {% if row.notes %}<dt class="text-muted">{{ _('Notes') }}</dt><dd class="text-ink">{{ row.notes }}</dd>{% endif %}
+    </dl>
+  </section>
+
+  <section class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('Readings') }}</h2>
+    {% if measurements %}
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="text-muted text-left border-b border-hairline">
+          <th class="px-2 py-1.5">{{ _('Parameter') }}</th>
+          <th class="px-2 py-1.5">{{ _('Value') }}</th>
+          <th class="px-2 py-1.5">{{ _('Spec') }}</th>
+          <th class="px-2 py-1.5">{{ _('Verdict') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in measurements %}
+        <tr class="border-b border-hairline">
+          <td class="px-2 py-1.5">{{ m.param_name }}</td>
+          <td class="px-2 py-1.5 tabular-nums">{{ m.value }} {{ m.unit }}</td>
+          <td class="px-2 py-1.5">{{ m.spec }}</td>
+          <td class="px-2 py-1.5">{{ m.judgement|tr }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="text-muted">{{ _('No readings recorded.') }}</p>
+    {% endif %}
+  </section>
+
+  <section id="fl-docs" class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('Attachments') }}</h2>
+    {% if docs %}
+    <ul class="text-sm flex flex-col gap-1 mb-3">
+      {% for d in docs %}
+      <li class="flex items-center gap-2 border-b border-hairline py-1.5">
+        <a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.result_doc_download', result_id=row.id, doc_id=d.id) }}">{{ d.original_name }}</a>
+        <span class="text-muted">{{ d.kind|tr }} · {{ d.size_bytes }} B</span>
+        {% if may_write %}
+        <form method="post" action="{{ url_for('fl.result_doc_delete', result_id=row.id, doc_id=d.id) }}">
+          <button type="submit" class="btn btn-sm">{{ _('Delete') }}</button>
+        </form>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="text-muted text-sm mb-3">{{ _('No attachments yet.') }}</p>
+    {% endif %}
+    {% if may_write %}
+    <form method="post" action="{{ url_for('fl.result_doc_upload', result_id=row.id) }}" enctype="multipart/form-data" class="flex flex-wrap gap-2 items-end text-sm">
+      <label class="flex flex-col"><span class="text-muted">{{ _('Kind') }}</span>
+        <select name="kind">{% for k in doc_kinds %}<option value="{{ k }}">{{ k|tr }}</option>{% endfor %}</select></label>
+      <label class="flex flex-col"><span class="text-muted">{{ _('File') }}</span>
+        <input name="file" type="file" required></label>
+      <label class="flex flex-col"><span class="text-muted">{{ _('Note') }}</span>
+        <input name="note" maxlength="2000"></label>
+      <button type="submit" class="btn btn-sm btn-primary">{{ _('Upload') }}</button>
+    </form>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

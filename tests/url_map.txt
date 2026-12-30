@@ -315,6 +315,13 @@
 /fl/methods/create	fl.method_create	POST
 /fl/methods/new	fl.method_new	GET
 /fl/nav/collapse	fl.set_nav_collapse	POST
+/fl/results	fl.results	GET
+/fl/results/<int:result_id>	fl.result	GET
+/fl/results/<int:result_id>/docs	fl.result_doc_upload	POST
+/fl/results/<int:result_id>/docs/<int:doc_id>/delete	fl.result_doc_delete	POST
+/fl/results/<int:result_id>/docs/<int:doc_id>/download	fl.result_doc_download	GET
+/fl/results/create	fl.result_create	POST
+/fl/results/new	fl.result_new	GET
 /fl/samples	fl.samples	GET
 /fl/samples/<int:sample_id>	fl.sample	GET
 /fl/samples/<int:sample_id>/update	fl.sample_update	POST

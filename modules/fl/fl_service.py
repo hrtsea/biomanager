@@ -7,6 +7,8 @@ rules rather than as column names.
 from __future__ import annotations
 
 import json
+import math
+import re
 from datetime import datetime
 from itertools import zip_longest
 
@@ -20,11 +22,14 @@ from .models import (
     FlFormulation,
     FlIngredient,
     FlLot,
+    FlMeasurement,
     FlProcessStep,
     FlSample,
     FlStockMovement,
     FlTestMethod,
     FlTestMethodParam,
+    FlTestResult,
+    FlTestResultDoc,
     FlTheoreticalParam,
     FlEquipment,
     FlProcedureTemplate,
@@ -1193,3 +1198,149 @@ def apply_template(session, template: FlProcedureTemplate) -> dict:
         "params": [{"name": p.name, "unit": p.unit, "method": p.method} for p in params],
         "equipment": json.loads(template.equipment_list or "[]"),
     }
+
+# ---------------------------------------------------------------- test results and readings
+
+RESULT_STATUSES = ("in_testing", "completed", "passed", "failed")
+RESULT_DOC_KINDS = ("instrument_export", "chromatogram", "certificate", "other")
+
+def _spec_range_norm(raw: str) -> str:
+    """Human ranges people write: '8,000 - 15,000', '5.0 - 7.5', '≥ 8', '≤ 9.5'."""
+    s = str(raw or "").strip()
+    s = re.sub(r"(^|\.\.|[^\d.,])([1-9]\d{0,2}(?:,\d{3})+)(?![\d,])",
+               lambda m: m[1] + m[2].replace(",", ""), s)
+    s = re.sub(r"^(-?\d*\.?\d+)\s*(?:-|–|—|to)\s*(-?\d*\.?\d+)$", r"\1..\2", s, flags=re.I)
+    return re.sub(r"^≥\s*", ">=", re.sub(r"^≤\s*", "<=", s))
+
+def parse_spec(raw: str, method_type: str = "scalar") -> dict | None:
+    """The method's acceptance spec as a rule: '5..7', '>=8', '<=9.5', '=7'
+    for numeric readings, '=pass | warn' for categorical ones."""
+    s = str(raw or "").strip()
+    if not s:
+        return None
+    if method_type == "categorical":
+        m = re.fullmatch(r"=\s*(.+)", s)
+        if not m:
+            return None
+        vals = [v.strip().lower() for v in m[1].split("|") if v.strip()]
+        return {"allowed": vals} if vals else None
+    s = _spec_range_norm(s)
+    num = r"(-?\d*\.?\d+)"
+    if (m := re.fullmatch(num + r"\s*\.\.\s*" + num, s)):
+        return {"min": float(m[1]), "max": float(m[2])}
+    if (m := re.fullmatch(r"\.\.\s*" + num, s)):
+        return {"max": float(m[1])}
+    if (m := re.fullmatch(num + r"\s*\.\.", s)):
+        return {"min": float(m[1])}
+    if (m := re.fullmatch(r">=\s*" + num, s)):
+        return {"min": float(m[1])}
+    if (m := re.fullmatch(r"<=\s*" + num, s)):
+        return {"max": float(m[1])}
+    if (m := re.fullmatch(r"=\s*" + num, s)):
+        return {"min": float(m[1]), "max": float(m[1])}
+    return None
+
+def judge(method_type: str, spec: str, value: str) -> str:
+    """The server's verdict for one reading, from the method's rule. A spec
+    that cannot be read, or a value that is not a number where one is due,
+    is refused rather than stored as a guess."""
+    if not str(spec or "").strip():
+        return "no_criteria"
+    crit = parse_spec(spec, method_type)
+    raw = str(value or "").strip()
+    if not raw:
+        raise Problem("Every reading needs a value.")
+    if crit is None:
+        raise Problem(f"The spec {spec!r} cannot be read as a rule.")
+    if method_type == "categorical":
+        return "pass" if raw.lower() in crit["allowed"] else "fail"
+    got = number(raw)
+    if got is None or not math.isfinite(got):
+        raise Problem("The readings must be written as numbers.")
+    if "min" in crit and got < crit["min"]:
+        return "fail"
+    if "max" in crit and got > crit["max"]:
+        return "fail"
+    return "pass"
+
+def _measurement_rows(form, method: FlTestMethod) -> list[dict]:
+    """Validate every reading before anything is written, so a missing,
+    non-numeric or out-of-rule reading leaves no result behind."""
+    names = _list_values(form, "param_name")
+    values = _list_values(form, "param_value")
+    units = _list_values(form, "param_unit")
+    specs = _list_values(form, "param_spec")
+    if not names:
+        raise Problem("A test result needs at least one reading.")
+    rows = []
+    for name, value, unit, spec in zip_longest(names, values, units, specs, fillvalue=""):
+        name = (name or "").strip()
+        if not name:
+            continue
+        spec = (spec or "").strip() or method.spec
+        if not (value or "").strip():
+            raise Problem(f"The reading for {name} is missing.")
+        rows.append({"param_name": name[:200], "value": value.strip()[:120],
+                     "unit": (unit or "").strip()[:40], "spec": spec[:400],
+                     "judgement": judge(method.type, spec, value)})
+    if not rows:
+        raise Problem("A test result needs at least one reading.")
+    return rows
+
+def _overall(rows: list[dict]) -> str:
+    if any(r["judgement"] == "fail" for r in rows):
+        return "fail"
+    if all(r["judgement"] == "pass" for r in rows):
+        return "pass"
+    return "no_criteria"
+
+def save_test_result(session, form, result: FlTestResult | None = None, by: str = "") -> FlTestResult:
+    """One test of a sample or a batch, with its readings and their verdicts."""
+    sample_ref = text(form, "sample_id", 20)
+    batch_ref = text(form, "batch_id", 20)
+    if not sample_ref and not batch_ref:
+        raise Problem("A test result needs a sample or a batch.")
+    if sample_ref and batch_ref:
+        raise Problem("A test result names a sample or a batch, not both.")
+    sample_id = _reference_id(session, form, "sample_id", FlSample, "That sample") if sample_ref else None
+    batch_id = _reference_id(session, form, "batch_id", FlBatch, "That batch") if batch_ref else None
+    method_id = _reference_id(session, form, "method_id", FlTestMethod, "That test method")
+    if method_id is None:
+        raise Problem("A test result needs its test method.")
+    equipment_id = _reference_id(session, form, "equipment_id", FlEquipment, "That equipment")
+    template_id = _reference_id(session, form, "template_id", FlProcedureTemplate, "That procedure template")
+    method = session.get(FlTestMethod, method_id)
+    rows = _measurement_rows(form, method)
+    overall = _overall(rows)
+    status = text(form, "status", 40)
+    if status and status not in RESULT_STATUSES:
+        raise Problem("That result status is not one of the ones the form offers.")
+    tested = text(form, "tested_date", 10)
+    if tested:
+        try:
+            tested_date = datetime.strptime(tested, "%Y-%m-%d").date()
+        except ValueError:
+            raise Problem("The tested date is written as YYYY-MM-DD.") from None
+    else:
+        tested_date = None
+    if result is None:
+        result = FlTestResult(sample_id_fk=sample_id, batch_id_fk=batch_id, method_id_fk=method_id,
+                              equipment_id_fk=equipment_id, template_id_fk=template_id)
+        result.owner = by
+    for key, value in (("sample_id_fk", sample_id), ("batch_id_fk", batch_id),
+                       ("method_id_fk", method_id), ("equipment_id_fk", equipment_id),
+                       ("template_id_fk", template_id)):
+        setattr(result, key, value)
+    _put(form, result, "result_number", text(form, "result_number", 80))
+    _put(form, result, "tested_date", tested_date, "tested_date")
+    _put(form, result, "tested_by", text(form, "tested_by", 80) or by)
+    _put(form, result, "status", status)
+    result.overall = overall
+    _put(form, result, "notes", text(form, "notes", 4000))
+    result.updated_at = datetime.utcnow()
+    session.add(result)
+    session.flush()
+    session.query(FlMeasurement).filter_by(result_id_fk=result.id).delete()
+    for row in rows:
+        session.add(FlMeasurement(result_id_fk=result.id, **row, owner=by))
+    return result

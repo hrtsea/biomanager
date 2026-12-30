@@ -7,6 +7,7 @@ the lab's own data directory (`DATA_DIR/fl/`), no second copy anywhere.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 from datetime import datetime
 from pathlib import Path
@@ -20,9 +21,9 @@ from app.web import login_required
 
 from .models import (
     FlBatch, FlComposition, FlCustomField, FlEquipment, FlFormulaVersion, FlFormulation,
-    FlIngredient, FlIngredientDoc, FlLot, FlProcessStep, FlProcedureTemplate,
+    FlIngredient, FlIngredientDoc, FlLot, FlMeasurement, FlProcessStep, FlProcedureTemplate,
     FlProcedureTemplateParam, FlProcedureTemplateStep, FlProject, FlSample, FlStockMovement,
-    FlTestMethod, FlTestMethodParam, FlTheoreticalParam,
+    FlTestMethod, FlTestMethodParam, FlTestResult, FlTestResultDoc, FlTheoreticalParam,
 )
 from . import fl_service
 from .fl_service import Problem
@@ -1090,3 +1091,169 @@ def template_update(template_id: int):
         db_session.commit()
         flash(f"Template {row.name} updated.", "success")
     return redirect(url_for("fl.template", template_id=template_id))
+
+# ---------------------------------------------------------------- test results
+
+RESULT_DOC_MAX_BYTES = 20 * 1024 * 1024
+
+@bp.get("/results")
+def results():
+    """The lab's tests, and the verdict each one came to."""
+    with SessionLocal() as db_session:
+        found = db_session.execute(
+            select(FlTestResult).order_by(FlTestResult.id.desc())
+        ).scalars().all()
+        samples = {s.id: s.sample_number or s.uid for s in
+                   db_session.execute(select(FlSample)).scalars().all()}
+        batches = {b.id: b.batch_number for b in
+                   db_session.execute(select(FlBatch)).scalars().all()}
+        methods = {m.id: m.name for m in
+                   db_session.execute(select(FlTestMethod)).scalars().all()}
+        rows_ = [{"id": r.id, "uid": r.uid, "number": r.result_number or r.uid,
+                  "sample": samples.get(r.sample_id_fk, ""), "batch": batches.get(r.batch_id_fk, ""),
+                  "method": methods.get(r.method_id_fk, ""), "overall": r.overall,
+                  "tested_by": r.tested_by} for r in found]
+    return render_template("fl_results.html", rows=rows_, may_write=_may_write(None))
+
+@bp.get("/results/new")
+@login_required
+def result_new():
+    template_id = request.args.get("template_id", type=int)
+    with SessionLocal() as db_session:
+        template = db_session.get(FlProcedureTemplate, template_id) if template_id else None
+        eqs = db_session.execute(select(FlEquipment).order_by(FlEquipment.name, FlEquipment.id)).scalars().all()
+        methods = db_session.execute(select(FlTestMethod).order_by(FlTestMethod.name, FlTestMethod.id)).scalars().all()
+        samples = db_session.execute(select(FlSample).order_by(FlSample.id.desc()).limit(200)).scalars().all()
+        batches = db_session.execute(select(FlBatch).order_by(FlBatch.id.desc()).limit(200)).scalars().all()
+        templates = db_session.execute(select(FlProcedureTemplate).order_by(FlProcedureTemplate.name)).scalars().all()
+        laid_down = fl_service.apply_template(db_session, template) if template else None
+    return render_template(
+        "fl_result_form.html",
+        equipment=[{"id": e.id, "name": e.name} for e in eqs],
+        methods=[{"id": m.id, "name": m.name, "default_unit": m.default_unit, "spec": m.spec} for m in methods],
+        samples=[{"id": s.id, "label": s.sample_number or s.uid} for s in samples],
+        batches=[{"id": b.id, "label": b.batch_number} for b in batches],
+        templates=[{"id": t.id, "name": t.name} for t in templates],
+        preset_rows=laid_down["params"] if laid_down else [],
+        preset_steps=laid_down["steps"] if laid_down else [],
+        chosen_template=template_id,
+        result_statuses=fl_service.RESULT_STATUSES,
+    )
+
+@bp.post("/results/create")
+def result_create():
+    if not _may_write(None):
+        _refuse_write()
+    with SessionLocal() as db_session:
+        try:
+            row = fl_service.save_test_result(db_session, request.form, by=g.user.username)
+        except Problem as problem:
+            db_session.rollback()
+            flash(str(problem), "error")
+            return redirect(url_for("fl.result_new"))
+        db_session.commit()
+        flash(f"Test result {row.result_number or row.uid} recorded: {row.overall}.", "success")
+    return redirect(url_for("fl.result", result_id=row.id))
+
+@bp.get("/results/<int:result_id>")
+def result(result_id: int):
+    """One test: where it came from, the method and equipment, every reading
+    and its verdict, and the instrument files kept with it."""
+    with SessionLocal() as db_session:
+        row = db_session.get(FlTestResult, result_id)
+        if row is None:
+            abort(404)
+        measurements = db_session.execute(
+            select(FlMeasurement).where(FlMeasurement.result_id_fk == result_id)
+            .order_by(FlMeasurement.id)
+        ).scalars().all()
+        docs = db_session.execute(
+            select(FlTestResultDoc).where(FlTestResultDoc.result_id_fk == result_id)
+            .order_by(FlTestResultDoc.id)
+        ).scalars().all()
+        sample = db_session.get(FlSample, row.sample_id_fk) if row.sample_id_fk else None
+        batch = db_session.get(FlBatch, row.batch_id_fk) if row.batch_id_fk else None
+        method = db_session.get(FlTestMethod, row.method_id_fk)
+        equipment = db_session.get(FlEquipment, row.equipment_id_fk) if row.equipment_id_fk else None
+        template = db_session.get(FlProcedureTemplate, row.template_id_fk) if row.template_id_fk else None
+    return render_template("fl_result.html", row=row, measurements=measurements, docs=docs,
+                           sample=sample, batch=batch, method=method, equipment=equipment,
+                           template=template, doc_kinds=fl_service.RESULT_DOC_KINDS,
+                           may_write=_may_write(row))
+
+@bp.post("/results/<int:result_id>/docs")
+def result_doc_upload(result_id: int):
+    """Keep an instrument file with a test: the bytes under the lab's data
+    directory, the metadata and checksum in the database."""
+    if not _may_write(None):
+        _refuse_write()
+    kind = (request.form.get("kind") or "").strip().lower()
+    if kind not in fl_service.RESULT_DOC_KINDS:
+        flash(f"That document kind is not one of: {', '.join(fl_service.RESULT_DOC_KINDS)}.", "error")
+        return redirect(url_for("fl.result", result_id=result_id))
+    upload = request.files.get("file")
+    if upload is None or not upload.filename:
+        flash("Choose a file to keep with this test result first.", "error")
+        return redirect(url_for("fl.result", result_id=result_id))
+    data = upload.read(RESULT_DOC_MAX_BYTES + 1)
+    if not data or len(data) > RESULT_DOC_MAX_BYTES:
+        flash("Choose a non-empty file no larger than 20 MB.", "error")
+        return redirect(url_for("fl.result", result_id=result_id))
+    from werkzeug.utils import secure_filename
+    import secrets
+    stored = f"{datetime.utcnow():%Y%m%d%H%M%S}_{secrets.token_hex(8)}_{secure_filename(upload.filename) or 'file'}"
+    digest = hashlib.sha256(data).hexdigest()
+    with SessionLocal() as db_session:
+        row = db_session.get(FlTestResult, result_id)
+        if row is None:
+            abort(404)
+        if not _may_write(row):
+            _refuse_write()
+        destination = _docs_folder() / stored
+        destination.write_bytes(data)
+        previous = db_session.execute(
+            select(FlTestResultDoc).where(FlTestResultDoc.result_id_fk == result_id,
+                                          FlTestResultDoc.kind == kind)).scalars().all()
+        for old in previous:
+            old_file = Path(old.stored_path) if old.stored_path else None
+            db_session.delete(old)
+            if old_file and old_file.is_file() and old_file.parent == _docs_folder():
+                old_file.unlink()
+        db_session.add(FlTestResultDoc(
+            result_id_fk=result_id, kind=kind, original_name=upload.filename[:300],
+            stored_path=str(destination), size_bytes=len(data), sha256=digest,
+            owner=g.user.username, note=(request.form.get("note") or "").strip()[:2000]))
+        db_session.commit()
+    flash("Document kept with the test result.", "success")
+    return redirect(url_for("fl.result", result_id=result_id) + "#fl-docs")
+
+@bp.get("/results/<int:result_id>/docs/<int:doc_id>/download")
+def result_doc_download(result_id: int, doc_id: int):
+    with SessionLocal() as db_session:
+        doc = db_session.get(FlTestResultDoc, doc_id)
+        if doc is None or doc.result_id_fk != result_id or not doc.stored_path:
+            abort(404)
+        stored = Path(doc.stored_path)
+    folder = _docs_folder()
+    if not stored.is_file() or stored.parent != folder:
+        abort(404)
+    from flask import send_from_directory
+    return send_from_directory(folder, stored.name, as_attachment=True,
+                               download_name=doc.original_name or stored.name)
+
+@bp.post("/results/<int:result_id>/docs/<int:doc_id>/delete")
+def result_doc_delete(result_id: int, doc_id: int):
+    with SessionLocal() as db_session:
+        doc = db_session.get(FlTestResultDoc, doc_id)
+        if doc is None or doc.result_id_fk != result_id:
+            abort(404)
+        row = db_session.get(FlTestResult, result_id)
+        if not _may_write(row or doc):
+            _refuse_write()
+        stored = Path(doc.stored_path) if doc.stored_path else None
+        db_session.delete(doc)
+        db_session.commit()
+    if stored and stored.is_file() and stored.parent == _docs_folder():
+        stored.unlink()
+    flash("Document taken off the test result.", "success")
+    return redirect(url_for("fl.result", result_id=result_id) + "#fl-docs")
