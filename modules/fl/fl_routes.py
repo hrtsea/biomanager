@@ -20,7 +20,7 @@ from app.paths import data_dir
 from app.web import login_required
 
 from .models import (
-    FlBatch, FlComposition, FlCustomField, FlEquipment, FlFormulaVersion, FlFormulation,
+    FlApproval, FlBatch, FlComposition, FlCustomField, FlEquipment, FlFormulaVersion, FlFormulation,
     FlIngredient, FlIngredientDoc, FlLot, FlMeasurement, FlProcessStep, FlProcedureTemplate,
     FlProcedureTemplateParam, FlProcedureTemplateStep, FlProject, FlSample, FlStockMovement,
     FlTestMethod, FlTestMethodParam, FlTestResult, FlTestResultDoc, FlTheoreticalParam,
@@ -543,10 +543,11 @@ def formulation(formulation_id: int):
         fields = _formulation_fields(db_session, formulation_id)
         targets = _linked_targets(db_session, row)
         pages = _pages_mentioning(db_session, formulation_id)
+        approval = fl_service.approval_state(db_session, "fl_formulation", formulation_id)
     return render_template("fl_formulation.html", row=row, calc=calc, cost=cost,
                            versions=versions, depth=depth, sub_names=sub_names,
                            steps=steps, params=params, fields=fields,
-                           targets=targets, pages=pages,
+                           targets=targets, pages=pages, approval=approval,
                            may_write=_may_write(row))
 
 
@@ -670,8 +671,9 @@ def batch(batch_id: int):
         movements = db_session.execute(
             select(FlStockMovement).where(FlStockMovement.batch_id_fk == batch_id)
             .order_by(FlStockMovement.id)).scalars().all()
+        approval = fl_service.approval_state(db_session, "fl_batch", batch_id)
     return render_template("fl_batch.html", row=row, version=version, snap=snap,
-                           formulation=formulation, movements=movements)
+                           formulation=formulation, movements=movements, approval=approval)
 
 
 # ---------------------------------------------------------------- lots and the ledger
@@ -1176,10 +1178,11 @@ def result(result_id: int):
         method = db_session.get(FlTestMethod, row.method_id_fk)
         equipment = db_session.get(FlEquipment, row.equipment_id_fk) if row.equipment_id_fk else None
         template = db_session.get(FlProcedureTemplate, row.template_id_fk) if row.template_id_fk else None
+        approval = fl_service.approval_state(db_session, "fl_test_result", result_id)
     return render_template("fl_result.html", row=row, measurements=measurements, docs=docs,
                            sample=sample, batch=batch, method=method, equipment=equipment,
                            template=template, doc_kinds=fl_service.RESULT_DOC_KINDS,
-                           may_write=_may_write(row))
+                           approval=approval, may_write=_may_write(row))
 
 @bp.post("/results/<int:result_id>/docs")
 def result_doc_upload(result_id: int):
@@ -1257,3 +1260,116 @@ def result_doc_delete(result_id: int, doc_id: int):
         stored.unlink()
     flash("Document taken off the test result.", "success")
     return redirect(url_for("fl.result", result_id=result_id) + "#fl-docs")
+
+# ---------------------------------------------------------------- approvals and signatures
+
+def _can_approve() -> bool:
+    """Sign-off is for the lab's admins, by BioManager's own role check."""
+    from app import access
+    return access.is_admin(g.get("user"))
+
+def _approval_record_labels(db_session) -> dict[tuple[str, int], str]:
+    labels = {}
+    for row in db_session.execute(select(FlFormulation)).scalars().all():
+        labels[("fl_formulation", row.id)] = row.name
+    for row in db_session.execute(select(FlBatch)).scalars().all():
+        labels[("fl_batch", row.id)] = row.batch_number
+    for row in db_session.execute(select(FlTestResult)).scalars().all():
+        labels[("fl_test_result", row.id)] = row.result_number or row.uid
+    return labels
+
+@bp.get("/approvals")
+def approvals():
+    """The approval requests and where each one stands."""
+    with SessionLocal() as db_session:
+        found = db_session.execute(
+            select(FlApproval).order_by(FlApproval.id.desc())
+        ).scalars().all()
+        labels = _approval_record_labels(db_session)
+        rows_ = [{"id": a.id, "uid": a.uid, "label": labels.get((a.record_type, a.record_id), ""),
+                  "record_type": a.record_type, "status": a.status, "released": a.released,
+                  "requested_by": a.requested_by, "decided_by": a.decided_by} for a in found]
+    return render_template("fl_approvals.html", rows=rows_,
+                           may_write=_may_write(None), can_approve=_can_approve())
+
+@bp.get("/approvals/new")
+@login_required
+def approval_new():
+    with SessionLocal() as db_session:
+        choices = {
+            "fl_formulation": [{"id": r.id, "label": r.name} for r in
+                               db_session.execute(select(FlFormulation).order_by(FlFormulation.name)).scalars().all()],
+            "fl_batch": [{"id": r.id, "label": r.batch_number} for r in
+                         db_session.execute(select(FlBatch).order_by(FlBatch.id.desc())).scalars().all()],
+            "fl_test_result": [{"id": r.id, "label": r.result_number or r.uid} for r in
+                               db_session.execute(select(FlTestResult).order_by(FlTestResult.id.desc())).scalars().all()],
+        }
+    return render_template("fl_approval_form.html", choices=choices,
+                           record_types=list(fl_service.APPROVAL_MODELS))
+
+@bp.post("/approvals/create")
+def approval_create():
+    if not _may_write(None):
+        _refuse_write()
+    with SessionLocal() as db_session:
+        try:
+            row = fl_service.request_approval(db_session, request.form, by=g.user.username)
+        except Problem as problem:
+            db_session.rollback()
+            flash(str(problem), "error")
+            return redirect(url_for("fl.approval_new"))
+        db_session.commit()
+        approval_id = row.id
+        flash("Approval requested.", "success")
+    return redirect(url_for("fl.approval", approval_id=approval_id))
+
+@bp.get("/approvals/<int:approval_id>")
+def approval(approval_id: int):
+    """One submission: its state, its signature and the whole trail for the
+    record it belongs to."""
+    with SessionLocal() as db_session:
+        row = db_session.get(FlApproval, approval_id)
+        if row is None:
+            abort(404)
+        state = fl_service.approval_state(db_session, row.record_type, row.record_id)
+        label = _approval_record_labels(db_session).get((row.record_type, row.record_id), "")
+        decisions = fl_service.APPROVAL_DECISIONS
+    return render_template("fl_approval.html", row=row, state=state, label=label,
+                           decisions=decisions, can_approve=_can_approve(),
+                           may_write=_may_write(row))
+
+@bp.post("/approvals/<int:approval_id>/decide")
+def approval_decide(approval_id: int):
+    if not _can_approve():
+        _refuse_write()
+    with SessionLocal() as db_session:
+        row = db_session.get(FlApproval, approval_id)
+        if row is None:
+            abort(404)
+        try:
+            fl_service.decide_approval(db_session, row, request.form, by=g.user.username)
+        except Problem as problem:
+            db_session.rollback()
+            flash(str(problem), "error")
+            return redirect(url_for("fl.approval", approval_id=approval_id))
+        db_session.commit()
+        flash(f"Approval {row.status}.", "success")
+    return redirect(url_for("fl.approval", approval_id=approval_id))
+
+@bp.post("/approvals/<int:approval_id>/release")
+def approval_release(approval_id: int):
+    if not _can_approve():
+        _refuse_write()
+    with SessionLocal() as db_session:
+        row = db_session.get(FlApproval, approval_id)
+        if row is None:
+            abort(404)
+        try:
+            fl_service.release_approval(db_session, row)
+        except Problem as problem:
+            db_session.rollback()
+            flash(str(problem), "error")
+            return redirect(url_for("fl.approval", approval_id=approval_id))
+        db_session.commit()
+        flash("Approved record released.", "success")
+    return redirect(url_for("fl.approval", approval_id=approval_id))

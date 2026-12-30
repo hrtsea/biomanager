@@ -14,7 +14,7 @@ TRACKED_FL_TABLES = frozenset({
     "fl_batch", "fl_lot", "fl_stock_movement", "fl_sample",
     "fl_test_method", "fl_test_method_param", "fl_equipment",
     "fl_procedure_template", "fl_procedure_template_param", "fl_procedure_template_step",
-    "fl_test_result", "fl_measurement", "fl_test_result_doc",
+    "fl_test_result", "fl_measurement", "fl_test_result_doc", "fl_approval",
 })
 
 # The tables a device keeps a copy of, and whose changes carry a version
@@ -27,7 +27,7 @@ SYNCED_FL_TABLES = frozenset({
     "fl_batch", "fl_lot", "fl_sample",
     "fl_test_method", "fl_test_method_param", "fl_equipment",
     "fl_procedure_template", "fl_procedure_template_param", "fl_procedure_template_step",
-    "fl_test_result", "fl_measurement", "fl_test_result_doc",
+    "fl_test_result", "fl_measurement", "fl_test_result_doc", "fl_approval",
 })
 
 # The navigation entry: a section of its own in the sidebar (variant B),

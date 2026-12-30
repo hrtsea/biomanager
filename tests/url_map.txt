@@ -279,6 +279,12 @@
 /feedback/usage	feedback.usage_report	GET
 /feedback/usage/heartbeat	feedback.set_heartbeat	POST
 /fl/	fl.index	GET
+/fl/approvals	fl.approvals	GET
+/fl/approvals/<int:approval_id>	fl.approval	GET
+/fl/approvals/<int:approval_id>/decide	fl.approval_decide	POST
+/fl/approvals/<int:approval_id>/release	fl.approval_release	POST
+/fl/approvals/create	fl.approval_create	POST
+/fl/approvals/new	fl.approval_new	GET
 /fl/batches	fl.batches	GET
 /fl/batches/<int:batch_id>	fl.batch	GET
 /fl/batches/create	fl.batch_create	POST

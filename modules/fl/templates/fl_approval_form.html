@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block page_title %}{{ _('Request approval') }}{% endblock %}
+{% block page_heading %}{{ _('Request approval') }}{% endblock %}
+{% block page_subtitle %}{{ _('Send a formulation, batch or test result for an authorised member to sign off.') }}{% endblock %}
+
+{% block content %}
+<form method="post" action="{{ url_for('fl.approval_create') }}" class="max-w-2xl flex flex-col gap-4">
+  <section class="rounded-lg border border-hairline p-4 flex flex-col gap-3 text-sm">
+    <label class="flex flex-col"><span class="text-muted">{{ _('Kind') }}</span>
+      <select name="record_type" required>{% for t in record_types %}<option value="{{ t }}">{{ t|tr }}</option>{% endfor %}</select></label>
+    <label class="flex flex-col"><span class="text-muted">{{ _('Record') }} *</span>
+      <input name="record_id" type="number" min="1" required></label>
+    <label class="flex flex-col"><span class="text-muted">{{ _('Notes') }}</span>
+      <textarea name="note" rows="2"></textarea></label>
+  </section>
+  <div class="flex gap-2">
+    <button type="submit" class="btn btn-primary">{{ _('Save') }}</button>
+    <a class="btn" href="{{ url_for('fl.approvals') }}">{{ _('Cancel') }}</a>
+  </div>
+</form>
+{% endblock %}

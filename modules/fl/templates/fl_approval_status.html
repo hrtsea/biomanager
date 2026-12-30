@@ -1,0 +1,9 @@
+<section class="rounded-lg border border-hairline p-4">
+  <h2 class="text-ink font-semibold mb-1">{{ _('Approval') }}</h2>
+  {% if approval.status %}
+  <p class="text-sm text-ink">{{ approval.status|tr }}{% if approval.released %} · {{ _('Released') }}{% endif %}
+    <a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.approval', approval_id=approval.current.id) }}">{{ _('Approval trail') }}</a></p>
+  {% else %}
+  <p class="text-sm text-muted">{{ _('Not submitted for approval.') }}</p>
+  {% endif %}
+</section>

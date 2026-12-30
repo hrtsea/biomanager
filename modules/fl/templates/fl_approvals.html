@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block page_title %}{{ _('Approvals') }}{% endblock %}
+{% block page_heading %}{{ _('Approvals') }}{% endblock %}
+{% block page_subtitle %}{{ _('Sign-off requests for sensitive records, with the decision and signature that released them.') }}{% endblock %}
+
+{% block page_actions %}
+{% if may_write %}
+<a class="btn btn-primary" href="{{ url_for('fl.approval_new') }}">{{ _('Request approval') }}</a>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+{% if rows %}
+<div class="overflow-x-auto">
+<table class="w-full text-sm">
+  <thead>
+    <tr class="text-muted text-left border-b border-hairline">
+      <th class="px-3 py-2">{{ _('Record') }}</th>
+      <th class="px-3 py-2">{{ _('Kind') }}</th>
+      <th class="px-3 py-2">{{ _('Status') }}</th>
+      <th class="px-3 py-2">{{ _('Released') }}</th>
+      <th class="px-3 py-2">{{ _('Requested by') }}</th>
+      <th class="px-3 py-2">{{ _('Decided by') }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in rows %}
+    <tr class="border-b border-hairline">
+      <td class="px-3 py-2"><a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.approval', approval_id=row.id) }}">{{ row.label or row.uid }}</a></td>
+      <td class="px-3 py-2">{{ row.record_type|tr }}</td>
+      <td class="px-3 py-2">{{ row.status|tr }}</td>
+      <td class="px-3 py-2">{{ _('Yes') if row.released else _('No') }}</td>
+      <td class="px-3 py-2">{{ row.requested_by }}</td>
+      <td class="px-3 py-2">{{ row.decided_by }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="text-muted mt-1">{{ _('No approval requests yet.') }}</p>
+{% endif %}
+{% endblock %}

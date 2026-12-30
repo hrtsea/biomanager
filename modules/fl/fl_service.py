@@ -21,6 +21,7 @@ from .models import (
     FlFormulaVersion,
     FlFormulation,
     FlIngredient,
+    FlApproval,
     FlLot,
     FlMeasurement,
     FlProcessStep,
@@ -1344,3 +1345,78 @@ def save_test_result(session, form, result: FlTestResult | None = None, by: str 
     for row in rows:
         session.add(FlMeasurement(result_id_fk=result.id, **row, owner=by))
     return result
+
+# ---------------------------------------------------------------- approvals and signatures
+
+APPROVAL_MODELS = {
+    "fl_formulation": FlFormulation,
+    "fl_batch": FlBatch,
+    "fl_test_result": FlTestResult,
+}
+APPROVAL_DECISIONS = ("approve", "reject")
+
+def approval_trail(session, record_type: str, record_id: int) -> list[FlApproval]:
+    """Every submission of this record, oldest first."""
+    return list(session.execute(
+        select(FlApproval).where(FlApproval.record_type == record_type,
+                                 FlApproval.record_id == record_id).order_by(FlApproval.id)
+    ).scalars().all())
+
+def approval_state(session, record_type: str, record_id: int) -> dict:
+    """The record's current approval state and its trail."""
+    trail = approval_trail(session, record_type, record_id)
+    last = trail[-1] if trail else None
+    return {"status": last.status if last else "", "released": bool(last and last.released),
+            "current": last, "trail": trail}
+
+def request_approval(session, form, by: str = "") -> FlApproval:
+    """Submit a formulation, batch or test result for sign-off. A pending or
+    approved record already has an active approval; a rejected one may be
+    submitted again."""
+    record_type = text(form, "record_type", 40)
+    model = APPROVAL_MODELS.get(record_type)
+    if model is None:
+        raise Problem("Only a formulation, batch or test result can be sent for approval.")
+    try:
+        record_id = int(text(form, "record_id", 20))
+    except ValueError:
+        raise Problem("That record is not one of the lab's.") from None
+    if session.get(model, record_id) is None:
+        raise Problem("That record is not one of the lab's.")
+    if approval_state(session, record_type, record_id)["status"] in ("pending", "approved"):
+        raise Problem("That record already has an active approval.")
+    row = FlApproval(record_type=record_type, record_id=record_id, status="pending",
+                     requested_by=by, note=text(form, "note", 4000), owner=by)
+    session.add(row)
+    session.flush()
+    return row
+
+def decide_approval(session, approval: FlApproval, form, by: str = "") -> FlApproval:
+    """The approver's decision, with the signature that makes it theirs."""
+    if approval.status != "pending":
+        raise Problem("Only a pending approval can be decided.")
+    decision = text(form, "decision", 20)
+    if decision not in APPROVAL_DECISIONS:
+        raise Problem("An approval decision is either approve or reject.")
+    signature = text(form, "signature", 200)
+    if not signature:
+        raise Problem("A decision needs the approver's signature.")
+    approval.status = "approved" if decision == "approve" else "rejected"
+    approval.decision = decision
+    approval.decided_by = by
+    approval.signature = signature
+    approval.decided_at = datetime.utcnow()
+    if "note" in form:
+        approval.note = text(form, "note", 4000)
+    approval.updated_at = datetime.utcnow()
+    session.flush()
+    return approval
+
+def release_approval(session, approval: FlApproval) -> FlApproval:
+    """Only an approved record may be marked released for downstream use."""
+    if approval.status != "approved":
+        raise Problem("Only an approved record can be released.")
+    approval.released = True
+    approval.updated_at = datetime.utcnow()
+    session.flush()
+    return approval

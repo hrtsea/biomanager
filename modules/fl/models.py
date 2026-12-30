@@ -390,11 +390,27 @@ class FlTestResultDoc(FlCommon, Base):
     sha256: Mapped[str] = mapped_column(String(64), default="")
     note: Mapped[str] = mapped_column(Text, default="")
 
+class FlApproval(FlCommon, Base):
+    """One submission of a sensitive record for approval, with the decision,
+    electronic signature and time. A rejected record can be submitted again."""
+    __tablename__ = "fl_approval"
+
+    record_type: Mapped[str] = mapped_column(String(40), index=True)
+    record_id: Mapped[int] = mapped_column(Integer, index=True)
+    status: Mapped[str] = mapped_column(String(20), default="pending")
+    requested_by: Mapped[str] = mapped_column(String(80), default="")
+    decided_by: Mapped[str] = mapped_column(String(80), default="")
+    decision: Mapped[str] = mapped_column(String(20), default="")
+    signature: Mapped[str] = mapped_column(String(200), default="")
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    released: Mapped[bool] = mapped_column(default=False)
+    note: Mapped[str] = mapped_column(Text, default="")
+
 __all__ = [
     "FlClient", "FlProject", "FlIngredient", "FlIngredientDoc", "FlFormulation",
     "FlComposition", "FlProcessStep", "FlTheoreticalParam", "FlCustomField",
     "FlFormulaVersion", "FlBatch", "FlLot", "FlStockMovement", "FlSample",
     "FlTestMethod", "FlTestMethodParam", "FlEquipment",
     "FlProcedureTemplate", "FlProcedureTemplateParam", "FlProcedureTemplateStep",
-    "FlTestResult", "FlMeasurement", "FlTestResultDoc",
+    "FlTestResult", "FlMeasurement", "FlTestResultDoc", "FlApproval",
 ]

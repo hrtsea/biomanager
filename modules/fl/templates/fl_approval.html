@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block page_title %}{{ _('Approval') }} {{ row.uid or row.id }}{% endblock %}
+{% block page_heading %}{{ _('Approval') }} {{ row.uid or row.id }}{% endblock %}
+{% block page_subtitle %}<a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.approvals') }}">{{ _('All approvals') }}</a>{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl flex flex-col gap-4">
+  <section class="rounded-lg border border-hairline p-4">
+    <dl class="text-sm grid grid-cols-[10rem_1fr] gap-y-1">
+      <dt class="text-muted">{{ _('Record') }}</dt><dd class="text-ink">{{ label }} <span class="text-muted">({{ row.record_type|tr }} #{{ row.record_id }})</span></dd>
+      <dt class="text-muted">{{ _('Status') }}</dt><dd class="text-ink">{{ row.status|tr }}{% if row.released %} · {{ _('Released') }}{% endif %}</dd>
+      <dt class="text-muted">{{ _('Requested by') }}</dt><dd class="text-ink">{{ row.requested_by }}</dd>
+      {% if row.decided_by %}
+      <dt class="text-muted">{{ _('Decided by') }}</dt><dd class="text-ink">{{ row.decided_by }}</dd>
+      <dt class="text-muted">{{ _('Decision') }}</dt><dd class="text-ink">{{ row.decision|tr }}</dd>
+      <dt class="text-muted">{{ _('Signature') }}</dt><dd class="text-ink">{{ row.signature }}</dd>
+      <dt class="text-muted">{{ _('Decided at') }}</dt><dd class="text-ink tabular-nums">{{ row.decided_at }}</dd>
+      {% endif %}
+      {% if row.note %}<dt class="text-muted">{{ _('Notes') }}</dt><dd class="text-ink">{{ row.note }}</dd>{% endif %}
+    </dl>
+  </section>
+
+  {% if can_approve and row.status == 'pending' %}
+  <section class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('Sign off') }}</h2>
+    <form method="post" action="{{ url_for('fl.approval_decide', approval_id=row.id) }}" class="flex flex-wrap gap-2 items-end text-sm">
+      <label class="flex flex-col"><span class="text-muted">{{ _('Decision') }}</span>
+        <select name="decision">{% for d in decisions %}<option value="{{ d }}">{{ d|tr }}</option>{% endfor %}</select></label>
+      <label class="flex flex-col"><span class="text-muted">{{ _('Signature') }} *</span>
+        <input name="signature" required maxlength="200"></label>
+      <label class="flex flex-col"><span class="text-muted">{{ _('Notes') }}</span>
+        <input name="note" maxlength="4000"></label>
+      <button type="submit" class="btn btn-sm btn-primary">{{ _('Save') }}</button>
+    </form>
+  </section>
+  {% endif %}
+
+  {% if can_approve and row.status == 'approved' and not row.released %}
+  <section class="rounded-lg border border-hairline p-4">
+    <form method="post" action="{{ url_for('fl.approval_release', approval_id=row.id) }}">
+      <button type="submit" class="btn btn-sm btn-primary">{{ _('Release for use') }}</button>
+    </form>
+  </section>
+  {% endif %}
+
+  <section class="rounded-lg border border-hairline p-4">
+    <h2 class="text-ink font-semibold mb-2">{{ _('Approval trail') }}</h2>
+    <p class="text-muted text-sm mb-2">{{ _('Every submission for this record, with the decision and signature it ended with.') }}</p>
+    <ol class="text-sm flex flex-col gap-1">
+      {% for entry in state.trail %}
+      <li class="border-b border-hairline py-1.5">
+        <a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.approval', approval_id=entry.id) }}">{{ entry.uid or entry.id }}</a>
+        <span class="text-muted">— {{ entry.status|tr }}</span>
+        {% if entry.signature %}<span class="text-muted"> · {{ entry.signature }}</span>{% endif %}
+        {% if entry.released %}<span class="text-muted"> · {{ _('Released') }}</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+</div>
+{% endblock %}
