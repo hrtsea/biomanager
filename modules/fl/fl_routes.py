@@ -12,7 +12,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-from flask import Blueprint, Response, abort, flash, g, redirect, render_template, request, url_for
+from flask import Blueprint, Response, abort, flash, g, redirect, render_template, request, send_file, url_for
 from sqlalchemy import func, or_, select
 
 from app.db import SessionLocal
@@ -27,7 +27,7 @@ from .models import (
     FlProcedureTemplateParam, FlProcedureTemplateStep, FlProject, FlSample, FlStockMovement,
     FlTestMethod, FlTestMethodParam, FlTestResult, FlTestResultDoc, FlTheoreticalParam,
 )
-from . import fl_service
+from . import fl_analysis, fl_service
 from .fl_service import Problem
 
 bp = Blueprint("fl", __name__, url_prefix="/fl")
@@ -1536,3 +1536,38 @@ def print_view(table: str):
                               table, state["columns"])
     return render_template("fl_print.html", rows=rows_, table=table, columns=columns,
                            title=fl_service.LIST_TITLES[table], filters=filters)
+
+
+# ---------------------------------------------------------------- analysis and local reports
+
+@bp.get("/analysis")
+def analysis():
+    """Cost, reading and local DOE views from this lab's records, on demand."""
+    if not _may_write(None):
+        _refuse_write()
+    with SessionLocal() as db_session:
+        data = fl_analysis.report_data(db_session)
+    return render_template("fl_analysis.html", **data, reports=fl_analysis.report_files(),
+                           sweep=fl_analysis.SWEEP)
+
+@bp.post("/analysis/reports")
+def analysis_report():
+    """Write one CSV and JSON report into the lab's data directory."""
+    if not _may_write(None):
+        _refuse_write()
+    with SessionLocal() as db_session:
+        made = fl_analysis.write_report(db_session)
+    flash(gettext("Report saved: %(name)s", name=made["name"]), "success")
+    return redirect(url_for("fl.analysis"))
+
+@bp.get("/analysis/reports/<name>")
+def analysis_report_download(name: str):
+    if not _may_write(None):
+        _refuse_write()
+    if not fl_analysis.REPORT_NAME.match(name):
+        abort(404)
+    path = fl_analysis.report_folder() / name
+    if not path.is_file():
+        abort(404)
+    return send_file(path, mimetype="text/csv; charset=utf-8", as_attachment=True,
+                     download_name=name)

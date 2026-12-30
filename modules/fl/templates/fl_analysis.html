@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block page_title %}{{ _('Analysis and reports') }}{% endblock %}
+{% block page_heading %}{{ _('Analysis and reports') }}{% endblock %}
+
+{% block content %}
+<p class="text-muted text-sm mb-4">
+  {{ _('Figures come from this lab records and refresh only when this page is opened.') }}
+</p>
+
+<h2 class="text-base font-semibold mt-4 mb-2">{{ _('Formulation cost') }}</h2>
+{% if costs %}
+<div class="overflow-x-auto">
+<table class="w-full text-sm">
+  <thead><tr class="text-muted text-left border-b border-hairline">
+    <th class="px-3 py-2">{{ _('Formulation') }}</th>
+    <th class="px-3 py-2">{{ _('Component') }}</th>
+    <th class="px-3 py-2">{{ _('Amount') }}</th>
+    <th class="px-3 py-2">{{ _('Cost') }}</th>
+  </tr></thead>
+  <tbody>
+    {% for cost in costs %}
+    <tr class="border-b border-hairline font-medium">
+      <td class="px-3 py-2"><a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.formulation', formulation_id=cost.id) }}">{{ cost.name }}</a></td>
+      <td class="px-3 py-2">{{ _('Total') }}</td>
+      <td class="px-3 py-2"></td>
+      <td class="px-3 py-2 tabular-nums">{{ '%.2f'|format(cost.total) }}</td>
+    </tr>
+    {% for line in cost.rows %}
+    <tr class="border-b border-hairline text-muted">
+      <td class="px-3 py-2"></td>
+      <td class="px-3 py-2">{{ line.name }}</td>
+      <td class="px-3 py-2 tabular-nums">{{ '%g'|format(line.amount) }} {{ line.unit }}</td>
+      <td class="px-3 py-2 tabular-nums">{{ '%.6g'|format(line.cost) }}</td>
+    </tr>
+    {% endfor %}
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="text-muted">{{ _('No formulations yet.') }}</p>
+{% endif %}
+
+<h2 class="text-base font-semibold mt-6 mb-2">{{ _('Reading summary') }}</h2>
+{% if readings %}
+<div class="overflow-x-auto">
+<table class="w-full text-sm">
+  <thead><tr class="text-muted text-left border-b border-hairline">
+    <th class="px-3 py-2">{{ _('Test method') }}</th>
+    <th class="px-3 py-2">{{ _('Parameter') }}</th>
+    <th class="px-3 py-2">{{ _('Spec') }}</th>
+    <th class="px-3 py-2">{{ _('Readings') }}</th>
+    <th class="px-3 py-2">{{ _('Pass') }}</th>
+    <th class="px-3 py-2">{{ _('Fail') }}</th>
+    <th class="px-3 py-2">{{ _('Min') }}</th>
+    <th class="px-3 py-2">{{ _('Max') }}</th>
+    <th class="px-3 py-2">{{ _('Mean') }}</th>
+  </tr></thead>
+  <tbody>
+    {% for row in readings %}
+    <tr class="border-b border-hairline">
+      <td class="px-3 py-2">{{ row.method }}</td>
+      <td class="px-3 py-2">{{ row.parameter }}</td>
+      <td class="px-3 py-2">{{ row.spec }}</td>
+      <td class="px-3 py-2 tabular-nums">{{ row.count }}</td>
+      <td class="px-3 py-2 tabular-nums">{{ row.pass }}</td>
+      <td class="px-3 py-2 tabular-nums">{{ row.fail }}</td>
+      <td class="px-3 py-2 tabular-nums">{{ row.min if row.min is not none else '' }}</td>
+      <td class="px-3 py-2 tabular-nums">{{ row.max if row.max is not none else '' }}</td>
+      <td class="px-3 py-2 tabular-nums">{{ row.mean if row.mean is not none else '' }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="text-muted">{{ _('No readings yet.') }}</p>
+{% endif %}
+
+<h2 class="text-base font-semibold mt-6 mb-2">{{ _('DOE cost sweep') }}</h2>
+<p class="text-muted text-sm">{{ _('Each component is tried at 10 percent below and above its amount; the cost is worked out from this lab prices.') }}</p>
+{% if scenarios %}
+<div class="overflow-x-auto">
+<table class="w-full text-sm">
+  <thead><tr class="text-muted text-left border-b border-hairline">
+    <th class="px-3 py-2">{{ _('Formulation') }}</th>
+    <th class="px-3 py-2">{{ _('Component') }}</th>
+    <th class="px-3 py-2">{{ _('Amount') }}</th>
+    <th class="px-3 py-2">{{ _('Low cost') }}</th>
+    <th class="px-3 py-2">{{ _('Baseline cost') }}</th>
+    <th class="px-3 py-2">{{ _('High cost') }}</th>
+  </tr></thead>
+  <tbody>
+    {% for s in scenarios %}
+    <tr class="border-b border-hairline">
+      <td class="px-3 py-2">{{ s.formulation }}</td>
+      <td class="px-3 py-2">{{ s.component }}</td>
+      <td class="px-3 py-2 tabular-nums">{{ '%g'|format(s.amount) }} {{ s.unit }}</td>
+      <td class="px-3 py-2 tabular-nums">{{ '%.6g'|format(s.low_cost) }}</td>
+      <td class="px-3 py-2 tabular-nums">{{ '%.6g'|format(s.baseline) }}</td>
+      <td class="px-3 py-2 tabular-nums">{{ '%.6g'|format(s.high_cost) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="text-muted">{{ _('No composition rows yet.') }}</p>
+{% endif %}
+
+<h2 class="text-base font-semibold mt-6 mb-2">{{ _('Saved reports') }}</h2>
+<form method="post" action="{{ url_for('fl.analysis_report') }}" class="mb-3">
+  <button type="submit" class="btn">{{ _('Save a report') }}</button>
+  <a class="btn" href="{{ url_for('fl.analysis') }}">{{ _('Refresh') }}</a>
+</form>
+{% if reports %}
+<ul class="text-sm flex flex-col gap-1">
+  {% for report in reports %}
+  <li><a class="text-ink underline-offset-2 hover:underline" href="{{ url_for('fl.analysis_report_download', name=report.name) }}">{{ report.name }}</a>
+    <span class="text-muted">{{ report.size }} B · {{ report.sha256[:12] }}</span></li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="text-muted">{{ _('No reports yet.') }}</p>
+{% endif %}
+{% endblock %}

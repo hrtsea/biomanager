@@ -279,6 +279,9 @@
 /feedback/usage	feedback.usage_report	GET
 /feedback/usage/heartbeat	feedback.set_heartbeat	POST
 /fl/	fl.index	GET
+/fl/analysis	fl.analysis	GET
+/fl/analysis/reports	fl.analysis_report	POST
+/fl/analysis/reports/<name>	fl.analysis_report_download	GET
 /fl/approvals	fl.approvals	GET
 /fl/approvals/<int:approval_id>	fl.approval	GET
 /fl/approvals/<int:approval_id>/decide	fl.approval_decide	POST
