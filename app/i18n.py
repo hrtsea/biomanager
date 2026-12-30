@@ -37,7 +37,7 @@ TRANSLATIONS = Path(__file__).resolve().parent / "translations"
 # Enabled second-development modules add their own translation folders.
 MODULE_TRANSLATIONS = tuple(
     Path(__file__).resolve().parent.parent / "modules" / name / "translations"
-    for name in ("chem", "fl") if module_registry.enabled(name)
+    for name in module_registry.ENABLED
 )
 
 _catalogs: dict[str, dict[str, str]] = {}
@@ -244,8 +244,9 @@ def js_catalog() -> dict[str, str]:
     if current() == DEFAULT:
         return {}
     words: dict[str, str] = {}
-    for path in sorted((TRANSLATIONS / current()).glob("js*.json")):
-        words.update({k: v for k, v in json.loads(path.read_text(encoding="utf-8")).items() if v})
+    for folder in (TRANSLATIONS / current(), *(base / current() for base in MODULE_TRANSLATIONS)):
+        for path in sorted(folder.glob("js*.json")) if folder.is_dir() else []:
+            words.update({k: v for k, v in json.loads(path.read_text(encoding="utf-8")).items() if v})
     return words
 
 

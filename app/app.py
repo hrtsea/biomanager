@@ -62,7 +62,7 @@ if module_registry.enabled("fl"):
 # Templates for enabled modules live beside their routes.
 app.jinja_loader = ChoiceLoader([app.jinja_loader, *(
     FileSystemLoader(str(Path(__file__).resolve().parent.parent / "modules" / name / "templates"))
-    for name in ("chem", "fl") if module_registry.enabled(name)
+    for name in module_registry.ENABLED
 )])
 
 app.register_blueprint(organism_bp)

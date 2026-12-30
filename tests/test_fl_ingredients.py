@@ -29,6 +29,20 @@ class TheIngredientUiModule(AppTestCase):
         self.assertIn('script-src \'self\' \'nonce-', r.headers["Content-Security-Policy"])
         self.assertNotIn("onclick=", body)
 
+    def test_the_module_translations_do_not_conflict_with_the_app(self):
+        fl = json.loads((ROOT / "modules/fl/translations/zh/js-fl.json").read_text(encoding="utf-8"))
+        app_zh: dict[str, str] = {}
+        for path in sorted((ROOT / "app/translations/zh").glob("*.json")):
+            app_zh.update(json.loads(path.read_text(encoding="utf-8")))
+        for word, zh in fl.items():
+            self.assertEqual(app_zh.get(word, zh), zh, f"conflicting Chinese for {word!r}")
+
+        self.m.post("/language", data={"language": "zh", "next": "/fl/ingredients"})
+        self.assertIn("原料", self.m.get("/fl/ingredients").get_data(as_text=True))
+        from app import i18n
+        with app.test_request_context("/fl/ingredients"), i18n.using("zh"):
+            self.assertEqual(i18n.js_catalog().get("Unassigned"), "未分配")
+
     def test_an_anonymous_visitor_is_sent_to_sign_in(self):
         r = app.test_client().get("/fl/ingredients")
         self.assertEqual(r.status_code, 302)
